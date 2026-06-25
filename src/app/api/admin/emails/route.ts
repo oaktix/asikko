@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     }
 
     // 3. Initialize Resend
-    const resend = new Resend(process.env.RESEND_API_KEY!);
+    const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
     
     // 4. Parse query parameters
     const { searchParams } = new URL(request.url);

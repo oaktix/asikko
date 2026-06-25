@@ -82,7 +82,7 @@ export async function POST(req: Request) {
     }
 
     // 5. Dispatch broadcast updates using Resend
-    const resend = new Resend(process.env.RESEND_API_KEY!);
+    const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
     
     if (uniqueRecipients && uniqueRecipients.length > 0) {
       await Promise.all(

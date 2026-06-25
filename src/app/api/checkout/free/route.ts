@@ -344,7 +344,7 @@ export async function POST(req: Request) {
   }
 
   // 12. Send buyer confirmation email
-  const resend = new Resend(process.env.RESEND_API_KEY!);
+  const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
   const buyerEmail = email || "hello@asikko.com";
 
   let ticketsHtml = "";

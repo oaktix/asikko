@@ -306,7 +306,7 @@ export async function POST(req: Request) {
   }
 
   // 5. Dispatch branded HTML email confirmation via Resend
-  const resend = new Resend(process.env.RESEND_API_KEY!);
+  const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
   const buyerEmail = email || "hello@asikko.com";
 
   let ticketsHtml = "";

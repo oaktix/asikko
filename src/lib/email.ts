@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 
 // Initialise Resend client – same API key used throughout the project
-const resend = new Resend(process.env.RESEND_API_KEY!);
+const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
 
 export interface EmailAttachment {
   filename: string;

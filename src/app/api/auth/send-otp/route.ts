@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import crypto from "crypto";
 
-const resend = new Resend(process.env.RESEND_API_KEY!);
+const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
 const OTP_SECRET = process.env.OTP_SECRET || "asikko-otp-secret-fallback";
 
 function generateOtp(): string {

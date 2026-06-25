@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
 // Initialize Resend client – reuse the same API key used for outbound emails
-const resend = new Resend(process.env.RESEND_API_KEY!);
+const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
 
 /**
  * Resend inbound webhook handler.
