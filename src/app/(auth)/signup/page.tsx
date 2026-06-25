@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { User, Store, Briefcase, Loader2, Eye, EyeOff, KeyRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -159,12 +160,7 @@ export default function SignupPage() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <Link href="/" className="flex items-center mb-8 relative z-10 group">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo-header.png"
-          alt="ASIKKO"
-          className="h-10 w-auto object-contain"
-        />
+        <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
       <div className="glass-card w-full max-w-md p-8 relative z-10 bg-white border border-[#E0DAD0] shadow-sm">

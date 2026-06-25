@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import { Sidebar } from "./Sidebar";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -56,12 +57,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
         <header className="lg:hidden w-full h-16 bg-white dark:bg-zinc-950 border-b border-[#E0DAD0] dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-30 relative">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-black via-orange-500 to-green-500 dark:hidden" />
           <Link href="/" className="flex items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-header.png"
-              alt="ASIKKO"
-              className="h-7 w-auto object-contain"
-            />
+            <BrandLogo className="h-7 w-auto object-contain" />
           </Link>
 
           <button

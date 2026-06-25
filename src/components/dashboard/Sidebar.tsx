@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandLogo from "@/components/layout/BrandLogo";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -107,12 +108,7 @@ export function Sidebar({ role }: SidebarProps) {
       {/* Subtle accent strip on the left for desktop (optional, keeping the dashboard top strip only per previous change, but let's add a small detail) */}
       <div className="absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b from-black via-orange-500 to-green-500 dark:hidden hidden lg:block" />
       <div className="flex items-center mb-10 px-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo-header.png"
-          alt="ASIKKO"
-          className="h-8 w-auto object-contain"
-        />
+        <BrandLogo className="h-8 w-auto object-contain" />
       </div>
 
       <nav className="flex-1 space-y-1">

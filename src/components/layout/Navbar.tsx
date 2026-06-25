@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { Ticket, Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -35,12 +36,12 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
         } px-6 py-4 flex items-center justify-between`}
       >
         <Link href="/" className="flex items-center gap-2 group">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={isTransparent ? "/logo-light.png" : "/logo-header.png"}
-            alt="ASIKKO"
-            className="h-8 w-auto group-hover:scale-[1.02] transition-transform object-contain"
-          />
+          {isTransparent ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src="/logo-light.png" alt="ASIKKO" className="h-8 w-auto group-hover:scale-[1.02] transition-transform object-contain" />
+          ) : (
+            <BrandLogo className="h-8 w-auto group-hover:scale-[1.02] transition-transform object-contain" />
+          )}
         </Link>
 
         {/* Desktop Links */}
@@ -157,12 +158,12 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
         >
           <div className="space-y-8 mt-12">
             <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={isTransparent ? "/logo-light.png" : "/logo-header.png"}
-                alt="ASIKKO"
-                className="h-7 w-auto object-contain"
-              />
+              {isTransparent ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src="/logo-light.png" alt="ASIKKO" className="h-7 w-auto object-contain" />
+          ) : (
+            <BrandLogo className="h-7 w-auto object-contain" />
+          )}
             </Link>
 
             {/* Navigation links */}

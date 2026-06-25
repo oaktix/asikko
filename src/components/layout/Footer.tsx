@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandLogo from "@/components/layout/BrandLogo";
 
 interface FooterProps {
   theme?: "light" | "dark";
@@ -16,12 +17,7 @@ export default function Footer({ theme = "light" }: FooterProps) {
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-10">
         <div className="md:col-span-2 space-y-6">
           <Link href="/" className="flex items-center gap-2 group">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-footer.png"
-              alt="ASIKKO"
-              className="h-16 w-auto object-contain"
-            />
+            <BrandLogo className="h-16 w-auto object-contain" />
           </Link>
           <p className="text-xs leading-relaxed max-w-sm text-zinc-500 dark:text-zinc-400">
             Nigeria&apos;s home for unforgettable events. Discover concerts, conferences, festivals and more. Buy tickets in seconds, walk in with a QR code.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import {
   Mail, Send, Users, Search, Loader2, CheckCircle2, AlertCircle,
   Eye, EyeOff, X, UserPlus, Paperclip, Image as ImageIcon,
@@ -460,10 +461,9 @@ export default function EmailCampaignsPage() {
             <div className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-3">
               <h3 className="font-bold text-zinc-900 text-sm flex items-center gap-2"><Eye className="w-4 h-4 text-indigo-500" /> Email Preview</h3>
               <div className="rounded-xl border border-[#E0DAD0] overflow-hidden bg-[#F5F0E8] p-3 text-center">
-                <div className="bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] rounded-lg p-4 mb-2 text-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo-header.png" alt="ASIKKO" className="h-8 w-auto mx-auto object-contain" />
-                  <p className="text-[10px] text-white/60 mt-1.5">Nigeria&apos;s #1 Event Ticketing Platform</p>
+                <div className="bg-gradient-to-br from-[#0D0D0D] to-[#1A1A1A] rounded-lg p-4 mb-2 text-center">
+                  <BrandLogo variant="light" className="h-8 w-auto mx-auto object-contain" />
+                  <p className="text-[10px] text-white/60 mt-1.5">The right time for every event.</p>
                 </div>
                 <div className="bg-white rounded-lg p-3 text-left space-y-2">
                   <p className="text-xs font-bold text-zinc-800">{subject || "Your subject line here"}</p>
