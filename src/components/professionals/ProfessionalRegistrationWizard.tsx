@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle, ChevronRight, ChevronLeft, AlertCircle, Upload, User, Briefcase, Image } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { createProfessionalProfile } from "@/lib/professionals/actions";
@@ -18,11 +19,25 @@ const STEPS = [
   { title: "Portfolio & Social", icon: Image, description: "Showcase your work" },
 ];
 
+// Encouragement shown beside the progress bar — keeps momentum to completion.
+const ENCOURAGE = [
+  "Let's build your profile — it only takes a couple of minutes. ✨",
+  "Nice work! A few details so clients can find and trust you.",
+  "Last step — show off your work and you're live. You've got this! 🎉",
+];
+
+const stepVariants = {
+  enter: (dir: number) => ({ x: dir > 0 ? 56 : -56, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir: number) => ({ x: dir > 0 ? -56 : 56, opacity: 0 }),
+};
+
 export default function ProfessionalRegistrationWizard({
   categories,
 }: ProfessionalRegistrationWizardProps) {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -80,11 +95,13 @@ export default function ProfessionalRegistrationWizard({
 
   const nextStep = () => {
     if (!validateStep()) return;
+    setDirection(1);
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const prevStep = () => {
+    setDirection(-1);
     setStep((s) => Math.max(s - 1, 0));
     setError(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -220,46 +237,35 @@ export default function ProfessionalRegistrationWizard({
 
   return (
     <div className="max-w-2xl mx-auto">
-      {/* Progress Steps */}
-      <div className="flex items-center justify-between mb-10 px-2">
-        {STEPS.map((s, i) => {
-          const Icon = s.icon;
-          const isActive = i === step;
-          const isDone = i < step;
-          return (
-            <div key={i} className="flex items-center flex-1">
-              <div className="flex flex-col items-center">
-                <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
-                    isDone
-                      ? "bg-indigo-500 border-indigo-500"
-                      : isActive
-                      ? "border-indigo-500 bg-indigo-500/10"
-                      : "border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
-                  }`}
-                >
-                  {isDone ? (
-                    <CheckCircle className="w-5 h-5 text-white" />
-                  ) : (
-                    <Icon className={`w-5 h-5 ${isActive ? "text-indigo-500" : "text-zinc-400"}`} />
-                  )}
-                </div>
-                <div className="mt-1.5 text-center hidden sm:block">
-                  <p className={`text-xs font-bold ${isActive ? "text-indigo-500" : isDone ? "text-zinc-500" : "text-zinc-400"}`}>
-                    {s.title}
-                  </p>
-                </div>
-              </div>
-              {i < STEPS.length - 1 && (
-                <div className={`flex-1 h-0.5 mx-3 mt-[-1rem] sm:mt-[-1.8rem] transition-colors ${i < step ? "bg-indigo-500" : "bg-zinc-200 dark:bg-zinc-700"}`} />
-              )}
-            </div>
-          );
-        })}
+      {/* Progress bar + encouragement */}
+      <div className="mb-8 px-1">
+        <div className="flex items-center gap-3">
+          <div className="h-2 flex-1 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+            <motion.div
+              className="h-full rounded-full bg-indigo-500"
+              animate={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+              transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+            />
+          </div>
+          <span className="text-[11px] font-bold tabular-nums text-zinc-400 whitespace-nowrap">
+            Step {step + 1} of {STEPS.length}
+          </span>
+        </div>
+        <p className="mt-3 text-sm font-semibold text-indigo-500">{ENCOURAGE[step]}</p>
       </div>
 
       {/* Step Content */}
       <div className="glass-card p-6 sm:p-8">
+        <AnimatePresence mode="wait" custom={direction} initial={false}>
+          <motion.div
+            key={step}
+            custom={direction}
+            variants={stepVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+          >
         <div className="mb-6">
           <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-white">
             {STEPS[step].title}
@@ -564,6 +570,8 @@ export default function ProfessionalRegistrationWizard({
             </div>
           </div>
         )}
+          </motion.div>
+        </AnimatePresence>
 
         {/* Navigation */}
         <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E0DAD0] dark:border-white/8">
