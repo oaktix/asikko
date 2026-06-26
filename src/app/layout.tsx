@@ -74,6 +74,7 @@ export const metadata: Metadata = {
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "sonner";
 import ScrollReveals from "@/components/ui/ScrollReveals";
+import PublicTabBar from "@/components/layout/PublicTabBar";
 
 export default function RootLayout({
   children,
@@ -90,6 +91,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ScrollReveals />
           {children}
+          <PublicTabBar />
           <Toaster
             position="top-center"
             offset={16}
