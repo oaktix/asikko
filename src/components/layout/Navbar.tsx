@@ -5,7 +5,6 @@ import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { Ticket, Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
 
 interface NavbarProps {
   theme?: "light" | "dark" | "transparent";
@@ -14,12 +13,13 @@ interface NavbarProps {
 
 export default function Navbar({ theme = "light", user = null }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const router = useRouter();
   const supabase = createClient();
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    router.refresh();
+  const handleSignOut = () => {
+    // Best-effort client clear (don't await), then hand off to the server route
+    // that authoritatively deletes the auth cookies and redirects home.
+    void supabase.auth.signOut().catch(() => {});
+    window.location.href = "/auth/signout";
   };
 
   const isDark = theme === "dark";

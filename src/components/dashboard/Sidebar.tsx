@@ -24,7 +24,6 @@ import {
   Image,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
 
 interface SidebarProps {
   role: 'user' | 'vendor' | 'admin' | 'super_admin' | 'staff' | 'professional';
@@ -36,13 +35,14 @@ type NavItem =
 
 export function Sidebar({ role }: SidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const supabase = createClient();
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    router.push("/");
-    router.refresh();
+  const handleSignOut = () => {
+    // Best-effort client clear (don't await — a hanging/failed call must not
+    // block sign-out), then hand off to the server route that authoritatively
+    // deletes the auth cookies and redirects home.
+    void supabase.auth.signOut().catch(() => {});
+    window.location.href = "/auth/signout";
   };
 
   const navItems: Record<string, NavItem[]> = {
