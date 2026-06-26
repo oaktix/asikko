@@ -169,7 +169,7 @@ export default async function DiscoverEvents({
 
           {/* 5. Combined Live & Dummy Events Grid */}
           {filteredEvents.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 stagger">
               {filteredEvents.map((event) => {
                 const date = event.start_date ? new Date(event.start_date) : null;
                 const formattedDate = date ? format(date, "MMM d • h:mm a") : "Coming Soon";
@@ -178,7 +178,7 @@ export default async function DiscoverEvents({
                   <Link
                     key={event.id}
                     href={event.slug ? `/events/${event.slug}` : '#'}
-                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-indigo-500/5"
+                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-indigo-500/5 press"
                   >
                     <div>
                       <div className="h-56 relative overflow-hidden bg-zinc-900 border-b border-zinc-850">

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import { toast } from "sonner";
 import TicketSelectionModal from "./TicketSelectionModal";
+import Celebrate from "@/components/ui/Celebrate";
 
 interface TicketType {
   name: string;
@@ -43,8 +45,17 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
   const ref = searchParams.get("reference");
   const ticketTypes = event.ticket_types || [];
 
+  useEffect(() => {
+    if (isSuccess) {
+      toast.success("You're in! 🎉", {
+        description: "Your tickets & QR codes are on the way to your email.",
+      });
+    }
+  }, [isSuccess]);
+
   return (
     <>
+      <Celebrate run={isSuccess} />
       {isSuccess && (
         <div className="mb-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-start gap-4 shadow-lg shadow-emerald-500/5">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0">
