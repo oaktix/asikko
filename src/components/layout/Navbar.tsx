@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { Ticket, Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
@@ -24,6 +24,13 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
 
   const isDark = theme === "dark";
   const isTransparent = theme === "transparent";
+
+  // Hide the bottom tab bar while the mobile menu drawer is open so its
+  // bottom CTA (e.g. "List your event") is reachable.
+  useEffect(() => {
+    document.body.classList.toggle("asikko-nav-open", isOpen);
+    return () => document.body.classList.remove("asikko-nav-open");
+  }, [isOpen]);
 
   return (
     <header className="relative w-full">

@@ -259,6 +259,9 @@ html.reveal-ready [data-reveal][data-reveal="scale"].in-view { transform: none; 
   body.has-public-tabbar { padding-bottom: calc(4.75rem + var(--safe-bottom)); }
 }
 
+/* While a top-nav drawer is open, hide bottom tab bars so the drawer's CTA is reachable */
+body.asikko-nav-open nav[aria-label="Primary"] { display: none; }
+
 /* Gate hover effects to real pointers (no sticky hover on touch) */
 @media (hover: hover) and (pointer: fine) {
   .hover-lift { transition: transform var(--dur-fast) var(--ease-out); }
