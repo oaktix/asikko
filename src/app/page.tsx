@@ -169,7 +169,7 @@ export default async function Home() {
         <div className="w-full max-w-6xl mx-auto px-6 md:px-12 py-16 flex flex-col items-center">
           
           {/* 3. Browse by Category */}
-          <div className="w-full mb-24 relative z-10">
+          <div data-reveal className="w-full mb-24 relative z-10">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold font-heading text-indigo-500 tracking-tight">Browse by category</h2>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">Find exactly what you are looking for</p>
@@ -191,7 +191,7 @@ export default async function Home() {
           </div>
 
           {/* 4. Trending Now / Featured Events */}
-          <div className="w-full mb-24 relative z-10">
+          <div data-reveal className="w-full mb-24 relative z-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
               <div>
                 <h2 className="text-3xl font-bold font-heading text-indigo-500 tracking-tight">Trending now</h2>
@@ -225,7 +225,7 @@ export default async function Home() {
           </div>
 
           {/* 4.5 For Event Professionals CTA Section */}
-          <div className="w-full mb-12 relative z-10">
+          <div data-reveal className="w-full mb-12 relative z-10">
             <div className="rounded-3xl bg-indigo-500/10 dark:bg-indigo-500/5 border border-indigo-500/20 dark:border-indigo-500/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
 
               <div className="lg:col-span-3 space-y-6">
@@ -276,7 +276,7 @@ export default async function Home() {
           <HomepageProfessionalsSection categoryGroups={professionalsCategoryGroups} />
 
           {/* 5. For Event Organisers Section */}
-          <div className="w-full mb-8 relative z-10">
+          <div data-reveal className="w-full mb-8 relative z-10">
             <div className="rounded-3xl bg-indigo-500/10 dark:bg-indigo-500/5 border border-indigo-500/20 dark:border-indigo-500/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
               
               <div className="lg:col-span-3 space-y-6">
@@ -325,7 +325,7 @@ export default async function Home() {
 
           {/* 5.5 Past Events Archive Section */}
           {archiveEvents.length > 0 && (
-            <div className="w-full mt-12 relative z-10">
+            <div data-reveal className="w-full mt-12 relative z-10">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                 <div>
                   <h2 className="text-2xl font-bold font-heading text-zinc-400 dark:text-zinc-500 tracking-tight">Past Events Archive</h2>
