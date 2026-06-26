@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="glass-card w-full max-w-md p-8 relative z-10 bg-white border border-[#E0DAD0] shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
         {step === "email" ? (
           <>
             <div className="flex items-center gap-3 mb-6">
@@ -82,7 +82,7 @@ export default function ForgotPasswordPage() {
                 <Mail className="w-5 h-5 text-indigo-500" />
               </div>
               <div>
-                <h1 className="text-xl font-bold font-heading text-zinc-900">Forgot password?</h1>
+                <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">Forgot password?</h1>
                 <p className="text-zinc-500 text-xs">We&apos;ll send a code to your email.</p>
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function ForgotPasswordPage() {
                   type="email"
                   required
                   placeholder="name@example.com"
-                  className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
               </div>
 
@@ -104,7 +104,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Send Reset Code"}
               </button>
@@ -117,8 +117,8 @@ export default function ForgotPasswordPage() {
                 <KeyRound className="w-5 h-5 text-indigo-500" />
               </div>
               <div>
-                <h1 className="text-xl font-bold font-heading text-zinc-900">Enter your code</h1>
-                <p className="text-zinc-500 text-xs">Sent to <span className="font-semibold text-zinc-700">{email}</span></p>
+                <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">Enter your code</h1>
+                <p className="text-zinc-500 text-xs">Sent to <span className="font-semibold text-zinc-700 dark:text-zinc-300">{email}</span></p>
               </div>
             </div>
 
@@ -137,7 +137,7 @@ export default function ForgotPasswordPage() {
                   required
                   placeholder="12345678"
                   maxLength={8}
-                  className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-2xl font-mono font-bold text-center tracking-widest text-zinc-800 placeholder:text-zinc-300 placeholder:text-base placeholder:tracking-normal placeholder:font-sans placeholder:font-normal"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-2xl font-mono font-bold text-center tracking-widest text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-300 placeholder:text-base placeholder:tracking-normal placeholder:font-sans placeholder:font-normal"
                 />
               </div>
 
@@ -146,7 +146,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Verify Code"}
               </button>

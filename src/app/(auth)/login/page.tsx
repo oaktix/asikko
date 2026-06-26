@@ -124,14 +124,14 @@ function LoginForm() {
           <BrandLogo className="h-10 w-auto object-contain" />
         </Link>
 
-        <div className="glass-card w-full max-w-md p-8 relative z-10 bg-white border border-[#E0DAD0] shadow-sm">
+        <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
               <KeyRound className="w-5 h-5 text-indigo-500" />
             </div>
             <div>
-              <h1 className="text-xl font-bold font-heading text-zinc-900">Verify your email</h1>
-              <p className="text-zinc-500 text-xs">Code sent to <span className="font-semibold text-zinc-700">{pendingEmail}</span></p>
+              <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">Verify your email</h1>
+              <p className="text-zinc-500 text-xs">Code sent to <span className="font-semibold text-zinc-700 dark:text-zinc-300">{pendingEmail}</span></p>
             </div>
           </div>
 
@@ -150,7 +150,7 @@ function LoginForm() {
                 required
                 placeholder="12345678"
                 maxLength={8}
-                className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-2xl font-mono font-bold text-center tracking-widest text-zinc-800 placeholder:text-zinc-300 placeholder:text-base placeholder:tracking-normal placeholder:font-sans placeholder:font-normal"
+                className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-2xl font-mono font-bold text-center tracking-widest text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-300 placeholder:text-base placeholder:tracking-normal placeholder:font-sans placeholder:font-normal"
               />
             </div>
 
@@ -159,7 +159,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Verify & Log In"}
             </button>
@@ -193,8 +193,8 @@ function LoginForm() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="glass-card w-full max-w-md p-8 relative z-10 bg-white border border-[#E0DAD0] shadow-sm">
-        <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900">Welcome back</h1>
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
+        <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900 dark:text-zinc-100">Welcome back</h1>
         <p className="text-zinc-500 text-center mb-8 text-sm">Enter your details to access your dashboard.</p>
 
         {message && (
@@ -246,7 +246,7 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 mt-6 cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 mt-6 cursor-pointer"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Log in"}
           </button>

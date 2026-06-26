@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="glass-card w-full max-w-md p-8 relative z-10 bg-white border border-[#E0DAD0] shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
         {success ? (
           <div className="flex flex-col items-center text-center py-4">
             <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4 border border-green-200">
@@ -73,7 +73,7 @@ export default function ResetPasswordPage() {
           </div>
         ) : (
           <>
-            <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900">Set new password</h1>
+            <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900 dark:text-zinc-100">Set new password</h1>
             <p className="text-zinc-500 text-center mb-8 text-sm">Enter your new secure password below to regain access.</p>
 
             <form onSubmit={handleReset} className="space-y-4">
@@ -85,7 +85,7 @@ export default function ResetPasswordPage() {
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -106,7 +106,7 @@ export default function ResetPasswordPage() {
                     type={showConfirmPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -124,7 +124,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 mt-6 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 mt-6 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Reset Password"}
               </button>
