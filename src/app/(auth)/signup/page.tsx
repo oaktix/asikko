@@ -163,7 +163,7 @@ export default function SignupPage() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="glass-card w-full max-w-md p-8 relative z-10 bg-white border border-[#E0DAD0] shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
 
         {/* ── OTP verification step ── */}
         {step === "otp" && pending ? (
@@ -173,8 +173,8 @@ export default function SignupPage() {
                 <KeyRound className="w-5 h-5 text-indigo-500" />
               </div>
               <div>
-                <h1 className="text-xl font-bold font-heading text-zinc-900">Verify your email</h1>
-                <p className="text-zinc-500 text-xs">Code sent to <span className="font-semibold text-zinc-700">{pending.email}</span></p>
+                <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">Verify your email</h1>
+                <p className="text-zinc-500 text-xs">Code sent to <span className="font-semibold text-zinc-700 dark:text-zinc-300">{pending.email}</span></p>
               </div>
             </div>
 
@@ -193,7 +193,7 @@ export default function SignupPage() {
                   required
                   placeholder="12345678"
                   maxLength={8}
-                  className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-2xl font-mono font-bold text-center tracking-widest text-zinc-800 placeholder:text-zinc-300 placeholder:text-base placeholder:tracking-normal placeholder:font-sans placeholder:font-normal"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-2xl font-mono font-bold text-center tracking-widest text-zinc-800 placeholder:text-zinc-300 placeholder:text-base placeholder:tracking-normal placeholder:font-sans placeholder:font-normal"
                 />
               </div>
 
@@ -202,7 +202,7 @@ export default function SignupPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Verify & Create Account"}
               </button>
@@ -227,7 +227,7 @@ export default function SignupPage() {
         ) : (
           /* ── Sign-up form ── */
           <>
-            <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900">Create your account</h1>
+            <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900 dark:text-zinc-100">Create your account</h1>
             <p className="text-zinc-500 text-center mb-8 text-sm">Join ASIKKO to start booking or hosting events.</p>
 
             <form onSubmit={handleSignup} className="space-y-4">
@@ -239,7 +239,7 @@ export default function SignupPage() {
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-all ${
                     role === "user"
                       ? "bg-indigo-500/10 border-indigo-500 text-indigo-500 font-bold"
-                      : "bg-white border border-[#E0DAD0] text-zinc-500 hover:border-zinc-300"
+                      : "bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 text-zinc-500 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/20"
                   }`}
                 >
                   <User className="w-6 h-6" />
@@ -251,7 +251,7 @@ export default function SignupPage() {
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-all ${
                     role === "vendor"
                       ? "bg-indigo-500/10 border-indigo-500 text-indigo-500 font-bold"
-                      : "bg-white border border-[#E0DAD0] text-zinc-500 hover:border-zinc-300"
+                      : "bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 text-zinc-500 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/20"
                   }`}
                 >
                   <Store className="w-6 h-6" />
@@ -263,7 +263,7 @@ export default function SignupPage() {
                   className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-all ${
                     role === "professional"
                       ? "bg-indigo-500/10 border-indigo-500 text-indigo-500 font-bold"
-                      : "bg-white border border-[#E0DAD0] text-zinc-500 hover:border-zinc-300"
+                      : "bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 text-zinc-500 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/20"
                   }`}
                 >
                   <Briefcase className="w-6 h-6" />
@@ -278,7 +278,7 @@ export default function SignupPage() {
                   type="text"
                   required
                   placeholder="John Doe"
-                  className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
               </div>
 
@@ -289,7 +289,7 @@ export default function SignupPage() {
                   type="email"
                   required
                   placeholder="name@example.com"
-                  className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
               </div>
 
@@ -301,7 +301,7 @@ export default function SignupPage() {
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -324,7 +324,7 @@ export default function SignupPage() {
                   type="tel"
                   required
                   placeholder="+2348012345678"
-                  className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
                 <p className="text-[11px] text-zinc-400">Used for notifications and account verification.</p>
               </div>
@@ -338,7 +338,7 @@ export default function SignupPage() {
                       type="text"
                       required
                       placeholder="The Event Co."
-                      className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                      className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                     />
                   </div>
                   <div className="space-y-2">
@@ -346,7 +346,7 @@ export default function SignupPage() {
                     <textarea
                       name="businessBio"
                       placeholder="Tell us about your events..."
-                      className="w-full bg-white border border-[#E0DAD0] rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors min-h-[100px] text-sm text-zinc-800 placeholder:text-zinc-400"
+                      className="w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors min-h-[100px] text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                     />
                   </div>
                 </div>
@@ -357,7 +357,7 @@ export default function SignupPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 mt-6 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 mt-6 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Create Account"}
               </button>

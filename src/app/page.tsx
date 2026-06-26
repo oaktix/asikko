@@ -113,7 +113,7 @@ export default async function Home() {
             <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D0D]/95 via-[#0D0D0D]/90 to-[#0D0D0D]/97 mix-blend-multiply" />
           </div>
 
-          <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center mt-4">
+          <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center mt-4 stagger">
             {/* Badge */}
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-300 mb-6 uppercase tracking-wider">
               ✨ Nigeria&apos;s #1 ticketing marketplace
@@ -140,7 +140,7 @@ export default async function Home() {
                   className="bg-transparent border-none outline-none w-full text-zinc-800 placeholder:text-zinc-400 text-sm font-medium focus:ring-0"
                 />
               </div>
-              <button className="w-full md:w-auto px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer">
+              <button className="w-full md:w-auto px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition-all active:scale-[0.97] flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer">
                 Search events
               </button>
             </div>
@@ -175,12 +175,12 @@ export default async function Home() {
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">Find exactly what you are looking for</p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 stagger">
               {homepageCategories.map((cat, i) => (
                 <Link 
                   href={`/events?category=${cat.label}`} 
                   key={i} 
-                  className="glass-card p-5 text-center hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md hover:shadow-indigo-500/5 group"
+                  className="glass-card p-5 text-center hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md hover:shadow-indigo-500/5 group press hover-lift"
                 >
                   <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">{cat.emoji}</div>
                   <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">{cat.label}</h4>
