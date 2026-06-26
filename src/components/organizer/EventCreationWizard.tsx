@@ -515,8 +515,8 @@ export default function EventCreationWizard({
         <div className="border-2 border-dashed border-zinc-300 dark:border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center text-center relative overflow-hidden group hover:border-indigo-500/50 transition-colors h-64 bg-white/50 dark:bg-transparent">
           {formData.imagePreview ? (
             <>
-              <Image src={formData.imagePreview} alt="Preview" fill className="object-cover opacity-50" />
-              <div className="relative z-10 bg-black/60 backdrop-blur-sm p-4 rounded-xl">
+              <Image src={formData.imagePreview} alt="Preview" fill className="object-cover opacity-50 pointer-events-none" />
+              <div className="relative z-10 bg-black/60 backdrop-blur-sm p-4 rounded-xl pointer-events-none">
                 <p className="font-bold text-white">Image selected</p>
                 <p className="text-xs text-zinc-400">Click to change</p>
               </div>
@@ -538,7 +538,7 @@ export default function EventCreationWizard({
             placeholder="Choose banner image"
             accept="image/*"
             onChange={handleImageChange}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+            className="absolute inset-0 z-20 w-full h-full opacity-0 cursor-pointer"
           />
         </div>
       ),
