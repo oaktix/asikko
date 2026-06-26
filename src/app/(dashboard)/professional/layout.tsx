@@ -2,9 +2,10 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ResponsiveLayout from "@/components/dashboard/ResponsiveLayout";
 
-// The professional area is its OWN workspace, separate from the attendee /
-// organizer dashboards. Any signed-in account can also have a professional
-// profile, so this shell renders regardless of the account's primary role.
+// The professional area is its OWN workspace, owned by standalone professional
+// accounts (a first-class role parallel to vendor/organizer). This shell is
+// auth-gated here; role gating to the `professional` role is handled in
+// middleware, which keeps this layout permissive and avoids a duplicate query.
 export default async function ProfessionalDashboardLayout({
   children,
 }: {

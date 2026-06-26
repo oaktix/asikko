@@ -11,6 +11,8 @@ import { NIGERIAN_STATES, EVENT_TYPES } from "@/lib/professionals/types";
 
 interface ProfessionalRegistrationWizardProps {
   categories: ProfessionalCategory[];
+  /** True when the user already owns a profile and is adding another. */
+  additional?: boolean;
 }
 
 const STEPS = [
@@ -34,6 +36,7 @@ const stepVariants = {
 
 export default function ProfessionalRegistrationWizard({
   categories,
+  additional = false,
 }: ProfessionalRegistrationWizardProps) {
   const router = useRouter();
   const [step, setStep] = useState(0);
@@ -177,11 +180,13 @@ export default function ProfessionalRegistrationWizard({
       }
     );
 
-    if (result.success && (contactPhone || contactEmail || contactWhatsapp)) {
+    if (result.success && result.slug && (contactPhone || contactEmail || contactWhatsapp)) {
       try {
         const supabase = createClient();
         const { data: { user } } = await supabase.auth.getUser();
         if (user) {
+          // Scope to the profile we just created (by slug) so contact
+          // details don't overwrite the user's other profiles.
           await supabase
             .from("professionals")
             .update({
@@ -189,7 +194,8 @@ export default function ProfessionalRegistrationWizard({
               ...(contactPhone ? { phone: contactPhone } : {}),
               ...(contactWhatsapp ? { whatsapp: contactWhatsapp } : {}),
             })
-            .eq("user_id", user.id);
+            .eq("user_id", user.id)
+            .eq("slug", result.slug);
         }
       } catch {
         // Non-blocking — profile was created, contact save failed silently
@@ -212,23 +218,25 @@ export default function ProfessionalRegistrationWizard({
           <CheckCircle className="w-10 h-10 text-emerald-500" />
         </div>
         <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white mb-3">
-          Profile Submitted!
+          {additional ? "New Profile Submitted!" : "Profile Submitted!"}
         </h2>
         <p className="text-zinc-500 mb-6 leading-relaxed">
-          Your professional profile has been submitted for review. Our team will review your application and you will be notified once approved. This typically takes 1–2 business days.
+          {additional
+            ? "Your new professional profile has been submitted for review. It will be reviewed and approved independently of your other profiles, typically within 1–2 business days."
+            : "Your professional profile has been submitted for review. Our team will review your application and you will be notified once approved. This typically takes 1–2 business days."}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
-            onClick={() => router.push("/professionals")}
+            onClick={() => router.push("/professional")}
             className="px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
           >
-            Browse Professionals
+            Go to Your Profiles
           </button>
           <button
-            onClick={() => router.push("/dashboard")}
+            onClick={() => router.push("/professionals")}
             className="px-6 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
           >
-            Go to Dashboard
+            Browse Professionals
           </button>
         </div>
       </div>

@@ -5,9 +5,9 @@ import Footer from "@/components/layout/Footer";
 import ProfessionalRegistrationWizard from "@/components/professionals/ProfessionalRegistrationWizard";
 import { createClient } from "@/lib/supabase/server";
 import { getCategories } from "@/lib/professionals/queries";
-import { getProfessionalByUserId } from "@/lib/professionals/queries";
+import { getProfessionalsByUserId } from "@/lib/professionals/queries";
 import Link from "next/link";
-import { CheckCircle, ArrowRight } from "lucide-react";
+import { CheckCircle, ArrowRight, Layers } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Register as an Event Professional | ASIKKO",
@@ -25,65 +25,17 @@ export default async function RegisterProfessionalPage() {
     redirect("/login?next=/professionals/register");
   }
 
-  const [categories, existingProfile] = await Promise.all([
+  const [categories, existingProfiles] = await Promise.all([
     getCategories(),
-    getProfessionalByUserId(user.id),
+    getProfessionalsByUserId(user.id),
   ]);
 
-  // If already has a profile, redirect appropriately
-  if (existingProfile) {
-    if (existingProfile.status === "approved") {
-      redirect("/professional");
-    }
-    // Pending/rejected — show status
-    return (
-      <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D]">
-        <Navbar user={user} theme="light" />
-        <main className="flex-1 flex items-center justify-center px-6 py-20 mt-16">
-          <div data-reveal className="max-w-md w-full text-center animate-fade-up">
-            <div className="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center">
-              {existingProfile.status === "pending" ? (
-                <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center">
-                  <span className="text-4xl">⏳</span>
-                </div>
-              ) : (
-                <div className="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center">
-                  <span className="text-4xl">❌</span>
-                </div>
-              )}
-            </div>
-            <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white mb-3">
-              {existingProfile.status === "pending"
-                ? "Application Under Review"
-                : "Application Not Approved"}
-            </h2>
-            <p className="text-zinc-500 text-sm leading-relaxed mb-6">
-              {existingProfile.status === "pending"
-                ? "Your professional profile has been submitted and is being reviewed by our team. You'll be notified once approved (typically 1–2 business days)."
-                : existingProfile.rejection_reason
-                ? `Your application was not approved: ${existingProfile.rejection_reason}`
-                : "Your application was not approved at this time. Please contact support for more information."}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/professionals"
-                className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
-              >
-                Browse Professionals
-              </Link>
-              <Link
-                href="/dashboard"
-                className="press px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
-              >
-                Go to Dashboard
-              </Link>
-            </div>
-          </div>
-        </main>
-        <Footer theme="light" />
-      </div>
-    );
-  }
+  // A single account may own multiple profiles, each in a different
+  // category. We never hard-block here — if the user already has one or
+  // more profiles, they can still register an additional one in a new
+  // category. The backend blocks only a duplicate ACTIVE profile in the
+  // SAME category and surfaces a friendly error inside the wizard.
+  const isAdditional = existingProfiles.length > 0;
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D]">
@@ -95,10 +47,12 @@ export default async function RegisterProfessionalPage() {
           Join ASIKKO Professionals
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold font-heading text-white mb-3">
-          Create Your Professional Profile
+          {isAdditional ? "Register in a New Category" : "Create Your Professional Profile"}
         </h1>
         <p className="text-indigo-100/80 text-sm max-w-lg mx-auto">
-          Get discovered by thousands of event organisers. It&apos;s free to join and create your profile.
+          {isAdditional
+            ? "Add another professional profile in a different category. Each profile is reviewed and verified independently."
+            : "Get discovered by thousands of event organisers. It's free to join and create your profile."}
         </p>
 
         {/* Benefits */}
@@ -117,7 +71,24 @@ export default async function RegisterProfessionalPage() {
       </div>
 
       <main data-reveal className="flex-1 max-w-3xl mx-auto w-full px-6 py-12">
-        <ProfessionalRegistrationWizard categories={categories} />
+        {isAdditional && (
+          <div className="mb-6 flex items-start gap-3 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+            <Layers className="w-5 h-5 text-indigo-500 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold text-sm text-indigo-600 dark:text-indigo-400">
+                You&apos;re adding another professional profile.
+              </p>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                Pick a category you don&apos;t already have an active profile in.{" "}
+                <Link href="/professional" className="text-indigo-500 hover:text-indigo-600 font-medium">
+                  View your profiles
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        )}
+        <ProfessionalRegistrationWizard categories={categories} additional={isAdditional} />
       </main>
 
       {/* Trust footer */}

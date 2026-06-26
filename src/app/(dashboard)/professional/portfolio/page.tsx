@@ -1,10 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { addPortfolioItem, deletePortfolioItem, updatePortfolioItem } from "@/lib/professionals/actions";
+import SegmentedTabs from "@/components/ui/SegmentedTabs";
 import { Plus, Trash2, Image, Film, ExternalLink, AlertCircle, CheckCircle, Upload, Pencil, X } from "lucide-react";
 import type { ProfessionalPortfolio, Professional } from "@/lib/professionals/types";
+
+type PortfolioProfile = Pick<Professional, "id" | "professional_name" | "business_name" | "status"> & {
+  category?: { name: string } | null;
+};
 
 type VideoPlatform = "youtube" | "instagram" | "tiktok" | "vimeo";
 
@@ -116,7 +122,9 @@ function VideoPreview({ url }: { url: string }) {
 
 export default function ProfessionalPortfolioPage() {
   const supabase = createClient();
-  const [professional, setProfessional] = useState<Professional | null>(null);
+  const searchParams = useSearchParams();
+  const [profiles, setProfiles] = useState<PortfolioProfile[]>([]);
+  const [professional, setProfessional] = useState<PortfolioProfile | null>(null);
   const [portfolio, setPortfolio] = useState<ProfessionalPortfolio[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -146,37 +154,60 @@ export default function ProfessionalPortfolioPage() {
   const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // Load the user's profiles once, then select one (from ?profile= or the first).
   useEffect(() => {
-    loadData();
+    loadProfiles();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function loadData() {
+  // Reload the portfolio whenever the selected profile changes.
+  useEffect(() => {
+    if (professional) loadPortfolio(professional.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [professional?.id]);
+
+  async function loadProfiles() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return;
-
-    const { data: prof } = await supabase
-      .from("professionals")
-      .select("id, professional_name, status")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (!prof) {
+    if (!user) {
       setLoading(false);
       return;
     }
 
-    setProfessional(prof as unknown as Professional);
+    const { data: profs } = await supabase
+      .from("professionals")
+      .select("id, professional_name, business_name, status, category:professional_categories(name)")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: true });
 
+    const list = (profs ?? []) as unknown as PortfolioProfile[];
+    setProfiles(list);
+
+    if (list.length === 0) {
+      setLoading(false);
+      return;
+    }
+
+    const requested = searchParams.get("profile");
+    const selected = list.find((p) => p.id === requested) ?? list[0];
+    setProfessional(selected);
+  }
+
+  async function loadPortfolio(professionalId: string) {
     const { data: items } = await supabase
       .from("professional_portfolio")
       .select("*")
-      .eq("professional_id", prof.id)
+      .eq("professional_id", professionalId)
       .order("display_order", { ascending: true });
 
     setPortfolio((items ?? []) as ProfessionalPortfolio[]);
     setLoading(false);
+  }
+
+  // Re-fetch the active profile's portfolio (used after add/edit/delete).
+  async function loadData() {
+    if (professional) await loadPortfolio(professional.id);
   }
 
   // ── Add item ────────────────────────────────────────────────
@@ -343,7 +374,30 @@ export default function ProfessionalPortfolioPage() {
 
   if (professional.status !== "approved") {
     return (
-      <div className="p-6 md:p-8 max-w-xl">
+      <div className="p-6 md:p-8 max-w-xl space-y-6">
+        {profiles.length > 1 && (
+          <div className="overflow-x-auto -mx-1 px-1">
+            <SegmentedTabs
+              idBase="portfolio-profile"
+              value={professional.id}
+              onChange={(id) => {
+                const next = profiles.find((p) => p.id === id);
+                if (next) {
+                  setLoading(true);
+                  setEditingItem(null);
+                  setShowForm(false);
+                  setError(null);
+                  setProfessional(next);
+                }
+              }}
+              tabs={profiles.map((p) => ({
+                value: p.id,
+                label: p.category?.name ?? p.business_name ?? p.professional_name,
+              }))}
+              className="flex-nowrap"
+            />
+          </div>
+        )}
         <div className="glass-card p-8 text-center">
           <AlertCircle className="w-12 h-12 text-amber-400 mx-auto mb-3" />
           <h2 className="font-bold text-zinc-900 dark:text-white mb-2">Profile Pending Approval</h2>
@@ -357,6 +411,31 @@ export default function ProfessionalPortfolioPage() {
 
   return (
     <div className="p-6 md:p-8 max-w-4xl space-y-6">
+
+      {/* Profile selector — only when the account owns multiple profiles */}
+      {profiles.length > 1 && (
+        <div className="overflow-x-auto -mx-1 px-1">
+          <SegmentedTabs
+            idBase="portfolio-profile"
+            value={professional.id}
+            onChange={(id) => {
+              const next = profiles.find((p) => p.id === id);
+              if (next) {
+                setLoading(true);
+                setEditingItem(null);
+                setShowForm(false);
+                setError(null);
+                setProfessional(next);
+              }
+            }}
+            tabs={profiles.map((p) => ({
+              value: p.id,
+              label: p.category?.name ?? p.business_name ?? p.professional_name,
+            }))}
+            className="flex-nowrap"
+          />
+        </div>
+      )}
 
       {/* Header */}
       <div className="flex items-center justify-between">

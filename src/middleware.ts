@@ -53,7 +53,7 @@ export async function middleware(request: NextRequest) {
   // Role-based protection — the role is read AUTHORITATIVELY from the profiles
   // table. user_metadata is client-settable, so it is never trusted for access
   // control. (RLS lets a user read only their own profile row.)
-  if (user && (isOrganizerRoute || isAdminRoute)) {
+  if (user && (isOrganizerRoute || isAdminRoute || isProfessionalDashboardRoute)) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("role")
@@ -66,6 +66,12 @@ export async function middleware(request: NextRequest) {
     }
 
     if (isAdminRoute && userRole !== 'admin' && userRole !== 'super_admin') {
+      return NextResponse.redirect(new URL('/dashboard', request.url))
+    }
+
+    // Professional is its own standalone account (parallel to vendor). Only a
+    // professional account (or an admin) may reach the professional workspace.
+    if (isProfessionalDashboardRoute && userRole !== 'professional' && userRole !== 'admin' && userRole !== 'super_admin') {
       return NextResponse.redirect(new URL('/dashboard', request.url))
     }
   }

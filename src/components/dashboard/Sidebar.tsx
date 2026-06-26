@@ -51,8 +51,6 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "My Tickets", href: "/dashboard/tickets", icon: Ticket },
       { name: "Saved Events", href: "/dashboard/saved", icon: Heart },
       { name: "Settings", href: "/dashboard/settings", icon: Settings },
-      { separator: true, label: "Pro" },
-      { name: "Professional Hub", href: "/professional", icon: Briefcase },
     ],
     vendor: [
       { name: "Overview", href: "/organizer", icon: LayoutDashboard },
@@ -65,12 +63,8 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Coupons", href: "/organizer/coupons", icon: Tag },
       { name: "Financials", href: "/organizer/finances", icon: Wallet },
       { name: "Settings", href: "/organizer/settings", icon: Settings },
-      { separator: true, label: "Pro" },
-      { name: "Professional Hub", href: "/professional", icon: Briefcase },
     ],
     professional: [
-      { name: "Back to ASIKKO", href: "/dashboard", icon: LayoutDashboard },
-      { separator: true, label: "Professional" },
       { name: "My Profile", href: "/professional", icon: Briefcase },
       { name: "Portfolio", href: "/professional/portfolio", icon: Image },
       { name: "Inquiries", href: "/professional/inquiries", icon: MessageSquare },

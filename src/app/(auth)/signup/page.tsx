@@ -8,6 +8,7 @@ import {
   User, Store, Briefcase, Loader2, Eye, EyeOff, MailCheck, ArrowRight, ArrowLeft, Check,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { GoogleButton, OrDivider } from "@/components/auth/GoogleButton";
 
 type RoleKey = "user" | "vendor" | "professional";
 
@@ -77,9 +78,15 @@ export default function SignupPage() {
   async function submit() {
     setLoading(true);
     setError(null);
-    const isPro = role === "professional";
-    const resolvedRole = role === "vendor" ? "vendor" : "user";
-    const dest = isPro ? "/professionals/register" : resolvedRole === "vendor" ? "/organizer" : "/dashboard";
+    // "professional" is now a first-class role (parallel to vendor), not clamped
+    // to "user". Allowed self-assignable roles: user, vendor, professional.
+    const resolvedRole = role === "vendor" ? "vendor" : role === "professional" ? "professional" : "user";
+    const dest =
+      resolvedRole === "professional"
+        ? "/professionals/register"
+        : resolvedRole === "vendor"
+        ? "/organizer"
+        : "/dashboard";
     const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}`;
 
     const { data, error: signupError } = await supabase.auth.signUp({
@@ -106,6 +113,16 @@ export default function SignupPage() {
     }
     setLoading(false);
     setSent(true);
+  }
+
+  async function handleGoogle() {
+    setError(null);
+    setLoading(true);
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${location.origin}/auth/callback?next=/complete-profile` },
+    });
+    if (oauthError) { setError(oauthError.message); setLoading(false); }
   }
 
   async function handleResend() {
@@ -171,6 +188,8 @@ export default function SignupPage() {
                   <div>
                     <h1 className="font-heading text-2xl font-extrabold">Join ASIKKO</h1>
                     <p className="mt-1 mb-5 text-sm text-zinc-500 dark:text-zinc-400">First — how will you use ASIKKO?</p>
+                    <GoogleButton onClick={handleGoogle} disabled={loading} label="Sign up with Google" />
+                    <OrDivider />
                     <div className="space-y-3">
                       {ROLES.map((r) => {
                         const active = role === r.key;

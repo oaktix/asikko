@@ -77,6 +77,13 @@ export interface Professional {
   reviews?: ProfessionalReview[];
 }
 
+/**
+ * All professional profiles owned by a single account. A user may own
+ * multiple profiles, each in a different category, each approved and
+ * verified independently.
+ */
+export type OwnedProfessionals = Professional[];
+
 export interface ProfessionalPortfolio {
   id: string;
   professional_id: string;

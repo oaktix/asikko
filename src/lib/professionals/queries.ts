@@ -286,6 +286,41 @@ export async function getProfessionalById(id: string): Promise<Professional | nu
   return data as Professional | null;
 }
 
+/**
+ * Returns ALL professional profiles owned by a user, ordered by
+ * created_at (oldest first). A single account may own multiple
+ * profiles, each in a different category, each approved/verified
+ * independently.
+ */
+export async function getProfessionalsByUserId(
+  userId: string
+): Promise<Professional[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("professionals")
+    .select(
+      `
+      *,
+      category:professional_categories(id, name, slug, icon)
+    `
+    )
+    .eq("user_id", userId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getProfessionalsByUserId error:", error);
+    return [];
+  }
+  return (data ?? []) as Professional[];
+}
+
+/**
+ * @deprecated A user may now own multiple professional profiles.
+ * This returns only the FIRST/primary profile (oldest by created_at)
+ * for backward-compatibility. Prefer {@link getProfessionalsByUserId}
+ * to list all of a user's profiles, or {@link getProfessionalById}
+ * when a specific profile is needed.
+ */
 export async function getProfessionalByUserId(
   userId: string
 ): Promise<Professional | null> {
@@ -299,6 +334,8 @@ export async function getProfessionalByUserId(
     `
     )
     .eq("user_id", userId)
+    .order("created_at", { ascending: true })
+    .limit(1)
     .maybeSingle();
 
   if (error) return null;
@@ -370,24 +407,48 @@ export async function getReviews(
 // INQUIRIES
 // ─────────────────────────────────────────────────────────────
 
+/**
+ * Returns the inquiries for a single professional profile, keyed by
+ * the professional `id`. Prefer this when a user may own multiple
+ * profiles and a specific one is in scope.
+ */
+export async function getInquiriesForProfessionalId(
+  professionalId: string
+): Promise<ProfessionalInquiry[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("professional_inquiries")
+    .select("*")
+    .eq("professional_id", professionalId)
+    .order("created_at", { ascending: false });
+
+  return (data ?? []) as ProfessionalInquiry[];
+}
+
+/**
+ * @deprecated A user may now own multiple professional profiles, each
+ * with its own inquiries. This aggregates inquiries across ALL of the
+ * user's profiles. Prefer {@link getInquiriesForProfessionalId} when a
+ * specific profile is in scope.
+ */
 export async function getInquiriesForProfessional(
   userId: string
 ): Promise<ProfessionalInquiry[]> {
   const supabase = await createClient();
 
-  // Get professional record first
-  const { data: prof } = await supabase
+  // Get all professional records owned by this user
+  const { data: profs } = await supabase
     .from("professionals")
     .select("id")
-    .eq("user_id", userId)
-    .maybeSingle();
+    .eq("user_id", userId);
 
-  if (!prof?.id) return [];
+  const profIds = (profs ?? []).map((p) => p.id);
+  if (profIds.length === 0) return [];
 
   const { data } = await supabase
     .from("professional_inquiries")
     .select("*")
-    .eq("professional_id", prof.id)
+    .in("professional_id", profIds)
     .order("created_at", { ascending: false });
 
   return (data ?? []) as ProfessionalInquiry[];

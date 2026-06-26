@@ -48,11 +48,25 @@ export default function ProfessionalSettingsPage() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.push("/login"); return; }
 
-      const { data } = await supabase
+      // A professional account can own MULTIPLE profiles (one per category).
+      // Honor the ?profile=<id> deep-link from the hub; fall back to the
+      // oldest profile. Always scope by user_id so a user can only ever
+      // load their own profile.
+      const profileId =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("profile")
+          : null;
+
+      let query = supabase
         .from("professionals")
         .select("*, category:professional_categories(id, name, slug, icon)")
-        .eq("user_id", user.id)
-        .maybeSingle();
+        .eq("user_id", user.id);
+
+      query = profileId
+        ? query.eq("id", profileId)
+        : query.order("created_at", { ascending: true }).limit(1);
+
+      const { data } = await query.maybeSingle();
 
       if (!data) { router.push("/professional"); return; }
 

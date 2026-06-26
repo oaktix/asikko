@@ -43,6 +43,19 @@ async function ensureUniqueSlug(
   return ensureUniqueSlug(supabase, baseSlug, attempt + 1);
 }
 
+/**
+ * Resolve the owning user_id from a Supabase embedded `professionals`
+ * relation. PostgREST returns to-one embeds as an object at runtime,
+ * but the generated types model them as an array — handle both.
+ */
+function embeddedOwnerId(
+  professional: { user_id: string | null } | { user_id: string | null }[] | null | undefined
+): string | null {
+  if (!professional) return null;
+  const row = Array.isArray(professional) ? professional[0] : professional;
+  return row?.user_id ?? null;
+}
+
 async function assertAdmin(supabase: Awaited<ReturnType<typeof createClient>>) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { user: null, allowed: false };
@@ -79,15 +92,22 @@ export async function createProfessionalProfile(
 
   if (!user) return { success: false, error: "Not authenticated" };
 
-  // Check if user already has a professional profile
+  // A user may own multiple profiles, each in a different category.
+  // Only block a duplicate ACTIVE (pending/approved) profile in the
+  // SAME category — re-applying after a rejection/suspension is allowed.
   const { data: existing } = await supabase
     .from("professionals")
     .select("id")
     .eq("user_id", user.id)
+    .eq("category_id", step2.category_id)
+    .in("status", ["pending", "approved"])
     .maybeSingle();
 
   if (existing) {
-    return { success: false, error: "You already have a professional profile" };
+    return {
+      success: false,
+      error: "You already have an active profile in this category.",
+    };
   }
 
   // Generate unique slug
@@ -129,6 +149,7 @@ export async function createProfessionalProfile(
   }
 
   revalidatePath("/professionals");
+  revalidatePath("/professional");
 
   // Fire-and-forget registration emails
   try {
@@ -279,20 +300,23 @@ export async function deletePortfolioItem(
 
   if (!user) return { success: false, error: "Not authenticated" };
 
-  // Fetch the user's professional ID first — ownership check avoids SQL injection
-  const { data: prof } = await supabase
-    .from("professionals")
-    .select("id")
-    .eq("user_id", user.id)
+  // A user may own multiple profiles. Resolve the portfolio item's
+  // owning profile and confirm it belongs to this user before deleting.
+  const { data: item } = await supabase
+    .from("professional_portfolio")
+    .select("id, professional:professionals(user_id)")
+    .eq("id", itemId)
     .maybeSingle();
 
-  if (!prof?.id) return { success: false, error: "Unauthorized" };
+  const ownerId = embeddedOwnerId(item?.professional);
+  if (!item || ownerId !== user.id) {
+    return { success: false, error: "Unauthorized" };
+  }
 
   const { error } = await supabase
     .from("professional_portfolio")
     .delete()
-    .eq("id", itemId)
-    .eq("professional_id", prof.id);
+    .eq("id", itemId);
 
   if (error) return { success: false, error: error.message };
 
@@ -317,19 +341,23 @@ export async function updatePortfolioItem(
 
   if (!user) return { success: false, error: "Not authenticated" };
 
-  const { data: prof } = await supabase
-    .from("professionals")
-    .select("id")
-    .eq("user_id", user.id)
+  // A user may own multiple profiles. Resolve the portfolio item's
+  // owning profile and confirm it belongs to this user before updating.
+  const { data: item } = await supabase
+    .from("professional_portfolio")
+    .select("id, professional:professionals(user_id)")
+    .eq("id", itemId)
     .maybeSingle();
 
-  if (!prof?.id) return { success: false, error: "Unauthorized" };
+  const ownerId = embeddedOwnerId(item?.professional);
+  if (!item || ownerId !== user.id) {
+    return { success: false, error: "Unauthorized" };
+  }
 
   const { error } = await supabase
     .from("professional_portfolio")
     .update(updates)
-    .eq("id", itemId)
-    .eq("professional_id", prof.id);
+    .eq("id", itemId);
 
   if (error) return { success: false, error: error.message };
 
@@ -430,23 +458,18 @@ export async function replyToInquiry(
 
   if (!user) return { success: false, error: "Not authenticated" };
 
-  // Verify the inquiry belongs to this user's professional profile
-  const { data: prof } = await supabase
-    .from("professionals")
-    .select("id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (!prof?.id) return { success: false, error: "Unauthorized" };
-
+  // A user may own multiple profiles. Verify the inquiry belongs to a
+  // profile owned by this user (matched via the inquiry's professional).
   const { data: inquiry } = await supabase
     .from("professional_inquiries")
-    .select("id")
+    .select("id, professional:professionals(user_id)")
     .eq("id", inquiryId)
-    .eq("professional_id", prof.id)
     .maybeSingle();
 
-  if (!inquiry) return { success: false, error: "Inquiry not found" };
+  const ownerId = embeddedOwnerId(inquiry?.professional);
+  if (!inquiry || ownerId !== user.id) {
+    return { success: false, error: "Inquiry not found" };
+  }
 
   const { error } = await supabase
     .from("professional_inquiries")
@@ -474,20 +497,23 @@ export async function updateInquiryStatus(
 
   if (!user) return { success: false, error: "Not authenticated" };
 
-  // Verify ownership through the professional profile
-  const { data: prof } = await supabase
-    .from("professionals")
-    .select("id")
-    .eq("user_id", user.id)
+  // A user may own multiple profiles. Verify the inquiry belongs to a
+  // profile owned by this user (matched via the inquiry's professional).
+  const { data: inquiry } = await supabase
+    .from("professional_inquiries")
+    .select("id, professional:professionals(user_id)")
+    .eq("id", inquiryId)
     .maybeSingle();
 
-  if (!prof?.id) return { success: false, error: "Unauthorized" };
+  const ownerId = embeddedOwnerId(inquiry?.professional);
+  if (!inquiry || ownerId !== user.id) {
+    return { success: false, error: "Unauthorized" };
+  }
 
   const { error } = await supabase
     .from("professional_inquiries")
     .update({ status })
-    .eq("id", inquiryId)
-    .eq("professional_id", prof.id);
+    .eq("id", inquiryId);
 
   if (error) return { success: false, error: error.message };
 
