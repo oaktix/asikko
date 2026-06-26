@@ -104,7 +104,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
       </div>
 
       {/* Category Quick Filters */}
-      <div className="bg-white dark:bg-zinc-900 border-b border-[#E0DAD0] dark:border-white/5 overflow-x-auto">
+      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#E0DAD0] dark:border-white/5 overflow-x-auto">
         <div className="max-w-6xl mx-auto px-6 py-4 flex gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             href="/professionals"
@@ -140,7 +140,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
         </Suspense>
 
         {/* Results header */}
-        <div className="flex items-center justify-between mt-8 mb-6">
+        <div data-reveal className="flex items-center justify-between mt-8 mb-6">
           <div>
             <h2 className="font-bold text-zinc-900 dark:text-zinc-100">
               {activeCategoryLabel ? `${activeCategoryLabel}s` : "All Professionals"}
@@ -166,7 +166,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
 
         {/* Results Grid/List */}
         {professionals.length === 0 ? (
-          <div className="text-center py-20 px-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/5 rounded-3xl">
+          <div data-reveal className="text-center py-20 px-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/5 rounded-3xl">
             <Users className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
             <h3 className="font-bold text-zinc-900 dark:text-white mb-2 text-lg">No professionals found</h3>
             <p className="text-zinc-400 text-sm mb-6 max-w-sm mx-auto">
@@ -180,13 +180,13 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             </Link>
           </div>
         ) : view === "grid" ? (
-          <div className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div data-reveal className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {professionals.map((p) => (
               <ProfessionalCard key={p.id} professional={p} view="grid" />
             ))}
           </div>
         ) : (
-          <div className="stagger space-y-3">
+          <div data-reveal className="stagger space-y-3">
             {professionals.map((p) => (
               <ProfessionalCard key={p.id} professional={p} view="list" />
             ))}

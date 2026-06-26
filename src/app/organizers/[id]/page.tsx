@@ -88,7 +88,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] pt-28 pb-16 px-6">
+      <div data-reveal="scale" className="bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] pt-28 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           <Link href="/vendors" className="inline-flex items-center gap-1.5 text-indigo-200/70 hover:text-white text-xs font-medium mb-6 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to organizers
@@ -117,7 +117,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 space-y-14">
         {/* Active Events */}
-        <section>
+        <section data-reveal>
           <div className="flex items-center gap-2 mb-6">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
             <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
@@ -145,7 +145,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
 
         {/* Past Events */}
         {pastEvents && pastEvents.length > 0 && (
-          <section>
+          <section data-reveal>
             <div className="flex items-center gap-2 mb-6">
               <span className="inline-block w-2 h-2 rounded-full bg-zinc-400"></span>
               <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">

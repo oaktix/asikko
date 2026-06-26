@@ -33,14 +33,14 @@ export default async function ContactPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16 animate-fade-up">
+        <div data-reveal className="text-center mb-16 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Get in touch</h1>
           <p className="text-zinc-500 text-sm mt-2 leading-relaxed">Have questions? We are here to help.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 items-start">
           {/* Details */}
-          <div className="md:col-span-2 space-y-8">
+          <div data-reveal className="md:col-span-2 space-y-8">
             <h3 className="text-xs uppercase font-bold text-zinc-400 tracking-widest">Contact Information</h3>
             
             <div className="space-y-6">
@@ -85,7 +85,7 @@ export default async function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10">
+          <div data-reveal className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10">
             <form className="space-y-5">
               <div>
                 <label className="text-xs font-bold text-zinc-400 uppercase tracking-wide">Full name</label>

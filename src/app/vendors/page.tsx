@@ -94,12 +94,12 @@ export default async function VendorsPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16 space-y-4 animate-fade-up">
+        <div data-reveal className="text-center mb-16 space-y-4 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Event organisers</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">Discover the creators behind Nigeria&apos;s best events.</p>
         </div>
 
-        <div className="stagger grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-reveal className="stagger grid grid-cols-1 md:grid-cols-2 gap-6">
           {vendors.map((vendor) => (
             <div
               key={vendor.id}

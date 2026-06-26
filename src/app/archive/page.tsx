@@ -36,7 +36,7 @@ export default async function ArchivePage() {
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 flex flex-col w-full max-w-6xl mx-auto px-6 md:px-12 py-32">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-indigo-500 tracking-tight">Past Events Archive</h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-lg mt-3 max-w-2xl">
             A collection of unforgettable experiences that have already taken place. Browse through past events hosted on ASIKKO.
@@ -44,13 +44,13 @@ export default async function ArchivePage() {
         </div>
 
         {pastEvents.length === 0 ? (
-          <div className="w-full text-center py-24 px-6 bg-white dark:bg-zinc-900/50 border border-[#E0DAD0] dark:border-white/10 rounded-3xl shadow-sm">
+          <div data-reveal className="w-full text-center py-24 px-6 bg-white dark:bg-zinc-900/50 border border-[#E0DAD0] dark:border-white/10 rounded-3xl shadow-sm">
             <Ticket className="w-12 h-12 text-zinc-300 dark:text-zinc-700 mx-auto mb-4" />
             <h3 className="text-xl font-bold text-zinc-800 dark:text-zinc-200">No past events yet</h3>
             <p className="text-zinc-500 text-sm mt-2 max-w-sm mx-auto">Events will appear here once their scheduled dates have passed.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger">
+          <div data-reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger">
             {pastEvents.map((event) => (
               <Link href={`/events/${event.slug}`} key={event.id} className="block group press hover-lift">
                 <div className="glass-card overflow-hidden h-full flex flex-col border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 hover:shadow-lg hover:shadow-zinc-200 dark:hover:shadow-none transition-all duration-300 bg-white dark:bg-zinc-900/40">

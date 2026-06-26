@@ -34,12 +34,12 @@ export default async function PricingPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16 space-y-4 animate-fade-up">
+        <div data-reveal="scale" className="text-center mb-16 space-y-4 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Simple, transparent fees</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">No setup fees, no monthly costs. We only make money when you do.</p>
         </div>
 
-        <div className="stagger grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div data-reveal className="stagger grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {/* Free */}
           <div className="glass-card hover-lift p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
             <div>

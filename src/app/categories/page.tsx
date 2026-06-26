@@ -65,12 +65,12 @@ export default async function CategoriesPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16 animate-fade-up">
+        <div data-reveal="scale" className="text-center mb-16 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Browse by category</h1>
           <p className="text-zinc-500 text-sm mt-2 leading-relaxed">Find exactly what you are looking for</p>
         </div>
 
-        <div className="stagger grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div data-reveal className="stagger grid grid-cols-2 md:grid-cols-4 gap-6">
           {categories.map((cat, i) => (
             <Link
               href={`/events?category=${cat.label}`}

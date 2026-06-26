@@ -40,7 +40,7 @@ export default async function RegisterProfessionalPage() {
       <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D]">
         <Navbar user={user} theme="light" />
         <main className="flex-1 flex items-center justify-center px-6 py-20 mt-16">
-          <div className="max-w-md w-full text-center animate-fade-up">
+          <div data-reveal className="max-w-md w-full text-center animate-fade-up">
             <div className="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center">
               {existingProfile.status === "pending" ? (
                 <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center">
@@ -90,7 +90,7 @@ export default async function RegisterProfessionalPage() {
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="bg-[#FF3D1F] pt-28 pb-12 px-6 text-center animate-fade-up">
+      <div data-reveal="scale" className="bg-[#FF3D1F] pt-28 pb-12 px-6 text-center animate-fade-up">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
           Join ASIKKO Professionals
         </span>
@@ -116,12 +116,12 @@ export default async function RegisterProfessionalPage() {
         </div>
       </div>
 
-      <main className="flex-1 max-w-3xl mx-auto w-full px-6 py-12">
+      <main data-reveal className="flex-1 max-w-3xl mx-auto w-full px-6 py-12">
         <ProfessionalRegistrationWizard categories={categories} />
       </main>
 
       {/* Trust footer */}
-      <div className="border-t border-[#E0DAD0] dark:border-white/5 bg-white dark:bg-zinc-900 py-6 px-6">
+      <div data-reveal className="border-t border-[#E0DAD0] dark:border-white/5 bg-white dark:bg-zinc-900 py-6 px-6">
         <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-8 text-xs text-zinc-400">
           <span>🔒 Your data is secure</span>
           <span>📧 We&apos;ll notify you upon approval</span>

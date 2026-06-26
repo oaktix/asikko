@@ -80,21 +80,21 @@ export default async function DiscoverEvents({
       <main className="flex-1 max-w-7xl mx-auto w-full pt-32 pb-20 px-6 md:px-12">
         <div className="space-y-8">
           
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div data-reveal className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h1 className="text-4xl font-bold font-heading tracking-tight mb-2">Discover Events</h1>
               <p className="text-zinc-500">Find the best experiences happening near you.</p>
             </div>
-            
+
             <div className="flex items-center gap-2">
-              <button aria-label="Switch to map view" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-all text-sm font-bold text-zinc-300">
+              <button aria-label="Switch to map view" className="press flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-all text-sm font-bold text-zinc-300">
                 <MapPin className="w-4 h-4 text-indigo-500" /> Map View
               </button>
               <div className="flex p-1 bg-zinc-900 rounded-xl border border-zinc-800">
-                <button aria-label="Grid view" className="p-2 rounded-lg bg-indigo-600 text-white shadow-lg">
+                <button aria-label="Grid view" className="press p-2 rounded-lg bg-indigo-600 text-white shadow-lg">
                   <Grid className="w-4 h-4" />
                 </button>
-                <button aria-label="List view" className="p-2 rounded-lg text-zinc-500 hover:text-white">
+                <button aria-label="List view" className="press p-2 rounded-lg text-zinc-500 hover:text-white">
                   <ListIcon className="w-4 h-4" />
                 </button>
               </div>
@@ -102,7 +102,7 @@ export default async function DiscoverEvents({
           </div>
 
           {/* 3. Search & Filter Bar - HIGH CONTRAST DARK MODE */}
-          <form method="GET" action="/events" className="p-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl flex flex-col lg:flex-row items-center gap-4">
+          <form data-reveal method="GET" action="/events" className="p-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl flex flex-col lg:flex-row items-center gap-4">
             <div className="flex-1 w-full flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl focus-within:border-indigo-500 transition-all">
               <Search className="w-5 h-5 text-indigo-500" />
               <input 
@@ -142,20 +142,20 @@ export default async function DiscoverEvents({
               </select>
             </div>
 
-            <button type="submit" className="w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold transition-all text-sm cursor-pointer shadow-lg shadow-amber-500/10">
+            <button type="submit" className="press w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold transition-all text-sm cursor-pointer shadow-lg shadow-amber-500/10">
               <SlidersHorizontal className="w-4 h-4" /> Search
             </button>
           </form>
 
           {/* 4. Categories Scrollable Filter */}
-          <div className="flex items-center gap-3 overflow-x-auto pb-4 scrollbar-hide">
+          <div data-reveal className="flex items-center gap-3 overflow-x-auto pb-4 scrollbar-hide">
             {['All', 'Concerts', 'Conferences', 'Festivals', 'Sports', 'Theatre', 'Comedy', 'Workshops', 'Parties'].map((cat) => {
               const isActive = categoryFilter === cat;
               return (
                 <Link
                   href={cat === 'All' ? '/events' : `/events?category=${cat}`}
                   key={cat}
-                  className={`px-6 py-2.5 rounded-full border text-sm font-bold whitespace-nowrap transition-all ${
+                  className={`press px-6 py-2.5 rounded-full border text-sm font-bold whitespace-nowrap transition-all ${
                     isActive 
                       ? "bg-indigo-500 text-white border-indigo-500 shadow-md shadow-indigo-500/10" 
                       : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
@@ -169,7 +169,7 @@ export default async function DiscoverEvents({
 
           {/* 5. Combined Live & Dummy Events Grid */}
           {filteredEvents.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 stagger">
+            <div data-reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 stagger">
               {filteredEvents.map((event) => {
                 const date = event.start_date ? new Date(event.start_date) : null;
                 const formattedDate = date ? format(date, "MMM d • h:mm a") : "Coming Soon";
@@ -178,7 +178,7 @@ export default async function DiscoverEvents({
                   <Link
                     key={event.id}
                     href={event.slug ? `/events/${event.slug}` : '#'}
-                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-indigo-500/5 press"
+                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-indigo-500/5 press hover-lift"
                   >
                     <div>
                       <div className="h-56 relative overflow-hidden bg-zinc-900 border-b border-zinc-850">
@@ -232,7 +232,7 @@ export default async function DiscoverEvents({
               })}
             </div>
           ) : (
-            <div className="py-20 text-center border border-dashed border-zinc-800 rounded-3xl bg-zinc-950/40">
+            <div data-reveal className="py-20 text-center border border-dashed border-zinc-800 rounded-3xl bg-zinc-950/40">
               <p className="text-zinc-500 text-sm font-medium">No events found matching your criteria.</p>
             </div>
           )}

@@ -104,7 +104,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
         <Navbar user={user} theme="light" />
 
         {/* Category Hero */}
-        <div className="bg-[#FF3D1F] pt-28 pb-14 px-6 md:px-12">
+        <div data-reveal="scale" className="bg-[#FF3D1F] pt-28 pb-14 px-6 md:px-12">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center gap-2 text-indigo-200/60 text-xs font-medium mb-4">
               <Link href="/professionals" className="hover:text-white transition-colors">Professionals</Link>
@@ -131,7 +131,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
             <ProfessionalFilters categories={allCategories} initialCategory={slug} />
           </Suspense>
 
-          <div className="mt-8">
+          <div data-reveal className="mt-8">
             {professionals.length === 0 ? (
               <div className="text-center py-16 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/5 rounded-3xl">
                 <span className="text-4xl block mb-4">{category.icon}</span>
@@ -221,7 +221,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
       </div>
 
       {/* Profile Info Bar */}
-      <div className="bg-white dark:bg-zinc-900 border-b border-[#E0DAD0] dark:border-white/8 px-6 md:px-12 pb-6">
+      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#E0DAD0] dark:border-white/8 px-6 md:px-12 pb-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col sm:flex-row gap-5 sm:items-end">
             {/* Profile photo */}
@@ -329,7 +329,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
           {/* Left — Main content */}
-          <div className="lg:col-span-2 space-y-12">
+          <div data-reveal className="lg:col-span-2 space-y-12">
 
             {/* About */}
             {professional.bio && (
@@ -370,7 +370,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
           </div>
 
           {/* Right — Sidebar */}
-          <div className="space-y-6">
+          <div data-reveal className="space-y-6">
 
             {/* Contact Buttons */}
             {hasContactInfo && (
@@ -499,7 +499,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
 
         {/* Related Professionals */}
         {relatedProfessionals.length > 0 && (
-          <section className="mt-16">
+          <section data-reveal className="mt-16">
             <div className="flex items-end justify-between mb-6">
               <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-white">
                 Similar {professional.category?.name ?? "Professionals"}
