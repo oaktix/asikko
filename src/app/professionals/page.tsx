@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ProfessionalCard from "@/components/professionals/ProfessionalCard";
 import ProfessionalFilters from "@/components/professionals/ProfessionalFilters";
+import Reveal from "@/components/ui/Reveal";
 import { createClient } from "@/lib/supabase/server";
 import { getCategories, getProfessionals } from "@/lib/professionals/queries";
 
@@ -80,7 +81,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#FF3D1F]/90 to-[#FF3D1F]" />
         </div>
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+        <div className="relative z-10 max-w-4xl mx-auto text-center animate-fade-up">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/20 text-xs font-bold text-amber-300 mb-5 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" /> Event Professionals Marketplace
           </span>
@@ -107,7 +108,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
         <div className="max-w-6xl mx-auto px-6 py-4 flex gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             href="/professionals"
-            className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+            className={`press flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
               !params.category
                 ? "bg-indigo-500 text-white"
                 : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-indigo-500/10 hover:text-indigo-500"
@@ -119,7 +120,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             <Link
               key={cat.id}
               href={`/professionals/${cat.slug}`}
-              className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+              className={`press flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 params.category === cat.slug
                   ? "bg-indigo-500 text-white"
                   : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-indigo-500/10 hover:text-indigo-500"
@@ -150,13 +151,13 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
           <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl">
             <Link
               href={`?${new URLSearchParams({ ...params, view: "grid" }).toString()}`}
-              className={`p-2 rounded-lg transition-all ${view === "grid" ? "bg-white dark:bg-zinc-700 shadow-sm" : "hover:bg-white/50"}`}
+              className={`press p-2 rounded-lg transition-all ${view === "grid" ? "bg-white dark:bg-zinc-700 shadow-sm" : "hover:bg-white/50 dark:hover:bg-zinc-700/50"}`}
             >
               <LayoutGrid className="w-4 h-4 text-zinc-600 dark:text-zinc-300" />
             </Link>
             <Link
               href={`?${new URLSearchParams({ ...params, view: "list" }).toString()}`}
-              className={`p-2 rounded-lg transition-all ${view === "list" ? "bg-white dark:bg-zinc-700 shadow-sm" : "hover:bg-white/50"}`}
+              className={`press p-2 rounded-lg transition-all ${view === "list" ? "bg-white dark:bg-zinc-700 shadow-sm" : "hover:bg-white/50 dark:hover:bg-zinc-700/50"}`}
             >
               <List className="w-4 h-4 text-zinc-600 dark:text-zinc-300" />
             </Link>
@@ -173,19 +174,19 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             </p>
             <Link
               href="/professionals"
-              className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+              className="press inline-block px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
             >
               Clear Filters
             </Link>
           </div>
         ) : view === "grid" ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {professionals.map((p) => (
               <ProfessionalCard key={p.id} professional={p} view="grid" />
             ))}
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="stagger space-y-3">
             {professionals.map((p) => (
               <ProfessionalCard key={p.id} professional={p} view="list" />
             ))}
@@ -198,7 +199,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             {page > 1 && (
               <Link
                 href={`?${new URLSearchParams({ ...params, page: String(page - 1) }).toString()}`}
-                className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="press px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 ← Previous
               </Link>
@@ -207,7 +208,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             {hasMore && (
               <Link
                 href={`?${new URLSearchParams({ ...params, page: String(page + 1) }).toString()}`}
-                className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+                className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
               >
                 Next →
               </Link>
@@ -216,18 +217,18 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
         )}
 
         {/* Register CTA */}
-        <div className="mt-20 rounded-3xl bg-gradient-to-r from-[#FF3D1F] to-[#E62F12] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <Reveal as="div" className="mt-20 rounded-3xl bg-gradient-to-r from-[#FF3D1F] to-[#E62F12] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-white text-center sm:text-left">
             <h3 className="text-xl font-bold mb-1">Are you an event professional?</h3>
             <p className="text-indigo-100 text-sm">Join thousands of professionals already on ASIKKO.</p>
           </div>
           <Link
             href="/professionals/register"
-            className="flex-shrink-0 flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-lg shadow-amber-500/20 group"
+            className="press flex-shrink-0 flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-lg shadow-amber-500/20 group"
           >
             Create Your Profile <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>
-        </div>
+        </Reveal>
       </main>
 
       <Footer theme="light" />

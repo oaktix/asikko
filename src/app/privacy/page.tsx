@@ -37,13 +37,13 @@ export default async function PrivacyPage() {
           <p className="text-zinc-500 text-sm mt-2">Last Updated: May 2026</p>
         </div>
 
-        <div className="space-y-8 text-sm text-zinc-600 leading-relaxed">
+        <div className="space-y-8 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed animate-fade-up">
           <p>
             At ASIKKO, we respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website or use our services and tell you about your privacy rights and how the law protects you.
           </p>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">1. Information We Collect</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">1. Information We Collect</h2>
             <p>
               We collect several types of information from and about users of our platform, including:
             </p>
@@ -61,7 +61,7 @@ export default async function PrivacyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">2. How We Use Your Information</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">2. How We Use Your Information</h2>
             <p>
               We will only use your personal data when the law allows us to. Most commonly, we use your data in the following circumstances:
             </p>
@@ -74,7 +74,7 @@ export default async function PrivacyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">3. Third Party Services</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">3. Third Party Services</h2>
             <p>
               We partner with secure third party services to operate our ticketing platform:
             </p>
@@ -92,32 +92,32 @@ export default async function PrivacyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">4. Data Security</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">4. Data Security</h2>
             <p>
               We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way. All database queries are filtered through strict user-level permissions, and data transmission is encrypted using Secure Sockets Layer (SSL) technology.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">5. Your Legal Rights</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">5. Your Legal Rights</h2>
             <p>
               Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to request access, correction, erasure, restriction, or transfer of your personal data. You can manage your profile details directly from the user dashboard.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">6. Cookies</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">6. Cookies</h2>
             <p>
               Our website uses cookies to distinguish you from other users of our website. This helps us to provide you with a good experience when you browse our website and also allows us to improve our platform.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 font-heading">7. Contact Us</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">7. Contact Us</h2>
             <p>
               If you have any questions about this privacy policy or our privacy practices, please contact us at:
             </p>
-            <p className="font-semibold text-zinc-800">
+            <p className="font-semibold text-zinc-800 dark:text-zinc-100">
               Email: hello@asikko.com<br />
               Location: Ibadan, Nigeria
             </p>

@@ -84,7 +84,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
   const memberSince = new Date(profile.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] text-zinc-900 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
@@ -120,7 +120,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
         <section>
           <div className="flex items-center gap-2 mb-6">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-            <h2 className="text-xl font-bold font-heading text-zinc-900">
+            <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
               Active Events
               {activeEvents && activeEvents.length > 0 && (
                 <span className="ml-2 text-sm font-semibold text-zinc-400">({activeEvents.length})</span>
@@ -129,13 +129,13 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
           </div>
 
           {!activeEvents || activeEvents.length === 0 ? (
-            <div className="glass-card p-10 bg-white border border-[#E0DAD0] text-center rounded-2xl">
-              <Calendar className="w-10 h-10 text-zinc-300 mx-auto mb-3" />
-              <p className="font-bold text-zinc-700">No active events right now</p>
-              <p className="text-zinc-500 text-sm mt-1">Check back later for upcoming events from this organizer.</p>
+            <div className="glass-card p-10 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 text-center rounded-2xl">
+              <Calendar className="w-10 h-10 text-zinc-300 dark:text-zinc-600 mx-auto mb-3" />
+              <p className="font-bold text-zinc-700 dark:text-zinc-200">No active events right now</p>
+              <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Check back later for upcoming events from this organizer.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 stagger">
               {activeEvents.map((event) => (
                 <EventCard key={event.id} event={event} active />
               ))}
@@ -148,12 +148,12 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
           <section>
             <div className="flex items-center gap-2 mb-6">
               <span className="inline-block w-2 h-2 rounded-full bg-zinc-400"></span>
-              <h2 className="text-xl font-bold font-heading text-zinc-900">
+              <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
                 Past Events
                 <span className="ml-2 text-sm font-semibold text-zinc-400">({pastEvents.length})</span>
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 stagger">
               {pastEvents.map((event) => (
                 <EventCard key={event.id} event={event} active={false} />
               ))}
@@ -186,7 +186,7 @@ function EventCard({ event, active }: {
   const venue = (event.venue_details as any)?.name || "Venue TBA";
 
   const CardContent = () => (
-    <div className={`glass-card bg-white border border-[#E0DAD0] rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-md hover:shadow-indigo-500/5 transition-all duration-300 ${!active ? "opacity-75" : ""}`}>
+    <div className={`glass-card bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-2xl overflow-hidden hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:shadow-md hover:shadow-indigo-500/5 transition-all duration-300 ${active ? "press hover-lift" : "opacity-75"}`}>
       <div className="h-40 bg-gradient-to-br from-indigo-900 to-zinc-900 relative overflow-hidden">
         {event.featured_image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -203,7 +203,7 @@ function EventCard({ event, active }: {
         )}
       </div>
       <div className="p-4">
-        <h3 className="font-bold text-zinc-900 text-sm leading-snug line-clamp-2 mb-2">{event.title}</h3>
+        <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm leading-snug line-clamp-2 mb-2">{event.title}</h3>
         <p className="text-xs text-zinc-500 flex items-center gap-1.5 mb-1">
           <Calendar className="w-3 h-3 text-indigo-400" /> {dateStr}
         </p>
@@ -211,7 +211,7 @@ function EventCard({ event, active }: {
           <MapPin className="w-3 h-3 text-indigo-400" /> {venue}
         </p>
         {active && event.slug && (
-          <div className="mt-3 pt-3 border-t border-[#E0DAD0]">
+          <div className="mt-3 pt-3 border-t border-[#E0DAD0] dark:border-white/10">
             <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-500 text-xs font-bold hover:bg-indigo-500 hover:text-white transition-all">
               Book Tickets →
             </span>

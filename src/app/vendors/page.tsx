@@ -94,16 +94,16 @@ export default async function VendorsPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16 space-y-4">
+        <div className="text-center mb-16 space-y-4 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Event organisers</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">Discover the creators behind Nigeria&apos;s best events.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="stagger grid grid-cols-1 md:grid-cols-2 gap-6">
           {vendors.map((vendor) => (
-            <div 
+            <div
               key={vendor.id}
-              className="glass-card p-6 bg-white border-[#E0DAD0] flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md hover:shadow-indigo-500/5"
+              className="glass-card hover-lift p-6 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md hover:shadow-indigo-500/5"
             >
               <div>
                 <div className="flex items-center gap-3.5 mb-4">
@@ -111,7 +111,7 @@ export default async function VendorsPage() {
                     {vendor.full_name.charAt(0)}
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg text-zinc-800">{vendor.full_name}</h3>
+                    <h3 className="font-bold text-lg text-zinc-800 dark:text-zinc-100">{vendor.full_name}</h3>
                     <div className="flex items-center gap-4 text-[10px] text-zinc-400 font-bold uppercase tracking-wider mt-0.5">
                       <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {vendor.events_count} Events</span>
                       <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5" /> {vendor.followers_count} Followers</span>
@@ -121,10 +121,10 @@ export default async function VendorsPage() {
                 <p className="text-zinc-500 text-sm leading-relaxed">{vendor.description}</p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-[#E0DAD0] flex justify-end">
+              <div className="mt-8 pt-4 border-t border-[#E0DAD0] dark:border-white/10 flex justify-end">
                 <Link
                   href={`/organizers/${vendor.id}`}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 font-bold text-xs hover:bg-indigo-500 hover:text-white transition-all cursor-pointer"
+                  className="press px-5 py-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 font-bold text-xs hover:bg-indigo-500 hover:text-white transition-all cursor-pointer"
                 >
                   View Profile
                 </Link>

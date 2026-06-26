@@ -40,7 +40,7 @@ export default async function RegisterProfessionalPage() {
       <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D]">
         <Navbar user={user} theme="light" />
         <main className="flex-1 flex items-center justify-center px-6 py-20 mt-16">
-          <div className="max-w-md w-full text-center">
+          <div className="max-w-md w-full text-center animate-fade-up">
             <div className="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center">
               {existingProfile.status === "pending" ? (
                 <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center">
@@ -67,13 +67,13 @@ export default async function RegisterProfessionalPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/professionals"
-                className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+                className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
               >
                 Browse Professionals
               </Link>
               <Link
                 href="/dashboard"
-                className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="press px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 Go to Dashboard
               </Link>
@@ -90,7 +90,7 @@ export default async function RegisterProfessionalPage() {
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="bg-[#FF3D1F] pt-28 pb-12 px-6 text-center">
+      <div className="bg-[#FF3D1F] pt-28 pb-12 px-6 text-center animate-fade-up">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
           Join ASIKKO Professionals
         </span>
@@ -126,7 +126,7 @@ export default async function RegisterProfessionalPage() {
           <span>🔒 Your data is secure</span>
           <span>📧 We&apos;ll notify you upon approval</span>
           <span>✅ Free forever — no hidden fees</span>
-          <Link href="/professionals" className="text-indigo-500 hover:text-indigo-600 font-medium flex items-center gap-1 transition-colors">
+          <Link href="/professionals" className="press text-indigo-500 hover:text-indigo-600 font-medium flex items-center gap-1 transition-colors">
             Browse professionals <ArrowRight className="w-3 h-3" />
           </Link>
         </div>

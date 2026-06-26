@@ -33,7 +33,7 @@ export default async function ContactPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Get in touch</h1>
           <p className="text-zinc-500 text-sm mt-2 leading-relaxed">Have questions? We are here to help.</p>
         </div>
@@ -85,14 +85,14 @@ export default async function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="md:col-span-3 glass-card p-8 bg-white border-[#E0DAD0]">
+          <div className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10">
             <form className="space-y-5">
               <div>
                 <label className="text-xs font-bold text-zinc-400 uppercase tracking-wide">Full name</label>
                 <input 
                   type="text" 
                   placeholder="Enter your name" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -101,7 +101,7 @@ export default async function ContactPage() {
                 <input 
                   type="email" 
                   placeholder="you@example.com" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -110,7 +110,7 @@ export default async function ContactPage() {
                 <input 
                   type="text" 
                   placeholder="How can we help?" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -119,13 +119,13 @@ export default async function ContactPage() {
                 <textarea 
                   rows={5} 
                   placeholder="Write your message details..." 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
               <button 
                 type="button" 
-                className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+                className="press w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
               >
                 <Send className="w-4 h-4" /> Send Message
               </button>

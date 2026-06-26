@@ -34,14 +34,14 @@ export default async function PricingPage() {
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div className="text-center mb-16 space-y-4">
+        <div className="text-center mb-16 space-y-4 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Simple, transparent fees</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">No setup fees, no monthly costs. We only make money when you do.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="stagger grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {/* Free */}
-          <div className="glass-card p-8 bg-white border-[#E0DAD0] flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
+          <div className="glass-card hover-lift p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
             <div>
               <span className="text-xs uppercase font-bold text-zinc-400 tracking-wider">For free events</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Free</h3>
@@ -59,16 +59,16 @@ export default async function PricingPage() {
               </ul>
             </div>
 
-            <Link 
-              href="/signup" 
-              className="mt-8 w-full py-3.5 rounded-xl border border-indigo-500/20 text-indigo-500 text-center font-bold text-sm hover:bg-indigo-500/5 transition-colors"
+            <Link
+              href="/signup"
+              className="press mt-8 w-full py-3.5 rounded-xl border border-indigo-500/20 text-indigo-500 text-center font-bold text-sm hover:bg-indigo-500/5 transition-colors"
             >
               Start for free
             </Link>
           </div>
 
           {/* Standard */}
-          <div className="glass-card p-8 bg-white border-2 border-indigo-500 relative flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
+          <div className="glass-card hover-lift p-8 bg-white dark:bg-zinc-900 border-2 border-indigo-500 relative flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
             <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-indigo-500 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
               Most Popular
             </span>
@@ -89,16 +89,16 @@ export default async function PricingPage() {
               </ul>
             </div>
 
-            <Link 
-              href="/signup" 
-              className="mt-8 w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-center font-bold text-sm transition-all shadow-md shadow-amber-500/10"
+            <Link
+              href="/signup"
+              className="press mt-8 w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-center font-bold text-sm transition-all shadow-md shadow-amber-500/10"
             >
               List your event
             </Link>
           </div>
 
           {/* Enterprise */}
-          <div className="glass-card p-8 bg-white border-[#E0DAD0] flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
+          <div className="glass-card hover-lift p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 flex flex-col justify-between hover:shadow-md hover:shadow-indigo-500/5 transition-all">
             <div>
               <span className="text-xs uppercase font-bold text-zinc-400 tracking-wider">For high-volume ticket sellers</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Enterprise</h3>
@@ -115,9 +115,9 @@ export default async function PricingPage() {
               </ul>
             </div>
 
-            <Link 
-              href="/contact" 
-              className="mt-8 w-full py-3.5 rounded-xl border border-indigo-500/20 text-indigo-500 text-center font-bold text-sm hover:bg-indigo-500/5 transition-colors"
+            <Link
+              href="/contact"
+              className="press mt-8 w-full py-3.5 rounded-xl border border-indigo-500/20 text-indigo-500 text-center font-bold text-sm hover:bg-indigo-500/5 transition-colors"
             >
               Contact sales
             </Link>

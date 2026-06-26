@@ -50,9 +50,9 @@ export default async function ArchivePage() {
             <p className="text-zinc-500 text-sm mt-2 max-w-sm mx-auto">Events will appear here once their scheduled dates have passed.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger">
             {pastEvents.map((event) => (
-              <Link href={`/events/${event.slug}`} key={event.id} className="block group">
+              <Link href={`/events/${event.slug}`} key={event.id} className="block group press hover-lift">
                 <div className="glass-card overflow-hidden h-full flex flex-col border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 hover:shadow-lg hover:shadow-zinc-200 dark:hover:shadow-none transition-all duration-300 bg-white dark:bg-zinc-900/40">
                   <div className="relative h-48 w-full bg-zinc-800 overflow-hidden shrink-0">
                     {event.featured_image ? (

@@ -139,14 +139,14 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 <p className="text-zinc-400 text-sm mb-6">Be the first to register in this category!</p>
                 <Link
                   href="/professionals/register"
-                  className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+                  className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
                 >
                   Register as a {category.name.slice(0, -1)}
                 </Link>
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 stagger">
                   {professionals.map((p) => (
                     <ProfessionalCard key={p.id} professional={p} view="grid" />
                   ))}
@@ -154,11 +154,11 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 {(page > 1 || hasMore) && (
                   <div className="flex items-center justify-center gap-3 mt-12">
                     {page > 1 && (
-                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page - 1) }).toString()}`} className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 font-bold text-sm hover:bg-zinc-50 transition-all">← Previous</Link>
+                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page - 1) }).toString()}`} className="press px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">← Previous</Link>
                     )}
                     <span className="text-sm text-zinc-400">Page {page}</span>
                     {hasMore && (
-                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page + 1) }).toString()}`} className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all">Next →</Link>
+                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page + 1) }).toString()}`} className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all">Next →</Link>
                     )}
                   </div>
                 )}
@@ -381,7 +381,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                     href={`https://wa.me/${professional.whatsapp.replace(/\D/g, "")}?text=Hello ${encodeURIComponent(professional.business_name || professional.professional_name)}, I found your profile on ASIKKO and I'd like to discuss an event.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-all"
                   >
                     <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
                   </a>
@@ -389,7 +389,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 {professional.phone && (
                   <a
                     href={`tel:${professional.phone}`}
-                    className="flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
                   >
                     <Phone className="w-4 h-4 text-indigo-500" /> Call
                   </a>
@@ -397,7 +397,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 {professional.email && (
                   <a
                     href={`mailto:${professional.email}?subject=Inquiry from ASIKKO`}
-                    className="flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
                   >
                     <Mail className="w-4 h-4 text-indigo-500" /> Email
                   </a>
@@ -407,7 +407,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                     href={professional.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
                   >
                     <Globe className="w-4 h-4 text-indigo-500" /> Website <ExternalLink className="w-3 h-3 ml-auto text-zinc-400" />
                   </a>
@@ -421,22 +421,22 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-3">Social Media</h3>
                 <div className="flex flex-wrap gap-2">
                   {professional.instagram && (
-                    <a href={`https://instagram.com/${professional.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-bold hover:opacity-90 transition-opacity">
+                    <a href={`https://instagram.com/${professional.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       <Camera className="w-3.5 h-3.5" /> Instagram
                     </a>
                   )}
                   {professional.facebook && (
-                    <a href={professional.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:opacity-90 transition-opacity">
+                    <a href={professional.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       <Share2 className="w-3.5 h-3.5" /> Facebook
                     </a>
                   )}
                   {professional.youtube && (
-                    <a href={professional.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500 text-white text-xs font-bold hover:opacity-90 transition-opacity">
+                    <a href={professional.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       <Play className="w-3.5 h-3.5" /> YouTube
                     </a>
                   )}
                   {professional.tiktok && (
-                    <a href={`https://tiktok.com/@${professional.tiktok.replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-bold hover:opacity-90 transition-opacity">
+                    <a href={`https://tiktok.com/@${professional.tiktok.replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       TikTok
                     </a>
                   )}
@@ -513,7 +513,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 </Link>
               )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger">
               {relatedProfessionals.map((p) => (
                 <ProfessionalCard key={p.id} professional={p} view="grid" />
               ))}
