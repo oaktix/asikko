@@ -3,6 +3,7 @@
 import { useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import { Sidebar } from "./Sidebar";
+import BottomTabBar from "./BottomTabBar";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 
@@ -54,7 +55,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Mobile Header Bar (hidden on desktop) */}
-        <header className="lg:hidden w-full h-16 bg-white dark:bg-zinc-950 border-b border-[#E0DAD0] dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-30 relative">
+        <header className="lg:hidden w-full h-16 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl border-b border-[#E0DAD0] dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-30 relative">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-black via-orange-500 to-green-500 dark:hidden" />
           <Link href="/" className="flex items-center">
             <BrandLogo className="h-7 w-auto object-contain" />
@@ -70,7 +71,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
         </header>
 
         {/* Scrollable Children Container */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-8 relative bg-[#F5F0E8] dark:bg-zinc-950 text-[#1A1A1A] dark:text-zinc-100">
+        <main className="flex-1 overflow-y-auto px-4 pt-4 pb-[calc(5.5rem+var(--safe-bottom))] md:px-8 md:pt-8 lg:pb-8 relative bg-[#F5F0E8] dark:bg-zinc-950 text-[#1A1A1A] dark:text-zinc-100">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-black via-orange-500 to-green-500 dark:hidden hidden lg:block" />
           {/* Ambient glow background */}
           <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-indigo-600/5 blur-[80px] md:blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -79,6 +80,9 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
           </div>
         </main>
       </div>
+
+      {/* Native-style bottom tab bar (mobile only) */}
+      <BottomTabBar role={role} onMore={() => setIsSidebarOpen(true)} />
     </div>
   );
 }

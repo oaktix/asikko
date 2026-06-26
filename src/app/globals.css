@@ -129,3 +129,116 @@ h1, h2, h3, h4, h5, h6 {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 61, 31, 0.3);
 }
+
+/* ─────────────────────────────────────────────────────────────
+   ASIKKO MOTION SYSTEM  (Emil Kowalski design-engineering rules)
+   Only transform/opacity animate. Custom curves. <300ms for UI.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Easing curves — stronger than the built-in CSS easings */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Durations */
+  --dur-press: 120ms;
+  --dur-fast: 160ms;
+  --dur-pop: 200ms;
+  --dur-modal: 240ms;
+  --dur-drawer: 320ms;
+
+  /* Safe-area insets (PWA / notch / home indicator) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Press feedback — tactile, opt-in via .press */
+.press {
+  transition: transform var(--dur-press) var(--ease-out);
+  touch-action: manipulation;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Entrance utilities (transform + opacity only) */
+@keyframes asikko-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes asikko-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes asikko-slide-in {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes asikko-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.animate-fade-up { animation: asikko-fade-up var(--dur-pop) var(--ease-out) both; }
+.animate-scale-in { animation: asikko-scale-in var(--dur-pop) var(--ease-out) both; }
+/* Fix the previously-undefined drawer slide */
+.animate-slide-in { animation: asikko-slide-in var(--dur-drawer) var(--ease-drawer) both; }
+
+/* Stagger: cascade direct children (decorative, never blocks input) */
+.stagger > * { animation: asikko-fade-up var(--dur-pop) var(--ease-out) both; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 50ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(6) { animation-delay: 250ms; }
+.stagger > *:nth-child(7) { animation-delay: 300ms; }
+.stagger > *:nth-child(8) { animation-delay: 350ms; }
+
+/* Skeleton shimmer — content-shaped loading */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-zinc-200, #E0DAD0);
+  border-radius: 10px;
+}
+.dark .skeleton { background: rgba(255,255,255,0.06); }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: asikko-shimmer 1.25s var(--ease-in-out) infinite;
+}
+.dark .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+
+/* Hide scrollbar but keep scrolling (tab strips, carousels) */
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Safe-area helpers for the app shell */
+.pt-safe { padding-top: var(--safe-top); }
+.pb-safe { padding-bottom: var(--safe-bottom); }
+.h-safe-bottom { height: var(--safe-bottom); }
+
+/* Gate hover effects to real pointers (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift { transition: transform var(--dur-fast) var(--ease-out); }
+  .hover-lift:hover { transform: translateY(-3px); }
+}
+
+/* Reduced motion — keep opacity/colour, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .press:active { transform: none; }
+}
