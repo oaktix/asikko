@@ -107,6 +107,8 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), sans-serif;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* Custom styling to keep dashboard/auth interfaces looking premium */

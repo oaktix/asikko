@@ -120,7 +120,7 @@ export default async function Home() {
             </span>
 
             {/* Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading tracking-tight leading-tight mb-6 text-white">
+            <h1 className="text-[1.9rem] sm:text-5xl md:text-6xl font-extrabold font-heading tracking-tight leading-tight mb-6 text-white break-words">
               Find your next <br className="sm:hidden" />
               <span className="text-amber-500 block sm:inline">unforgettable night.</span>
             </h1>
@@ -262,8 +262,8 @@ export default async function Home() {
                   { title: "1,000+", desc: "monthly searches" },
                   { title: "Direct", desc: "client contact" },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-indigo-500/10 dark:border-indigo-500/15 text-center">
-                    <div className="text-3xl font-bold font-heading text-indigo-500 mb-1">{stat.title}</div>
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-indigo-500/10 dark:border-indigo-500/15 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-indigo-500 mb-1 break-words">{stat.title}</div>
                     <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
                   </div>
                 ))}
@@ -313,8 +313,8 @@ export default async function Home() {
                   { title: "24h", desc: "Payout time" },
                   { title: "QR", desc: "Instant check-in" }
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-indigo-500/10 dark:border-indigo-500/15 text-center">
-                    <div className="text-3xl font-bold font-heading text-indigo-500 mb-1">{stat.title}</div>
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-indigo-500/10 dark:border-indigo-500/15 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-indigo-500 mb-1 break-words">{stat.title}</div>
                     <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
                   </div>
                 ))}

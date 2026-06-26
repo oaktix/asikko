@@ -128,8 +128,8 @@ export default async function AboutPage() {
             <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#F5F0E8]">In four words.</h2>
             <div className="mt-8 grid grid-cols-2 gap-4 stagger lg:grid-cols-4">
               {VOICE.map((v) => (
-                <div key={v.word} className="rounded-2xl bg-white/[0.04] p-5 text-center">
-                  <div className={`font-heading text-xl font-extrabold ${v.color}`}>{v.word}</div>
+                <div key={v.word} className="rounded-2xl bg-white/[0.04] p-5 text-center min-w-0">
+                  <div className={`font-heading text-lg sm:text-xl font-extrabold break-words ${v.color}`}>{v.word}</div>
                   <div className="mt-1 text-[11px] text-[#F5F0E8]/40">{v.note}</div>
                 </div>
               ))}
