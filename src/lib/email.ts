@@ -3,6 +3,9 @@ import { Resend } from 'resend';
 // Initialise Resend client – same API key used throughout the project
 const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
 
+// Waving KKo mascot (animated GIF in /public). Absolute URL required for email.
+const KKO_WAVE_URL = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://asikko.com'}/kko-wave.gif`;
+
 export interface EmailAttachment {
   filename: string;
   content: string;   // base64-encoded file content
@@ -165,7 +168,7 @@ export async function sendProfessionalInquiryEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
-              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+              <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -291,7 +294,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
-              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+              <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -390,7 +393,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
-              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+              <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -493,7 +496,7 @@ export async function sendProfessionalApprovalEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
-              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+              <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -543,7 +546,7 @@ export async function sendWithdrawalRequestedEmail(
 </div>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -593,7 +596,7 @@ ${isApproved
 </div>`}
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -679,7 +682,7 @@ ${inlineImagesHtml}
 
 <!-- Footer -->
 <tr><td style="padding:24px 40px;text-align:center;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <img src="${logoUrl}" alt="ASIKKO" style="height:24px;width:auto;display:block;margin:0 auto 10px;"
      onerror="this.style.display='none';" />
 <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System</p>
@@ -737,7 +740,7 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 </table>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -782,7 +785,7 @@ export async function sendKYCApprovedEmail(opts: {
 </table>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -838,7 +841,7 @@ export async function sendKYCPendingOrganizerEmail(opts: {
 </table>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -896,7 +899,7 @@ ${rejectionReason ? `
 <p style="font-size:12px;color:#A89F8F;text-align:center;margin:20px 0 0;">Stuck? Reply here. We'll walk you through it.</p>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -1027,7 +1030,7 @@ ${is24h ? `<div style="background:#FFF9EB;border:1px solid #FDE68A;border-radius
 
 <!-- Footer -->
 <tr><td style="padding:20px 40px;text-align:center;">
-<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 
@@ -1135,7 +1138,7 @@ function registrationShell(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px; text-align:center;">
-              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+              <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
