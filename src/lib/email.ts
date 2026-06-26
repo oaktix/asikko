@@ -74,7 +74,7 @@ export async function sendProfessionalInquiryEmail(opts: {
 }) {
   const { to, professionalName, clientName, clientEmail, eventType, eventDate, message, dashboardUrl } = opts;
 
-  const subject = `New inquiry from ${clientName} — ASIKKO`;
+  const subject = `${clientName} wants to book you`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -84,6 +84,7 @@ export async function sendProfessionalInquiryEmail(opts: {
   <title>New Inquiry – ASIKKO</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">New inquiry. First to reply usually wins the gig.</div>
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
@@ -111,9 +112,9 @@ export async function sendProfessionalInquiryEmail(opts: {
           <!-- Body -->
           <tr>
             <td style="padding:40px 40px 32px;">
-              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">You have a new inquiry!</h1>
+              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Someone wants you, ${professionalName}.</h1>
               <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">
-                Hi <strong>${professionalName}</strong>, someone is interested in booking you for an event.
+                ${clientName} just sent an inquiry — details below. The pros who reply within the hour book the most work. Don't sleep on it.
               </p>
 
               <!-- Details card -->
@@ -142,7 +143,7 @@ export async function sendProfessionalInquiryEmail(opts: {
                 <tr>
                   <td align="center">
                     <a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
-                      View Inquiry →
+                      Open the inquiry →
                     </a>
                   </td>
                 </tr>
@@ -164,6 +165,7 @@ export async function sendProfessionalInquiryEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
+              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -199,7 +201,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
 }) {
   const { professionalName, category, city, state, applicantEmail, adminUrl } = opts;
 
-  const subject = `New professional profile awaiting approval — ${professionalName}`;
+  const subject = `Review needed: ${professionalName}`;
   const location = [city, state].filter(Boolean).join(', ') || 'Not specified';
 
   const html = `<!DOCTYPE html>
@@ -237,9 +239,9 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
           <!-- Body -->
           <tr>
             <td style="padding:40px 40px 32px;">
-              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New Professional Registration</h1>
+              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New profile to review.</h1>
               <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">
-                A new professional has submitted their profile for review.
+                ${professionalName} applied to the directory — ${category}, ${location}. Give it a look and approve or send it back.
               </p>
 
               <!-- Details card -->
@@ -267,7 +269,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
                 <tr>
                   <td align="center">
                     <a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
-                      Review Profile →
+                      Review profile →
                     </a>
                   </td>
                 </tr>
@@ -289,6 +291,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
+              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -320,7 +323,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
 }) {
   const { to, professionalName } = opts;
 
-  const subject = `Your ASIKKO professional profile is under review`;
+  const subject = `We've got you, ${professionalName}`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -330,6 +333,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
   <title>Application Received – ASIKKO</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">You're in the queue. 24–48 hours to live.</div>
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
@@ -357,16 +361,16 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
           <!-- Body -->
           <tr>
             <td style="padding:40px 40px 32px;">
-              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Application Received!</h1>
+              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Profile's in. KKo's on it.</h1>
               <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">
-                Hi <strong>${professionalName}</strong>, thank you for applying to join the ASIKKO Professionals directory. Your profile is currently under review by our team.
+                Welcome to ASIKKO Professionals. Your profile is in review now — most go live within 24–48 hours. We'll email you the second yours does.
               </p>
 
               <!-- What happens next callout -->
               <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;border:2px dashed #B7D4C4;padding:24px;margin-bottom:24px;">
                 <tr><td>
                   <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#FF3D1F;">⏳ What happens next?</p>
-                  <p style="margin:0;font-size:14px;color:#7A7570;line-height:1.6;">Our team typically reviews applications within 24–48 hours. You'll receive another email as soon as your profile is approved.</p>
+                  <p style="margin:0;font-size:14px;color:#7A7570;line-height:1.6;">Sit tight. The right clients are coming.</p>
                 </td></tr>
               </table>
 
@@ -386,6 +390,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
+              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -418,7 +423,7 @@ export async function sendProfessionalApprovalEmail(opts: {
 }) {
   const { to, professionalName, profileUrl } = opts;
 
-  const subject = `Congratulations — your ASIKKO profile is live! 🎉`;
+  const subject = `You're live, ${professionalName} 🎉`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -428,6 +433,7 @@ export async function sendProfessionalApprovalEmail(opts: {
   <title>You're Approved – ASIKKO</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">You're in the directory. Clients can find you now.</div>
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
@@ -455,9 +461,9 @@ export async function sendProfessionalApprovalEmail(opts: {
           <!-- Body -->
           <tr>
             <td style="padding:40px 40px 32px;">
-              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">You're approved!</h1>
+              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">You're in. Go get booked.</h1>
               <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">
-                Hi <strong>${professionalName}</strong>, great news! Your professional profile has been reviewed and approved. You're now listed in the ASIKKO directory and clients can find and contact you.
+                Your profile is approved and live. Clients are already browsing — make yours the one they remember. Share your link everywhere.
               </p>
 
               <!-- CTA -->
@@ -465,7 +471,7 @@ export async function sendProfessionalApprovalEmail(opts: {
                 <tr>
                   <td align="center">
                     <a href="${profileUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
-                      View Your Profile →
+                      See your live profile →
                     </a>
                   </td>
                 </tr>
@@ -487,6 +493,7 @@ export async function sendProfessionalApprovalEmail(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px;text-align:center;">
+              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
@@ -517,7 +524,7 @@ export async function sendWithdrawalRequestedEmail(
   amount: number,
 ) {
   const finalRecipient = to === 'hello@asikko.com' ? 'thehello@asikko.com' : to;
-  const subject = 'Withdrawal Request Received — ASIKKO';
+  const subject = `₦${amount.toLocaleString()} — we're on it`;
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;padding:48px 16px;">
@@ -528,15 +535,16 @@ export async function sendWithdrawalRequestedEmail(
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
-<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">Withdrawal Request Received</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">We have received your withdrawal request of <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong>. Our team will process it within 24 hours.</p>
+<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">Your money's moving.</h1>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Got your request for <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong>. Processing now — expect it in your bank within 24 hours. We'll ping you when it's out the door.</p>
 <div style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#FF3D1F;font-weight:700;">⏳ What happens next?</p>
 <p style="margin:8px 0 0;font-size:13px;color:#7A7570;line-height:1.6;">Once processed, funds will be transferred to your linked bank account. You'll receive another email when your withdrawal is approved.</p>
 </div>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -553,9 +561,15 @@ export async function sendWithdrawalStatusEmail(
 ) {
   const finalRecipient = to === 'hello@asikko.com' ? 'thehello@asikko.com' : to;
   const isApproved = status === 'approved';
-  const subject = `Your Withdrawal Has Been ${isApproved ? 'Approved' : 'Rejected'} — ASIKKO`;
+  const subject = isApproved
+    ? `₦${amount.toLocaleString()} is on the way`
+    : `About your ₦${amount.toLocaleString()} withdrawal`;
+  const preheader = isApproved
+    ? 'Sent. Lands in 1–2 business days.'
+    : "We couldn't push this through — here's the fix.";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${preheader}</div>
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
@@ -564,8 +578,10 @@ export async function sendWithdrawalStatusEmail(
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
-<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">Withdrawal ${isApproved ? 'Approved ✅' : 'Rejected'}</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your withdrawal request of <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> has been <strong style="color:${isApproved ? '#16a34a' : '#dc2626'};">${status}</strong> by the ASIKKO admin team.</p>
+<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">${isApproved ? 'Paid. ✅' : "Held — let's fix it."}</h1>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">${isApproved
+  ? `Your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal is approved and moving. It hits your linked account in 1–2 business days.`
+  : `We couldn't push your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal through this time. Reply to this email — we'll tell you exactly why and how to clear it.`}</p>
 ${isApproved
   ? `<div style="background:#EEF5F0;border:1px solid #BBF7D0;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#335A3E;font-weight:700;">💰 Funds on the way</p>
@@ -577,7 +593,8 @@ ${isApproved
 </div>`}
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -635,13 +652,13 @@ export async function sendCampaignEmail(opts: {
 
 <!-- Subject banner -->
 <tr><td style="background:#F7F9F8;border-bottom:1px solid #E0DAD0;padding:16px 40px;">
-<p style="margin:0;font-size:11px;font-weight:700;color:#A89F8F;text-transform:uppercase;letter-spacing:1.5px;">Message from ASIKKO</p>
+<p style="margin:0;font-size:11px;font-weight:700;color:#A89F8F;text-transform:uppercase;letter-spacing:1.5px;">From ASIKKO</p>
 <h1 style="margin:4px 0 0;font-size:18px;font-weight:700;color:#1A1A1A;">${subject}</h1>
 </td></tr>
 
 <!-- Body -->
 <tr><td style="padding:36px 40px 28px;">
-<p style="font-size:14px;color:#7A7570;margin:0 0 20px;">Hi <strong style="color:#1A1A1A;">${recipientName}</strong>,</p>
+<p style="font-size:14px;color:#7A7570;margin:0 0 20px;">Hey <strong style="color:#1A1A1A;">${recipientName}</strong>,</p>
 <div style="font-size:14px;color:#333;line-height:1.75;margin:0 0 4px;">${bodyHtml}</div>
 ${inlineImagesHtml}
 
@@ -650,11 +667,11 @@ ${inlineImagesHtml}
 <tr><td align="center">
 <a href="mailto:thehello@asikko.com?subject=${replySubject}"
    style="display:inline-block;padding:13px 30px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
-  💬 Reply to ASIKKO
+  💬 Write back
 </a>
 </td></tr>
 </table>
-<p style="font-size:12px;color:#A89F8F;text-align:center;margin:20px 0 0;">Click the button above to send us a message.</p>
+<p style="font-size:12px;color:#A89F8F;text-align:center;margin:20px 0 0;">Hit the button — a real person reads every reply.</p>
 </td></tr>
 
 <!-- Divider -->
@@ -662,6 +679,7 @@ ${inlineImagesHtml}
 
 <!-- Footer -->
 <tr><td style="padding:24px 40px;text-align:center;">
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
 <img src="${logoUrl}" alt="ASIKKO" style="height:24px;width:auto;display:block;margin:0 auto 10px;"
      onerror="this.style.display='none';" />
 <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System</p>
@@ -688,7 +706,7 @@ export async function sendKYCSubmittedAdminEmail(opts: {
   adminUrl: string;
 }) {
   const { organizerName, organizerEmail, documentType, adminUrl } = opts;
-  const subject = `KYC Document Submitted — ${organizerName}`;
+  const subject = `KYC to review: ${organizerName}`;
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;padding:48px 16px;">
@@ -699,8 +717,8 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
-<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New KYC Submission</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">An organizer has submitted their identity verification document for review.</p>
+<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New ID to verify.</h1>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">${organizerName} submitted a ${documentType}. Check it and clear them to withdraw.</p>
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:24px;margin-bottom:24px;">
 <tr><td style="padding-bottom:12px;">
 <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Organizer</p>
@@ -719,7 +737,8 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 </table>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -738,9 +757,10 @@ export async function sendKYCApprovedEmail(opts: {
   dashboardUrl: string;
 }) {
   const { to, organizerName, dashboardUrl } = opts;
-  const subject = `Your Identity Verification Has Been Approved — ASIKKO`;
+  const subject = "You're verified. Go get your money.";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">ID checks out. Withdrawals are open.</div>
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
@@ -749,20 +769,21 @@ export async function sendKYCApprovedEmail(opts: {
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
-<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Identity Verified ✅</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Hi <strong>${organizerName}</strong>, your identity verification has been reviewed and approved. You can now request withdrawals from your ASIKKO account.</p>
+<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Verified. ✅</h1>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ID checks out, ${organizerName}. Withdrawals are open — your earnings are yours to move whenever you want.</p>
 <div style="background:#EEF5F0;border:1px solid #BBF7D0;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#335A3E;font-weight:700;">🎉 You're all set!</p>
 <p style="margin:8px 0 0;font-size:13px;color:#16a34a;line-height:1.6;">Head to your finances dashboard to request your first withdrawal.</p>
 </div>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Go to Finances →</a>
+<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Open your finances →</a>
 </td></tr>
 </table>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -782,9 +803,10 @@ export async function sendKYCPendingOrganizerEmail(opts: {
   dashboardUrl: string;
 }) {
   const { to, organizerName, documentType, dashboardUrl } = opts;
-  const subject = `Your KYC Document Has Been Received — ASIKKO`;
+  const subject = `Got your ID, ${organizerName}`;
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">In review. 24–48 hours.</div>
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
@@ -793,8 +815,8 @@ export async function sendKYCPendingOrganizerEmail(opts: {
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
-<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Document Received ✅</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Hi <strong>${organizerName}</strong>, we have received your identity verification document and it is now under review by our team.</p>
+<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">ID received. KKo's checking it.</h1>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ${documentType} is in and under review. Most clear within 24–48 hours. We'll email you the moment you're verified — or if we need a sharper copy.</p>
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:24px;margin-bottom:24px;">
 <tr><td style="padding-bottom:12px;">
 <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Document Submitted</p>
@@ -811,12 +833,13 @@ export async function sendKYCPendingOrganizerEmail(opts: {
 </div>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">View Dashboard →</a>
+<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">View dashboard →</a>
 </td></tr>
 </table>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -836,9 +859,10 @@ export async function sendKYCRejectedEmail(opts: {
   dashboardUrl: string;
 }) {
   const { to, organizerName, rejectionReason, dashboardUrl } = opts;
-  const subject = `Action Required: Your KYC Verification Was Not Accepted — ASIKKO`;
+  const subject = "Quick fix on your ID";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Didn't pass this time — two minutes to fix.</div>
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
@@ -847,32 +871,33 @@ export async function sendKYCRejectedEmail(opts: {
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
-<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Verification Not Accepted ❌</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Hi <strong>${organizerName}</strong>, unfortunately your identity verification document was not accepted. Please review the reason below and resubmit.</p>
+<h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">We couldn't verify it — yet.</h1>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ID didn't pass this round, ${organizerName}. It happens. Here's exactly why and how to clear it fast.</p>
 ${rejectionReason ? `
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1F2;border:1px solid #FECDD3;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <tr><td>
-<p style="margin:0;font-size:11px;font-weight:700;color:#BE123C;letter-spacing:1.5px;text-transform:uppercase;">Reason for Rejection</p>
+<p style="margin:0;font-size:11px;font-weight:700;color:#BE123C;letter-spacing:1.5px;text-transform:uppercase;">Why</p>
 <p style="margin:8px 0 0;font-size:14px;color:#1A1A1A;line-height:1.6;">${rejectionReason}</p>
 </td></tr>
 </table>` : ''}
 <div style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#FF3D1F;font-weight:700;">🔄 How to fix this</p>
 <ul style="margin:10px 0 0;padding-left:18px;font-size:13px;color:#7A7570;line-height:1.8;">
-<li>Make sure your document is valid, not expired, and clearly readable.</li>
-<li>Upload a high-quality image — blurry or cut-off documents will be rejected.</li>
-<li>If your document was rejected, try using a different document type (e.g. Voter's Card, Passport, or Driver's Licence).</li>
+<li>Use a valid, unexpired ID</li>
+<li>Full frame, in focus — no glare, no cut corners</li>
+<li>Still stuck? Try a Passport, Voter's Card, or Driver's Licence.</li>
 </ul>
 </div>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Resubmit Verification →</a>
+<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Resubmit now →</a>
 </td></tr>
 </table>
-<p style="font-size:12px;color:#A89F8F;text-align:center;margin:20px 0 0;">Need help? Reply to this email or contact <a href="mailto:hello@asikko.com" style="color:#FF3D1F;text-decoration:none;font-weight:600;">hello@asikko.com</a></p>
+<p style="font-size:12px;color:#A89F8F;text-align:center;margin:20px 0 0;">Stuck? Reply here. We'll walk you through it.</p>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -913,17 +938,22 @@ export async function sendAbandonedCheckoutEmail(opts: {
   const is24h = windowLabel === "24 hours";
 
   const subject = is24h
-    ? `Last chance! Complete your ${eventTitle} ticket purchase — ASIKKO`
-    : `You left something behind — ${eventTitle} tickets are waiting 🎟️`;
+    ? `Last call for ${eventTitle}`
+    : `Your ${eventTitle} ticket is still waiting 🎟️`;
 
   const urgencyMsg = is24h
-    ? "This is your final reminder. Don't miss your chance to secure your spot."
-    : `You started buying tickets ${windowLabel} ago but didn't complete the purchase.`;
+    ? "Last call. Don't miss this one."
+    : "You're one tap away.";
+
+  const preheader = is24h
+    ? "Final nudge. Tickets are limited."
+    : "One tap and your spot's locked.";
 
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
 <body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${preheader}</div>
 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
 <table width="100%" style="max-width:560px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;">
@@ -944,9 +974,9 @@ ${eventImageUrl ? `
 
 <!-- Body -->
 <tr><td style="padding:36px 40px 28px;">
-<p style="font-size:14px;color:#7A7570;margin:0 0 6px;">Hi <strong style="color:#1A1A1A;">${recipientName}</strong>,</p>
+<p style="font-size:14px;color:#7A7570;margin:0 0 6px;">Hey <strong style="color:#1A1A1A;">${recipientName}</strong>,</p>
 <h1 style="font-size:20px;font-weight:800;color:#1A1A1A;margin:0 0 12px;line-height:1.3;">${urgencyMsg}</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your spot at <strong style="color:#1A1A1A;">${eventTitle}</strong> is not confirmed yet. Complete your purchase before tickets sell out.</p>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your spot at <strong style="color:#1A1A1A;">${eventTitle}</strong> isn't locked in yet. ${ticketTypeName} × ${quantity} — ${formattedAmount}. Finish before it sells out.</p>
 
 <!-- Event details card -->
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
@@ -976,18 +1006,18 @@ ${eventImageUrl ? `
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
 <tr><td align="center">
 <a href="${checkoutUrl}" style="display:inline-block;padding:15px 36px;background:linear-gradient(135deg,#FF3D1F,#E62F12);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
-  🎟️ Complete My Purchase
+  🎟️ Finish my order
 </a>
 </td></tr>
 </table>
 
 ${is24h ? `<div style="background:#FFF9EB;border:1px solid #FDE68A;border-radius:12px;padding:14px 20px;text-align:center;margin-bottom:8px;">
 <p style="margin:0;font-size:13px;color:#92400E;font-weight:700;">⏰ Final Reminder — don't miss out!</p>
-<p style="margin:4px 0 0;font-size:12px;color:#78350F;">This is the last reminder we'll send. Tickets are limited.</p>
+<p style="margin:4px 0 0;font-size:12px;color:#78350F;">Last reminder we'll send. After this, the spot's open to everyone.</p>
 </div>` : ''}
 
 <p style="font-size:12px;color:#A89F8F;text-align:center;margin:16px 0 0;line-height:1.6;">
-  If you no longer wish to attend, simply ignore this email.<br/>
+  Changed your mind? No stress — ignore this.<br/>
   Questions? <a href="mailto:hello@asikko.com" style="color:#FF3D1F;text-decoration:none;font-weight:600;">hello@asikko.com</a>
 </p>
 </td></tr>
@@ -997,7 +1027,8 @@ ${is24h ? `<div style="background:#FFF9EB;border:1px solid #FDE68A;border-radius
 
 <!-- Footer -->
 <tr><td style="padding:20px 40px;text-align:center;">
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System · hello@asikko.com</p>
+<div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
 </td></tr>
 
 </table>
@@ -1104,11 +1135,12 @@ function registrationShell(opts: {
           <!-- Footer -->
           <tr>
             <td style="padding:24px 40px; text-align:center;">
+              <div style="font-size:30px;line-height:1;margin:0 0 10px;text-align:center;">🐼<span style="font-size:20px;">👋</span></div>
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
-                ASIKKO · Nigeria's Favourite Event Marketplace
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
               <p style="font-size:11px; color:#A89F8F; margin:0;">
-                Need help? Contact us at <a href="mailto:hello@asikko.com" style="color:#FF3D1F; text-decoration:underline;">hello@asikko.com</a>
+                hello@asikko.com
               </p>
             </td>
           </tr>
@@ -1150,18 +1182,17 @@ export async function sendRegistrationPendingEmail(opts: {
   eventBannerUrl?: string;
 }) {
   const { to, eventTitle, eventDate, eventLocation, isVirtual, eventBannerUrl } = opts;
-  const subject = `Registration received — pending approval: ${eventTitle}`;
+  const subject = `You're in line for ${eventTitle}`;
   const venueNote = isVirtual ? "This is a virtual event." : eventLocation;
   const body = `
-    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Your request is pending approval ⏳</h2>
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">You're in the queue. ⏳</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-      Thanks for registering! The organizer reviews each request before letting attendees in.
-      You'll receive a confirmation email${isVirtual ? " with the meeting link" : " with your ticket"} as soon as you're approved.
+      You're registered for ${eventTitle} — now the organizer just needs to wave you in. We'll send ${isVirtual ? "your join link" : "your ticket"} the second they do.
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: venueNote, eventBannerUrl })}
     <div style="background:#FFF9EB; border:1px solid #FDE68A; border-radius:14px; padding:18px 22px;">
       <p style="margin:0; font-size:13px; color:#92400E; font-weight:700;">⏳ What happens next?</p>
-      <p style="margin:8px 0 0; font-size:13px; color:#78350F; line-height:1.6;">The organizer will review your request shortly. No further action is needed from you for now.</p>
+      <p style="margin:8px 0 0; font-size:13px; color:#78350F; line-height:1.6;">Nothing to do right now. KKo's watching the gate.</p>
     </div>`;
   await sendRegistrationEmail(to, subject, registrationShell({
     emoji: "⏳", tagline: "Registration Pending", title: "Registration Pending", bodyHtml: body,
@@ -1184,7 +1215,7 @@ export async function sendRegistrationApprovedEmail(opts: {
     to, eventTitle, eventDate, eventLocation, isVirtual,
     meetingLink, meetingPassword, tickets, eventBannerUrl,
   } = opts;
-  const subject = `You're in! Your ASIKKO ticket: ${eventTitle}`;
+  const subject = `You're in — ${eventTitle} 🎟️`;
 
   let ticketsHtml = "";
   for (const t of tickets) {
@@ -1194,13 +1225,13 @@ export async function sendRegistrationApprovedEmail(opts: {
         <div style="margin:16px auto; width:200px; height:200px; text-align:center;">
           <img src="${t.qrCodeUrl}" alt="Ticket QR Code" style="width:200px; height:200px; border-radius:8px;" />
         </div>
-        <p style="margin:12px 0 0 0; font-size:12px; color:#7A7570;">Scan this QR code at the entrance for verification.</p>
+        <p style="margin:12px 0 0 0; font-size:12px; color:#7A7570;">Show this QR at the door.</p>
       </div>`;
   }
 
   const meetingHtml = isVirtual && meetingLink ? `
     <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:20px; margin-bottom:32px;">
-      <h4 style="margin:0 0 10px 0; font-size:14px; font-weight:700; color:#335A3E;">🔗 Join the event online</h4>
+      <h4 style="margin:0 0 10px 0; font-size:14px; font-weight:700; color:#335A3E;">🔗 Join online</h4>
       <p style="margin:0 0 6px 0; font-size:13px; color:#284734; line-height:1.5;">
         <strong>Meeting Link:</strong> <a href="${meetingLink}" style="color:#FF3D1F; font-weight:bold; text-decoration:underline; word-break:break-all;">${meetingLink}</a>
       </p>
@@ -1208,13 +1239,13 @@ export async function sendRegistrationApprovedEmail(opts: {
     </div>` : "";
 
   const body = `
-    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">You're approved! 🎉</h2>
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">You're in. 🎉</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-      Great news — the organizer has approved your registration. ${isVirtual ? "Your meeting access details and ticket are below." : "Your ticket is below; please present the QR code at the entrance."}
+      The organizer waved you in. ${isVirtual ? "Your link and ticket are below — save them." : "Your ticket's below. Show the QR at the door and walk straight in."}
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: isVirtual ? "Virtual event" : eventLocation, eventBannerUrl })}
     ${meetingHtml}
-    <h4 style="font-size:14px; font-weight:700; color:#1A1A1A; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your Ticket${tickets.length > 1 ? `s (${tickets.length})` : ""}</h4>
+    <h4 style="font-size:14px; font-weight:700; color:#1A1A1A; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your ticket${tickets.length > 1 ? `s (${tickets.length})` : ""}</h4>
     ${ticketsHtml}`;
 
   await sendRegistrationEmail(to, subject, registrationShell({
@@ -1232,17 +1263,16 @@ export async function sendRegistrationWaitlistEmail(opts: {
   eventBannerUrl?: string;
 }) {
   const { to, eventTitle, eventDate, eventLocation, isVirtual, eventBannerUrl } = opts;
-  const subject = `You're on the waitlist: ${eventTitle}`;
+  const subject = `You're on the list for ${eventTitle}`;
   const body = `
-    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">You're on the waitlist 📋</h2>
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">You're on the waitlist. 📋</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-      This event is currently at full capacity, so we've added you to the waitlist. If a spot opens up,
-      you'll be notified by email${isVirtual ? " with the meeting link" : " with your ticket"}.
+      ${eventTitle} is full right now — but spots open up. You're on the list, and the second one frees we'll send ${isVirtual ? "your join link" : "your ticket"} automatically.
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: isVirtual ? "Virtual event" : eventLocation, eventBannerUrl })}
     <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px; padding:18px 22px;">
       <p style="margin:0; font-size:13px; color:#1E40AF; font-weight:700;">📋 What happens next?</p>
-      <p style="margin:8px 0 0; font-size:13px; color:#1E3A8A; line-height:1.6;">We'll automatically email you if a spot becomes available. No further action is needed.</p>
+      <p style="margin:8px 0 0; font-size:13px; color:#1E3A8A; line-height:1.6;">Nothing to refresh. We've got you.</p>
     </div>`;
   await sendRegistrationEmail(to, subject, registrationShell({
     emoji: "📋", tagline: "Added to Waitlist", title: "You're on the Waitlist", bodyHtml: body,
@@ -1259,15 +1289,15 @@ export async function sendRegistrationRejectedEmail(opts: {
   eventBannerUrl?: string;
 }) {
   const { to, eventTitle, eventDate, eventLocation, isVirtual, eventBannerUrl } = opts;
-  const subject = `Update on your registration: ${eventTitle}`;
+  const subject = `Update on ${eventTitle}`;
   const body = `
-    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Registration not approved</h2>
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Not this time.</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-      Thank you for your interest. Unfortunately, the organizer was unable to approve your registration for this event.
+      The organizer couldn't approve your spot for ${eventTitle}. It happens — and it's not the end. Plenty more events are live right now.
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: isVirtual ? "Virtual event" : eventLocation, eventBannerUrl })}
     <p style="font-size:13px; color:#A89F8F; line-height:1.6; margin:0; text-align:center;">
-      If you believe this was a mistake, please reach out to the organizer or contact us at <a href="mailto:hello@asikko.com" style="color:#FF3D1F; text-decoration:underline;">hello@asikko.com</a>.
+      Think it's a mix-up? Reach the organizer or email <a href="mailto:hello@asikko.com" style="color:#FF3D1F; text-decoration:underline;">hello@asikko.com</a>.
     </p>`;
   await sendRegistrationEmail(to, subject, registrationShell({
     emoji: "📨", tagline: "Registration Update", title: "Registration Update", bodyHtml: body,
@@ -1285,11 +1315,11 @@ export async function sendOrganizerPendingRequestEmail(opts: {
   quantity: number;
 }) {
   const { to, organizerName, eventTitle, buyerName, buyerEmail, ticketTypeName, quantity } = opts;
-  const subject = `[ASIKKO] New registration awaiting your approval: ${eventTitle}`;
+  const subject = `Someone wants in: ${eventTitle}`;
   const body = `
-    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">New registration to review ⏳</h2>
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">New request at the gate.</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-      Hi ${organizerName || "Organizer"}, a new registration for <strong>${eventTitle}</strong> is awaiting your approval.
+      Hey ${organizerName || 'there'}, ${buyerName} wants ${quantity}× ${ticketTypeName} for ${eventTitle}. Your call — wave them in or hold.
     </p>
     <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:24px;">
       <table width="100%" cellpadding="0" cellspacing="0">
@@ -1301,7 +1331,7 @@ export async function sendOrganizerPendingRequestEmail(opts: {
     </div>
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr><td align="center">
-        <a href="https://asikko.com/organizer/attendees" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E62F12); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Review Registration →</a>
+        <a href="https://asikko.com/organizer/attendees" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E62F12); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Review the request →</a>
       </td></tr>
     </table>`;
   await sendRegistrationEmail(to, subject, registrationShell({
