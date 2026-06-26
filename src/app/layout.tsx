@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -19,8 +19,24 @@ const spaceMono = Space_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F0E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0D0D" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://asikko.com"),
+  applicationName: "ASIKKO",
+  appleWebApp: {
+    capable: true,
+    title: "ASIKKO",
+    statusBarStyle: "black-translucent",
+  },
   title: "ASIKKO — Africa's Event Operating System",
   description: "The right time for every event. Discover concerts, conferences, festivals, and more. Buy tickets in seconds, walk in with a QR code.",
   icons: {
