@@ -20,6 +20,27 @@ export async function GET(request: Request) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      // On email confirmation, ensure a profiles row exists. Create it only if
+      // missing, and CLAMP the self-service role to user/vendor — admin and
+      // super_admin can never be granted from client-supplied metadata.
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const { data: existing } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (!existing) {
+          const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+          const safeRole = meta.role === "vendor" ? "vendor" : "user";
+          await supabase.from("profiles").insert({
+            id: user.id,
+            full_name: (meta.full_name as string) ?? null,
+            role: safeRole,
+            ...(meta.phone ? { phone: meta.phone as string } : {}),
+          });
+        }
+      }
       return NextResponse.redirect(`${origin}${destination}`);
     }
   }
