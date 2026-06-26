@@ -21,7 +21,7 @@ create index if not exists coupons_code_idx on coupons(code);
 
 -- Alter transactions table to keep track of coupons and discounts
 alter table transactions add column if not exists coupon_code text;
-alter table transactions add column if0206_1 exists discount_amount numeric(10,2) default 0.00;
+alter table transactions add column if not exists discount_amount numeric(10,2) default 0.00;
 
 -- Wait, fix syntax error in alter table
 alter table transactions add column if not exists coupon_code text;

@@ -13,7 +13,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({
     "From Yoruba, asiko means 'the right time.' ASIKKO is the operating system for Africa's events — discovery, ticketing, commerce and marketplace in one.",
   openGraph: {
     title: "About ASIKKO — Africa's Event Operating System",
-    description: "The right time for every event. Built from Lagos for the continent.",
+    description: "The right time for every event. Built from Ibadan for the continent.",
     images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
     type: "website",
     url: process.env.NEXT_PUBLIC_SITE_URL,
@@ -21,14 +21,14 @@ export const generateMetadata = async (): Promise<Metadata> => ({
   twitter: {
     card: "summary_large_image",
     title: "About ASIKKO — Africa's Event Operating System",
-    description: "The right time for every event. Built from Lagos for the continent.",
+    description: "The right time for every event. Built from Ibadan for the continent.",
     images: ["/logo-header.png"],
   },
 });
 
 const PILLARS = [
   { emoji: "⏱", name: "Timely", desc: "Every feature exists to help events happen at the right time, with the right people, flawlessly." },
-  { emoji: "🌍", name: "African-born", desc: "Built from Lagos for the continent. Our roots are our superpower, not a limitation." },
+  { emoji: "🌍", name: "African-born", desc: "Built from Ibadan for the continent. Our roots are our superpower, not a limitation." },
   { emoji: "🐼", name: "Community", desc: "Pandas are social, memorable and beloved everywhere. So is ASIKKO — the platform your city can't stop talking about." },
   { emoji: "⚡", name: "Electric", desc: "We power the charged energy between a crowd and a stage, a vendor and a brief, a professional and an opportunity." },
   { emoji: "🏗", name: "Infrastructure", desc: "Not just a ticketing app. The operating system — discovery, management, commerce, CRM and marketplace, all in one." },
@@ -129,7 +129,7 @@ export default async function AboutPage() {
             <div className="mt-8 grid grid-cols-2 gap-4 stagger lg:grid-cols-4">
               {VOICE.map((v) => (
                 <div key={v.word} className="rounded-2xl bg-white/[0.04] p-5 text-center min-w-0">
-                  <div className={`font-heading text-lg sm:text-xl font-extrabold break-words ${v.color}`}>{v.word}</div>
+                  <div className={`font-heading text-base sm:text-lg lg:text-xl font-extrabold whitespace-nowrap ${v.color}`}>{v.word}</div>
                   <div className="mt-1 text-[11px] text-[#F5F0E8]/40">{v.note}</div>
                 </div>
               ))}

@@ -60,7 +60,7 @@ export default async function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">Phone Support</h4>
-                  <a href="tel:+2349071008912" className="text-indigo-500 text-sm font-bold hover:underline">+234 907 100 8912</a>
+                  <a href="tel:+2348129411912" className="text-indigo-500 text-sm font-bold hover:underline">0812 941 1912</a>
                 </div>
               </div>
 
