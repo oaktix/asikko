@@ -8,7 +8,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 
 interface ResponsiveLayoutProps {
-  role: "user" | "vendor" | "admin" | "super_admin" | "staff";
+  role: "user" | "vendor" | "admin" | "super_admin" | "staff" | "professional";
   children: React.ReactNode;
 }
 

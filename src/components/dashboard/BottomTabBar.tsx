@@ -13,10 +13,13 @@ import {
   Wallet,
   ShieldCheck,
   Menu,
+  Briefcase,
+  Image as ImageIcon,
+  MessageSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Role = "user" | "vendor" | "admin" | "super_admin" | "staff";
+type Role = "user" | "vendor" | "admin" | "super_admin" | "staff" | "professional";
 type Tab = { name: string; href: string; icon: React.ElementType; exact?: boolean };
 
 const TABS: Record<Role, Tab[]> = {
@@ -45,6 +48,12 @@ const TABS: Record<Role, Tab[]> = {
     { name: "KYC", href: "/admin/kyc", icon: ShieldCheck },
   ],
   staff: [{ name: "Scan", href: "/scan", icon: ScanLine, exact: true }],
+  professional: [
+    { name: "Profile", href: "/professional", icon: Briefcase, exact: true },
+    { name: "Portfolio", href: "/professional/portfolio", icon: ImageIcon },
+    { name: "Inquiries", href: "/professional/inquiries", icon: MessageSquare },
+    { name: "Settings", href: "/professional/settings", icon: Settings },
+  ],
 };
 
 export default function BottomTabBar({

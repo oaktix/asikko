@@ -27,7 +27,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 interface SidebarProps {
-  role: 'user' | 'vendor' | 'admin' | 'super_admin' | 'staff';
+  role: 'user' | 'vendor' | 'admin' | 'super_admin' | 'staff' | 'professional';
 }
 
 type NavItem =
@@ -51,9 +51,8 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "My Tickets", href: "/dashboard/tickets", icon: Ticket },
       { name: "Saved Events", href: "/dashboard/saved", icon: Heart },
       { name: "Settings", href: "/dashboard/settings", icon: Settings },
-      { name: "Professional Profile", href: "/professional", icon: Briefcase },
-      { name: "My Portfolio", href: "/professional/portfolio", icon: Image },
-      { name: "Inquiries", href: "/professional/inquiries", icon: MessageSquare },
+      { separator: true, label: "Pro" },
+      { name: "Professional Hub", href: "/professional", icon: Briefcase },
     ],
     vendor: [
       { name: "Overview", href: "/organizer", icon: LayoutDashboard },
@@ -66,10 +65,16 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Coupons", href: "/organizer/coupons", icon: Tag },
       { name: "Financials", href: "/organizer/finances", icon: Wallet },
       { name: "Settings", href: "/organizer/settings", icon: Settings },
+      { separator: true, label: "Pro" },
+      { name: "Professional Hub", href: "/professional", icon: Briefcase },
+    ],
+    professional: [
+      { name: "Back to ASIKKO", href: "/dashboard", icon: LayoutDashboard },
       { separator: true, label: "Professional" },
-      { name: "Professional Profile", href: "/professional", icon: Briefcase },
-      { name: "My Portfolio", href: "/professional/portfolio", icon: Image },
+      { name: "My Profile", href: "/professional", icon: Briefcase },
+      { name: "Portfolio", href: "/professional/portfolio", icon: Image },
       { name: "Inquiries", href: "/professional/inquiries", icon: MessageSquare },
+      { name: "Settings", href: "/professional/settings", icon: Settings },
     ],
     admin: [
       { name: "Platform Health", href: "/admin", icon: LayoutDashboard },

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
-import { Loader2, Eye, EyeOff, MailCheck } from "lucide-react";
+import { Loader2, Eye, EyeOff, MailCheck, Briefcase } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -20,6 +20,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const message = searchParams.get("message");
   const next = searchParams.get("next");
+  const isPro = !!next && next.includes("/professional");
   const supabase = createClient();
 
   function resolveDestination(role: string | null) {
@@ -132,8 +133,19 @@ function LoginForm() {
       </Link>
 
       <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
-        <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900 dark:text-zinc-100">Welcome back</h1>
-        <p className="text-zinc-500 text-center mb-8 text-sm">Enter your details to access your dashboard.</p>
+        {isPro && (
+          <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full bg-indigo-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-indigo-500">
+            <Briefcase className="h-3.5 w-3.5" /> Professional workspace
+          </div>
+        )}
+        <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900 dark:text-zinc-100">
+          {isPro ? "Professional sign in" : "Welcome back"}
+        </h1>
+        <p className="text-zinc-500 text-center mb-8 text-sm">
+          {isPro
+            ? "Sign in to manage your profile, portfolio & client inquiries."
+            : "Enter your details to access your dashboard."}
+        </p>
 
         {message && (
           <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 mb-6 text-sm text-indigo-500 text-center">
