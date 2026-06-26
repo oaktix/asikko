@@ -22,7 +22,8 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
     .eq("id", user.id)
     .maybeSingle();
 
-  const role = profile?.role || user.user_metadata?.role || 'user';
+  // Authoritative role from profiles only — never trust client-settable metadata.
+  const role = profile?.role ?? 'user';
 
   return (
     <ResponsiveLayout role={role}>

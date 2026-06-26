@@ -21,7 +21,8 @@ export default async function Layout({ children }: LayoutProps) {
     .eq("id", user.id)
     .maybeSingle();
 
-  const userRole = profile?.role || user.user_metadata?.role;
+  // Authoritative role from profiles only — never trust client-settable metadata.
+  const userRole = profile?.role ?? null;
 
   // Protect against non-admin sessions trying to load dashboard layout
   if (userRole !== "admin" && userRole !== "super_admin") {
