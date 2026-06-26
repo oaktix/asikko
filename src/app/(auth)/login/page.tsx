@@ -5,7 +5,6 @@ import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { Loader2, Eye, EyeOff, MailCheck, Briefcase } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { GoogleButton, OrDivider } from "@/components/auth/GoogleButton";
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -73,16 +72,6 @@ function LoginForm() {
       router.push(resolveDestination(role));
       router.refresh();
     }
-  }
-
-  async function handleGoogle() {
-    setError(null);
-    setLoading(true);
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${location.origin}/auth/callback?next=/complete-profile` },
-    });
-    if (oauthError) { setError(oauthError.message); setLoading(false); }
   }
 
   const [resent, setResent] = useState(false);
@@ -164,9 +153,6 @@ function LoginForm() {
             {message}
           </div>
         )}
-
-        <GoogleButton onClick={handleGoogle} disabled={loading} label="Continue with Google" />
-        <OrDivider />
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-2">

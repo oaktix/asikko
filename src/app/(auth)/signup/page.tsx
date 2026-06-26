@@ -8,7 +8,6 @@ import {
   User, Store, Briefcase, Loader2, Eye, EyeOff, MailCheck, ArrowRight, ArrowLeft, Check,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { GoogleButton, OrDivider } from "@/components/auth/GoogleButton";
 
 type RoleKey = "user" | "vendor" | "professional";
 
@@ -115,16 +114,6 @@ export default function SignupPage() {
     setSent(true);
   }
 
-  async function handleGoogle() {
-    setError(null);
-    setLoading(true);
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${location.origin}/auth/callback?next=/complete-profile` },
-    });
-    if (oauthError) { setError(oauthError.message); setLoading(false); }
-  }
-
   async function handleResend() {
     setResent(false);
     const dest = role === "vendor" ? "/organizer" : role === "professional" ? "/professionals/register" : "/dashboard";
@@ -188,8 +177,6 @@ export default function SignupPage() {
                   <div>
                     <h1 className="font-heading text-2xl font-extrabold">Join ASIKKO</h1>
                     <p className="mt-1 mb-5 text-sm text-zinc-500 dark:text-zinc-400">First — how will you use ASIKKO?</p>
-                    <GoogleButton onClick={handleGoogle} disabled={loading} label="Sign up with Google" />
-                    <OrDivider />
                     <div className="space-y-3">
                       {ROLES.map((r) => {
                         const active = role === r.key;

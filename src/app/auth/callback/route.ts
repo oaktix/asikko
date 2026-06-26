@@ -20,10 +20,10 @@ export async function GET(request: Request) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      // On email confirmation / OAuth sign-in, ensure a profiles row exists.
-      // Create it only if missing, and CLAMP the self-service role to the
-      // allow-list user/vendor/professional — admin and super_admin can never
-      // be granted from client-supplied metadata.
+      // On email confirmation, ensure a profiles row exists. Create it only
+      // if missing, and CLAMP the self-service role to the allow-list
+      // user/vendor/professional — admin and super_admin can never be granted
+      // from client-supplied metadata.
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         const { data: existing } = await supabase
@@ -37,9 +37,7 @@ export async function GET(request: Request) {
           const safeRole = SELF_ROLES.includes(meta.role as (typeof SELF_ROLES)[number])
             ? (meta.role as string)
             : "user";
-          // Google OAuth supplies name/full_name (+ avatar) but no role/phone.
-          const fullName =
-            (meta.full_name as string) ?? (meta.name as string) ?? null;
+          const fullName = (meta.full_name as string) ?? null;
           await supabase.from("profiles").insert({
             id: user.id,
             full_name: fullName,
