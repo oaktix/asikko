@@ -39,7 +39,7 @@ const VOICE = [
   { word: "Electric", color: "text-indigo-500", note: "High energy, charged" },
   { word: "Warm", color: "text-amber-500", note: "Community, belonging" },
   { word: "Sharp", color: "text-emerald-500", note: "Precise, no filler" },
-  { word: "Grounded", color: "text-zinc-900 dark:text-zinc-100", note: "African roots, global vision" },
+  { word: "Grounded", color: "text-[#F5F0E8]", note: "African roots, global vision" },
 ];
 
 export default async function AboutPage() {
