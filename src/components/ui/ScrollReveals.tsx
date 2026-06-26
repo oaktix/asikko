@@ -37,8 +37,18 @@ export default function ScrollReveals() {
         .forEach((el) => {
           if (el.dataset.revObserved) return;
           el.dataset.revObserved = "1";
-          if (io) io.observe(el);
-          else el.classList.add("in-view");
+          // Anything already at/above the fold on (re)scan is revealed
+          // immediately — the IntersectionObserver can fail to emit an
+          // initial callback for large sections partially in view, which
+          // left the whole page below the hero stuck at opacity:0 until a
+          // manual scroll. Only genuinely below-fold elements are observed.
+          const rect = el.getBoundingClientRect();
+          const inOrAboveFold = rect.top < window.innerHeight * 0.95;
+          if (!io || inOrAboveFold) {
+            el.classList.add("in-view");
+          } else {
+            io.observe(el);
+          }
         });
     };
 
@@ -60,7 +70,7 @@ export default function ScrollReveals() {
           const r = el.getBoundingClientRect();
           if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("in-view");
         });
-    }, 1200);
+    }, 500);
 
     return () => {
       io?.disconnect();
