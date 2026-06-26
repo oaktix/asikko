@@ -111,10 +111,10 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
 
             {/* Copy Link */}
             <div className="flex gap-2 bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-850 rounded-xl p-1.5 pl-3 mb-6 items-center">
-              <span className="text-xs text-zinc-500 select-none font-medium truncate flex-1 text-left">{shareUrl}</span>
+              <span className="text-xs text-zinc-500 select-none font-medium truncate flex-1 min-w-0 text-left">{shareUrl}</span>
               <button
                 onClick={handleCopyLink}
-                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${copied ? "bg-emerald-500/10 text-emerald-400" : "bg-indigo-600 hover:bg-indigo-700 text-white"}`}
+                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer ${copied ? "bg-emerald-500/10 text-emerald-400" : "bg-indigo-600 hover:bg-indigo-700 text-white"}`}
               >
                 {copied ? <><Check className="w-3.5 h-3.5" /> Copied!</> : <><Copy className="w-3.5 h-3.5" /> Copy Link</>}
               </button>
