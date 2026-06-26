@@ -133,6 +133,10 @@ export default function SignupPage() {
     <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
 
+      <Link href="/" className="press absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-indigo-500 transition-colors">
+        ← Back to main website
+      </Link>
+
       <Link href="/" className="press flex items-center mb-8 relative z-10">
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>

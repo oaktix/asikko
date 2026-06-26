@@ -129,6 +129,10 @@ function LoginForm() {
     <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
+      <Link href="/" className="press absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-indigo-500 transition-colors">
+        ← Back to main website
+      </Link>
+
       <Link href="/" className="flex items-center mb-8 relative z-10 group">
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>

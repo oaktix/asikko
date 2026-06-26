@@ -22,6 +22,7 @@ import {
   Briefcase,
   MessageSquare,
   Image,
+  Globe,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -116,9 +117,9 @@ export function Sidebar({ role }: SidebarProps) {
     <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-white dark:bg-zinc-950 border-r border-[#E0DAD0] dark:border-white/5 relative">
       {/* Subtle accent strip on the left for desktop (optional, keeping the dashboard top strip only per previous change, but let's add a small detail) */}
       <div className="absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b from-black via-orange-500 to-green-500 dark:hidden hidden lg:block" />
-      <div className="flex items-center mb-10 px-2">
+      <Link href="/" className="flex items-center mb-10 px-2" aria-label="Back to main website">
         <BrandLogo className="h-8 w-auto object-contain" />
-      </div>
+      </Link>
 
       <nav className="flex-1 space-y-1">
         {items.map((item, i) => {
@@ -157,8 +158,15 @@ export function Sidebar({ role }: SidebarProps) {
         </Link>
       )}
 
-      <div className="mt-auto border-t border-[#E0DAD0] dark:border-white/5 pt-6">
-        <button 
+      <div className="mt-auto border-t border-[#E0DAD0] dark:border-white/5 pt-6 space-y-1">
+        <Link
+          href="/"
+          className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-zinc-500 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-500/10 transition-all group font-medium"
+        >
+          <Globe className="w-5 h-5 text-zinc-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" />
+          <span>Main website</span>
+        </Link>
+        <button
           onClick={handleSignOut}
           className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-zinc-500 hover:text-red-600 hover:bg-red-500/10 transition-all group font-medium"
         >
