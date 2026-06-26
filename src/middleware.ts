@@ -53,7 +53,14 @@ export async function middleware(request: NextRequest) {
   // Role-based protection — the role is read AUTHORITATIVELY from the profiles
   // table. user_metadata is client-settable, so it is never trusted for access
   // control. (RLS lets a user read only their own profile row.)
-  if (user && (isOrganizerRoute || isAdminRoute || isProfessionalDashboardRoute)) {
+  //
+  // NOTE: the professional workspace (/professional) is intentionally NOT
+  // role-gated. Being a professional is a CAPABILITY any account can add (its
+  // own dashboard, but the same login/email) — so an attendee or organizer can
+  // also hold professional profiles. It only requires authentication, enforced
+  // above. The professional area itself shows a "create your profile" CTA when
+  // the account has no professional profile yet.
+  if (user && (isOrganizerRoute || isAdminRoute)) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("role")
@@ -66,12 +73,6 @@ export async function middleware(request: NextRequest) {
     }
 
     if (isAdminRoute && userRole !== 'admin' && userRole !== 'super_admin') {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
-    }
-
-    // Professional is its own standalone account (parallel to vendor). Only a
-    // professional account (or an admin) may reach the professional workspace.
-    if (isProfessionalDashboardRoute && userRole !== 'professional' && userRole !== 'admin' && userRole !== 'super_admin') {
       return NextResponse.redirect(new URL('/dashboard', request.url))
     }
   }

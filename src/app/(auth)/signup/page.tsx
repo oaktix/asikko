@@ -77,15 +77,19 @@ export default function SignupPage() {
   async function submit() {
     setLoading(true);
     setError(null);
-    // "professional" is now a first-class role (parallel to vendor), not clamped
-    // to "user". Allowed self-assignable roles: user, vendor, professional.
-    const resolvedRole = role === "vendor" ? "vendor" : role === "professional" ? "professional" : "user";
-    const dest =
-      resolvedRole === "professional"
-        ? "/professionals/register"
-        : resolvedRole === "vendor"
-        ? "/organizer"
-        : "/dashboard";
+    // Being a professional is a CAPABILITY, not an exclusive role: the same
+    // email/account can be an attendee/organizer AND hold professional
+    // profiles, each area with its own dashboard. So a "professional" signup
+    // creates a normal attendee account (role "user") and is routed straight to
+    // create their first professional profile. Allowed self-assignable roles:
+    // user, vendor.
+    const isProfessional = role === "professional";
+    const resolvedRole = role === "vendor" ? "vendor" : "user";
+    const dest = isProfessional
+      ? "/professionals/register"
+      : resolvedRole === "vendor"
+      ? "/organizer"
+      : "/dashboard";
     const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}`;
 
     const { data, error: signupError } = await supabase.auth.signUp({
