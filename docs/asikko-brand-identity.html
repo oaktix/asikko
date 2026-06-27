@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ASIKKO — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --black:#0D0D0D;
+  --ivory:#F5F0E8;
+  --flame:#FF3D1F;
+  --bamboo:#3D6B4A;
+  --gold:#F0C040;
+  --panda-mid:#1A1A1A;
+  --muted:#7A7570;
+  --border:#E0DAD0;
+  --white:#FFFFFF;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--black);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ─── COVER ──────────────────────────────────────────────── */
+.cover{
+  background:var(--black);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:60px 24px;
+}
+.cover-bg-ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.cover-bg-ring:nth-child(1){width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.cover-bg-ring:nth-child(2){width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.cover-bg-ring:nth-child(3){width:1200px;height:1200px;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+.cover-label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--bamboo);margin-bottom:48px;
+  position:relative;z-index:2;
+}
+
+/* PANDA MARK SVG */
+.panda-mark{
+  width:140px;height:140px;
+  margin-bottom:32px;
+  position:relative;z-index:2;
+}
+
+/* WORDMARK */
+.wordmark{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(56px,12vw,120px);
+  letter-spacing:-0.03em;
+  color:var(--ivory);
+  line-height:1;
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:0;
+}
+.wordmark .kk{color:var(--flame)}
+.wordmark .dot{
+  width:18px;height:18px;
+  background:var(--gold);
+  border-radius:50%;
+  margin-bottom:6px;
+  margin-left:4px;
+  flex-shrink:0;
+}
+
+.cover-tagline{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(14px,2vw,18px);
+  color:rgba(245,240,232,0.45);
+  margin-top:20px;
+  letter-spacing:0.04em;
+  position:relative;z-index:2;
+  text-align:center;
+}
+.cover-tagline span{color:var(--gold)}
+
+.cover-sub{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  color:rgba(255,255,255,0.18);
+  margin-top:60px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  position:relative;z-index:2;
+}
+
+/* ─── SECTIONS ──────────────────────────────────────────── */
+.section{padding:80px 40px;border-bottom:1px solid var(--border)}
+.section:last-child{border-bottom:none}
+.section.dark{background:var(--black);color:var(--ivory)}
+.section.dark .section-label{color:var(--bamboo)}
+.section.dark .section-title{color:var(--ivory)}
+.section.dark p{color:rgba(245,240,232,0.55)}
+
+.container{max-width:960px;margin:0 auto}
+
+.section-label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--flame);
+  margin-bottom:8px;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(28px,5vw,52px);
+  line-height:1.05;margin-bottom:16px;
+}
+.section-body{
+  font-size:16px;color:var(--muted);
+  line-height:1.75;max-width:560px;
+  margin-bottom:48px;
+}
+
+/* ─── LOGO SECTION ──────────────────────────────────────── */
+.logo-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+}
+.logo-panel{
+  padding:56px 40px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:16px;min-height:220px;
+}
+.logo-panel.on-dark{background:var(--black)}
+.logo-panel.on-ivory{background:var(--ivory)}
+.logo-panel.on-flame{background:var(--flame)}
+.logo-panel.on-bamboo{background:var(--bamboo)}
+
+.logo-panel .wm{
+  font-family:'Syne',sans-serif;font-weight:800;
+  letter-spacing:-0.02em;line-height:1;
+  display:flex;align-items:center;gap:2px;
+}
+.logo-panel .wm-label{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.15em;text-transform:uppercase;
+  opacity:0.4;margin-top:12px;
+}
+
+/* icon-only row */
+.logo-icons-row{
+  display:flex;gap:2px;
+}
+.logo-icon-panel{
+  flex:1;padding:40px 20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;
+}
+.logo-icon-panel .wm-label{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.15em;text-transform:uppercase;
+  opacity:0.4;
+}
+
+/* ─── PALETTE ──────────────────────────────────────────── */
+.palette-row{display:flex;gap:0;overflow:hidden;border-radius:0}
+.swatch{
+  flex:1;padding:32px 20px 24px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:200px;
+}
+.swatch-name{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.swatch-hex{font-family:'Space Mono',monospace;font-size:11px;opacity:0.65}
+.swatch-role{font-size:11px;opacity:0.5;margin-top:4px;font-family:'DM Sans',sans-serif}
+
+.palette-pairs{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;margin-top:2px;
+}
+.pair-block{
+  padding:28px 24px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.pair-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;opacity:0.4}
+.pair-demo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:22px;
+  line-height:1.2;
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────────────── */
+.type-block{margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.type-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.type-role{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--flame);margin-bottom:12px}
+.type-specimen{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,6vw,72px);line-height:1.0;letter-spacing:-0.02em;color:var(--black)}
+.type-specimen.body-spec{font-family:'DM Sans',sans-serif;font-weight:400;font-size:18px;line-height:1.75;letter-spacing:0;color:var(--muted)}
+.type-specimen.mono-spec{font-family:'Space Mono',monospace;font-weight:400;font-size:13px;line-height:1.8;color:var(--muted)}
+.type-meta{margin-top:10px;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);opacity:0.6}
+
+/* ─── MASCOT SECTION ────────────────────────────────────── */
+.mascot-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:2px;
+}
+.mascot-panel{
+  padding:48px 24px 36px;
+  display:flex;flex-direction:column;align-items:center;
+  gap:16px;
+}
+.mascot-panel-label{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.18em;text-transform:uppercase;opacity:0.45;
+  text-align:center;
+}
+.mascot-name{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:14px;letter-spacing:0.05em;margin-top:4px;
+}
+
+/* ─── VOICE & TONE ──────────────────────────────────────── */
+.voice-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.voice-card{
+  border:1.5px solid var(--border);
+  border-radius:12px;padding:28px 24px;
+}
+.voice-card.good{border-color:var(--bamboo)}
+.voice-card.bad{border-color:rgba(0,0,0,0.12)}
+.voice-card-tag{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.18em;text-transform:uppercase;
+  margin-bottom:12px;
+  display:inline-block;
+  padding:4px 10px;border-radius:4px;
+}
+.voice-card.good .voice-card-tag{background:#3D6B4A15;color:var(--bamboo)}
+.voice-card.bad .voice-card-tag{background:rgba(0,0,0,0.04);color:var(--muted)}
+.voice-card p{font-size:14px;line-height:1.65;color:var(--black)}
+.voice-card.bad p{color:var(--muted);text-decoration:none}
+.voice-card .voice-note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+
+/* ─── TAGLINES ──────────────────────────────────────────── */
+.tagline-stack{display:flex;flex-direction:column;gap:2px}
+.tagline-row{
+  padding:32px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;
+  background:var(--white);
+}
+.tagline-row:nth-child(even){background:var(--ivory)}
+.tagline-text{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(18px,3vw,28px);
+  color:var(--black);line-height:1.2;
+}
+.tagline-text em{color:var(--flame);font-style:normal}
+.tagline-type{
+  font-family:'Space Mono',monospace;font-size:10px;
+  color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* ─── BRAND PILLARS ─────────────────────────────────────── */
+.pillars-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:2px;
+}
+.pillar{
+  padding:32px 24px;background:var(--white);
+}
+.pillar-icon{font-size:28px;margin-bottom:16px}
+.pillar-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;margin-bottom:8px}
+.pillar-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ─── APP ICON SECTION ───────────────────────────────────── */
+.icon-row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.app-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-icon-wrap .icon-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+
+/* ─── USAGE DONT/DO ─────────────────────────────────────── */
+.usage-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.usage-card{border-radius:12px;overflow:hidden}
+.usage-card-header{
+  padding:10px 16px;font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+}
+.usage-card.do .usage-card-header{background:var(--bamboo);color:white}
+.usage-card.dont .usage-card-header{background:#C0392B;color:white}
+.usage-card-body{
+  padding:24px;border:1.5px solid var(--border);
+  border-top:none;border-radius:0 0 12px 12px;
+}
+.usage-card-body p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.usage-card-body strong{color:var(--black)}
+
+/* ─── FOOTER ────────────────────────────────────────────── */
+.brand-footer{
+  background:var(--black);
+  padding:60px 40px;
+  text-align:center;
+}
+.brand-footer .footer-mark{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:48px;color:var(--ivory);
+  letter-spacing:-0.02em;margin-bottom:8px;
+  display:flex;align-items:center;justify-content:center;gap:0;
+}
+.brand-footer .footer-mark span{color:var(--flame)}
+.brand-footer p{
+  font-family:'Space Mono',monospace;font-size:10px;
+  color:rgba(255,255,255,0.2);letter-spacing:0.18em;
+  text-transform:uppercase;margin-top:16px;
+}
+
+@media(max-width:640px){
+  .section{padding:56px 20px}
+  .logo-grid,.mascot-grid,.palette-pairs,.voice-grid,.usage-grid{grid-template-columns:1fr}
+  .palette-row{flex-direction:column}
+  .swatch{min-height:120px}
+  .logo-icons-row{flex-direction:column}
+  .tagline-row{flex-direction:column;align-items:flex-start;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-bg-ring"></div>
+  <div class="cover-bg-ring"></div>
+  <div class="cover-bg-ring"></div>
+
+  <div class="cover-label">Brand Identity System · v1.0</div>
+
+  <!-- Geometric Panda Mark -->
+  <svg class="panda-mark" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Asikko panda mark">
+    <!-- Outer glow ring -->
+    <circle cx="70" cy="70" r="66" stroke="rgba(240,192,64,0.12)" stroke-width="1"/>
+    <!-- Head -->
+    <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+    <!-- Left ear -->
+    <circle cx="28" cy="26" r="18" fill="#1A1A1A"/>
+    <circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+    <!-- Right ear -->
+    <circle cx="112" cy="26" r="18" fill="#1A1A1A"/>
+    <circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+    <!-- Left eye patch -->
+    <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+    <!-- Right eye patch -->
+    <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+    <!-- Left pupil (flame) -->
+    <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+    <!-- Right pupil (flame) -->
+    <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+    <!-- Pupil shine -->
+    <circle cx="53" cy="57" r="3" fill="white"/>
+    <circle cx="93" cy="57" r="3" fill="white"/>
+    <!-- Nose -->
+    <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+    <!-- Smile lines -->
+    <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Gold accent dot — crown -->
+    <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+  </svg>
+
+  <div class="wordmark">
+    <span>ASI</span><span class="kk">KK</span><span>O</span>
+    <div class="dot"></div>
+  </div>
+
+  <div class="cover-tagline">The <span>right time</span> for every event.</div>
+
+  <div class="cover-sub">Africa's Event Operating System</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     BRAND STORY
+══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-label">Origin</div>
+    <div class="section-title">Why ASIKKO.</div>
+    <div class="section-body">
+      From Yoruba — <em style="font-style:normal;color:var(--black);font-weight:600;">asiko</em> means <em style="font-style:normal;color:var(--flame);font-weight:600;">"the right time."</em> We doubled the K because we double the moment. Every great event is an asiko — a window of time that brings people, culture, and energy together. ASIKKO is the platform that makes that possible, at scale, across Africa and beyond.
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-icon">⏱</div>
+        <div class="pillar-name">Timely</div>
+        <div class="pillar-desc">Every feature exists to help events happen at the right time, with the right people, flawlessly.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌍</div>
+        <div class="pillar-name">African-born</div>
+        <div class="pillar-desc">Built from Lagos for the continent. Our roots are our superpower, not a limitation.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🐼</div>
+        <div class="pillar-name">Community</div>
+        <div class="pillar-desc">Pandas are social, memorable, and beloved everywhere. So is ASIKKO — the platform your city can't stop talking about.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⚡</div>
+        <div class="pillar-name">Electric</div>
+        <div class="pillar-desc">We power the charged energy between a crowd and a stage, a vendor and a brief, a professional and an opportunity.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🏗</div>
+        <div class="pillar-name">Infrastructure</div>
+        <div class="pillar-desc">Not just a ticketing app. The operating system — discovery, management, commerce, CRM, marketplace, all in one.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎯</div>
+        <div class="pillar-name">Precision</div>
+        <div class="pillar-desc">Sharp tools for professionals. Smooth flows for attendees. No friction between a great idea and a great event.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     LOGO SYSTEM
+══════════════════════════════════════════════════════ -->
+<div class="section dark">
+  <div class="container">
+    <div class="section-label">Logo System</div>
+    <div class="section-title">The Mark & Wordmark</div>
+    <div class="section-body">The wordmark is the anchor. The double-KK in flame signals energy at the core of the name. The panda mark stands alone as the icon. Both are used in the colour contexts below.</div>
+  </div>
+
+  <div class="logo-grid" style="max-width:960px;margin:0 auto;">
+
+    <!-- Primary: dark bg -->
+    <div class="logo-panel on-dark">
+      <div class="wm" style="font-size:clamp(32px,5vw,56px);color:#F5F0E8;gap:0;">
+        <span>ASI</span><span style="color:#FF3D1F;">KK</span><span>O</span>
+      </div>
+      <div class="wm-label" style="color:rgba(245,240,232,0.3);">Primary — Dark Background</div>
+    </div>
+
+    <!-- Primary: ivory bg -->
+    <div class="logo-panel on-ivory">
+      <div class="wm" style="font-size:clamp(32px,5vw,56px);color:#0D0D0D;gap:0;">
+        <span>ASI</span><span style="color:#FF3D1F;">KK</span><span>O</span>
+      </div>
+      <div class="wm-label" style="color:rgba(13,13,13,0.3);">Primary — Light Background</div>
+    </div>
+
+    <!-- Reverse: flame -->
+    <div class="logo-panel on-flame">
+      <div class="wm" style="font-size:clamp(32px,5vw,56px);color:#F5F0E8;gap:0;">
+        <span>ASI</span><span style="color:#F5F0E8;text-shadow:0 0 0 #000;opacity:0.55;">KK</span><span>O</span>
+      </div>
+      <div class="wm-label" style="color:rgba(245,240,232,0.4);">Accent — Flame Background</div>
+    </div>
+
+    <!-- Reverse: bamboo -->
+    <div class="logo-panel on-bamboo">
+      <div class="wm" style="font-size:clamp(32px,5vw,56px);color:#F5F0E8;gap:0;">
+        <span>ASI</span><span style="color:#F0C040;">KK</span><span>O</span>
+      </div>
+      <div class="wm-label" style="color:rgba(245,240,232,0.4);">Accent — Bamboo Background</div>
+    </div>
+
+  </div>
+
+  <!-- Icon standalone -->
+  <div class="logo-icons-row" style="max-width:960px;margin:2px auto 0;">
+    <div class="logo-icon-panel" style="background:#0D0D0D;">
+      <svg width="64" height="64" viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+        <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="53" cy="57" r="3" fill="white"/><circle cx="93" cy="57" r="3" fill="white"/>
+        <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+        <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+      </svg>
+      <div class="wm-label" style="color:rgba(245,240,232,0.3);">App Icon — Dark</div>
+    </div>
+    <div class="logo-icon-panel" style="background:#F5F0E8;">
+      <svg width="64" height="64" viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="52" fill="#F5F0E8" stroke="#E0DAD0" stroke-width="1"/>
+        <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="53" cy="57" r="3" fill="white"/><circle cx="93" cy="57" r="3" fill="white"/>
+        <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+        <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+      </svg>
+      <div class="wm-label" style="color:rgba(13,13,13,0.3);">App Icon — Light</div>
+    </div>
+    <div class="logo-icon-panel" style="background:#FF3D1F;">
+      <svg width="64" height="64" viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+        <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="53" cy="57" r="3" fill="white"/><circle cx="93" cy="57" r="3" fill="white"/>
+        <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+        <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+      </svg>
+      <div class="wm-label" style="color:rgba(245,240,232,0.4);">App Icon — Flame</div>
+    </div>
+    <div class="logo-icon-panel" style="background:#3D6B4A;">
+      <svg width="64" height="64" viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+        <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="53" cy="57" r="3" fill="white"/><circle cx="93" cy="57" r="3" fill="white"/>
+        <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+        <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+      </svg>
+      <div class="wm-label" style="color:rgba(245,240,232,0.4);">App Icon — Bamboo</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     COLOUR PALETTE
+══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-label">Colour System</div>
+    <div class="section-title">Five colours. One world.</div>
+    <div class="section-body">Drawn from the panda's natural world and Nigerian cultural energy. Black and ivory are the panda itself. Flame is the heartbeat of a live event. Bamboo is the home — grounding and growing. Gold is the celebration.</div>
+  </div>
+
+  <div style="max-width:960px;margin:0 auto;">
+    <div class="palette-row">
+      <div class="swatch" style="background:#0D0D0D;color:#F5F0E8;">
+        <div class="swatch-name">Asikko Black</div>
+        <div class="swatch-hex">#0D0D0D</div>
+        <div class="swatch-role">Primary / Panda</div>
+      </div>
+      <div class="swatch" style="background:#F5F0E8;color:#0D0D0D;border:1px solid #E0DAD0;">
+        <div class="swatch-name">Asikko Ivory</div>
+        <div class="swatch-hex">#F5F0E8</div>
+        <div class="swatch-role">Background / Panda</div>
+      </div>
+      <div class="swatch" style="background:#FF3D1F;color:#F5F0E8;">
+        <div class="swatch-name">Asikko Flame</div>
+        <div class="swatch-hex">#FF3D1F</div>
+        <div class="swatch-role">Accent / Energy</div>
+      </div>
+      <div class="swatch" style="background:#3D6B4A;color:#F5F0E8;">
+        <div class="swatch-name">Asikko Bamboo</div>
+        <div class="swatch-hex">#3D6B4A</div>
+        <div class="swatch-role">Ground / Growth</div>
+      </div>
+      <div class="swatch" style="background:#F0C040;color:#0D0D0D;">
+        <div class="swatch-name">Asikko Gold</div>
+        <div class="swatch-hex">#F0C040</div>
+        <div class="swatch-role">Celebration / Premium</div>
+      </div>
+    </div>
+
+    <!-- Colour combinations -->
+    <div class="palette-pairs">
+      <div class="pair-block" style="background:#0D0D0D;">
+        <div class="pair-label" style="color:rgba(245,240,232,0.3);">Primary Pair</div>
+        <div class="pair-demo" style="color:#F5F0E8;">ASI<span style="color:#FF3D1F;">KK</span>O</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.3);margin-top:6px;font-family:'DM Sans',sans-serif;">Black + Ivory + Flame</div>
+      </div>
+      <div class="pair-block" style="background:#FF3D1F;">
+        <div class="pair-label" style="color:rgba(245,240,232,0.4);">Energy Pair</div>
+        <div class="pair-demo" style="color:#F5F0E8;">ASI<span style="color:#0D0D0D;">KK</span>O</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.45);margin-top:6px;font-family:'DM Sans',sans-serif;">Flame + Ivory + Black</div>
+      </div>
+      <div class="pair-block" style="background:#3D6B4A;">
+        <div class="pair-label" style="color:rgba(245,240,232,0.4);">Nature Pair</div>
+        <div class="pair-demo" style="color:#F5F0E8;">ASI<span style="color:#F0C040;">KK</span>O</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.4);margin-top:6px;font-family:'DM Sans',sans-serif;">Bamboo + Ivory + Gold</div>
+      </div>
+      <div class="pair-block" style="background:#F0C040;">
+        <div class="pair-label" style="color:rgba(13,13,13,0.35);">Celebration Pair</div>
+        <div class="pair-demo" style="color:#0D0D0D;">ASI<span style="color:#FF3D1F;">KK</span>O</div>
+        <div style="font-size:12px;color:rgba(13,13,13,0.4);margin-top:6px;font-family:'DM Sans',sans-serif;">Gold + Black + Flame</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     TYPOGRAPHY
+══════════════════════════════════════════════════════ -->
+<div class="section" style="background:#FAFAF7;">
+  <div class="container">
+    <div class="section-label">Typography</div>
+    <div class="section-title">Type that moves.</div>
+    <div class="section-body">Three typefaces. Each plays a distinct role. Together they balance celebration with credibility, culture with clarity.</div>
+
+    <div class="type-block">
+      <div class="type-role">Display — Syne 800</div>
+      <div class="type-specimen">Events happen<br/>at the right<br/><span style="color:var(--flame);">ASIKKO</span> moment.</div>
+      <div class="type-meta">Syne ExtraBold · Headlines, wordmark, hero copy, brand statements</div>
+    </div>
+
+    <div class="type-block">
+      <div class="type-role">Body — DM Sans 400 / 500</div>
+      <div class="type-specimen body-spec">ASIKKO is where organizers discover their next venue, professionals find their next gig, and audiences find their next unforgettable night. We built the platform Africa's events industry always needed — and never had.</div>
+      <div class="type-meta">DM Sans Regular · Product copy, descriptions, onboarding, email</div>
+    </div>
+
+    <div class="type-block">
+      <div class="type-role">Utility — Space Mono 400</div>
+      <div class="type-specimen mono-spec">EVENT_ID: ASK-2025-0614<br/>STATUS: LIVE · 1,240 tickets sold<br/>CHECK-IN: 87% complete · GATE A open</div>
+      <div class="type-meta">Space Mono · Data, codes, labels, timestamps, QR references, dashboard stats</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     MASCOT — PANDA
+══════════════════════════════════════════════════════ -->
+<div class="section dark">
+  <div class="container">
+    <div class="section-label">The Mascot</div>
+    <div class="section-title">Meet KKo.</div>
+    <div class="section-body">Our panda isn't cute for cute's sake. KKo (named from the double-KK) is calm, confident, and always in the right place at the right time. KKo's eyes burn flame-red — a panda who's seen a thousand incredible events and is ready to run the next one.</div>
+  </div>
+
+  <div class="mascot-grid" style="max-width:960px;margin:0 auto;">
+
+    <!-- Neutral KKo -->
+    <div class="mascot-panel" style="background:#1A1A1A;">
+      <svg width="110" height="110" viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+        <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+        <circle cx="53" cy="57" r="3" fill="white"/><circle cx="93" cy="57" r="3" fill="white"/>
+        <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+        <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+      </svg>
+      <div class="mascot-name" style="color:#F5F0E8;">KKo — Default</div>
+      <div class="mascot-panel-label" style="color:rgba(245,240,232,0.3);">Calm · In control · Ready</div>
+    </div>
+
+    <!-- Excited KKo — Gold crown, big smile -->
+    <div class="mascot-panel" style="background:#FF3D1F;">
+      <svg width="110" height="110" viewBox="0 0 150 150" fill="none">
+        <!-- Confetti dots -->
+        <circle cx="20" cy="30" r="4" fill="#F0C040"/>
+        <circle cx="130" cy="25" r="3" fill="#F5F0E8"/>
+        <circle cx="15" cy="90" r="3" fill="#3D6B4A"/>
+        <circle cx="135" cy="100" r="4" fill="#F0C040"/>
+        <circle cx="30" cy="120" r="2" fill="white"/>
+        <circle cx="120" cy="115" r="3" fill="#3D6B4A"/>
+        <!-- Head -->
+        <circle cx="75" cy="80" r="52" fill="#F5F0E8"/>
+        <circle cx="33" cy="36" r="18" fill="#1A1A1A"/><circle cx="33" cy="36" r="9" fill="#F5F0E8"/>
+        <circle cx="117" cy="36" r="18" fill="#1A1A1A"/><circle cx="117" cy="36" r="9" fill="#F5F0E8"/>
+        <circle cx="55" cy="70" r="16" fill="#1A1A1A"/>
+        <circle cx="95" cy="70" r="16" fill="#1A1A1A"/>
+        <circle cx="55" cy="70" r="7" fill="#FF3D1F"/>
+        <circle cx="95" cy="70" r="7" fill="#FF3D1F"/>
+        <circle cx="58" cy="67" r="3" fill="white"/><circle cx="98" cy="67" r="3" fill="white"/>
+        <ellipse cx="75" cy="90" rx="8" ry="6" fill="#1A1A1A"/>
+        <!-- Big smile -->
+        <path d="M 58 100 Q 75 118 92 100" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Crown -->
+        <polygon points="55,30 65,15 75,28 85,15 95,30" fill="#F0C040" stroke="#0D0D0D" stroke-width="1.5"/>
+        <circle cx="75" cy="28" r="4" fill="#FF3D1F"/>
+      </svg>
+      <div class="mascot-name" style="color:#F5F0E8;">KKo — Lit 🎉</div>
+      <div class="mascot-panel-label" style="color:rgba(245,240,232,0.5);">Event night · Celebration · Sold-out</div>
+    </div>
+
+    <!-- Builder KKo — Bamboo bg, focused eyes -->
+    <div class="mascot-panel" style="background:#3D6B4A;">
+      <svg width="110" height="110" viewBox="0 0 140 140" fill="none">
+        <!-- Bamboo stalks behind -->
+        <rect x="12" y="40" width="6" height="80" rx="3" fill="rgba(245,240,232,0.12)"/>
+        <rect x="122" y="30" width="6" height="90" rx="3" fill="rgba(245,240,232,0.12)"/>
+        <rect x="18" y="60" width="4" height="16" rx="2" fill="rgba(245,240,232,0.08)"/>
+        <rect x="118" y="50" width="4" height="16" rx="2" fill="rgba(245,240,232,0.08)"/>
+        <!-- Head -->
+        <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+        <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+        <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+        <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+        <!-- Eyes — squinting/focused -->
+        <ellipse cx="50" cy="60" rx="7" ry="5" fill="#FF3D1F"/>
+        <ellipse cx="90" cy="60" rx="7" ry="5" fill="#FF3D1F"/>
+        <circle cx="53" cy="59" r="2.5" fill="white"/><circle cx="93" cy="59" r="2.5" fill="white"/>
+        <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+        <!-- Neutral mouth — focused -->
+        <path d="M 63 89 L 77 89" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Tiny wrench/tool icon above head -->
+        <rect x="62" y="16" width="16" height="5" rx="2.5" fill="#F0C040"/>
+        <rect x="64" y="10" width="4" height="7" rx="2" fill="#F0C040"/>
+        <rect x="74" y="10" width="4" height="7" rx="2" fill="#F0C040"/>
+      </svg>
+      <div class="mascot-name" style="color:#F5F0E8;">KKo — Builder</div>
+      <div class="mascot-panel-label" style="color:rgba(245,240,232,0.4);">Organiser mode · Setup · Focus</div>
+    </div>
+
+  </div>
+
+  <div style="max-width:960px;margin:16px auto 0;padding:24px 28px;background:#111;border-radius:4px;">
+    <div class="section-label" style="margin-bottom:10px;">Mascot Usage Rules</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div style="font-size:13px;color:rgba(245,240,232,0.5);line-height:1.65;"><strong style="color:#F5F0E8;display:block;margin-bottom:4px;">Default KKo</strong>App icon, homepage hero, onboarding, general marketing materials.</div>
+      <div style="font-size:13px;color:rgba(245,240,232,0.5);line-height:1.65;"><strong style="color:#F5F0E8;display:block;margin-bottom:4px;">Lit KKo 🎉</strong>Sold-out notifications, event night communications, confetti moments, social campaigns.</div>
+      <div style="font-size:13px;color:rgba(245,240,232,0.5);line-height:1.65;"><strong style="color:#F5F0E8;display:block;margin-bottom:4px;">Builder KKo</strong>Organiser dashboard, B2B marketing, vendor/professional marketplace communications.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     TAGLINES
+══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-label">Voice — Taglines</div>
+    <div class="section-title">What ASIKKO says.</div>
+    <div class="section-body">Every tagline plays with time — because asiko means the right moment. Choose by context.</div>
+  </div>
+
+  <div class="tagline-stack" style="max-width:960px;margin:0 auto;">
+    <div class="tagline-row">
+      <div class="tagline-text">The <em>right time</em> for every event.</div>
+      <div class="tagline-type">Primary · All contexts</div>
+    </div>
+    <div class="tagline-row">
+      <div class="tagline-text">Africa's events <em>start here.</em></div>
+      <div class="tagline-type">Regional · Growth markets</div>
+    </div>
+    <div class="tagline-row">
+      <div class="tagline-text">Your event OS. <em>Your time.</em></div>
+      <div class="tagline-type">B2B · Organiser-facing</div>
+    </div>
+    <div class="tagline-row">
+      <div class="tagline-text">Discover. Attend. <em>Live it.</em></div>
+      <div class="tagline-type">Consumer · Discovery feature</div>
+    </div>
+    <div class="tagline-row">
+      <div class="tagline-text">One platform. <em>Every moment.</em></div>
+      <div class="tagline-type">Investor · Fundraising deck</div>
+    </div>
+    <div class="tagline-row">
+      <div class="tagline-text">It's <em>ASIKKO</em> — the time is always now.</div>
+      <div class="tagline-type">Campaign · Social · Long-form</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VOICE & TONE
+══════════════════════════════════════════════════════ -->
+<div class="section" style="background:#FAFAF7;">
+  <div class="container">
+    <div class="section-label">Voice & Tone</div>
+    <div class="section-title">We sound like a founder who's been to every party and built the infrastructure for all of them.</div>
+    <div class="section-body">ASIKKO speaks with energy and precision. We're not corporate. We're not chaotic. We're the calm panda who knows exactly what time it is.</div>
+
+    <div class="voice-grid">
+      <div class="voice-card good">
+        <div class="voice-card-tag">✓ We say this</div>
+        <p>"Your event goes live in 3 minutes. KKo's watching the gate. You focus on your crowd."</p>
+        <div class="voice-note">Warm, action-forward, mascot present, organiser empowered.</div>
+      </div>
+      <div class="voice-card bad">
+        <div class="voice-card-tag">✗ Not this</div>
+        <p>"Your event has been successfully published to the ASIKKO platform. Please review all settings before the commencement of the scheduled event."</p>
+        <div class="voice-note">Corporate, passive, lifeless. Reads like a bank.</div>
+      </div>
+      <div class="voice-card good">
+        <div class="voice-card-tag">✓ We say this</div>
+        <p>"1,200 people are headed your way. Tickets are live. Check-in opens at 5 PM. Go be great."</p>
+        <div class="voice-note">Brief, charged, celebratory. Makes the organiser feel like a star.</div>
+      </div>
+      <div class="voice-card bad">
+        <div class="voice-card-tag">✗ Not this</div>
+        <p>"Congratulations! Your ticket sales are progressing well. We hope your upcoming event will be a success. Best wishes from the ASIKKO team."</p>
+        <div class="voice-note">Hollow filler. Nothing we say is filler. Every word earns its place.</div>
+      </div>
+      <div class="voice-card good">
+        <div class="voice-card-tag">✓ We say this</div>
+        <p>"No shows happen. It's not your fault. Here's a breakdown of who didn't make it and when to follow up."</p>
+        <div class="voice-note">Honest, direct, immediately useful. We treat organisers as adults.</div>
+      </div>
+      <div class="voice-card bad">
+        <div class="voice-card-tag">✗ Not this</div>
+        <p>"We're sorry to inform you that some attendees were unable to attend your recent event. Please don't hesitate to reach out if you need further assistance."</p>
+        <div class="voice-note">Apologetic, vague, adds nothing. ASIKKO speaks with clarity, not caution.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;padding:32px;background:var(--black);border-radius:12px;">
+      <div class="section-label" style="margin-bottom:16px;">Brand Voice in Four Words</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="background:#1A1A1A;border-radius:8px;padding:16px 20px;text-align:center;flex:1;min-width:100px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#FF3D1F;">Electric</div>
+          <div style="font-size:11px;color:rgba(245,240,232,0.3);margin-top:4px;font-family:'DM Sans',sans-serif;">High energy, charged copy</div>
+        </div>
+        <div style="background:#1A1A1A;border-radius:8px;padding:16px 20px;text-align:center;flex:1;min-width:100px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#F0C040;">Warm</div>
+          <div style="font-size:11px;color:rgba(245,240,232,0.3);margin-top:4px;font-family:'DM Sans',sans-serif;">Community, celebration, belonging</div>
+        </div>
+        <div style="background:#1A1A1A;border-radius:8px;padding:16px 20px;text-align:center;flex:1;min-width:100px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#3D6B4A;">Sharp</div>
+          <div style="font-size:11px;color:rgba(245,240,232,0.3);margin-top:4px;font-family:'DM Sans',sans-serif;">Precise, no filler, useful</div>
+        </div>
+        <div style="background:#1A1A1A;border-radius:8px;padding:16px 20px;text-align:center;flex:1;min-width:100px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#F5F0E8;">Grounded</div>
+          <div style="font-size:11px;color:rgba(245,240,232,0.3);margin-top:4px;font-family:'DM Sans',sans-serif;">African roots, global vision</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     USAGE — DO / DON'T
+══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-label">Brand Usage</div>
+    <div class="section-title">Rules that protect the mark.</div>
+    <div class="section-body">The brand is the company's first asset. Protect it with the same energy you protect the product.</div>
+
+    <div class="usage-grid">
+      <div class="usage-card do">
+        <div class="usage-card-header">✓ Always write it as ASIKKO</div>
+        <div class="usage-card-body"><p>The name is always in full caps: <strong>ASIKKO</strong>. In sentence-case prose, it remains uppercase. "I booked through ASIKKO" is correct. "I booked through Asikko" weakens the brand.</p></div>
+      </div>
+      <div class="usage-card dont">
+        <div class="usage-card-header">✗ Never stretch or recolour the mark</div>
+        <div class="usage-card-body"><p>Do not alter the proportions of the wordmark, change the KK to any colour other than Flame (on brand backgrounds), or apply drop shadows or gradients to the letterforms.</p></div>
+      </div>
+      <div class="usage-card do">
+        <div class="usage-card-header">✓ KKo appears in brand contexts only</div>
+        <div class="usage-card-body"><p>KKo is an ambassador, not decoration. Use KKo on onboarding, notifications, marketing campaigns, and error/empty states — moments where personality adds genuine warmth.</p></div>
+      </div>
+      <div class="usage-card dont">
+        <div class="usage-card-header">✗ Never place the logo on busy photos</div>
+        <div class="usage-card-body"><p>The wordmark is built for clean, controlled environments. On event photography, use a colour-blocked panel or overlay rather than placing the mark directly on a complex image.</p></div>
+      </div>
+      <div class="usage-card do">
+        <div class="usage-card-header">✓ Minimum clear space = height of the "A"</div>
+        <div class="usage-card-body"><p>Maintain a clear zone around the wordmark equal to the cap-height of the "A" on all sides. This is the KKo breathing room rule.</p></div>
+      </div>
+      <div class="usage-card dont">
+        <div class="usage-card-header">✗ Never use Bamboo as a primary background</div>
+        <div class="usage-card-body"><p>Bamboo is a supporting accent, not a base. It lives in secondary contexts — category tags, success states, growth indicators — never as the full-page background for product UI.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER / SIGN-OFF
+══════════════════════════════════════════════════════ -->
+<div class="brand-footer">
+  <div class="footer-mark">
+    ASI<span>KK</span>O
+  </div>
+  <div style="margin-top:6px;">
+    <svg width="36" height="36" viewBox="0 0 140 140" fill="none" style="opacity:0.6;">
+      <circle cx="70" cy="70" r="52" fill="#F5F0E8"/>
+      <circle cx="28" cy="26" r="18" fill="#1A1A1A"/><circle cx="28" cy="26" r="9" fill="#F5F0E8"/>
+      <circle cx="112" cy="26" r="18" fill="#1A1A1A"/><circle cx="112" cy="26" r="9" fill="#F5F0E8"/>
+      <circle cx="50" cy="60" r="16" fill="#1A1A1A"/>
+      <circle cx="90" cy="60" r="16" fill="#1A1A1A"/>
+      <circle cx="50" cy="60" r="7" fill="#FF3D1F"/>
+      <circle cx="90" cy="60" r="7" fill="#FF3D1F"/>
+      <circle cx="53" cy="57" r="3" fill="white"/><circle cx="93" cy="57" r="3" fill="white"/>
+      <ellipse cx="70" cy="80" rx="8" ry="6" fill="#1A1A1A"/>
+      <path d="M 62 88 Q 70 96 78 88" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="70" cy="22" r="5" fill="#F0C040"/>
+    </svg>
+  </div>
+  <p>Brand Identity System · v1.0 · Africa's Event Operating System<br/>The right time for every event.</p>
+</div>
+
+</body>
+</html>

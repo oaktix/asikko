@@ -21,9 +21,9 @@ export default function Footer({ theme = "light" }: FooterProps) {
             <BrandLogo className="h-16 w-auto object-contain" />
           </Link>
           <p className="text-xs leading-relaxed max-w-sm text-zinc-500 dark:text-zinc-400">
-            Hi, I&apos;m KKo 🐼 — your front-row pass to Africa&apos;s most unforgettable events.
-            Concerts, festivals, conferences and more: find your moment, grab your tickets in
-            seconds, and breeze in with just a QR code. Let&apos;s make some memories.
+            ASIKKO is where organizers discover their next venue, professionals find their next gig,
+            and audiences find their next unforgettable night. We built the platform Africa&apos;s
+            events industry always needed — and never had.
           </p>
           <div className="text-xs font-bold text-zinc-400 dark:text-zinc-500">
             Support:{" "}
