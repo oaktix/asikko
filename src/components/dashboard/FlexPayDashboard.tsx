@@ -71,19 +71,33 @@ export default function FlexPayDashboard({
   const [tab, setTab] = useState<Tab>("active");
   const [continuePlan, setContinuePlan] = useState<PlanView | null>(null);
   const [refundBusy, setRefundBusy] = useState<string | null>(null);
+  const [refundPlan, setRefundPlan] = useState<PlanView | null>(null);
+  const [refundForm, setRefundForm] = useState({ bankName: "", accountNumber: "", accountName: "" });
 
-  const requestRefund = async (planId: string) => {
-    if (!confirm("Request a refund for this in-progress plan? Your installments are still held, so the amount paid so far (minus processing fees) can be returned.")) return;
-    setRefundBusy(planId);
+  const submitRefund = async () => {
+    if (!refundPlan) return;
+    const { bankName, accountNumber, accountName } = refundForm;
+    if (!bankName.trim() || !accountNumber.trim() || !accountName.trim()) {
+      toast.error("Please fill in your bank name, account number, and account holder name.");
+      return;
+    }
+    setRefundBusy(refundPlan.id);
     try {
       const res = await fetch("/api/flexpay/refund-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_id: planId }),
+        body: JSON.stringify({
+          plan_id: refundPlan.id,
+          bank_name: bankName.trim(),
+          account_number: accountNumber.trim(),
+          account_name: accountName.trim(),
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       toast.success("Refund request submitted. Our team will review it within ~24 hours.");
+      setRefundPlan(null);
+      setRefundForm({ bankName: "", accountNumber: "", accountName: "" });
     } catch (err) {
       toast.error((err as Error).message || "Couldn't submit refund request.");
     } finally {
@@ -225,7 +239,7 @@ export default function FlexPayDashboard({
                       {/* Only not-fully-paid plans qualify for a refund (funds still in escrow). */}
                       {(new Date(p.deadline).getTime() - new Date().getTime()) / 3_600_000 >= REFUND_MIN_HOURS_BEFORE && (
                         <button
-                          onClick={() => requestRefund(p.id)}
+                          onClick={() => { setRefundForm({ bankName: "", accountNumber: "", accountName: "" }); setRefundPlan(p); }}
                           disabled={refundBusy === p.id}
                           className="w-full py-2 rounded-xl border border-zinc-200 text-zinc-600 font-semibold text-xs hover:bg-zinc-50 disabled:opacity-50"
                         >
@@ -275,6 +289,65 @@ export default function FlexPayDashboard({
                 window.location.href = "/dashboard/flexpay?paid=1";
               }}
             />
+          </div>
+        </div>,
+        document.body,
+      )}
+
+      {/* Refund request modal — collects bank details for manual payout */}
+      {refundPlan && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setRefundPlan(null)} />
+          <div className="w-full max-w-md p-5 sm:p-7 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
+            <button aria-label="Close" onClick={() => setRefundPlan(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
+              <X className="w-6 h-6" />
+            </button>
+            <div className="mb-4">
+              <p className="text-xs text-orange-600 font-bold uppercase tracking-widest mb-1">{refundPlan.eventTitle}</p>
+              <h2 className="text-2xl font-bold font-heading text-zinc-900">Request a refund</h2>
+            </div>
+            <p className="text-sm text-zinc-500 mb-4">
+              Your installments are still held, so the {NGN(refundPlan.paid)} you&apos;ve paid (minus processing fees) can be
+              returned. Refunds are sent manually by bank transfer, so we need your bank details below.
+            </p>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Bank name</label>
+                <input
+                  value={refundForm.bankName}
+                  onChange={(e) => setRefundForm((f) => ({ ...f, bankName: e.target.value }))}
+                  placeholder="e.g. Access Bank"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 text-zinc-800"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Account number</label>
+                <input
+                  value={refundForm.accountNumber}
+                  inputMode="numeric"
+                  onChange={(e) => setRefundForm((f) => ({ ...f, accountNumber: e.target.value.replace(/[^0-9]/g, "") }))}
+                  placeholder="0123456789"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 text-zinc-800"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Account holder name</label>
+                <input
+                  value={refundForm.accountName}
+                  onChange={(e) => setRefundForm((f) => ({ ...f, accountName: e.target.value }))}
+                  placeholder="Name on the account"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 text-zinc-800"
+                />
+              </div>
+            </div>
+            <button
+              onClick={submitRefund}
+              disabled={refundBusy === refundPlan.id}
+              className="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold disabled:opacity-50"
+            >
+              {refundBusy === refundPlan.id ? "Submitting…" : "Submit refund request"}
+            </button>
+            <p className="text-center text-[11px] text-zinc-400 mt-2">Reviewed within ~24 hours. Refunds apply to the whole plan.</p>
           </div>
         </div>,
         document.body,

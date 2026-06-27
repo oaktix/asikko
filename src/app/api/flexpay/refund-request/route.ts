@@ -16,8 +16,22 @@ import { REFUND_MIN_HOURS_BEFORE, REFUND_PROCESSING_FEE_PCT } from "@/lib/flexpa
 
 export async function POST(req: Request) {
   try {
-    const { plan_id } = await req.json();
+    const { plan_id, bank_name, account_number, account_name } = await req.json();
     if (!plan_id) return NextResponse.json({ error: "Missing plan_id" }, { status: 400 });
+
+    // Refunds are paid out manually by bank transfer — collect the payout destination.
+    const bankName = String(bank_name ?? "").trim();
+    const accountNumber = String(account_number ?? "").trim();
+    const accountName = String(account_name ?? "").trim();
+    if (!bankName || !accountNumber || !accountName) {
+      return NextResponse.json(
+        { error: "Please provide your bank name, account number, and account holder name." },
+        { status: 400 },
+      );
+    }
+    if (!/^\d{6,20}$/.test(accountNumber)) {
+      return NextResponse.json({ error: "Enter a valid bank account number (digits only)." }, { status: 400 });
+    }
 
     const userClient = await createServerClient();
     const {
@@ -68,6 +82,9 @@ export async function POST(req: Request) {
       status: "pending",
       amount_requested: paid,
       processing_fee: processingFee,
+      bank_name: bankName,
+      account_number: accountNumber,
+      account_name: accountName,
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 

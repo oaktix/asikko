@@ -27,6 +27,9 @@ export interface AdminRefundRow {
   amountRequested: number;
   processingFee: number;
   amountApproved: number | null;
+  bankName: string | null;
+  accountNumber: string | null;
+  accountName: string | null;
   refundReference: string | null;
   adminNotes: string | null;
   createdAt: string;
@@ -151,6 +154,21 @@ export default function AdminFlexPayConsole({
                       <p className="text-zinc-500">Fee: {NGN(r.processingFee)} · Default refund: <span className="font-bold">{NGN(r.amountRequested - r.processingFee)}</span></p>
                     </div>
                   </div>
+
+                  {/* Payout destination provided by the attendee for manual bank transfer */}
+                  <div className="rounded-lg bg-orange-50 border border-orange-200 p-3 text-sm">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-orange-700 mb-1">Pay refund to</p>
+                    {r.bankName || r.accountNumber || r.accountName ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 text-zinc-700">
+                        <p><span className="text-zinc-500">Bank:</span> <span className="font-semibold">{r.bankName || "—"}</span></p>
+                        <p><span className="text-zinc-500">Account no:</span> <span className="font-semibold font-mono select-all">{r.accountNumber || "—"}</span></p>
+                        <p><span className="text-zinc-500">Account name:</span> <span className="font-semibold">{r.accountName || "—"}</span></p>
+                      </div>
+                    ) : (
+                      <p className="text-zinc-400 italic">No bank details on file (legacy request).</p>
+                    )}
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <input
                       value={form.amount}

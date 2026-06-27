@@ -56,6 +56,9 @@ export interface FlexPayRefundRequest {
   amount_requested: number;
   processing_fee: number;
   amount_approved: number | null;
+  bank_name: string | null;
+  account_number: string | null;
+  account_name: string | null;
   admin_notes: string | null;
   refund_reference: string | null;
   processed_by: string | null;
