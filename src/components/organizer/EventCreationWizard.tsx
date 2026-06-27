@@ -222,7 +222,11 @@ export default function EventCreationWizard({
     const now = new Date();
     const startDate = formData.start_date ? new Date(formData.start_date) : null;
     if (!startDate) throw new Error("Start date is required");
-    if (startDate < now) throw new Error("Start date cannot be in the past");
+    // Only block past start dates when CREATING a new event. When editing an
+    // existing event, organisers must still be able to save changes even if the
+    // event is happening today, is already underway, or has passed (e.g. fixing
+    // venue/details). Blocking edits here was silently failing saves.
+    if (!event?.id && startDate < now) throw new Error("Start date cannot be in the past");
     // If end date provided, it must be after start date
     const endDate = formData.end_date ? new Date(formData.end_date) : null;
     if (endDate && endDate < startDate) throw new Error("End date must be after start date");
@@ -647,7 +651,7 @@ export default function EventCreationWizard({
             </button>
           </div>
 
-          <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+          <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
             {formData.ticketTypes.map((ticket, idx) => (
               <div key={idx} className="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 space-y-4 relative">
                 {idx > 0 && (
@@ -795,7 +799,17 @@ export default function EventCreationWizard({
               </div>
             ))}
           </div>
-
+        </div>
+      ),
+    },
+    // Step 5: Capacity & Payment — split out of Tickets so the tier list isn't a
+    // cramped scrollbox with these settings hidden below the fold (issue #10).
+    {
+      key: "ticket-settings",
+      title: "Capacity & Payment",
+      subtitle: "Set total capacity and how fees & FlexPay work for this event.",
+      render: () => (
+        <div className="space-y-6">
           <div>
             <label className="text-sm font-bold text-zinc-800 dark:text-zinc-300">Total Event Capacity (Optional)</label>
             <input
@@ -805,6 +819,9 @@ export default function EventCreationWizard({
               placeholder="Leave blank for unlimited"
               className="w-full mt-1 bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl px-4 py-3 focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none"
             />
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              The overall cap across all ticket tiers. Leave blank for unlimited.
+            </p>
           </div>
 
           <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
@@ -843,7 +860,7 @@ export default function EventCreationWizard({
         </div>
       ),
     },
-    // Step 5: Review
+    // Step 6: Review
     {
       key: "review",
       title: "Review & Publish",
