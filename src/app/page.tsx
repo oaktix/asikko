@@ -6,6 +6,10 @@ import Footer from "@/components/layout/Footer";
 import LatestEventsCarousel from "@/components/events/LatestEventsCarousel";
 import HomepageProfessionalsSection from "@/components/professionals/HomepageProfessionalsSection";
 import { getFeaturedByCategory } from "@/lib/professionals/queries";
+import ForYouSection from "@/components/pulse/ForYouSection";
+import FromOrganizersYouFollowSection from "@/components/pulse/FromOrganizersYouFollowSection";
+import RecentlyViewedSection from "@/components/pulse/RecentlyViewedSection";
+import SavedForLaterSection from "@/components/pulse/SavedForLaterSection";
 import type { Metadata } from 'next';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
@@ -194,6 +198,17 @@ export default async function Home() {
               </Link>
             </div>
           </div>
+
+          {/* 2.6 Asikko Pulse — personalized sections (logged-in only; each
+              returns null when empty, so logged-out / empty states are clean). */}
+          {user && (
+            <>
+              <ForYouSection userId={user.id} />
+              <FromOrganizersYouFollowSection userId={user.id} />
+              <RecentlyViewedSection userId={user.id} />
+              <SavedForLaterSection userId={user.id} />
+            </>
+          )}
 
           {/* 3. Browse by Category */}
           <div data-reveal className="w-full mb-24 relative z-10">

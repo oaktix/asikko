@@ -19,12 +19,43 @@ interface OrganizerSettingsFormProps {
       instagram?: string | null;
       [key: string]: unknown;
     } | null;
+    email_notifications?: Record<string, unknown> | null;
   } | null;
   user: {
     id: string;
     email?: string;
   };
 }
+
+// Asikko Pulse notification preference keys. Opt-out model: a missing key means
+// the user is opted in, so the default toggle state is ON (checked).
+const PULSE_PREFS: Array<{ key: string; label: string; description: string }> = [
+  {
+    key: "recommendations",
+    label: "Personalized recommendations",
+    description: "A weekly digest of events picked just for you, straight from KKo.",
+  },
+  {
+    key: "organizer_updates",
+    label: "Updates from organizers you follow",
+    description: "Announcements and news from the organizers you've chosen to follow.",
+  },
+  {
+    key: "new_event_alerts",
+    label: "New events from organizers you follow",
+    description: "Be first to know when an organizer you follow drops something new.",
+  },
+  {
+    key: "saved_event_alerts",
+    label: "Alerts for events you saved",
+    description: "Price drops, selling-out warnings, and reminders for events you've saved.",
+  },
+  {
+    key: "auto_follow_organizers",
+    label: "Automatically follow organizers when I buy a ticket",
+    description: "Keep up with the people behind the events you attend, effortlessly.",
+  },
+];
 
 export default function OrganizerSettingsForm({ profile, user }: OrganizerSettingsFormProps) {
   const [activeTab, setActiveTab] = useState<"profile" | "details" | "security" | "notifications">("profile");
@@ -35,8 +66,40 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteEmailInput, setDeleteEmailInput] = useState("");
+  const [savingPrefs, setSavingPrefs] = useState(false);
+  // Opt-out model: a pref is ON unless explicitly stored as false.
+  const initialPrefs = (profile?.email_notifications ?? {}) as Record<string, unknown>;
+  const [pulsePrefs, setPulsePrefs] = useState<Record<string, boolean>>(() => {
+    const state: Record<string, boolean> = {};
+    for (const { key } of PULSE_PREFS) {
+      state[key] = initialPrefs[key] !== false;
+    }
+    return state;
+  });
   const supabase = createClient();
   const router = useRouter();
+
+  async function handlePrefsSubmit() {
+    setSavingPrefs(true);
+    setSuccessMessage(null);
+    setErrorMessage(null);
+
+    // Merge our Pulse toggles into the existing email_notifications object so we
+    // never clobber unrelated keys (e.g. price_drops, last_digest_sent_at).
+    const merged: Record<string, unknown> = { ...initialPrefs, ...pulsePrefs };
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({ email_notifications: merged })
+      .eq("id", user.id);
+
+    if (error) {
+      setErrorMessage(error.message);
+    } else {
+      setSuccessMessage("Notification preferences updated successfully!");
+    }
+    setSavingPrefs(false);
+  }
 
   async function handleProfileSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -391,6 +454,51 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
                   <p className="text-xs text-zinc-500">Stay informed about new event creation tools and community features.</p>
                 </div>
               </label>
+            </div>
+
+            {/* Asikko Pulse — granular discovery preferences */}
+            <div className="mt-8 border-t border-[#E0DAD0] pt-6">
+              <h3 className="text-lg font-bold font-heading text-zinc-800 flex items-center gap-2">
+                <span className="text-[#FF3D1F]">Asikko Pulse</span>
+              </h3>
+              <p className="text-sm text-zinc-500 mt-1 mb-4">
+                Choose exactly what lands in your inbox. We&apos;ll only reach out about the
+                moments that matter to you — never more.
+              </p>
+
+              <div className="space-y-4">
+                {PULSE_PREFS.map(({ key, label, description }) => (
+                  <label
+                    key={key}
+                    className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition-all cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={pulsePrefs[key]}
+                      onChange={(e) =>
+                        setPulsePrefs((prev) => ({ ...prev, [key]: e.target.checked }))
+                      }
+                      className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500"
+                    />
+                    <div>
+                      <p className="font-bold text-sm text-zinc-800">{label}</p>
+                      <p className="text-xs text-zinc-500">{description}</p>
+                    </div>
+                  </label>
+                ))}
+              </div>
+
+              <div className="flex justify-end pt-6">
+                <button
+                  type="button"
+                  onClick={handlePrefsSubmit}
+                  disabled={savingPrefs}
+                  className="px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all shadow-lg shadow-indigo-500/10 flex items-center gap-2 cursor-pointer"
+                >
+                  {savingPrefs && <Loader2 className="w-5 h-5 animate-spin" />}
+                  Save Notification Preferences
+                </button>
+              </div>
             </div>
           </div>
         )}

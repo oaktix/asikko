@@ -15,6 +15,7 @@ import {
   sendOrganizerFundsReleasedEmail,
 } from "@/lib/email";
 import { socialLinksEmailHtml } from "@/lib/social";
+import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PaymentPlan } from "@/lib/flexpay/types";
 
@@ -517,6 +518,9 @@ export async function POST(req: Request) {
 
     generatedTickets.push({ uniqueCode, qrCodeUrl });
   }
+
+  // 4b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
+  await autoFollowOrganizer(supabase, buyerId, dbEvent?.organizer_id);
 
   // 5. Dispatch branded HTML email confirmation via Resend
   const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');

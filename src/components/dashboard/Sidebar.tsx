@@ -24,6 +24,7 @@ import {
   Image,
   Globe,
   CreditCard,
+  Megaphone,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -65,6 +66,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Team Access", href: "/organizer/team", icon: Users },
       { name: "Analytics", href: "/organizer/analytics", icon: BarChart3 },
       { name: "Communications", href: "/organizer/communications", icon: Mail },
+      { name: "Updates", href: "/organizer/updates", icon: Megaphone },
       { name: "Coupons", href: "/organizer/coupons", icon: Tag },
       { name: "FlexPay", href: "/organizer/flexpay", icon: CreditCard },
       { name: "Financials", href: "/organizer/finances", icon: Wallet },

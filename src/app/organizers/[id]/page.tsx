@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, MapPin, Users, ArrowLeft, Clock } from "lucide-react";
+import { Calendar, MapPin, Users, ArrowLeft, Clock, CalendarCheck, UserCheck } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FollowButton from "@/components/pulse/FollowButton";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 
@@ -83,6 +84,59 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
 
   const memberSince = new Date(profile.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" });
 
+  // Published Pulse updates (newest first) for the public feed.
+  const { data: updatesData } = await admin
+    .from("organizer_updates")
+    .select("id, title, body, published_at, created_at")
+    .eq("organizer_id", id)
+    .not("published_at", "is", null)
+    .order("published_at", { ascending: false })
+    .limit(10);
+  const updates = updatesData || [];
+
+  // ── Pulse social proof ────────────────────────────────────────────────
+  // Follower count (RPC) + follow state for the logged-in viewer (RPC).
+  const { data: followerCountData } = await supabase.rpc("follower_count", {
+    p_organizer_id: id,
+  });
+  const followerCount = Number(followerCountData) || 0;
+
+  let initialFollowing = false;
+  if (user) {
+    const { data: isFollowingData } = await supabase.rpc("is_following", {
+      p_follower: user.id,
+      p_organizer: id,
+    });
+    initialFollowing = !!isFollowingData;
+  }
+
+  // # published events run (service-role; counts all non-deleted published events).
+  const { count: eventsRunCount } = await admin
+    .from("events")
+    .select("id", { count: "exact", head: true })
+    .eq("organizer_id", id)
+    .in("status", ["published", "completed", "sold_out"])
+    .is("deleted_at", null);
+
+  // Total attendees = active/used tickets across this organizer's events.
+  let totalAttendees = 0;
+  {
+    const { data: organizerEventIds } = await admin
+      .from("events")
+      .select("id")
+      .eq("organizer_id", id)
+      .is("deleted_at", null);
+    const eventIds = (organizerEventIds || []).map((e) => e.id);
+    if (eventIds.length > 0) {
+      const { count: attendeeCount } = await admin
+        .from("tickets")
+        .select("id", { count: "exact", head: true })
+        .in("event_id", eventIds)
+        .in("status", ["active", "used"]);
+      totalAttendees = attendeeCount || 0;
+    }
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
@@ -93,29 +147,90 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
           <Link href="/vendors" className="inline-flex items-center gap-1.5 text-indigo-200/70 hover:text-white text-xs font-medium mb-6 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to organizers
           </Link>
-          <div className="flex items-center gap-5">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0">
-              {profile.avatar_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={profile.avatar_url} alt={displayName} className="w-full h-full object-cover" />
-              ) : (
-                <span className="text-3xl font-extrabold text-white">{initials}</span>
-              )}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
+            <div className="flex items-center gap-5">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0">
+                {profile.avatar_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={profile.avatar_url} alt={displayName} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="text-3xl font-extrabold text-white">{initials}</span>
+                )}
+              </div>
+              <div>
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-heading">{displayName}</h1>
+                <p className="text-indigo-200/70 text-sm mt-1 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" /> Member since {memberSince}
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-heading">{displayName}</h1>
-              <p className="text-indigo-200/70 text-sm mt-1 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" /> Member since {memberSince}
-              </p>
+
+            {/* Prominent follow CTA */}
+            <div className="bg-white/95 dark:bg-white/95 rounded-full p-1 shadow-lg shrink-0 w-fit">
+              <FollowButton
+                organizerId={id}
+                initialFollowing={initialFollowing}
+                initialCount={followerCount}
+                currentUserId={user?.id ?? null}
+                organizerName={displayName}
+                size="lg"
+              />
             </div>
           </div>
           {bio && (
             <p className="text-indigo-100/80 text-sm mt-6 max-w-2xl leading-relaxed">{bio}</p>
           )}
+
+          {/* Social-proof stat chips */}
+          <div className="flex flex-wrap items-center gap-2.5 mt-6">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold">
+              <UserCheck className="w-3.5 h-3.5" />
+              {followerCount.toLocaleString()} {followerCount === 1 ? "Follower" : "Followers"}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold">
+              <CalendarCheck className="w-3.5 h-3.5" />
+              {(eventsRunCount || 0).toLocaleString()} {(eventsRunCount || 0) === 1 ? "Event" : "Events"} Run
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold">
+              <Users className="w-3.5 h-3.5" />
+              {totalAttendees.toLocaleString()} {totalAttendees === 1 ? "Attendee" : "Attendees"}
+            </span>
+          </div>
         </div>
       </div>
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 space-y-14">
+        {/* Latest Updates (Pulse) */}
+        {updates.length > 0 && (
+          <section data-reveal>
+            <div className="flex items-center gap-2 mb-6">
+              <span className="inline-block w-2 h-2 rounded-full bg-[#FF3D1F]"></span>
+              <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
+                Latest Updates
+                <span className="ml-2 text-sm font-semibold text-zinc-400">({updates.length})</span>
+              </h2>
+            </div>
+            <div className="space-y-4">
+              {updates.map((u) => (
+                <article
+                  key={u.id}
+                  className="glass-card bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-2xl p-5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-bold text-zinc-900 dark:text-zinc-100 leading-snug">{u.title}</h3>
+                    <span className="text-[11px] text-zinc-400 whitespace-nowrap pt-1">
+                      {relativeTimeAgo(u.published_at || u.created_at)}
+                    </span>
+                  </div>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-2 leading-relaxed whitespace-pre-line">
+                    {u.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Active Events */}
         <section data-reveal>
           <div className="flex items-center gap-2 mb-6">
@@ -165,6 +280,18 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
       <Footer theme="light" />
     </div>
   );
+}
+
+function relativeTimeAgo(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.round(diff / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  if (days < 30) return `${days}d ago`;
+  return new Date(iso).toLocaleDateString("en-NG", { year: "numeric", month: "short", day: "numeric" });
 }
 
 function EventCard({ event, active }: {

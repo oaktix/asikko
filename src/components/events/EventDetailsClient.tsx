@@ -6,6 +6,9 @@ import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import TicketSelectionModal from "./TicketSelectionModal";
 import Celebrate from "@/components/ui/Celebrate";
+import PostPurchaseRecModal, {
+  type PostPurchaseRec,
+} from "@/components/pulse/PostPurchaseRecModal";
 
 interface TicketType {
   name: string;
@@ -49,6 +52,10 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
   const ref = searchParams.get("reference");
   const ticketTypes = event.ticket_types || [];
 
+  // ── Pulse: post-purchase recommendation modal ──────────────────────────
+  const [recs, setRecs] = useState<PostPurchaseRec[]>([]);
+  const [recModalOpen, setRecModalOpen] = useState(false);
+
   useEffect(() => {
     if (isSuccess) {
       toast.success("You're in! 🎉", {
@@ -57,9 +64,43 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
     }
   }, [isSuccess]);
 
+  // On a successful purchase, fetch a few recommendations and surface the modal
+  // once. Defensive: any failure simply leaves the modal closed.
+  useEffect(() => {
+    if (!isSuccess) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/pulse/recommendations?excludeEventId=${encodeURIComponent(event.id)}&limit=4`,
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { recommendations?: PostPurchaseRec[] };
+        const list = data.recommendations ?? [];
+        if (!cancelled && list.length > 0) {
+          setRecs(list);
+          // Brief delay so the confetti/celebration lands first.
+          setTimeout(() => {
+            if (!cancelled) setRecModalOpen(true);
+          }, 1200);
+        }
+      } catch {
+        /* ignore — modal stays closed */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isSuccess, event.id]);
+
   return (
     <>
       <Celebrate run={isSuccess} />
+      <PostPurchaseRecModal
+        open={recModalOpen}
+        onClose={() => setRecModalOpen(false)}
+        recommendations={recs}
+      />
       {isSuccess && (
         <div className="mb-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-start gap-4 shadow-lg shadow-emerald-500/5">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0">

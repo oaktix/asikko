@@ -5,6 +5,8 @@ import Link from "next/link";
 import { format } from "date-fns";
 import EventDetailsClient from "@/components/events/EventDetailsClient";
 import EventLikeShare from "@/components/events/EventLikeShare";
+import FollowButton from "@/components/pulse/FollowButton";
+import RecordView from "@/components/pulse/RecordView";
 import { getTierFlexpayConfig, isFlexpayAvailableForTier } from "@/lib/flexpay/allocation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -86,6 +88,23 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
     initialLiked = !!savedRecord;
   }
 
+  // ── Pulse: organizer follow state + social proof ──────────────────────
+  let organizerFollowerCount = 0;
+  let organizerFollowing = false;
+  if (event.organizer_id) {
+    const { data: fc } = await supabase.rpc("follower_count", {
+      p_organizer_id: event.organizer_id,
+    });
+    organizerFollowerCount = Number(fc) || 0;
+    if (user) {
+      const { data: isF } = await supabase.rpc("is_following", {
+        p_follower: user.id,
+        p_organizer: event.organizer_id,
+      });
+      organizerFollowing = !!isF;
+    }
+  }
+
   const startDate = new Date(event.start_date);
 
   // Query ticket sales count for each tier of the event
@@ -130,7 +149,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
-      
+
+      {/* Pulse: record a recently-viewed impression (skip the organizer's own view). */}
+      {user?.id !== event.organizer_id && <RecordView eventId={event.id} />}
+
       {/* 1. Navigation Header */}
       <Navbar user={user} theme="light" />
 
@@ -238,7 +260,24 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 <p className="text-[10px] text-indigo-500 dark:text-indigo-400 font-bold uppercase tracking-widest mb-1">Organized By</p>
                 <h3 className="text-lg font-bold font-heading mb-1 text-zinc-900 dark:text-white">{event.organizer?.vendor_details?.business_name || event.organizer?.full_name}</h3>
                 <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{event.organizer?.vendor_details?.bio || "A verified ASIKKO organizer curation."}</p>
+                {organizerFollowerCount > 0 && (
+                  <p className="text-zinc-400 text-[11px] font-semibold mt-1.5">
+                    {organizerFollowerCount.toLocaleString()} {organizerFollowerCount === 1 ? "follower" : "followers"}
+                  </p>
+                )}
               </div>
+              {event.organizer_id && (
+                <div className="shrink-0">
+                  <FollowButton
+                    organizerId={event.organizer_id}
+                    initialFollowing={organizerFollowing}
+                    initialCount={organizerFollowerCount}
+                    currentUserId={user?.id ?? null}
+                    organizerName={event.organizer?.vendor_details?.business_name || event.organizer?.full_name || undefined}
+                    size="sm"
+                  />
+                </div>
+              )}
             </section>
           </div>
 

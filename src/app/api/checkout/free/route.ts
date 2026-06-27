@@ -8,6 +8,7 @@ import {
   sendOrganizerPendingRequestEmail,
 } from "@/lib/email";
 import { socialLinksEmailHtml } from "@/lib/social";
+import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
 
 export async function POST(req: Request) {
   let body: {
@@ -343,6 +344,9 @@ export async function POST(req: Request) {
 
     generatedTickets.push({ uniqueCode, qrCodeUrl });
   }
+
+  // 11b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
+  await autoFollowOrganizer(supabase, buyerId, eventData?.organizer_id);
 
   // 12. Send buyer confirmation email
   const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');

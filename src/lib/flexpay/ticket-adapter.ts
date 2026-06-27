@@ -12,6 +12,7 @@ import { adminSupabase } from "@/lib/supabase/admin";
 import { markTicketIssued, round2 } from "./engine";
 import type { PaymentPlan } from "./types";
 import { sendFlexPayTicketIssuedEmail } from "@/lib/email";
+import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
 
 interface IssuedTicket {
   uniqueCode: string;
@@ -86,6 +87,21 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
   const supabase = adminSupabase();
 
   const tickets = await issueTicketsForPlan(plan);
+
+  // Pulse — auto-follow the organizer on the buyer's behalf (opt-out). The plan's
+  // subject_id is the event id; resolve its organizer.
+  try {
+    if (plan.subject_type === "event_ticket" && plan.subject_id) {
+      const { data: planEvent } = await supabase
+        .from("events")
+        .select("organizer_id")
+        .eq("id", plan.subject_id)
+        .maybeSingle();
+      await autoFollowOrganizer(supabase, plan.user_id, planEvent?.organizer_id);
+    }
+  } catch (err) {
+    console.error("FlexPay auto-follow failed (non-fatal):", err);
+  }
 
   // Resolve buyer email (metadata first, then profile, then auth).
   let buyerEmail = String(plan.metadata?.buyer_email ?? "");

@@ -1089,7 +1089,7 @@ async function sendRegistrationEmail(to: string, subject: string, html: string):
 }
 
 /** Shared branded shell — header / body / footer matching the free route. */
-function registrationShell(opts: {
+export function registrationShell(opts: {
   emoji: string;
   tagline: string;
   bodyHtml: string;
