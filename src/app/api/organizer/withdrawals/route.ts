@@ -46,14 +46,17 @@ export async function POST(req: Request) {
 
     const eventIds = events?.map(e => e.id) || [];
 
-    // Fetch successful transactions for organizer's events
+    // Fetch successful transactions for organizer's events.
+    // Exclude FlexPay funds still held in escrow (settlement_status = 'held') — those
+    // only become withdrawable once released ('immediate' = normal sales, 'released' = settled).
     let transactions: { vendor_net: number }[] = [];
     if (eventIds.length > 0) {
       const { data: txs } = await supabase
         .from("transactions")
         .select("vendor_net")
         .in("event_id", eventIds)
-        .eq("status", "success");
+        .eq("status", "success")
+        .in("settlement_status", ["immediate", "released"]);
       transactions = txs || [];
     }
 

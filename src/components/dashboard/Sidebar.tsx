@@ -23,6 +23,7 @@ import {
   MessageSquare,
   Image,
   Globe,
+  CreditCard,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -50,6 +51,7 @@ export function Sidebar({ role }: SidebarProps) {
     user: [
       { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
       { name: "My Tickets", href: "/dashboard/tickets", icon: Ticket },
+      { name: "FlexPay", href: "/dashboard/flexpay", icon: CreditCard },
       { name: "Saved Events", href: "/dashboard/saved", icon: Heart },
       { name: "Settings", href: "/dashboard/settings", icon: Settings },
       { separator: true, label: "Pro" },
@@ -64,6 +66,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Analytics", href: "/organizer/analytics", icon: BarChart3 },
       { name: "Communications", href: "/organizer/communications", icon: Mail },
       { name: "Coupons", href: "/organizer/coupons", icon: Tag },
+      { name: "FlexPay", href: "/organizer/flexpay", icon: CreditCard },
       { name: "Financials", href: "/organizer/finances", icon: Wallet },
       { name: "Settings", href: "/organizer/settings", icon: Settings },
       { separator: true, label: "Pro" },
@@ -83,6 +86,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Events", href: "/admin/events", icon: Calendar },
       { name: "Professionals", href: "/admin/professionals", icon: Briefcase },
       { name: "Transactions", href: "/admin/transactions", icon: Wallet },
+      { name: "FlexPay", href: "/admin/flexpay", icon: CreditCard },
       { name: "Withdrawals", href: "/admin/withdrawals", icon: Banknote },
       { name: "KYC Verification", href: "/admin/kyc", icon: ShieldCheck },
       { name: "Email Campaigns", href: "/admin/email-campaigns", icon: Mail },
@@ -98,6 +102,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Events", href: "/admin/events", icon: Calendar },
       { name: "Professionals", href: "/admin/professionals", icon: Briefcase },
       { name: "Transactions", href: "/admin/transactions", icon: Wallet },
+      { name: "FlexPay", href: "/admin/flexpay", icon: CreditCard },
       { name: "Withdrawals", href: "/admin/withdrawals", icon: Banknote },
       { name: "KYC Verification", href: "/admin/kyc", icon: ShieldCheck },
       { name: "Email Campaigns", href: "/admin/email-campaigns", icon: Mail },

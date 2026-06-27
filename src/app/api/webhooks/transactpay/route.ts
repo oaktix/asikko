@@ -2,6 +2,53 @@ import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { Resend } from "resend";
+import {
+  createPaymentPlan,
+  recordInstallment,
+  releasePlanFunds,
+  getPlanProgress,
+} from "@/lib/flexpay/engine";
+import { onPlanComplete } from "@/lib/flexpay/ticket-adapter";
+import {
+  sendFlexPayFirstPaymentEmail,
+  sendFlexPayInstallmentPaidEmail,
+  sendOrganizerFundsReleasedEmail,
+} from "@/lib/email";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { PaymentPlan } from "@/lib/flexpay/types";
+
+/** Notify an organizer that held FlexPay funds were released into their wallet. */
+async function notifyOrganizerFundsReleased(
+  supabase: SupabaseClient,
+  beneficiaryId: string,
+  plan: PaymentPlan,
+  amount: number,
+  reason: "completed" | "event_started",
+) {
+  try {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("email, full_name")
+      .eq("id", beneficiaryId)
+      .maybeSingle();
+    let organizerEmail = profile?.email as string | undefined;
+    if (!organizerEmail) {
+      const { data: authUser } = await supabase.auth.admin.getUserById(beneficiaryId);
+      organizerEmail = authUser?.user?.email ?? undefined;
+    }
+    if (organizerEmail) {
+      await sendOrganizerFundsReleasedEmail({
+        to: organizerEmail,
+        organizerName: profile?.full_name ?? undefined,
+        eventTitle: String(plan.metadata?.event_title ?? "your event"),
+        amount,
+        reason,
+      });
+    }
+  } catch (err) {
+    console.error("Organizer funds-released email failed:", err);
+  }
+}
 
 export async function POST(req: Request) {
   let webhookData;
@@ -86,6 +133,127 @@ export async function POST(req: Request) {
 
   const { email, ticket_type_name, quantity, user_id, guest_name } = metadata;
   const amount = Number(dbTx.amount);
+
+  // ====================================================================
+  // FlexPay branch — installment payments are handled by the engine.
+  // ====================================================================
+  if (metadata.is_flexpay) {
+    try {
+      const buyerId: string = metadata.user_id;
+      let planId: string | null = metadata.plan_id || dbTx.payment_plan_id || null;
+
+      // First payment → create the plan now (avoids reserving inventory for abandoned checkouts).
+      if (!planId) {
+        const fp = metadata.flexpay || {};
+        const plan = await createPaymentPlan(
+          {
+            userId: buyerId,
+            beneficiaryId: fp.beneficiary_id ?? null,
+            subjectType: "event_ticket",
+            subjectId: dbTx.event_id,
+            totalAmount: Number(fp.total_amount),
+            platformFeeTotal: Number(fp.platform_fee_total || 0),
+            deadline: fp.deadline,
+            termsAccepted: Boolean(fp.terms_accepted),
+            originReference: transactionDetails.orderReference,
+            metadata: {
+              ticket_type_name,
+              quantity: Number(quantity) || 1,
+              event_slug: fp.event_slug,
+              event_title: fp.event_title,
+              event_banner: fp.event_banner ?? null,
+              buyer_email: email,
+            },
+          },
+          supabase,
+        );
+        planId = plan.id;
+        await supabase.from("transactions").update({ payment_plan_id: planId }).eq("id", dbTx.id);
+      }
+
+      const result = await recordInstallment(
+        {
+          planId: planId!,
+          amount,
+          reference: transactionDetails.orderReference,
+          transactionId: dbTx.id,
+          gatewayResponse: transactionDetails,
+        },
+        supabase,
+      );
+
+      // Sync the transaction with the authoritative installment split + mark it paid (held).
+      const { data: inst } = await supabase
+        .from("payment_plan_installments")
+        .select("platform_fee_portion, organizer_portion")
+        .eq("reference", transactionDetails.orderReference)
+        .maybeSingle();
+
+      await supabase
+        .from("transactions")
+        .update({
+          buyer_id: buyerId,
+          status: "success",
+          settlement_status: "held",
+          payment_plan_id: planId,
+          paid_at: new Date().toISOString(),
+          platform_fee: inst ? Number(inst.platform_fee_portion) : dbTx.platform_fee,
+          vendor_net: inst ? Number(inst.organizer_portion) : dbTx.vendor_net,
+        })
+        .eq("id", dbTx.id);
+
+      const plan = result.plan;
+      const progress = getPlanProgress(plan);
+
+      // Resolve buyer display name once.
+      const { data: prof } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", buyerId)
+        .maybeSingle();
+      const recipientName: string = prof?.full_name || (email ? String(email).split("@")[0] : "there");
+      const eventTitle = String(plan.metadata?.event_title ?? "your event");
+      const eventBanner = (plan.metadata?.event_banner as string) ?? null;
+
+      if (result.justCompleted) {
+        // Release escrow to the organizer, then issue the QR ticket + celebratory email.
+        const release = await releasePlanFunds(planId!, supabase);
+        await onPlanComplete(plan);
+        if (release.beneficiaryId && release.releasedAmount > 0) {
+          await notifyOrganizerFundsReleased(supabase, release.beneficiaryId, plan, release.releasedAmount, "completed");
+        }
+      } else if (email) {
+        // First payment vs. a subsequent top-up (authoritative flag from the engine).
+        if (result.wasFirst) {
+          await sendFlexPayFirstPaymentEmail({
+            to: email,
+            recipientName,
+            eventTitle,
+            percent: progress.percent,
+            paid: progress.paid,
+            remaining: progress.remaining,
+            deadline: plan.deadline,
+            eventBanner,
+          });
+        } else {
+          await sendFlexPayInstallmentPaidEmail({
+            to: email,
+            recipientName,
+            eventTitle,
+            percent: progress.percent,
+            paid: progress.paid,
+            remaining: progress.remaining,
+            eventBanner,
+          });
+        }
+      }
+
+      return NextResponse.json({ success: true, flexpay: true, status: plan.status, duplicate: result.duplicate });
+    } catch (err) {
+      console.error("FlexPay webhook handling failed:", err);
+      return NextResponse.json({ error: "FlexPay processing error" }, { status: 500 });
+    }
+  }
 
   let buyerId = user_id;
   let generatedPassword: string | null = null;

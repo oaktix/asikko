@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/abandoned-checkout",
       "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/flexpay-expiry",
+      "schedule": "0 1 * * *"
     }
   ]
 }
