@@ -72,7 +72,7 @@ export default function FlexPayDashboard({
   const [refundBusy, setRefundBusy] = useState<string | null>(null);
 
   const requestRefund = async (planId: string) => {
-    if (!confirm("Request a refund for this completed purchase? Approved refunds return the amount paid minus processing fees.")) return;
+    if (!confirm("Request a refund for this in-progress plan? Your installments are still held, so the amount paid so far (minus processing fees) can be returned.")) return;
     setRefundBusy(planId);
     try {
       const res = await fetch("/api/flexpay/refund-request", {
@@ -214,17 +214,14 @@ export default function FlexPayDashboard({
 
                 <div className="mt-auto pt-2">
                   {TAB_OF[p.status] === "active" && p.remaining > 0 ? (
-                    <button
-                      onClick={() => setContinuePlan(p)}
-                      className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold transition hover:opacity-95"
-                    >
-                      Continue Payment
-                    </button>
-                  ) : p.status === "ticket_issued" ? (
                     <div className="space-y-2">
-                      <Link href="/dashboard/tickets" className="block text-center w-full py-3 rounded-xl bg-emerald-500 text-white font-bold">
-                        View ticket
-                      </Link>
+                      <button
+                        onClick={() => setContinuePlan(p)}
+                        className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold transition hover:opacity-95"
+                      >
+                        Continue Payment
+                      </button>
+                      {/* Only not-fully-paid plans qualify for a refund (funds still in escrow). */}
                       {(new Date(p.deadline).getTime() - new Date().getTime()) / 3_600_000 >= REFUND_MIN_HOURS_BEFORE && (
                         <button
                           onClick={() => requestRefund(p.id)}
@@ -235,6 +232,10 @@ export default function FlexPayDashboard({
                         </button>
                       )}
                     </div>
+                  ) : p.status === "ticket_issued" ? (
+                    <Link href="/dashboard/tickets" className="block text-center w-full py-3 rounded-xl bg-emerald-500 text-white font-bold">
+                      View ticket
+                    </Link>
                   ) : (
                     <p className="text-center text-xs text-zinc-400 py-2">Kept for your records.</p>
                   )}
@@ -249,7 +250,7 @@ export default function FlexPayDashboard({
       {continuePlan && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setContinuePlan(null)} />
-          <div className="glass-card w-full max-w-md p-5 sm:p-7 max-h-[90vh] overflow-y-auto relative z-10 bg-white/95 border-zinc-200/80 shadow-2xl">
+          <div className="w-full max-w-md p-5 sm:p-7 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
             <button aria-label="Close" onClick={() => setContinuePlan(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
               <X className="w-6 h-6" />
             </button>

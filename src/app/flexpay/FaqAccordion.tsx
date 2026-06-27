@@ -26,7 +26,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I request a refund?",
-    a: "Refunds are handled manually and apply only to fully completed purchases, requested at least 48 hours before the event. Active installment plans can't be refunded.",
+    a: "Refunds apply only to plans that aren't fully paid yet — those installments are still held in escrow, so they can be returned to you (minus processing fees) if requested at least 48 hours before the event. Once a plan is fully paid, the ticket is settled to the organizer and can't be refunded through FlexPay.",
   },
   {
     q: "Can organizers disable FlexPay?",

@@ -273,7 +273,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       
-      <div className="glass-card w-full max-w-md p-5 sm:p-8 max-h-[90vh] overflow-y-auto relative z-10 bg-white/95 border-zinc-200/80 shadow-2xl text-zinc-800">
+      <div className="w-full max-w-md p-5 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
         <button aria-label="Close modal" onClick={onClose} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 transition-colors cursor-pointer">
           <X className="w-6 h-6" />
         </button>
@@ -383,17 +383,17 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
               </div>
             ) : (
               <div className="flex gap-2">
-                <input 
-                  type="text" 
-                  placeholder="PROMO100" 
+                <input
+                  type="text"
+                  placeholder="PROMO100"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
-                  className="flex-1 bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 text-sm font-bold uppercase"
+                  className="flex-1 min-w-0 bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 text-sm font-bold uppercase"
                 />
-                <button 
+                <button
                   onClick={handleApplyCoupon}
                   disabled={applyingCoupon || !couponCode.trim()}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer"
+                  className="shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {applyingCoupon ? "Applying..." : "Apply"}
                 </button>

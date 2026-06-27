@@ -154,7 +154,7 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-orange-200 bg-orange-50/40 p-4">
+    <div className="space-y-3 rounded-2xl border border-orange-200 bg-orange-50 p-4">
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700">
           🟠 Asikko FlexPay
@@ -164,12 +164,12 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
 
       {/* Summary */}
       <div className="space-y-1.5 text-sm">
-        <div className="flex justify-between"><span className="text-zinc-500">Total</span><span className="font-semibold text-zinc-800">{NGN(total)}</span></div>
+        <div className="flex justify-between gap-3"><span className="text-zinc-500">Total</span><span className="font-semibold text-zinc-800 shrink-0 whitespace-nowrap">{NGN(total)}</span></div>
         {alreadyPaid > 0 && (
-          <div className="flex justify-between"><span className="text-zinc-500">Paid so far</span><span className="font-semibold text-zinc-800">{NGN(alreadyPaid)}</span></div>
+          <div className="flex justify-between gap-3"><span className="text-zinc-500">Paid so far</span><span className="font-semibold text-zinc-800 shrink-0 whitespace-nowrap">{NGN(alreadyPaid)}</span></div>
         )}
-        <div className="flex justify-between"><span className="text-zinc-500">Minimum {alreadyPaid > 0 ? "payment" : "first payment (30%)"}</span><span className="font-semibold text-zinc-800">{NGN(minNow)}</span></div>
-        <div className="flex justify-between"><span className="text-zinc-500">Remaining</span><span className="font-semibold text-zinc-800">{NGN(remaining)}</span></div>
+        <div className="flex justify-between gap-3"><span className="text-zinc-500 min-w-0">Minimum {alreadyPaid > 0 ? "payment" : "first payment (30%)"}</span><span className="font-semibold text-zinc-800 shrink-0 whitespace-nowrap">{NGN(minNow)}</span></div>
+        <div className="flex justify-between gap-3"><span className="text-zinc-500">Remaining</span><span className="font-semibold text-zinc-800 shrink-0 whitespace-nowrap">{NGN(remaining)}</span></div>
       </div>
 
       {/* Amount input */}
