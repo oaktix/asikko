@@ -122,11 +122,15 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
         <li>Requests must be made <strong>at least 48 hours before the event</strong>.</li>
         <li>Processing typically takes around <strong>24 hours</strong>.</li>
         <li>
-          <strong>Active installment plans cannot be refunded</strong> — only fully completed ticket
-          purchases qualify.
+          <strong>Only plans that are not yet fully paid qualify for a refund.</strong> Because the
+          installments of an in-progress plan are still held in escrow, they can be returned to you.
         </li>
         <li>
-          Approved refunds return the amount paid <strong>minus processing fees</strong>.
+          <strong>Fully paid tickets cannot be refunded through FlexPay</strong> — once a plan is
+          complete, the funds are settled to the organizer&apos;s wallet.
+        </li>
+        <li>
+          Approved refunds return the amount paid so far <strong>minus processing fees</strong>.
         </li>
       </ul>
     ),

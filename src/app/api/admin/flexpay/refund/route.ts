@@ -59,9 +59,10 @@ export async function POST(req: Request) {
 
     await svc.from("payment_plans").update({ status: "refunded" }).eq("id", reqRow.plan_id);
 
-    // Claw back the organizer's settlement: a completed plan already released its
-    // installments into the organizer's withdrawable balance. Flip those transactions
-    // to 'refunded' so they drop out of the organizer's earnings (status='success' sum).
+    // Return the escrowed installments to the buyer. Only not-fully-paid plans are
+    // refundable, so their payments are still HELD (never released to the organizer).
+    // Flip those transactions to 'refunded' so they drop out of both the organizer's
+    // held balance and their earnings (both filter status='success').
     await svc
       .from("transactions")
       .update({ status: "refunded" })

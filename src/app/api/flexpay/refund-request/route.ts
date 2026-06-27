@@ -1,8 +1,11 @@
 /**
  * Buyer-initiated FlexPay refund request.
  * Rules (FlexPay Terms):
- *  - Only fully completed purchases (status 'ticket_issued') qualify.
- *  - Active installment plans cannot be refunded.
+ *  - Only plans that are NOT yet fully paid qualify (status 'reserved' or
+ *    'active_installment'). Their installments are still held in escrow, so they
+ *    can be returned to the buyer.
+ *  - Fully paid plans ('ticket_issued') are already settled to the organizer and
+ *    cannot be refunded through FlexPay.
  *  - Must be submitted at least 48h before the event starts.
  * Creates a 'pending' request; an admin processes it manually.
  */
@@ -28,9 +31,12 @@ export async function POST(req: Request) {
     if (!plan || plan.user_id !== user.id) {
       return NextResponse.json({ error: "Plan not found" }, { status: 404 });
     }
-    if (plan.status !== "ticket_issued") {
+    if (plan.status !== "reserved" && plan.status !== "active_installment") {
       return NextResponse.json(
-        { error: "Only fully completed ticket purchases can be refunded. Active installment plans don't qualify." },
+        {
+          error:
+            "Refunds apply only to FlexPay plans that aren't fully paid yet. Fully paid tickets are settled to the organizer and can't be refunded through FlexPay.",
+        },
         { status: 400 },
       );
     }
