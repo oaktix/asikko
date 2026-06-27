@@ -44,7 +44,7 @@ export default function CampaignLeaderboard({
       <ol className="space-y-1.5">
         {top.map((row, i) => (
           <li
-            key={`${row.affiliateId}-${i}`}
+            key={`${row.name}-${i}`}
             className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs ${
               row.isYou
                 ? "bg-[#FF3D1F]/10 font-bold text-[#E62F12]"

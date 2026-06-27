@@ -36,7 +36,9 @@ export async function middleware(request: NextRequest) {
   // sale to the affiliate. Always overwrite with the newest ref. This is a pure
   // cookie write on the response and never alters auth/redirect logic.
   const refCode = request.nextUrl.searchParams.get('ref')
-  if (refCode) {
+  // Only persist well-formed codes (generated codes are uppercase alphanumeric)
+  // so a hostile link can't stuff arbitrary content into the cookie.
+  if (refCode && /^[A-Z0-9]{1,40}$/.test(refCode)) {
     response.cookies.set('asikko_ref', refCode, {
       maxAge: 60 * 60 * 24 * 30,
       path: '/',

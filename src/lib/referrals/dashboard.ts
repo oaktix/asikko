@@ -42,10 +42,21 @@ export interface LeaderboardRow {
   isYou: boolean;
 }
 
+/**
+ * Public-facing leaderboard row. Deliberately omits `affiliateId` and `revenue`
+ * so other promoters' profile IDs and per-affiliate revenue never reach the
+ * client payload. Only the viewer's own row (`yourRow`) carries full data.
+ */
+export interface PublicLeaderboardRow {
+  name: string;
+  ticketsSold: number;
+  isYou: boolean;
+}
+
 export interface CampaignLeaderboard {
   campaignId: string;
   eventTitle: string;
-  top: LeaderboardRow[];
+  top: PublicLeaderboardRow[];
   yourPosition: number | null;
   yourRow: LeaderboardRow | null;
 }
@@ -273,7 +284,13 @@ export async function getCampaignLeaderboards(
       out.push({
         campaignId,
         eventTitle: eventTitleByCampaign.get(campaignId) || "Event",
-        top: ranked.slice(0, 3),
+        // Strip affiliateId + revenue from public rows — never leak other
+        // promoters' profile IDs or revenue into the client payload.
+        top: ranked.slice(0, 3).map((r) => ({
+          name: r.name,
+          ticketsSold: r.ticketsSold,
+          isYou: r.isYou,
+        })),
         yourPosition: yourIndex >= 0 ? yourIndex + 1 : null,
         yourRow: yourIndex >= 0 ? ranked[yourIndex] : null,
       });

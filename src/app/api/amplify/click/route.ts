@@ -4,7 +4,8 @@
  * Best-effort, fire-and-forget endpoint called by the event page client when a
  * `?ref=<code>` is present. Resolves the affiliate membership via the
  * `affiliate_by_code` helper and inserts a `referral_clicks` row using the
- * service role. The visitor's IP / user-agent are HASHED (never stored raw).
+ * service role. The visitor's IP is HASHED (never stored raw); the user-agent
+ * string is stored truncated for device/browser analytics.
  *
  * ALWAYS returns 204 — a click-tracking hiccup must never surface to the user.
  */

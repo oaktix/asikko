@@ -28,7 +28,10 @@ async function requireVendor() {
 }
 
 function csvCell(value: unknown): string {
-  const s = String(value ?? "");
+  let s = String(value ?? "");
+  // Formula-injection guard: a cell beginning with = + - @ (or tab/CR) can execute
+  // in Excel/Sheets. Prefix with an apostrophe to neutralise it.
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }
