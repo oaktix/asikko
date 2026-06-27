@@ -32,13 +32,13 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTick
   const quantity = Math.max(1, Number(plan.metadata?.quantity ?? 1));
   const pricePerTicket = round2(Number(plan.total_amount) / quantity);
 
-  // Guard against double issuance if this plan already has tickets.
+  // Guard against double issuance using THIS plan's id (not buyer+event+tier, which
+  // would wrongly suppress a FlexPay ticket when the buyer already holds a ticket for
+  // the same event/tier from a separate purchase).
   const { count: existingCount } = await supabase
     .from("tickets")
     .select("*", { count: "exact", head: true })
-    .eq("event_id", eventId)
-    .eq("buyer_id", plan.user_id)
-    .filter("ticket_type->>name", "eq", ticketTypeName);
+    .eq("payment_plan_id", plan.id);
 
   const issued: IssuedTicket[] = [];
   const toCreate = Math.max(0, quantity - (existingCount ?? 0));
@@ -69,6 +69,7 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTick
       ticket_type: { name: ticketTypeName, price: pricePerTicket },
       price_paid: pricePerTicket,
       status: "active",
+      payment_plan_id: plan.id,
     });
 
     issued.push({ uniqueCode, qrCodeUrl });

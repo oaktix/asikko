@@ -15,6 +15,7 @@ interface TicketCardProps {
     buyer_id?: string;
     ticket_type?: { name: string };
     qr_code_url?: string;
+    payment_plan_id?: string | null;
     events?: {
       id?: string;
       title?: string;
@@ -148,9 +149,16 @@ export default function TicketCard({ ticket }: TicketCardProps) {
         {/* Ticket Details */}
         <div className="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <p className="text-xs text-indigo-400 font-bold uppercase tracking-widest mb-1">
-              {ticket.ticket_type?.name || "General Admission"}
-            </p>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <p className="text-xs text-indigo-400 font-bold uppercase tracking-widest">
+                {ticket.ticket_type?.name || "General Admission"}
+              </p>
+              {ticket.payment_plan_id && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                  🟠 FlexPay
+                </span>
+              )}
+            </div>
             <h3 className="text-2xl font-bold font-heading mb-2">{event?.title || "Unknown Event"}</h3>
             
             <div className="flex flex-wrap gap-4 mt-4 text-sm text-zinc-400">
