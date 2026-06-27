@@ -1,9 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
-    const { email, amount, event_id, ticket_type_name, quantity, user_id, guest_name, coupon_code } = await req.json();
+    const { email, amount, event_id, ticket_type_name, quantity, user_id, guest_name, coupon_code, ref } = await req.json();
 
     if (!email || !amount || !event_id || !ticket_type_name || !quantity) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -196,13 +197,27 @@ export async function POST(req: Request) {
     // Generate a secure unique reference
     const reference = `TX-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
 
+    // Amplify attribution: prefer the explicit `ref` from the body, falling back
+    // to the `asikko_ref` attribution cookie set by middleware on `?ref=` links.
+    let refCode: string | null = typeof ref === "string" && ref.trim() ? ref.trim() : null;
+    if (!refCode) {
+      try {
+        refCode = (await cookies()).get("asikko_ref")?.value ?? null;
+      } catch {
+        refCode = null;
+      }
+    }
+
     // Store metadata in payment_channel
     const metadata = {
       email: email.toLowerCase(),
       ticket_type_name,
       quantity: Number(quantity),
       guest_name: guest_name || null,
-      user_id: user_id || null
+      user_id: user_id || null,
+      // Amplify: attribution code + pure ticket value (pre-fee) for commission.
+      ref: refCode,
+      ticket_value: Number(discountedSubtotal.toFixed(2)),
     };
 
     const { error: txError } = await supabase

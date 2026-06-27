@@ -31,6 +31,15 @@ const TYPE_TO_PREF_KEY: Record<NotificationType, string> = {
   new_event: 'new_event_alerts',
   recommendation_digest: 'recommendations',
   saved_event_alert: 'saved_event_alerts',
+  // Asikko Amplify — affiliate-facing notices share one opt-out key
+  // (`affiliate_updates`); organizer-facing affiliate notices reuse the
+  // existing `vendor_promotions` key. Missing key === opted-in (opt-out model).
+  affiliate_sale: 'affiliate_updates',
+  affiliate_commission_withdrawable: 'affiliate_updates',
+  affiliate_commission_cancelled: 'affiliate_updates',
+  affiliate_campaign_joined: 'affiliate_updates',
+  affiliate_invite: 'affiliate_updates',
+  organizer_new_affiliate: 'vendor_promotions',
 };
 
 /** Resolve the email pref key for a dispatch (explicit override wins). */

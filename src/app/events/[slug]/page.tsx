@@ -7,6 +7,11 @@ import EventDetailsClient from "@/components/events/EventDetailsClient";
 import EventLikeShare from "@/components/events/EventLikeShare";
 import FollowButton from "@/components/pulse/FollowButton";
 import RecordView from "@/components/pulse/RecordView";
+import RefTracker from "@/components/amplify/RefTracker";
+import JoinCampaignButton from "@/components/amplify/JoinCampaignButton";
+import { Rocket } from "lucide-react";
+import { commissionLabel } from "@/lib/referrals/marketplace";
+import type { CommissionType } from "@/lib/referrals/types";
 import { getTierFlexpayConfig, isFlexpayAvailableForTier } from "@/lib/flexpay/allocation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -147,11 +152,55 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
     }),
   );
 
+  // ── Amplify: active campaign for this event → "Become an Affiliate" CTA ──
+  // Defensive: never crash the event page if the campaign lookup fails.
+  let amplifyCampaign: {
+    id: string;
+    commissionLabel: string;
+    joined: boolean;
+    isOwnEvent: boolean;
+  } | null = null;
+  try {
+    const { data: campaign } = await supabase
+      .from("referral_campaigns")
+      .select("id, commission_type, commission_value, status, organizer_id")
+      .eq("subject_type", "event_ticket")
+      .eq("subject_id", event.id)
+      .eq("status", "active")
+      .maybeSingle();
+    if (campaign) {
+      let joined = false;
+      if (user) {
+        const { data: membership } = await supabase
+          .from("campaign_affiliates")
+          .select("id")
+          .eq("campaign_id", campaign.id)
+          .eq("affiliate_id", user.id)
+          .maybeSingle();
+        joined = !!membership;
+      }
+      amplifyCampaign = {
+        id: campaign.id as string,
+        commissionLabel: commissionLabel(
+          (campaign.commission_type as CommissionType) || "percentage",
+          Number(campaign.commission_value) || 0,
+        ),
+        joined,
+        isOwnEvent: campaign.organizer_id === user?.id,
+      };
+    }
+  } catch (err) {
+    console.error("⚠ amplify: event CTA campaign lookup failed:", err);
+  }
+
   return (
     <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
 
       {/* Pulse: record a recently-viewed impression (skip the organizer's own view). */}
       {user?.id !== event.organizer_id && <RecordView eventId={event.id} />}
+
+      {/* Amplify: record an affiliate click when the visitor carries a ref (cookie). */}
+      <RefTracker />
 
       {/* 1. Navigation Header */}
       <Navbar user={user} theme="light" />
@@ -279,6 +328,43 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 </div>
               )}
             </section>
+
+            {/* Amplify: Become an Affiliate CTA (only when a campaign is active). */}
+            {amplifyCampaign && (
+              <section
+                data-reveal
+                className="p-6 rounded-2xl border border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04] flex flex-col sm:flex-row sm:items-center gap-5"
+              >
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white"
+                      style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+                    >
+                      <Rocket className="w-3 h-3" /> ASIKKO AMPLIFY
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold font-heading text-zinc-900 dark:text-white">
+                    Become an Affiliate — earn by promoting this event
+                  </h3>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                    Share your link and earn{" "}
+                    <span className="font-bold text-[#FF3D1F]">
+                      {amplifyCampaign.commissionLabel}
+                    </span>{" "}
+                    on every ticket you drive.
+                  </p>
+                </div>
+                <div className="sm:w-56 shrink-0">
+                  <JoinCampaignButton
+                    campaignId={amplifyCampaign.id}
+                    loggedIn={!!user}
+                    alreadyJoined={amplifyCampaign.joined}
+                    isOwnEvent={amplifyCampaign.isOwnEvent}
+                  />
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Right Column: Side Card */}

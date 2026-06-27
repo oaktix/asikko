@@ -9,6 +9,8 @@ import {
 } from "@/lib/email";
 import { socialLinksEmailHtml } from "@/lib/social";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
+import { cookies } from "next/headers";
+import { recordConversionAndNotify } from "@/lib/referrals/notify";
 
 export async function POST(req: Request) {
   let body: {
@@ -19,6 +21,7 @@ export async function POST(req: Request) {
     user_id?: string;
     guest_name?: string;
     coupon_code?: string;
+    ref?: string;
   };
 
   try {
@@ -268,19 +271,23 @@ export async function POST(req: Request) {
   console.log(`Free checkout: ${currentSoldCount ?? 0} tickets already sold for ${ticket_type_name}`);
 
   // 10. Insert transaction row
-  const { error: txInsertError } = await supabase.from("transactions").insert({
-    reference,
-    buyer_id: buyerId,
-    event_id,
-    amount: 0,
-    platform_fee: 0,
-    vendor_net: 0,
-    status: "success",
-    payment_channel: "Free",
-    paid_at: new Date().toISOString(),
-    coupon_code: null,
-    discount_amount: 0,
-  });
+  const { data: insertedTx, error: txInsertError } = await supabase
+    .from("transactions")
+    .insert({
+      reference,
+      buyer_id: buyerId,
+      event_id,
+      amount: 0,
+      platform_fee: 0,
+      vendor_net: 0,
+      status: "success",
+      payment_channel: "Free",
+      paid_at: new Date().toISOString(),
+      coupon_code: null,
+      discount_amount: 0,
+    })
+    .select("id")
+    .maybeSingle();
 
   if (txInsertError) {
     console.error("Free checkout transaction insert error:", txInsertError);
@@ -347,6 +354,35 @@ export async function POST(req: Request) {
 
   // 11b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
   await autoFollowOrganizer(supabase, buyerId, eventData?.organizer_id);
+
+  // 11c. Amplify — record an attribution conversion for free tickets too (ticket
+  // value is 0 → commission 0, but it still credits the affiliate's click→sale
+  // funnel). Best-effort + idempotent; no-op when there is no ref. The free path
+  // issues inline (no webhook), so we record here.
+  try {
+    let refCode: string | null = typeof body.ref === "string" && body.ref.trim() ? body.ref.trim() : null;
+    if (!refCode) {
+      try {
+        refCode = (await cookies()).get("asikko_ref")?.value ?? null;
+      } catch {
+        refCode = null;
+      }
+    }
+    if (refCode && insertedTx?.id) {
+      await recordConversionAndNotify({
+        code: refCode,
+        subjectId: event_id,
+        transactionId: insertedTx.id,
+        buyerId: buyerId ?? null,
+        ticketValue: Number(tier.price) || 0,
+        quantity: Number(quantity) || 1,
+        eventEnd: eventData?.end_date ?? eventData?.start_date ?? null,
+        eventTitle,
+      });
+    }
+  } catch (amplifyErr) {
+    console.error("Amplify free-checkout conversion recording failed (non-fatal):", amplifyErr);
+  }
 
   // 12. Send buyer confirmation email
   const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');

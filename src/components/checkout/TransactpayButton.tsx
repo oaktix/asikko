@@ -84,6 +84,18 @@ export default function TransactpayButton({
         throw new Error("Failed to load Transactpay checkout script.");
       }
 
+      // Amplify attribution — read the `asikko_ref` cookie (best-effort). The
+      // server also falls back to the cookie via next/headers, so this is purely
+      // an optional belt-and-braces signal.
+      const refCookie =
+        typeof document !== "undefined"
+          ? document.cookie
+              .split("; ")
+              .find((c) => c.startsWith("asikko_ref="))
+              ?.split("=")[1]
+          : undefined;
+      const ref = refCookie ? decodeURIComponent(refCookie) : undefined;
+
       // 2. Initialize checkout session on server to get the reference
       const res = await fetch("/api/checkout/initialize", {
         method: "POST",
@@ -97,6 +109,7 @@ export default function TransactpayButton({
           user_id: metadata.user_id,
           guest_name: metadata.guest_name,
           coupon_code: couponCode,
+          ref,
         }),
       });
 

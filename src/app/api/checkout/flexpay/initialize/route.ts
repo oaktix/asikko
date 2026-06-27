@@ -8,6 +8,7 @@
  * the Transactpay SDK will charge.
  */
 import { createClient } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { validatePaymentAmount, round2 } from "@/lib/flexpay/engine";
@@ -16,7 +17,18 @@ import { IN_PROGRESS_STATUSES, MIN_FIRST_PAYMENT_PCT } from "@/lib/flexpay/const
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { event_id, ticket_type_name, quantity, amount, plan_id, terms_accepted } = body;
+    const { event_id, ticket_type_name, quantity, amount, plan_id, terms_accepted, ref } = body;
+
+    // Amplify attribution: explicit `ref` body field, falling back to the
+    // `asikko_ref` cookie (set by middleware on `?ref=` links).
+    let refCode: string | null = typeof ref === "string" && ref.trim() ? ref.trim() : null;
+    if (!refCode) {
+      try {
+        refCode = (await cookies()).get("asikko_ref")?.value ?? null;
+      } catch {
+        refCode = null;
+      }
+    }
 
     // 1. Require an authenticated user (FlexPay is login-only).
     const userClient = await createServerClient();
@@ -264,6 +276,10 @@ export async function POST(req: Request) {
         event_slug: event.slug,
         event_title: event.title,
         event_banner: event.featured_image ?? null,
+        // Amplify attribution carried into the plan; recorded only on full payment.
+        ref: refCode,
+        ticket_value: round2(subtotal),
+        event_end: event.start_date,
       },
     };
 

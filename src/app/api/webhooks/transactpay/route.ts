@@ -16,6 +16,7 @@ import {
 } from "@/lib/email";
 import { socialLinksEmailHtml } from "@/lib/social";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
+import { recordConversionAndNotify } from "@/lib/referrals/notify";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PaymentPlan } from "@/lib/flexpay/types";
 
@@ -209,6 +210,11 @@ export async function POST(req: Request) {
               event_title: fp.event_title,
               event_banner: fp.event_banner ?? null,
               buyer_email: email,
+              // Amplify attribution — recorded only when the plan FULLY completes
+              // (see ticket-adapter onPlanComplete). Carried through plan metadata.
+              ref: fp.ref ?? null,
+              ticket_value: fp.ticket_value ?? null,
+              event_end: fp.event_end ?? fp.deadline ?? null,
             },
           },
           supabase,
@@ -521,6 +527,40 @@ export async function POST(req: Request) {
 
   // 4b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
   await autoFollowOrganizer(supabase, buyerId, dbEvent?.organizer_id);
+
+  // 4c. Amplify — record an affiliate conversion when this purchase was
+  // attributed (metadata.ref present). Best-effort + idempotent on the
+  // transaction id (the engine de-dupes redelivered webhooks). MUST NOT break
+  // ticket issuance — fully wrapped, and a no-op when there is no ref.
+  try {
+    if (metadata.ref) {
+      // Ticket value = the pure pre-fee ticket subtotal. Prefer the value threaded
+      // at checkout; fall back to deriving it from the persisted split (when fees
+      // are absorbed the ticket value is vendor_net + platform_fee, otherwise it is
+      // vendor_net since the fee was added on top for the buyer).
+      const absorbFees = dbEvent?.absorb_fees === true;
+      const derivedTicketValue = absorbFees
+        ? Number(dbTx.vendor_net || 0) + Number(dbTx.platform_fee || 0)
+        : Number(dbTx.vendor_net || 0);
+      const ticketValue =
+        metadata.ticket_value !== undefined && metadata.ticket_value !== null
+          ? Number(metadata.ticket_value)
+          : derivedTicketValue;
+
+      await recordConversionAndNotify({
+        code: metadata.ref,
+        subjectId: dbTx.event_id,
+        transactionId: dbTx.id,
+        buyerId,
+        ticketValue,
+        quantity: Number(quantity) || 1,
+        eventEnd: dbEvent?.end_date ?? dbEvent?.start_date ?? null,
+        eventTitle,
+      });
+    }
+  } catch (amplifyErr) {
+    console.error("Amplify conversion recording failed (non-fatal):", amplifyErr);
+  }
 
   // 5. Dispatch branded HTML email confirmation via Resend
   const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');

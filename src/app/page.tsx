@@ -10,6 +10,9 @@ import ForYouSection from "@/components/pulse/ForYouSection";
 import FromOrganizersYouFollowSection from "@/components/pulse/FromOrganizersYouFollowSection";
 import RecentlyViewedSection from "@/components/pulse/RecentlyViewedSection";
 import SavedForLaterSection from "@/components/pulse/SavedForLaterSection";
+import { getMarketplaceCampaigns } from "@/lib/referrals/marketplace";
+import CampaignCard from "@/components/amplify/CampaignCard";
+import { Rocket } from "lucide-react";
 import type { Metadata } from 'next';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
@@ -44,6 +47,27 @@ export default async function Home() {
 
   // Fetch professionals for homepage section
   const professionalsCategoryGroups = await getFeaturedByCategory(4);
+
+  // Amplify: a handful of live campaigns to feature ("Earn With Asikko").
+  // Defensive: getMarketplaceCampaigns never throws. Sort by earning potential,
+  // then take the top 6.
+  const amplifyCampaigns = (await getMarketplaceCampaigns(60))
+    .sort((a, b) => b.earningPotential - a.earningPotential)
+    .slice(0, 6);
+  let amplifyJoinedIds: string[] = [];
+  let amplifyOwnIds: string[] = [];
+  if (user && amplifyCampaigns.length > 0) {
+    const ids = amplifyCampaigns.map((c) => c.campaignId);
+    const { data: memberships } = await supabase
+      .from("campaign_affiliates")
+      .select("campaign_id")
+      .eq("affiliate_id", user.id)
+      .in("campaign_id", ids);
+    amplifyJoinedIds = (memberships ?? []).map((m) => m.campaign_id as string);
+    amplifyOwnIds = amplifyCampaigns
+      .filter((c) => c.organizerId === user.id)
+      .map((c) => c.campaignId);
+  }
 
   const allEvents = dbEvents || [];
   
@@ -265,6 +289,44 @@ export default async function Home() {
               </div>
             )}
           </div>
+
+          {/* 4.4 Earn With Asikko — Amplify discovery (everyone; null if empty) */}
+          {amplifyCampaigns.length > 0 && (
+            <div data-reveal className="w-full mb-24 relative z-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
+                    <Rocket className="w-3.5 h-3.5" /> Asikko Amplify
+                  </span>
+                  <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
+                    Earn With Asikko
+                  </h2>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
+                    Promote events you love and earn on every ticket you drive.
+                  </p>
+                </div>
+                <Link
+                  href="/amplify"
+                  className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
+                >
+                  Browse all campaigns{" "}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {amplifyCampaigns.map((card) => (
+                  <CampaignCard
+                    key={card.campaignId}
+                    card={card}
+                    loggedIn={!!user}
+                    joined={amplifyJoinedIds.includes(card.campaignId)}
+                    isOwnEvent={amplifyOwnIds.includes(card.campaignId)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* 4.5 For Event Professionals CTA Section */}
           <div data-reveal className="w-full mb-12 relative z-10">

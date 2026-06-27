@@ -13,6 +13,7 @@ import { markTicketIssued, round2 } from "./engine";
 import type { PaymentPlan } from "./types";
 import { sendFlexPayTicketIssuedEmail } from "@/lib/email";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
+import { recordConversionAndNotify } from "@/lib/referrals/notify";
 
 interface IssuedTicket {
   uniqueCode: string;
@@ -101,6 +102,40 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
     }
   } catch (err) {
     console.error("FlexPay auto-follow failed (non-fatal):", err);
+  }
+
+  // Amplify — record the affiliate conversion now that the plan is FULLY paid and
+  // tickets are issued (installment plans only attribute on completion, never on
+  // a partial payment). Best-effort + idempotent on the chosen transaction id.
+  // No-op when the plan carries no `ref`. Fully wrapped — never breaks issuance.
+  try {
+    const ref = plan.metadata?.ref as string | undefined;
+    if (ref && plan.subject_type === "event_ticket" && plan.subject_id) {
+      // Attribute against the plan's first installment transaction (stable, unique
+      // per plan) so webhook redelivery / re-completion stays idempotent.
+      const { data: firstInst } = await supabase
+        .from("payment_plan_installments")
+        .select("transaction_id")
+        .eq("plan_id", plan.id)
+        .order("paid_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      const transactionId = firstInst?.transaction_id as string | undefined;
+      if (transactionId) {
+        await recordConversionAndNotify({
+          code: ref,
+          subjectId: plan.subject_id,
+          transactionId,
+          buyerId: plan.user_id,
+          ticketValue: Number(plan.metadata?.ticket_value ?? 0),
+          quantity: Math.max(1, Number(plan.metadata?.quantity ?? 1)),
+          eventEnd: (plan.metadata?.event_end as string | undefined) ?? plan.deadline ?? null,
+          eventTitle: String(plan.metadata?.event_title ?? "your event"),
+        });
+      }
+    }
+  } catch (err) {
+    console.error("FlexPay Amplify conversion recording failed (non-fatal):", err);
   }
 
   // Resolve buyer email (metadata first, then profile, then auth).

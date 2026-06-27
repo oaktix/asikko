@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { computeRefundBreakdown } from "@/lib/flexpay/refund";
 import { sendFlexPayRefundApprovedEmail } from "@/lib/email";
+import { cancelConversionByTransaction, commissionCancelledEmail } from "@/lib/referrals";
+import { dispatchNotification } from "@/lib/notifications";
 
 async function requireAdmin() {
   const supabase = await createServerClient();
@@ -86,6 +88,53 @@ export async function POST(req: Request) {
     }
     if (laterTxIds.length > 0) {
       await svc.from("transactions").update({ status: "refunded" }).in("id", laterTxIds);
+    }
+
+    // Amplify — a refunded FlexPay plan reverses the sale, so cancel any affiliate
+    // commission attributed to this plan's transactions and notify the affiliate.
+    // The conversion (recorded only on full completion) is attributed against the
+    // plan's first installment transaction; cancel across all of them defensively.
+    // Best-effort + idempotent — never breaks the refund.
+    try {
+      const allTxIds = installments.map((i) => i.transaction_id).filter(Boolean) as string[];
+      for (const txId of allTxIds) {
+        // Look up the conversion BEFORE cancelling so we can email the affiliate.
+        const { data: conv } = await svc
+          .from("referral_conversions")
+          .select("id, affiliate_id, commission, status")
+          .eq("transaction_id", txId)
+          .maybeSingle();
+
+        await cancelConversionByTransaction(txId);
+
+        if (conv?.affiliate_id && conv.status !== "cancelled") {
+          try {
+            let affiliateName = "there";
+            const { data: affProf } = await svc
+              .from("profiles")
+              .select("full_name")
+              .eq("id", conv.affiliate_id)
+              .maybeSingle();
+            if (affProf?.full_name) affiliateName = affProf.full_name;
+            const eventTitle = String(plan?.metadata?.event_title ?? "an event");
+            const amount = Number(conv.commission) || 0;
+            await dispatchNotification({
+              userId: conv.affiliate_id,
+              type: "affiliate_commission_cancelled",
+              payload: {
+                subject: "A commission was adjusted",
+                title: "A commission was adjusted",
+                body: `A ticket sale you earned on for ${eventTitle} was reversed, so the related commission of ₦${amount.toLocaleString()} was removed.`,
+                html: commissionCancelledEmail({ affiliateName, eventTitle, amount }),
+              },
+            });
+          } catch (emailErr) {
+            console.error("Amplify commission-cancelled email failed (non-fatal):", emailErr);
+          }
+        }
+      }
+    } catch (amplifyErr) {
+      console.error("Amplify refund cancellation failed (non-fatal):", amplifyErr);
     }
 
     // Email the customer a transparent breakdown.

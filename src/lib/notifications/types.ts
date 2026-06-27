@@ -7,7 +7,14 @@ export type NotificationType =
   | 'organizer_update'
   | 'new_event'
   | 'recommendation_digest'
-  | 'saved_event_alert';
+  | 'saved_event_alert'
+  // Asikko Amplify (affiliate / referral) notices:
+  | 'affiliate_sale'
+  | 'affiliate_commission_withdrawable'
+  | 'affiliate_commission_cancelled'
+  | 'affiliate_campaign_joined'
+  | 'affiliate_invite'
+  | 'organizer_new_affiliate';
 
 export interface NotificationPayload {
   /** Email subject line (falls back to `title` when omitted). */

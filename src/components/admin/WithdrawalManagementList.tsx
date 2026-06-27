@@ -8,6 +8,8 @@ export interface Withdrawal {
   requested_at: string;
   status: string;
   processed_at?: string;
+  /** 'organizer_sale' (default) | 'affiliate' — distinguishes Amplify payouts. */
+  kind?: string;
 }
 
 interface Props {
@@ -23,6 +25,7 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
         <thead className="bg-gray-50">
           <tr>
             <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendor</th>
+            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
             <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount (₦)</th>
             <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Requested</th>
             <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
@@ -33,6 +36,17 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
           {withdrawals.map((w) => (
             <tr key={w.id} className="hover:bg-gray-50 transition-colors">
               <td className="px-4 py-2 text-sm text-gray-700">{w.vendor_id}</td>
+              <td className="px-4 py-2 text-sm">
+                {w.kind === "affiliate" ? (
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-[#FF3D1F]/10 text-[#FF3D1F]">
+                    Affiliate
+                  </span>
+                ) : (
+                  <span className="px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-600">
+                    Organizer
+                  </span>
+                )}
+              </td>
               <td className="px-4 py-2 text-sm font-semibold text-indigo-600">{w.amount.toLocaleString()}</td>
               <td className="px-4 py-2 text-sm text-gray-500">{new Date(w.requested_at).toLocaleDateString()}</td>
               <td className="px-4 py-2 text-sm">

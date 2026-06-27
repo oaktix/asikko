@@ -31,6 +31,20 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
+  // Amplify attribution (last-click): if the request carries a `?ref=<code>`,
+  // persist it as the `asikko_ref` cookie (30 days) so checkout can attribute a
+  // sale to the affiliate. Always overwrite with the newest ref. This is a pure
+  // cookie write on the response and never alters auth/redirect logic.
+  const refCode = request.nextUrl.searchParams.get('ref')
+  if (refCode) {
+    response.cookies.set('asikko_ref', refCode, {
+      maxAge: 60 * 60 * 24 * 30,
+      path: '/',
+      httpOnly: false, // must be readable by the checkout button / RefTracker JS
+      sameSite: 'lax',
+    })
+  }
+
   // Protected routes
   const isDashboardRoute = request.nextUrl.pathname.startsWith('/dashboard')
   const isOrganizerRoute = request.nextUrl.pathname.startsWith('/organizer')
