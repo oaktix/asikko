@@ -197,6 +197,14 @@ export default async function DiscoverEvents({
                         <span className="absolute top-4 left-4 bg-indigo-500 text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">
                           {event.category}
                         </span>
+                        {event.allow_flexpay !== false && event.pricing_type === "paid" && (
+                          <span
+                            title="Reserve with just 30% upfront."
+                            className="absolute top-4 right-4 bg-orange-500 text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-sm"
+                          >
+                            🟠 FlexPay
+                          </span>
+                        )}
                       </div>
                       
                       <div className="p-6">

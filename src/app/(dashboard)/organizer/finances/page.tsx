@@ -26,12 +26,12 @@ export default async function OrganizerFinances() {
 
   const eventIds = events?.map(e => e.id) || [];
 
-  // Fetch successful transactions for organizer's events
-  let transactions: { vendor_net: number }[] = [];
+  // Fetch successful transactions for organizer's events (incl. escrow status).
+  let transactions: { vendor_net: number; settlement_status?: string | null }[] = [];
   if (eventIds.length > 0) {
     const { data: txs } = await supabase
       .from("transactions")
-      .select("vendor_net")
+      .select("vendor_net, settlement_status")
       .in("event_id", eventIds)
       .eq("status", "success");
     transactions = txs || [];
@@ -44,9 +44,16 @@ export default async function OrganizerFinances() {
     .eq("vendor_id", user.id)
     .order("requested_at", { ascending: false });
 
-  // Stats calculation
-  const totalSales = transactions.reduce((sum, tx) => sum + (Number(tx.vendor_net) || 0), 0);
-  
+  // Stats calculation.
+  // Held FlexPay installments are excluded from withdrawable earnings until released.
+  const isHeld = (s?: string | null) => s === "held";
+  const totalSales = transactions
+    .filter((tx) => !isHeld(tx.settlement_status))
+    .reduce((sum, tx) => sum + (Number(tx.vendor_net) || 0), 0);
+  const heldBalance = transactions
+    .filter((tx) => isHeld(tx.settlement_status))
+    .reduce((sum, tx) => sum + (Number(tx.vendor_net) || 0), 0);
+
   const totalWithdrawnAndPending = (withdrawals || [])
     .filter(w => w.status === "approved" || w.status === "pending")
     .reduce((sum, w) => sum + Number(w.amount) + 50, 0);
@@ -91,7 +98,7 @@ export default async function OrganizerFinances() {
       </div>
 
       {/* Financial Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Available Balance</p>
           <p className="text-3xl font-bold font-heading text-green-600">₦{availableBalance.toLocaleString()}</p>
@@ -113,6 +120,17 @@ export default async function OrganizerFinances() {
           <p className="text-3xl font-bold font-heading text-indigo-600">₦{totalSales.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
             <ArrowDownCircle className="w-4 h-4 text-indigo-500" /> Excludes platform fees
+          </div>
+        </div>
+
+        <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+          <p className="text-sm text-zinc-500 mb-1 flex items-center gap-1.5">
+            Pending Installments
+            <span className="px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase tracking-wide">Held</span>
+          </p>
+          <p className="text-3xl font-bold font-heading text-orange-600">₦{heldBalance.toLocaleString()}</p>
+          <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+            <Clock className="w-4 h-4 text-orange-500" /> FlexPay — releases when paid or event starts
           </div>
         </div>
       </div>

@@ -1,0 +1,72 @@
+/**
+ * Buyer-initiated FlexPay refund request.
+ * Rules (FlexPay Terms):
+ *  - Only fully completed purchases (status 'ticket_issued') qualify.
+ *  - Active installment plans cannot be refunded.
+ *  - Must be submitted at least 48h before the event starts.
+ * Creates a 'pending' request; an admin processes it manually.
+ */
+import { createClient } from "@supabase/supabase-js";
+import { NextResponse } from "next/server";
+import { createClient as createServerClient } from "@/lib/supabase/server";
+import { REFUND_MIN_HOURS_BEFORE, REFUND_PROCESSING_FEE_PCT } from "@/lib/flexpay/constants";
+
+export async function POST(req: Request) {
+  try {
+    const { plan_id } = await req.json();
+    if (!plan_id) return NextResponse.json({ error: "Missing plan_id" }, { status: 400 });
+
+    const userClient = await createServerClient();
+    const {
+      data: { user },
+    } = await userClient.auth.getUser();
+    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+
+    const { data: plan } = await admin.from("payment_plans").select("*").eq("id", plan_id).maybeSingle();
+    if (!plan || plan.user_id !== user.id) {
+      return NextResponse.json({ error: "Plan not found" }, { status: 404 });
+    }
+    if (plan.status !== "ticket_issued") {
+      return NextResponse.json(
+        { error: "Only fully completed ticket purchases can be refunded. Active installment plans don't qualify." },
+        { status: 400 },
+      );
+    }
+    const hoursUntil = (new Date(plan.deadline).getTime() - Date.now()) / 3_600_000;
+    if (hoursUntil < REFUND_MIN_HOURS_BEFORE) {
+      return NextResponse.json(
+        { error: `Refunds must be requested at least ${REFUND_MIN_HOURS_BEFORE} hours before the event.` },
+        { status: 400 },
+      );
+    }
+
+    // Avoid duplicate open requests.
+    const { data: existing } = await admin
+      .from("flexpay_refund_requests")
+      .select("id")
+      .eq("plan_id", plan_id)
+      .eq("status", "pending")
+      .maybeSingle();
+    if (existing) {
+      return NextResponse.json({ error: "You already have a pending refund request for this plan." }, { status: 400 });
+    }
+
+    const paid = Number(plan.amount_paid);
+    const processingFee = Math.round(paid * REFUND_PROCESSING_FEE_PCT * 100) / 100;
+
+    const { error } = await admin.from("flexpay_refund_requests").insert({
+      plan_id,
+      user_id: user.id,
+      status: "pending",
+      amount_requested: paid,
+      processing_fee: processingFee,
+    });
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    return NextResponse.json({ error: (err as Error).message || "Internal Server Error" }, { status: 500 });
+  }
+}

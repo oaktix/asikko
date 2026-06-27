@@ -1341,3 +1341,217 @@ export async function sendOrganizerPendingRequestEmail(opts: {
     emoji: "🔔", tagline: "Approval Needed", title: "New Registration", bodyHtml: body,
   }));
 }
+
+/** ================================================================== */
+/** Asikko FlexPay — «Reserve Now. Pay Your Way.»                       */
+/** Warm, encouraging copy. Never debt-collection.                      */
+/** ================================================================== */
+
+const FLEXPAY_SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asikko.com";
+
+function flexPayProgressBar(percent: number): string {
+  const p = Math.max(0, Math.min(100, Math.round(percent)));
+  return `
+    <div style="background:#EDE7DC; border-radius:999px; height:14px; width:100%; overflow:hidden; margin:4px 0 6px;">
+      <div style="background:linear-gradient(135deg,#FF8A00,#FF3D1F); height:14px; width:${p}%; border-radius:999px;"></div>
+    </div>
+    <p style="margin:0 0 20px; font-size:12px; font-weight:700; color:#FF3D1F;">${p}% paid</p>`;
+}
+
+function flexPayCta(href: string, label: string): string {
+  return `
+    <table width="100%" cellpadding="0" cellspacing="0">
+      <tr><td align="center">
+        <a href="${href}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E62F12); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">${label}</a>
+      </td></tr>
+    </table>`;
+}
+
+/** Sent right after the first (reservation) payment succeeds. */
+export async function sendFlexPayFirstPaymentEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+  eventSlug?: string;
+  percent: number;
+  paid: number;
+  remaining: number;
+  deadline?: string;
+  eventBanner?: string | null;
+}) {
+  const { to, recipientName, eventTitle, percent, paid, remaining, deadline, eventBanner } = opts;
+  const deadlineText = deadline
+    ? new Date(deadline).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })
+    : "the event start";
+  const subject = `You're in! ${eventTitle} is reserved 🎟️`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your spot is reserved. 🎉</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
+      Nice one${recipientName ? `, ${recipientName}` : ""} — your ticket for <strong style="color:#1A1A1A;">${eventTitle}</strong> is held with FlexPay. Pay the rest your way, any amount, anytime before ${deadlineText}.
+    </p>
+    ${eventBanner ? `<img src="${eventBanner}" alt="${eventTitle}" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:20px;" />` : ""}
+    ${flexPayProgressBar(percent)}
+    <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
+      <table width="100%" cellpadding="0" cellspacing="0">
+        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Paid so far:</strong> ₦${paid.toLocaleString()}</td></tr>
+        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Remaining:</strong> ₦${remaining.toLocaleString()}</td></tr>
+        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Complete before:</strong> ${deadlineText}</td></tr>
+      </table>
+    </div>
+    <p style="font-size:13px; color:#7A7570; line-height:1.6; margin:0 0 24px;">Your QR ticket lands the moment you finish paying. No rush — take it at your pace.</p>
+    ${flexPayCta(`${FLEXPAY_SITE}/dashboard/flexpay`, "View my plan →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "🎟️", tagline: "Reserve Now. Pay Your Way.", title: "Reservation Confirmed", bodyHtml: body }));
+}
+
+/** Sent after each subsequent (non-final) installment. */
+export async function sendFlexPayInstallmentPaidEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+  percent: number;
+  paid: number;
+  remaining: number;
+  eventBanner?: string | null;
+}) {
+  const { to, recipientName, eventTitle, percent, paid, remaining } = opts;
+  const subject = `You're ${Math.round(percent)}% there 🎉`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Payment received — you're ${Math.round(percent)}% there.</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
+      Lovely${recipientName ? `, ${recipientName}` : ""}. Only <strong style="color:#FF3D1F;">₦${remaining.toLocaleString()}</strong> left on <strong style="color:#1A1A1A;">${eventTitle}</strong>. Your ticket is almost yours.
+    </p>
+    ${flexPayProgressBar(percent)}
+    <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
+      <table width="100%" cellpadding="0" cellspacing="0">
+        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Paid so far:</strong> ₦${paid.toLocaleString()}</td></tr>
+        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Remaining:</strong> ₦${remaining.toLocaleString()}</td></tr>
+      </table>
+    </div>
+    ${flexPayCta(`${FLEXPAY_SITE}/dashboard/flexpay`, "Continue payment →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "📈", tagline: "Reserve Now. Pay Your Way.", title: "Payment Received", bodyHtml: body }));
+}
+
+/** Optional: balance fully cleared (ticket issuance follows). */
+export async function sendFlexPayBalanceCompletedEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+}) {
+  const { to, recipientName, eventTitle } = opts;
+  const subject = `Balance cleared — ${eventTitle} 🎉`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">That's it — you're fully paid! 🎉</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 24px;">
+      Brilliant${recipientName ? `, ${recipientName}` : ""}. Your FlexPay plan for <strong style="color:#1A1A1A;">${eventTitle}</strong> is complete. We're generating your QR ticket now — it'll be in your Tickets dashboard in moments.
+    </p>
+    ${flexPayCta(`${FLEXPAY_SITE}/dashboard/tickets`, "Go to my tickets →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "✅", tagline: "Reserve Now. Pay Your Way.", title: "Balance Cleared", bodyHtml: body }));
+}
+
+/** Sent when the plan completes and the QR ticket is issued. */
+export async function sendFlexPayTicketIssuedEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+  eventSlug?: string;
+  totalPaid: number;
+  ticketCount: number;
+  eventBanner?: string | null;
+}) {
+  const { to, recipientName, eventTitle, totalPaid, ticketCount, eventBanner } = opts;
+  const subject = `🎉 Your ticket is ready — ${eventTitle}`;
+  const body = `
+    <h2 style="font-size:24px; font-weight:800; color:#1A1A1A; margin:0 0 8px;">Congratulations! 🎉</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
+      ${recipientName ? `${recipientName}, your` : "Your"} reservation for <strong style="color:#1A1A1A;">${eventTitle}</strong> is complete and your QR ${ticketCount > 1 ? "tickets are" : "ticket is"} ready. Find ${ticketCount > 1 ? "them" : "it"} in your Tickets dashboard.
+    </p>
+    ${eventBanner ? `<img src="${eventBanner}" alt="${eventTitle}" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:20px;" />` : ""}
+    <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
+      <table width="100%" cellpadding="0" cellspacing="0">
+        <tr><td style="padding:4px 0; font-size:13px; color:#284734;"><strong>Total paid:</strong> ₦${totalPaid.toLocaleString()}</td></tr>
+        <tr><td style="padding:4px 0; font-size:13px; color:#284734;"><strong>Tickets:</strong> ${ticketCount}</td></tr>
+      </table>
+    </div>
+    ${flexPayCta(`${FLEXPAY_SITE}/dashboard/tickets`, "View my ticket →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "🎉", tagline: "Reserve Now. Pay Your Way.", title: "Ticket Ready", bodyHtml: body }));
+}
+
+/** Friendly outstanding-balance reminder. windowLabel drives urgency wording. */
+export async function sendFlexPayReminderEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+  percent: number;
+  remaining: number;
+  deadline?: string;
+  windowLabel?: "72h" | "24h" | "general";
+  eventBanner?: string | null;
+}) {
+  const { to, recipientName, eventTitle, percent, remaining, deadline, windowLabel = "general" } = opts;
+  const deadlineText = deadline
+    ? new Date(deadline).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })
+    : "the event start";
+  const subject =
+    windowLabel === "72h"
+      ? `3 days to go — ₦${remaining.toLocaleString()} left on ${eventTitle}`
+      : windowLabel === "24h"
+      ? `Last day to lock in ${eventTitle} 🎟️`
+      : `Almost there — ${eventTitle}`;
+  const lead =
+    windowLabel === "24h"
+      ? `Just a heads-up${recipientName ? `, ${recipientName}` : ""} — ${eventTitle} starts soon. Finish the last <strong style="color:#FF3D1F;">₦${remaining.toLocaleString()}</strong> before ${deadlineText} and your ticket is yours.`
+      : `You're ${Math.round(percent)}% of the way to <strong style="color:#1A1A1A;">${eventTitle}</strong>${recipientName ? `, ${recipientName}` : ""}. Only <strong style="color:#FF3D1F;">₦${remaining.toLocaleString()}</strong> left — complete it anytime before ${deadlineText}.`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your ticket is almost yours.</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">${lead}</p>
+    ${flexPayProgressBar(percent)}
+    ${flexPayCta(`${FLEXPAY_SITE}/dashboard/flexpay`, "Complete payment →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "⏳", tagline: "Reserve Now. Pay Your Way.", title: "Outstanding Balance", bodyHtml: body }));
+}
+
+/** Sent when an incomplete plan expires at event start. Gentle, never harsh. */
+export async function sendFlexPayCancellationEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+  paid: number;
+}) {
+  const { to, recipientName, eventTitle, paid } = opts;
+  const subject = `About your ${eventTitle} reservation`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your reservation has closed.</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
+      Hi${recipientName ? ` ${recipientName}` : ""}, <strong style="color:#1A1A1A;">${eventTitle}</strong> has now started, so its FlexPay plan has closed and a ticket wasn't issued. Per the FlexPay terms you accepted, payments made (₦${paid.toLocaleString()}) are non-refundable once the event begins.
+    </p>
+    <p style="font-size:13px; color:#7A7570; line-height:1.6; margin:0 0 24px;">
+      We'd genuinely love to see you at the next one — reserve early with just 30% upfront and finish at your pace.
+    </p>
+    ${flexPayCta(`${FLEXPAY_SITE}/events`, "Explore upcoming events →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "🗓️", tagline: "Reserve Now. Pay Your Way.", title: "Reservation Closed", bodyHtml: body }));
+}
+
+/** Sent to the organizer when held FlexPay funds are released to their wallet. */
+export async function sendOrganizerFundsReleasedEmail(opts: {
+  to: string;
+  organizerName?: string;
+  eventTitle: string;
+  amount: number;
+  reason: "completed" | "event_started";
+}) {
+  const { to, organizerName, eventTitle, amount, reason } = opts;
+  const why =
+    reason === "completed"
+      ? `A buyer just completed their FlexPay plan for <strong style="color:#1A1A1A;">${eventTitle}</strong>.`
+      : `<strong style="color:#1A1A1A;">${eventTitle}</strong> has started, so the held FlexPay balances for it have settled.`;
+  const subject = `₦${amount.toLocaleString()} from FlexPay is now in your wallet`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your money's moving. 💰</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
+      Hi${organizerName ? ` ${organizerName}` : ""}, ${why} We've moved <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> from FlexPay escrow into your available wallet balance — ready to withdraw.
+    </p>
+    <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
+      <p style="margin:0; font-size:13px; color:#284734;">FlexPay installments are held while a plan is in progress, then released to you once it's fully paid or the event begins. This keeps refunds clean and your earnings reliable.</p>
+    </div>
+    ${flexPayCta(`${FLEXPAY_SITE}/organizer/finances`, "View my wallet →")}`;
+  await sendEmail(to, subject, registrationShell({ emoji: "💰", tagline: "FlexPay Settlement", title: "Funds Released", bodyHtml: body }));
+}

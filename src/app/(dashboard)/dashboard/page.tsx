@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import TicketCard from "@/components/dashboard/TicketCard";
+import FlexPayWidget from "@/components/dashboard/FlexPayWidget";
 
 export default async function UserDashboard() {
   const supabase = await createClient();
@@ -48,6 +49,9 @@ export default async function UserDashboard() {
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 blur-3xl -mr-20 -mt-20 rounded-full" />
       </div>
+
+      {/* FlexPay progress widget (renders only when there's an active plan) */}
+      <FlexPayWidget userId={user.id} />
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

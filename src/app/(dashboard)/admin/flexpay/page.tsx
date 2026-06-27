@@ -1,0 +1,132 @@
+import { createClient } from "@/lib/supabase/server";
+import { createClient as createAdminSupabase } from "@supabase/supabase-js";
+import { redirect } from "next/navigation";
+import { ShieldAlert, CreditCard } from "lucide-react";
+import { getPlanProgress } from "@/lib/flexpay/engine";
+import type { PaymentPlan, FlexPayRefundRequest } from "@/lib/flexpay/types";
+import AdminFlexPayConsole, { type AdminPlanRow, type AdminRefundRow } from "@/components/admin/AdminFlexPayConsole";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminFlexPayPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/admin");
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const role = profile?.role; // authoritative server-side role only (never client-settable metadata)
+  if (role !== "admin" && role !== "super_admin") {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center">
+        <ShieldAlert className="w-16 h-16 text-orange-500 mb-4" />
+        <h1 className="text-2xl font-bold font-heading">Unauthorized Access</h1>
+        <p className="text-zinc-500 max-w-md mt-2 text-sm">FlexPay management is reserved for administrators.</p>
+      </div>
+    );
+  }
+
+  const svc = createAdminSupabase(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  );
+
+  const { data: plansData } = await svc
+    .from("payment_plans")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(500);
+  const allPlans = (plansData as PaymentPlan[]) ?? [];
+
+  // Buyer emails for display + search.
+  const userIds = [...new Set(allPlans.map((p) => p.user_id))];
+  const emailById = new Map<string, string>();
+  const nameById = new Map<string, string>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await svc.from("profiles").select("id, email, full_name").in("id", userIds);
+    for (const pr of profiles ?? []) {
+      if (pr.email) emailById.set(pr.id, pr.email);
+      if (pr.full_name) nameById.set(pr.id, pr.full_name);
+    }
+  }
+
+  const query = (q ?? "").trim().toLowerCase();
+  const matched = allPlans.filter((p) => {
+    if (!query) return true;
+    const hay = [
+      p.id,
+      String(p.metadata?.event_title ?? ""),
+      String(p.metadata?.ticket_type_name ?? ""),
+      emailById.get(p.user_id) ?? "",
+      nameById.get(p.user_id) ?? "",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(query);
+  });
+
+  const planRows: AdminPlanRow[] = matched.slice(0, 200).map((p) => {
+    const pr = getPlanProgress(p);
+    return {
+      id: p.id,
+      status: p.status,
+      eventTitle: String(p.metadata?.event_title ?? "—"),
+      buyer: emailById.get(p.user_id) || nameById.get(p.user_id) || p.user_id.slice(0, 8),
+      paid: pr.paid,
+      total: pr.total,
+      remaining: pr.remaining,
+      deadline: p.deadline,
+    };
+  });
+
+  // Refund requests (with plan + user context).
+  const { data: refundData } = await svc
+    .from("flexpay_refund_requests")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  const refunds = (refundData as FlexPayRefundRequest[]) ?? [];
+  const refundPlanIds = [...new Set(refunds.map((r) => r.plan_id))];
+  const planTitleById = new Map<string, string>();
+  if (refundPlanIds.length > 0) {
+    const { data: rPlans } = await svc.from("payment_plans").select("id, metadata").in("id", refundPlanIds);
+    for (const rp of rPlans ?? []) planTitleById.set(rp.id, String((rp.metadata as { event_title?: string })?.event_title ?? "—"));
+  }
+  const refundUserIds = [...new Set(refunds.map((r) => r.user_id))];
+  if (refundUserIds.length > 0) {
+    const { data: rProfiles } = await svc.from("profiles").select("id, email").in("id", refundUserIds);
+    for (const pr of rProfiles ?? []) if (pr.email) emailById.set(pr.id, pr.email);
+  }
+  const refundRows: AdminRefundRow[] = refunds.map((r) => ({
+    id: r.id,
+    eventTitle: planTitleById.get(r.plan_id) ?? "—",
+    buyer: emailById.get(r.user_id) || r.user_id.slice(0, 8),
+    status: r.status,
+    amountRequested: Number(r.amount_requested),
+    processingFee: Number(r.processing_fee),
+    amountApproved: r.amount_approved != null ? Number(r.amount_approved) : null,
+    refundReference: r.refund_reference,
+    adminNotes: r.admin_notes,
+    createdAt: r.created_at,
+  }));
+
+  return (
+    <div className="space-y-8 pb-12">
+      <div>
+        <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
+          <CreditCard className="w-8 h-8 text-orange-500" /> FlexPay Management
+        </h1>
+        <p className="text-zinc-500">Search plans, manage balances, process refunds, and export reports.</p>
+      </div>
+      <AdminFlexPayConsole
+        plans={planRows}
+        refunds={refundRows}
+        query={q ?? ""}
+        totalPlans={allPlans.length}
+        shown={planRows.length}
+      />
+    </div>
+  );
+}

@@ -64,6 +64,7 @@ interface EventData {
   absorb_fees?: boolean;
   status?: string;
   show_ticket_volume?: boolean;
+  allow_flexpay?: boolean;
 }
 
 interface EventCreationWizardProps {
@@ -123,6 +124,7 @@ export default function EventCreationWizard({
     enable_waitlist: event?.enable_waitlist || false,
     absorb_fees: event?.absorb_fees || false,
     show_ticket_volume: event?.show_ticket_volume || false,
+    allow_flexpay: event?.allow_flexpay ?? true,
     ticketTypes: (event?.ticket_types?.map(t => ({ ...t, capacity: t.capacity ?? undefined, early_bird_until: t.early_bird_until ?? undefined, early_bird_capacity: t.early_bird_capacity ?? undefined })) as TicketType[]) || [
       { name: "General Admission", price: 0, early_bird_price: undefined, early_bird_capacity: undefined, description: "Basic entry to the event.", perks: [] as string[], capacity: undefined, early_bird_until: undefined }
     ] as TicketType[],
@@ -227,6 +229,7 @@ export default function EventCreationWizard({
       absorb_fees: formData.absorb_fees,
       status: event?.status || "published",
       show_ticket_volume: formData.show_ticket_volume,
+      allow_flexpay: formData.allow_flexpay,
     };
 
     if (isAdminMode) {
@@ -675,6 +678,23 @@ export default function EventCreationWizard({
                 <span className="block">Absorb Platform Fees</span>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400 font-normal block mt-0.5">
                   If checked, platform fees will be deducted from your ticket payout (buyer pays only the ticket price). Otherwise, platform fees are added to the ticket price paid by the buyer.
+                </span>
+              </div>
+            </label>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
+            <label className="flex items-start gap-3 text-sm font-bold text-zinc-800 dark:text-zinc-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={!formData.allow_flexpay}
+                onChange={(e) => updateForm("allow_flexpay", !e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-zinc-300 dark:border-white/10 bg-white dark:bg-white/5 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-600 dark:focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
+              />
+              <div>
+                <span className="block">Disable Asikko FlexPay for this event</span>
+                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-normal block mt-0.5">
+                  FlexPay lets buyers reserve a ticket with 30% upfront and pay the rest before the event starts. It&apos;s on by default — check this to require full payment upfront for this event only.
                 </span>
               </div>
             </label>

@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { X, Minus, Plus, Loader2, ArrowLeft, Mail, User as UserIcon, Phone } from "lucide-react";
 import TransactpayButton from "../checkout/TransactpayButton";
+import FlexPayPanel from "../checkout/FlexPayPanel";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -13,6 +14,9 @@ interface TicketSelectionModalProps {
     slug: string;
     absorb_fees?: boolean;
     show_ticket_volume?: boolean;
+    allow_flexpay?: boolean;
+    start_date?: string;
+    pricing_type?: string;
   };
   ticketType: {
     name: string;
@@ -43,6 +47,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
   const [userProfile, setUserProfile] = useState<{ full_name: string | null; phone: string | null } | null>(null);
   const [freeLoading, setFreeLoading] = useState(false);
   const [freeError, setFreeError] = useState<string | null>(null);
+  const [payMethod, setPayMethod] = useState<"full" | "flexpay">("full");
 
   // Coupon States
   const [couponCode, setCouponCode] = useState("");
@@ -130,6 +135,19 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
   const isAbsorbed = event.absorb_fees === true;
   const serviceFee = isAbsorbed ? 0 : baseAmount * (platformFeePercent / 100);
   const totalAmount = baseAmount + serviceFee;
+
+  // FlexPay uses the FULL (non-coupon) price. Only available to logged-in users on
+  // eligible paid events, and only before the event starts.
+  const flexBase = effectivePrice * quantity;
+  const flexFee = isAbsorbed ? 0 : flexBase * (platformFeePercent / 100);
+  const flexTotal = Math.round((flexBase + flexFee) * 100) / 100;
+  const flexMin = Math.round(flexTotal * 0.3 * 100) / 100;
+  const eventNotStarted = event.start_date ? new Date(event.start_date) > new Date() : true;
+  const flexPayEligible =
+    Boolean(user) &&
+    event.allow_flexpay !== false &&
+    flexTotal > 0 &&
+    eventNotStarted;
 
   const earlyBirdRemaining = ticketType.early_bird_capacity ? Math.max(0, ticketType.early_bird_capacity - soldCount) : 999;
   const regularRemaining = ticketType.capacity !== undefined && ticketType.capacity !== null && Number(ticketType.capacity) > 0
@@ -475,23 +493,69 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                       Checking out as guest: <span className="font-bold">{guestEmail}</span>
                     </div>
                   )}
-                  <TransactpayButton
-                    email={activeUser.email}
-                    amount={totalAmount}
-                    firstName={userProfile?.full_name?.split(" ")[0] || undefined}
-                    lastName={userProfile?.full_name?.split(" ").slice(1).join(" ") || undefined}
-                    phone={userProfile?.phone || undefined}
-                    couponCode={appliedCoupon?.code || undefined}
-                    metadata={{
-                      event_id: event.id,
-                      ticket_type_name: ticketType.name,
-                      quantity: quantity,
-                      user_id: activeUser.id,
-                      guest_name: !user ? guestName : undefined
-                    }}
-                    onSuccess={handleSuccess}
-                    onClose={() => console.log('Payment closed')}
-                  />
+
+                  {flexPayEligible && (
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPayMethod("full")}
+                        className={`text-left p-3 rounded-xl border transition cursor-pointer ${payMethod === "full" ? "border-indigo-500 bg-indigo-50" : "border-zinc-200 bg-white hover:border-zinc-300"}`}
+                      >
+                        <p className="text-sm font-bold text-zinc-900">Pay in Full</p>
+                        <p className="text-[11px] text-zinc-500 mt-0.5">Ticket issued immediately</p>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPayMethod("flexpay")}
+                        className={`text-left p-3 rounded-xl border transition cursor-pointer ${payMethod === "flexpay" ? "border-orange-500 bg-orange-50" : "border-zinc-200 bg-white hover:border-zinc-300"}`}
+                      >
+                        <p className="text-sm font-bold text-zinc-900">🟠 Asikko FlexPay</p>
+                        <p className="text-[11px] text-zinc-500 mt-0.5">Reserve with 30% upfront</p>
+                      </button>
+                    </div>
+                  )}
+
+                  {flexPayEligible && payMethod === "flexpay" ? (
+                    <FlexPayPanel
+                      total={flexTotal}
+                      alreadyPaid={0}
+                      minNow={flexMin}
+                      deadline={event.start_date}
+                      email={activeUser.email}
+                      firstName={userProfile?.full_name?.split(" ")[0] || undefined}
+                      lastName={userProfile?.full_name?.split(" ").slice(1).join(" ") || undefined}
+                      phone={userProfile?.phone || undefined}
+                      description={`${quantity}x ${ticketType.name} — FlexPay reservation`}
+                      eventTitle={event.title}
+                      termsRequired
+                      buildInitBody={(amt, terms) => ({
+                        event_id: event.id,
+                        ticket_type_name: ticketType.name,
+                        quantity,
+                        amount: amt,
+                        terms_accepted: terms,
+                      })}
+                      onSuccess={handleSuccess}
+                    />
+                  ) : (
+                    <TransactpayButton
+                      email={activeUser.email}
+                      amount={totalAmount}
+                      firstName={userProfile?.full_name?.split(" ")[0] || undefined}
+                      lastName={userProfile?.full_name?.split(" ").slice(1).join(" ") || undefined}
+                      phone={userProfile?.phone || undefined}
+                      couponCode={appliedCoupon?.code || undefined}
+                      metadata={{
+                        event_id: event.id,
+                        ticket_type_name: ticketType.name,
+                        quantity: quantity,
+                        user_id: activeUser.id,
+                        guest_name: !user ? guestName : undefined
+                      }}
+                      onSuccess={handleSuccess}
+                      onClose={() => console.log('Payment closed')}
+                    />
+                  )}
                 </div>
               ) : (
                 <div className="space-y-4">

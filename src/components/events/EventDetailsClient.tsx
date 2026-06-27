@@ -30,6 +30,8 @@ interface EventDetailsClientProps {
     ticket_types: TicketType[];
     absorb_fees?: boolean;
     show_ticket_volume?: boolean;
+    allow_flexpay?: boolean;
+    pricing_type?: string;
   };
   user: {
     id: string;
@@ -211,6 +213,13 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                     <p className={`text-2xl font-bold font-heading ${isUnavailable ? "text-zinc-400" : "text-zinc-900 dark:text-white"}`}>
                       {Number(ticket.price) === 0 ? "Free" : `₦${Number(ticket.price).toLocaleString()}`}
                     </p>
+                  )}
+                  {!isUnavailable && Number(ticket.price) > 0 && event.allow_flexpay !== false && (
+                    <div className="mt-2 max-w-[190px] ml-auto text-right">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">🟠 FlexPay Available</span>
+                      <p className="text-[11px] text-zinc-500 mt-1 leading-snug">Reserve your ticket today with just 30% upfront.</p>
+                      <p className="text-[11px] text-zinc-400 mt-0.5 leading-snug">Complete payment anytime before the event starts.</p>
+                    </div>
                   )}
                 </div>
                 {isUnavailable ? (
