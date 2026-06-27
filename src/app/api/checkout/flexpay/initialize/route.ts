@@ -116,9 +116,6 @@ export async function POST(req: Request) {
     if (event.allow_flexpay === false) {
       return NextResponse.json({ error: "FlexPay isn't available for this event." }, { status: 400 });
     }
-    if (event.pricing_type !== "paid") {
-      return NextResponse.json({ error: "FlexPay is only available on paid events." }, { status: 400 });
-    }
     if (new Date(event.start_date) <= new Date()) {
       return NextResponse.json({ error: "This event has already started." }, { status: 400 });
     }
@@ -129,6 +126,12 @@ export async function POST(req: Request) {
     }
     if (tier.is_closed) {
       return NextResponse.json({ error: "This ticket tier is sold out" }, { status: 400 });
+    }
+    // FlexPay applies to paid tickets only. Gate on the actual ticket price, not the
+    // event.pricing_type column (which is currently unset/null on events) — this matches
+    // the client, which surfaces FlexPay whenever the ticket price is > 0.
+    if (!(Number(tier.price) > 0) && !(Number(tier.early_bird_price) > 0)) {
+      return NextResponse.json({ error: "FlexPay is only available for paid tickets." }, { status: 400 });
     }
 
     // Capacity: sold tickets + reserved (in-progress) FlexPay plans.
