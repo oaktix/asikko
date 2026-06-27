@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Search, Download, Loader2 } from "lucide-react";
 import { PLAN_STATUS_LABEL, type PlanStatus, type RefundStatus } from "@/lib/flexpay/constants";
+import { computeRefundBreakdown } from "@/lib/flexpay/refund";
 
 const NGN = (n: number) => `₦${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 
@@ -25,6 +26,7 @@ export interface AdminRefundRow {
   buyer: string;
   status: RefundStatus;
   amountRequested: number;
+  reservationDeposit: number | null;
   processingFee: number;
   amountApproved: number | null;
   bankName: string | null;
@@ -142,6 +144,7 @@ export default function AdminFlexPayConsole({
               const form = refundForm[r.id] || { reference: "", notes: "", amount: "" };
               const setForm = (patch: Partial<typeof form>) =>
                 setRefundForm((prev) => ({ ...prev, [r.id]: { ...form, ...patch } }));
+              const b = computeRefundBreakdown(r.amountRequested, r.reservationDeposit ?? 0);
               return (
                 <div key={r.id} className="glass-card p-5 bg-white border border-[#E0DAD0] space-y-3">
                   <div className="flex flex-wrap justify-between gap-2 text-sm">
@@ -151,7 +154,8 @@ export default function AdminFlexPayConsole({
                     </div>
                     <div className="text-right">
                       <p className="text-zinc-500">Paid: <span className="font-bold text-zinc-800">{NGN(r.amountRequested)}</span></p>
-                      <p className="text-zinc-500">Fee: {NGN(r.processingFee)} · Default refund: <span className="font-bold">{NGN(r.amountRequested - r.processingFee)}</span></p>
+                      <p className="text-zinc-500">Deposit (non-refundable): {NGN(b.deposit)}</p>
+                      <p className="text-zinc-500">Fee: {NGN(b.processingFee)} · Default refund: <span className="font-bold text-orange-600">{NGN(b.refundable)}</span></p>
                     </div>
                   </div>
 
@@ -173,7 +177,7 @@ export default function AdminFlexPayConsole({
                     <input
                       value={form.amount}
                       onChange={(e) => setForm({ amount: e.target.value })}
-                      placeholder={`Amount (default ${(r.amountRequested - r.processingFee).toFixed(2)})`}
+                      placeholder={`Amount (default ${b.refundable.toFixed(2)})`}
                       className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500"
                     />
                     <input

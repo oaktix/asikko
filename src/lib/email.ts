@@ -1563,3 +1563,43 @@ export async function sendOrganizerFundsReleasedEmail(opts: {
     ${flexPayCta(`${FLEXPAY_SITE}/organizer/finances`, "View my wallet →")}`;
   await sendEmail(to, subject, registrationShell({ emoji: "💰", tagline: "FlexPay Settlement", title: "Funds Released", bodyHtml: body }));
 }
+
+/** Sent to the customer when an admin approves a FlexPay refund — full breakdown. */
+export async function sendFlexPayRefundApprovedEmail(opts: {
+  to: string;
+  recipientName?: string;
+  eventTitle: string;
+  totalPaid: number;
+  deposit: number;
+  processingFee: number;
+  refundAmount: number;
+  refundReference: string | null;
+}) {
+  const { to, recipientName, eventTitle, totalPaid, deposit, processingFee, refundAmount, refundReference } = opts;
+  const subject = `Your refund is approved — ${eventTitle}`;
+  const row = (label: string, value: string, strong = false) =>
+    `<tr>
+      <td style="padding:6px 0; font-size:13px; color:#7A7570;">${label}</td>
+      <td style="padding:6px 0; font-size:13px; text-align:right; ${strong ? "font-weight:800; color:#1A1A1A;" : "color:#1A1A1A;"}">${value}</td>
+    </tr>`;
+  const body = `
+    <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your refund is approved.</h2>
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
+      ${recipientName ? `${recipientName}, we've` : "We've"} approved your FlexPay refund for <strong style="color:#1A1A1A;">${eventTitle}</strong>.
+      It will be sent to your bank account shortly. Here's the full breakdown:
+    </p>
+    <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:20px;">
+      <table width="100%" cellpadding="0" cellspacing="0">
+        ${row("Total paid", `₦${totalPaid.toLocaleString()}`)}
+        ${row("Reservation deposit (non-refundable)", `– ₦${deposit.toLocaleString()}`)}
+        ${row("Processing fees", `– ₦${processingFee.toLocaleString()}`)}
+        <tr><td colspan="2" style="border-top:1px solid #E0DAD0; padding-top:6px;"></td></tr>
+        ${row("Refund amount", `₦${refundAmount.toLocaleString()}`, true)}
+        ${refundReference ? row("Refund reference", refundReference) : ""}
+      </table>
+    </div>
+    <p style="font-size:12px; color:#A89F8F; line-height:1.6; margin:0;">
+      Your reservation deposit secured your ticket and was committed to the organizer, so it isn't refundable — only installments paid after it qualify.
+    </p>`;
+  await sendEmail(to, subject, registrationShell({ emoji: "💸", tagline: "Reserve Now. Pay Your Way.", title: "Refund Approved", bodyHtml: body }));
+}

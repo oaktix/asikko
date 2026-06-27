@@ -54,6 +54,7 @@ export interface FlexPayRefundRequest {
   user_id: string;
   status: RefundStatus;
   amount_requested: number;
+  reservation_deposit: number | null;
   processing_fee: number;
   amount_approved: number | null;
   bank_name: string | null;

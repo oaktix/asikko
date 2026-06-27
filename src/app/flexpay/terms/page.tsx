@@ -48,8 +48,28 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
     ),
   },
   {
+    id: "reservation-deposit",
+    heading: "3. Reservation deposit",
+    body: (
+      <>
+        <p>
+          Your <strong>first FlexPay payment</strong> (at least 30% of the total) is a{" "}
+          <strong>reservation deposit</strong>. It reserves your selected ticket(s) and immediately
+          removes them from available inventory.
+        </p>
+        <p>
+          Because the organizer commits those seats to you from that moment, the reservation deposit is{" "}
+          <strong>non-refundable</strong> — whether or not you later complete the plan. Any approved
+          refund applies <strong>only to eligible installments paid after the deposit</strong>, less
+          applicable processing fees.
+        </p>
+        <p>By choosing FlexPay, you acknowledge and accept this reservation policy.</p>
+      </>
+    ),
+  },
+  {
     id: "ticket-issuance",
-    heading: "3. Ticket issuance",
+    heading: "4. Ticket issuance",
     body: (
       <p>
         Your QR ticket is generated <strong>only once your plan is fully paid</strong>. At that point
@@ -60,7 +80,7 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
   },
   {
     id: "payment-deadline",
-    heading: "4. Payment deadline",
+    heading: "5. Payment deadline",
     body: (
       <p>
         You may pay the balance in <strong>any amounts</strong> and across{" "}
@@ -72,7 +92,7 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
   },
   {
     id: "automatic-cancellation",
-    heading: "5. Automatic cancellation",
+    heading: "6. Automatic cancellation",
     body: (
       <p>
         At the <strong>exact event start time</strong>, any plan that is not fully paid is{" "}
@@ -82,7 +102,7 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
   },
   {
     id: "forfeiture",
-    heading: "6. Forfeiture of amounts paid",
+    heading: "7. Forfeiture of amounts paid",
     body: (
       <p>
         If a plan is incomplete when the event starts, the amounts already paid toward that plan are{" "}
@@ -93,7 +113,7 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
   },
   {
     id: "escrow",
-    heading: "7. Escrow & organizer settlement",
+    heading: "8. Escrow & organizer settlement",
     body: (
       <>
         <p>
@@ -115,29 +135,31 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
   },
   {
     id: "refunds",
-    heading: "8. Refund policy",
+    heading: "9. Refund policy",
     body: (
       <ul>
         <li>Refunds are <strong>manual and admin-processed</strong>.</li>
         <li>Requests must be made <strong>at least 48 hours before the event</strong>.</li>
         <li>Processing typically takes around <strong>24 hours</strong>.</li>
         <li>
-          <strong>Only plans that are not yet fully paid qualify for a refund.</strong> Because the
-          installments of an in-progress plan are still held in escrow, they can be returned to you.
+          <strong>Your reservation deposit (the first payment) is never refunded</strong> — see
+          section 3.
+        </li>
+        <li>
+          <strong>Only plans that are not yet fully paid qualify.</strong> An approved refund returns{" "}
+          <strong>only the installments paid after the deposit, minus processing fees</strong> — i.e.
+          refund = total paid − reservation deposit − processing fees.
         </li>
         <li>
           <strong>Fully paid tickets cannot be refunded through FlexPay</strong> — once a plan is
           complete, the funds are settled to the organizer&apos;s wallet.
-        </li>
-        <li>
-          Approved refunds return the amount paid so far <strong>minus processing fees</strong>.
         </li>
       </ul>
     ),
   },
   {
     id: "organizer-responsibilities",
-    heading: "9. Organizer responsibilities",
+    heading: "10. Organizer responsibilities",
     body: (
       <ul>
         <li>FlexPay is enabled by default; organizers may switch it off per event at their discretion.</li>
@@ -154,7 +176,7 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
   },
   {
     id: "platform-responsibilities",
-    heading: "10. Platform responsibilities",
+    heading: "11. Platform responsibilities",
     body: (
       <ul>
         <li>Asikko processes all FlexPay payments securely and holds installment funds in escrow.</li>

@@ -12,7 +12,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
-import { REFUND_MIN_HOURS_BEFORE, REFUND_PROCESSING_FEE_PCT } from "@/lib/flexpay/constants";
+import { REFUND_MIN_HOURS_BEFORE } from "@/lib/flexpay/constants";
+import { computeRefundBreakdown } from "@/lib/flexpay/refund";
 
 export async function POST(req: Request) {
   try {
@@ -74,14 +75,33 @@ export async function POST(req: Request) {
     }
 
     const paid = Number(plan.amount_paid);
-    const processingFee = Math.round(paid * REFUND_PROCESSING_FEE_PCT * 100) / 100;
+
+    // The first installment is the non-refundable reservation deposit.
+    const { data: insts } = await admin
+      .from("payment_plan_installments")
+      .select("amount, paid_at")
+      .eq("plan_id", plan_id)
+      .order("paid_at", { ascending: true });
+    const deposit = Number(insts?.[0]?.amount ?? plan.min_first_payment ?? 0);
+    const breakdown = computeRefundBreakdown(paid, deposit);
+
+    if (breakdown.refundable <= 0) {
+      return NextResponse.json(
+        {
+          error:
+            "Your reservation deposit is non-refundable, and you have no installments beyond it to refund yet.",
+        },
+        { status: 400 },
+      );
+    }
 
     const { error } = await admin.from("flexpay_refund_requests").insert({
       plan_id,
       user_id: user.id,
       status: "pending",
       amount_requested: paid,
-      processing_fee: processingFee,
+      reservation_deposit: breakdown.deposit,
+      processing_fee: breakdown.processingFee,
       bank_name: bankName,
       account_number: accountNumber,
       account_name: accountName,

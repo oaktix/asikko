@@ -9,6 +9,7 @@ import Progress from "@/components/ui/Progress";
 import Celebrate from "@/components/ui/Celebrate";
 import FlexPayPanel from "@/components/checkout/FlexPayPanel";
 import { PLAN_STATUS_LABEL, REFUND_MIN_HOURS_BEFORE, type PlanStatus } from "@/lib/flexpay/constants";
+import { computeRefundBreakdown } from "@/lib/flexpay/refund";
 
 export interface PlanView {
   id: string;
@@ -237,7 +238,8 @@ export default function FlexPayDashboard({
                         Continue Payment
                       </button>
                       {/* Only not-fully-paid plans qualify for a refund (funds still in escrow). */}
-                      {(new Date(p.deadline).getTime() - new Date().getTime()) / 3_600_000 >= REFUND_MIN_HOURS_BEFORE && (
+                      {p.installments.length > 1 &&
+                        (new Date(p.deadline).getTime() - new Date().getTime()) / 3_600_000 >= REFUND_MIN_HOURS_BEFORE && (
                         <button
                           onClick={() => { setRefundForm({ bankName: "", accountNumber: "", accountName: "" }); setRefundPlan(p); }}
                           disabled={refundBusy === p.id}
@@ -306,10 +308,28 @@ export default function FlexPayDashboard({
               <p className="text-xs text-orange-600 font-bold uppercase tracking-widest mb-1">{refundPlan.eventTitle}</p>
               <h2 className="text-2xl font-bold font-heading text-zinc-900">Request a refund</h2>
             </div>
-            <p className="text-sm text-zinc-500 mb-4">
-              Your installments are still held, so the {NGN(refundPlan.paid)} you&apos;ve paid (minus processing fees) can be
-              returned. Refunds are sent manually by bank transfer, so we need your bank details below.
-            </p>
+            {(() => {
+              const deposit = Number(refundPlan.installments[0]?.amount ?? 0);
+              const b = computeRefundBreakdown(refundPlan.paid, deposit);
+              return (
+                <>
+                  <div className="mb-4 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 leading-relaxed">
+                    <p className="font-bold mb-1">Heads up: your reservation deposit is non-refundable.</p>
+                    Your first payment secured your ticket and was committed to the organizer, so it can&apos;t be refunded.
+                    Only installments paid after it qualify, less processing fees. Refunds are sent manually by bank transfer.
+                  </div>
+                  <div className="mb-4 rounded-xl bg-zinc-50 border border-zinc-200 p-3 text-sm">
+                    <div className="flex justify-between gap-3"><span className="text-zinc-500">Total paid</span><span className="font-semibold">{NGN(b.totalPaid)}</span></div>
+                    <div className="flex justify-between gap-3"><span className="text-zinc-500">Reservation deposit (non-refundable)</span><span className="font-semibold">– {NGN(b.deposit)}</span></div>
+                    <div className="flex justify-between gap-3"><span className="text-zinc-500">Processing fees</span><span className="font-semibold">– {NGN(b.processingFee)}</span></div>
+                    <div className="flex justify-between gap-3 mt-1 pt-2 border-t border-zinc-200">
+                      <span className="font-bold text-zinc-800">Estimated refund</span>
+                      <span className="font-bold text-orange-600">{NGN(b.refundable)}</span>
+                    </div>
+                  </div>
+                </>
+              );
+            })()}
             <div className="space-y-3">
               <div className="space-y-1">
                 <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Bank name</label>

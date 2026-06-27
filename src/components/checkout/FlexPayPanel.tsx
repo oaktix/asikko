@@ -203,6 +203,15 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
         {alreadyPaid > 0 && <p className="text-[11px] text-zinc-400">Currently {Math.round(paidPct)}% paid</p>}
       </div>
 
+      {/* Reservation notice — shown before the first (reservation) payment */}
+      {termsRequired && (
+        <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 leading-relaxed">
+          <p className="font-bold mb-1">🎟️ Reservation notice</p>
+          Your first payment secures your ticket reservation and is <strong>non-refundable</strong>. If you later qualify
+          for a refund, only eligible installments paid after this deposit may be refunded, less processing fees.
+        </div>
+      )}
+
       {/* Terms */}
       {termsRequired && (
         <label className="flex items-start gap-2 text-xs text-zinc-600 cursor-pointer">
@@ -212,7 +221,8 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
             <Link href="/flexpay/terms" target="_blank" className="text-orange-700 font-bold underline">
               FlexPay Terms &amp; Conditions
             </Link>
-            . My ticket is reserved now and issued once fully paid before the event starts.
+            , and I understand my reservation deposit is non-refundable. My ticket is reserved now and issued once fully
+            paid before the event starts.
           </span>
         </label>
       )}

@@ -2,6 +2,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
+import { computeRefundBreakdown } from "@/lib/flexpay/refund";
+import { sendFlexPayRefundApprovedEmail } from "@/lib/email";
 
 async function requireAdmin() {
   const supabase = await createServerClient();
@@ -41,15 +43,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true });
     }
 
-    // Approve: record amount + reference, mark plan refunded.
-    const defaultApproved = Number(reqRow.amount_requested) - Number(reqRow.processing_fee);
-    const approvedAmount = amount !== undefined && amount !== null ? Number(amount) : defaultApproved;
+    // Approve. The non-refundable reservation deposit (first installment) stays with the
+    // organizer; only the installments after it are refundable, less processing fees.
+    const { data: plan } = await svc.from("payment_plans").select("*").eq("id", reqRow.plan_id).maybeSingle();
+    const { data: insts } = await svc
+      .from("payment_plan_installments")
+      .select("id, amount, transaction_id, paid_at")
+      .eq("plan_id", reqRow.plan_id)
+      .order("paid_at", { ascending: true });
+    const installments = insts ?? [];
+
+    const deposit = Number(reqRow.reservation_deposit ?? installments[0]?.amount ?? 0);
+    const breakdown = computeRefundBreakdown(Number(reqRow.amount_requested), deposit);
+    const approvedAmount =
+      amount !== undefined && amount !== null ? Math.round(Number(amount) * 100) / 100 : breakdown.refundable;
 
     await svc
       .from("flexpay_refund_requests")
       .update({
         status: "approved",
-        amount_approved: Math.round(approvedAmount * 100) / 100,
+        amount_approved: approvedAmount,
         refund_reference: reference ?? null,
         admin_notes: notes ?? null,
         processed_by: adminUser.id,
@@ -59,17 +72,49 @@ export async function POST(req: Request) {
 
     await svc.from("payment_plans").update({ status: "refunded" }).eq("id", reqRow.plan_id);
 
-    // Return the escrowed installments to the buyer. Only not-fully-paid plans are
-    // refundable, so their payments are still HELD (never released to the organizer).
-    // Flip those transactions to 'refunded' so they drop out of both the organizer's
-    // held balance and their earnings (both filter status='success').
-    await svc
-      .from("transactions")
-      .update({ status: "refunded" })
-      .eq("payment_plan_id", reqRow.plan_id)
-      .eq("status", "success");
+    // Settle money: the first installment (reservation deposit) is RELEASED to the
+    // organizer (non-refundable); every later installment is flipped to 'refunded' so it
+    // drops out of the organizer's held balance and is returned to the buyer.
+    const depositTxId = installments[0]?.transaction_id;
+    const laterTxIds = installments.slice(1).map((i) => i.transaction_id).filter(Boolean) as string[];
+    if (depositTxId) {
+      await svc.from("transactions").update({ settlement_status: "released" }).eq("id", depositTxId);
+      await svc
+        .from("payment_plan_installments")
+        .update({ settlement_status: "released", released_at: now })
+        .eq("id", installments[0].id);
+    }
+    if (laterTxIds.length > 0) {
+      await svc.from("transactions").update({ status: "refunded" }).in("id", laterTxIds);
+    }
 
-    return NextResponse.json({ success: true, amount_approved: Math.round(approvedAmount * 100) / 100 });
+    // Email the customer a transparent breakdown.
+    try {
+      let buyerEmail = "";
+      let buyerName: string | undefined;
+      if (plan?.user_id) {
+        const { data: prof } = await svc.from("profiles").select("full_name").eq("id", plan.user_id).maybeSingle();
+        buyerName = prof?.full_name ?? undefined;
+        const { data: authUser } = await svc.auth.admin.getUserById(plan.user_id);
+        buyerEmail = authUser?.user?.email ?? "";
+      }
+      if (buyerEmail) {
+        await sendFlexPayRefundApprovedEmail({
+          to: buyerEmail,
+          recipientName: buyerName,
+          eventTitle: String(plan?.metadata?.event_title ?? "your event"),
+          totalPaid: breakdown.totalPaid,
+          deposit: breakdown.deposit,
+          processingFee: breakdown.processingFee,
+          refundAmount: approvedAmount,
+          refundReference: reference ?? null,
+        });
+      }
+    } catch (err) {
+      console.error("Refund approved email failed:", err);
+    }
+
+    return NextResponse.json({ success: true, amount_approved: approvedAmount });
   } catch (err) {
     return NextResponse.json({ error: (err as Error).message || "Internal Server Error" }, { status: 500 });
   }

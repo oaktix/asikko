@@ -105,6 +105,7 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
     buyer: emailById.get(r.user_id) || r.user_id.slice(0, 8),
     status: r.status,
     amountRequested: Number(r.amount_requested),
+    reservationDeposit: r.reservation_deposit != null ? Number(r.reservation_deposit) : null,
     processingFee: Number(r.processing_fee),
     amountApproved: r.amount_approved != null ? Number(r.amount_approved) : null,
     bankName: r.bank_name,

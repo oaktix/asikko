@@ -26,7 +26,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I request a refund?",
-    a: "Refunds apply only to plans that aren't fully paid yet — those installments are still held in escrow, so they can be returned to you (minus processing fees) if requested at least 48 hours before the event. Once a plan is fully paid, the ticket is settled to the organizer and can't be refunded through FlexPay.",
+    a: "Refunds apply only to plans that aren't fully paid yet, and your first payment (the reservation deposit) is non-refundable. An approved refund returns only the installments you paid after the deposit, minus processing fees, if requested at least 48 hours before the event. Once a plan is fully paid, the ticket is settled to the organizer and can't be refunded through FlexPay.",
+  },
+  {
+    q: "Why isn't my first payment refundable?",
+    a: "Your first payment secures your reserved ticket and removes it from public inventory. Since organizers reserve your place immediately, this reservation payment can't be refunded.",
   },
   {
     q: "Can organizers disable FlexPay?",

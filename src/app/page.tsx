@@ -145,6 +145,12 @@ export default async function Home() {
               </button>
             </div>
 
+            {/* FlexPay supporting message */}
+            <p className="mt-5 text-sm text-white/85 font-medium">
+              🎟️ Reserve eligible tickets with just <span className="text-amber-400 font-bold">30% upfront</span> using Asikko FlexPay.{" "}
+              <Link href="/flexpay" className="underline font-bold hover:text-white transition-colors">Learn more</Link>
+            </p>
+
             {/* Core Features bullets */}
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-10 text-xs font-bold text-white/90 uppercase tracking-wider">
               <span className="flex items-center gap-1.5">
@@ -167,7 +173,28 @@ export default async function Home() {
 
         {/* Content Centered Container */}
         <div className="w-full max-w-6xl mx-auto px-6 md:px-12 py-16 flex flex-col items-center">
-          
+
+          {/* 2.5 Asikko FlexPay feature strip */}
+          <div data-reveal className="w-full mb-16 relative z-10">
+            <div className="rounded-2xl border border-orange-200 dark:border-orange-500/20 bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-500/10 dark:to-amber-500/5 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <span className="text-2xl shrink-0">🟠</span>
+                <div>
+                  <p className="font-bold font-heading text-zinc-900 dark:text-white">Reserve Now. Pay Your Way.</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 max-w-xl">
+                    Secure eligible event tickets today with just 30% upfront and complete payment before the event begins — with Asikko FlexPay.
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/flexpay"
+                className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold text-sm hover:opacity-95 transition shadow-md shadow-orange-500/20"
+              >
+                Learn More
+              </Link>
+            </div>
+          </div>
+
           {/* 3. Browse by Category */}
           <div data-reveal className="w-full mb-24 relative z-10">
             <div className="text-center mb-12">
