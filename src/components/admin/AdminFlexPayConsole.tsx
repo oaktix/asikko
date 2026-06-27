@@ -20,6 +20,17 @@ export interface AdminPlanRow {
   deadline: string;
 }
 
+export interface AdminAllocationRow {
+  eventId: string;
+  eventTitle: string;
+  ticketTypeName: string;
+  allocation: number | null; // null = unlimited
+  used: number;
+  active: number;
+  completed: number;
+  cancelled: number;
+}
+
 export interface AdminRefundRow {
   id: string;
   eventTitle: string;
@@ -40,18 +51,21 @@ export interface AdminRefundRow {
 export default function AdminFlexPayConsole({
   plans,
   refunds,
+  allocationRows,
   query,
   totalPlans,
   shown,
 }: {
   plans: AdminPlanRow[];
   refunds: AdminRefundRow[];
+  allocationRows: AdminAllocationRow[];
   query: string;
   totalPlans: number;
   shown: number;
 }) {
   const router = useRouter();
   const [q, setQ] = useState(query);
+  const [allocQuery, setAllocQuery] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [refundForm, setRefundForm] = useState<Record<string, { reference: string; notes: string; amount: string }>>({});
 
@@ -109,6 +123,13 @@ export default function AdminFlexPayConsole({
   const isInProgress = (s: PlanStatus) => ["reserved", "active_installment", "fully_paid"].includes(s);
   const pendingRefunds = refunds.filter((r) => r.status === "pending");
 
+  const allocFilter = allocQuery.trim().toLowerCase();
+  const filteredAllocation = allocFilter
+    ? allocationRows.filter((r) =>
+        `${r.eventTitle} ${r.ticketTypeName}`.toLowerCase().includes(allocFilter),
+      )
+    : allocationRows;
+
   return (
     <div className="space-y-8">
       {/* Search + export */}
@@ -125,12 +146,20 @@ export default function AdminFlexPayConsole({
           </div>
           <button type="submit" className="px-4 py-2.5 rounded-xl bg-orange-500 text-white font-bold text-sm">Search</button>
         </form>
-        <a
-          href="/api/admin/flexpay/export"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white text-sm font-bold text-zinc-700 hover:bg-zinc-50"
-        >
-          <Download className="w-4 h-4" /> Export CSV
-        </a>
+        <div className="flex gap-2">
+          <a
+            href="/api/admin/flexpay/export"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white text-sm font-bold text-zinc-700 hover:bg-zinc-50"
+          >
+            <Download className="w-4 h-4" /> Export plans
+          </a>
+          <a
+            href="/api/admin/flexpay/export?view=allocation"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white text-sm font-bold text-zinc-700 hover:bg-zinc-50"
+          >
+            <Download className="w-4 h-4" /> Export allocation
+          </a>
+        </div>
       </div>
 
       {/* Pending refunds */}
@@ -214,6 +243,63 @@ export default function AdminFlexPayConsole({
             })}
           </div>
         )}
+      </div>
+
+      {/* Allocation overview */}
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="font-bold font-heading text-lg">
+            Allocation overview{" "}
+            <span className="text-sm font-normal text-zinc-500">
+              ({filteredAllocation.length} ticket type{filteredAllocation.length === 1 ? "" : "s"})
+            </span>
+          </h2>
+          <div className="relative w-full sm:max-w-xs">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+            <input
+              value={allocQuery}
+              onChange={(e) => setAllocQuery(e.target.value)}
+              placeholder="Filter by event or ticket type…"
+              className="w-full bg-white border border-zinc-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+            />
+          </div>
+        </div>
+        <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                  <th className="p-3 font-bold text-zinc-600">Event</th>
+                  <th className="p-3 font-bold text-zinc-600">Ticket type</th>
+                  <th className="p-3 font-bold text-zinc-600 text-right">Allocation</th>
+                  <th className="p-3 font-bold text-zinc-600 text-right">Used</th>
+                  <th className="p-3 font-bold text-zinc-600 text-right">Active plans</th>
+                  <th className="p-3 font-bold text-zinc-600 text-right">Completed</th>
+                  <th className="p-3 font-bold text-zinc-600 text-right">Cancelled</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E0DAD0]">
+                {filteredAllocation.length === 0 ? (
+                  <tr><td colSpan={7} className="p-8 text-center text-zinc-500">No allocation activity.</td></tr>
+                ) : (
+                  filteredAllocation.map((r) => (
+                    <tr key={`${r.eventId}::${r.ticketTypeName}`} className="hover:bg-zinc-50/50">
+                      <td className="p-3 font-medium text-zinc-800">{r.eventTitle}</td>
+                      <td className="p-3 text-zinc-700">{r.ticketTypeName}</td>
+                      <td className="p-3 text-right text-zinc-700">
+                        {r.allocation == null ? "Unlimited" : r.allocation.toLocaleString()}
+                      </td>
+                      <td className="p-3 text-right font-semibold text-zinc-800">{r.used.toLocaleString()}</td>
+                      <td className="p-3 text-right text-zinc-700">{r.active.toLocaleString()}</td>
+                      <td className="p-3 text-right text-emerald-600 font-semibold">{r.completed.toLocaleString()}</td>
+                      <td className="p-3 text-right text-zinc-500">{r.cancelled.toLocaleString()}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       {/* Plans table */}

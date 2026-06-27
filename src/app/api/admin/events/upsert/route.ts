@@ -32,7 +32,8 @@ export async function POST(req: Request) {
       .eq("id", user.id)
       .maybeSingle();
 
-    const userRole = profile?.role || user.user_metadata?.role;
+    // Authoritative server-side role only — never trust client-settable user_metadata.
+    const userRole = profile?.role;
     if (userRole !== "admin" && userRole !== "super_admin") {
       return NextResponse.json({ error: "Access Denied" }, { status: 403 });
     }
@@ -56,6 +57,59 @@ export async function POST(req: Request) {
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!
     );
+
+    // ── 3a. FlexPay per-tier allocation validation (defense in depth) ────────
+    // Mirrors the client-side checks in EventCreationWizard. `flexpay_allocation`
+    // null/undefined = UNLIMITED. When set it must be a non-negative integer,
+    // must not exceed the tier capacity, and (on update) must not be reduced
+    // below the slots already in use (query-derived via flexpay_allocation_used).
+    const allowFlexpay = (payload as { allow_flexpay?: boolean }).allow_flexpay;
+    const ticketTypes = (payload as {
+      ticket_types?: Array<{
+        name?: string;
+        capacity?: number | null;
+        flexpay_allocation?: number | null;
+      }>;
+    }).ticket_types;
+
+    if (allowFlexpay !== false && Array.isArray(ticketTypes)) {
+      for (const t of ticketTypes) {
+        const alloc = t.flexpay_allocation;
+        if (alloc === null || alloc === undefined) continue; // unlimited
+
+        if (typeof alloc !== "number" || !Number.isInteger(alloc) || alloc < 0) {
+          return NextResponse.json(
+            {
+              error: `FlexPay allocation for "${t.name || "Unnamed Tier"}" must be a whole number of 0 or more.`,
+            },
+            { status: 400 }
+          );
+        }
+        if (typeof t.capacity === "number" && alloc > t.capacity) {
+          return NextResponse.json(
+            {
+              error: `FlexPay allocation for "${t.name || "Unnamed Tier"}" (${alloc}) can't exceed its tier capacity (${t.capacity}).`,
+            },
+            { status: 400 }
+          );
+        }
+        // Reduce-not-below-used (update only). Fails open on RPC error.
+        if (eventId && t.name) {
+          const { data: used, error: usedError } = await supabaseAdmin.rpc(
+            "flexpay_allocation_used",
+            { p_event_id: eventId, p_ticket_type_name: t.name }
+          );
+          if (!usedError && typeof used === "number" && alloc < used) {
+            return NextResponse.json(
+              {
+                error: `Allocation for "${t.name}" can't be below ${used} — that many FlexPay slots are already in use.`,
+              },
+              { status: 400 }
+            );
+          }
+        }
+      }
+    }
 
     if (eventId) {
       // ── Update ──────────────────────────────────────────────────────────

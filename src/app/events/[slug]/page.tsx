@@ -5,6 +5,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import EventDetailsClient from "@/components/events/EventDetailsClient";
 import EventLikeShare from "@/components/events/EventLikeShare";
+import { getTierFlexpayConfig, isFlexpayAvailableForTier } from "@/lib/flexpay/allocation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from 'next';
@@ -94,16 +95,38 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
     .eq("event_id", event.id)
     .in("status", ["active", "used"]);
 
-  const ticketTypes = (event.ticket_types || []).map((ticket: any) => {
-    const soldCount = tickets?.filter((t: any) => {
-      const tType = t.ticket_type as { name?: string } | null;
-      return tType?.name === ticket.name;
-    }).length || 0;
-    return {
-      ...ticket,
-      sold_count: soldCount,
-    };
-  });
+  // Per-tier FlexPay availability — computed server-side as a BOOLEAN only.
+  // We never expose remaining slot counts to the client. For capped tiers we
+  // query the used count via RPC; unlimited (allocation == null) or disabled
+  // tiers skip the RPC.
+  const ticketTypes = await Promise.all(
+    (event.ticket_types || []).map(async (ticket: any) => {
+      const soldCount = tickets?.filter((t: any) => {
+        const tType = t.ticket_type as { name?: string } | null;
+        return tType?.name === ticket.name;
+      }).length || 0;
+
+      const { enabled, allocation } = getTierFlexpayConfig(ticket, event);
+      let flexpay_available = enabled;
+      if (enabled && allocation != null) {
+        const { data: used } = await supabase.rpc("flexpay_allocation_used", {
+          p_event_id: event.id,
+          p_ticket_type_name: ticket.name,
+        });
+        flexpay_available = isFlexpayAvailableForTier({
+          enabled,
+          allocation,
+          used: Number(used) || 0,
+        });
+      }
+
+      return {
+        ...ticket,
+        sold_count: soldCount,
+        flexpay_available,
+      };
+    }),
+  );
 
   return (
     <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
@@ -186,8 +209,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     start_date: event.start_date,
                     end_date: event.end_date,
                     ticket_types: ticketTypes,
-                    absorb_fees: event.absorb_fees
-                  }} 
+                    absorb_fees: event.absorb_fees,
+                    allow_flexpay: event.allow_flexpay,
+                    show_ticket_volume: event.show_ticket_volume
+                  }}
                   user={user ? { id: user.id, email: user.email || "" } : null} 
                 />
               ) : (

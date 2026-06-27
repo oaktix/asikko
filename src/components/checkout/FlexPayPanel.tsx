@@ -112,6 +112,13 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
         body: JSON.stringify(props.buildInitBody(Math.round(amount * 100) / 100, terms)),
       });
       const data = await res.json();
+      // Race condition: FlexPay allocation for this tier was exhausted between
+      // page load and checkout. Surface the friendly message and nudge the buyer
+      // back to full payment — never crash. No slot counts are exposed.
+      if (res.status === 409 && data?.error === "flexpay_unavailable") {
+        setError(data.message || "FlexPay is no longer available for this ticket type. Please continue with full payment.");
+        return;
+      }
       if (!res.ok) throw new Error(data.error || "Could not start FlexPay payment.");
 
       const reference: string = data.reference;

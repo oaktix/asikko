@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Plus, Trash2, MapPin, Calendar, Image as ImageIcon, Ticket } from "lucide-react";
+import { Plus, Trash2, MapPin, Calendar, Image as ImageIcon, Ticket, CreditCard } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Wizard, type WizardStep } from "@/components/ui/wizard";
@@ -35,6 +35,11 @@ interface TicketType {
   capacity?: number;
   sold_count?: number;
   early_bird_until?: string;
+  // FlexPay per-tier config (Phase B). `flexpay_enabled` undefined inherits the
+  // event default (enabled unless allow_flexpay === false). `flexpay_allocation`
+  // null/undefined = UNLIMITED FlexPay slots for this tier.
+  flexpay_enabled?: boolean;
+  flexpay_allocation?: number | null;
 }
 
 interface EventData {
@@ -95,6 +100,12 @@ export default function EventCreationWizard({
   // overwrite it when the title changes.
   const [slugManuallySet, setSlugManuallySet] = useState(!!(event?.slug));
 
+  // FlexPay allocation already USED per tier (keyed by tier name). Only populated
+  // when EDITING an existing event — used to stop organisers reducing a tier's
+  // allocation below the slots already in flight. Query-derived via the
+  // `flexpay_allocation_used` RPC. Fetch fails open (empty map = no constraint).
+  const [usedByTier, setUsedByTier] = useState<Record<string, number>>({});
+
   // Utility: convert any string into a URL-safe slug
   const toSlug = (value: string) =>
     value
@@ -136,6 +147,46 @@ export default function EventCreationWizard({
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
 
+  // When EDITING an existing event, fetch the FlexPay slots already in use for
+  // each existing tier so we can enforce the "reduce-not-below-used" rule. This
+  // runs once on mount. Fails open: on any error we leave the map empty and the
+  // corresponding validation check is skipped (never blocks the organiser).
+  useEffect(() => {
+    const eventId = event?.id;
+    const tiers = event?.ticket_types;
+    if (!eventId || !tiers || tiers.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const entries = await Promise.all(
+          tiers
+            .filter((t) => t.name)
+            .map(async (t) => {
+              const { data, error: rpcError } = await supabase.rpc(
+                "flexpay_allocation_used",
+                { p_event_id: eventId, p_ticket_type_name: t.name }
+              );
+              if (rpcError) throw rpcError;
+              return [t.name, typeof data === "number" ? data : 0] as const;
+            })
+        );
+        if (!cancelled) {
+          setUsedByTier(Object.fromEntries(entries));
+        }
+      } catch (e) {
+        // Fail open — leave usedByTier empty so the reduce-not-below-used check
+        // is simply skipped rather than blocking a legitimate save.
+        console.warn("Could not load FlexPay used counts:", e);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const addTicketType = () => {
     setFormData((prev) => ({
       ...prev,
@@ -175,6 +226,39 @@ export default function EventCreationWizard({
     // If end date provided, it must be after start date
     const endDate = formData.end_date ? new Date(formData.end_date) : null;
     if (endDate && endDate < startDate) throw new Error("End date must be after start date");
+
+    // ── FlexPay per-tier allocation validation ───────────────────────────────
+    // Only meaningful when FlexPay is enabled for the event. Empty allocation =
+    // unlimited (always valid). NB: this is the buyer-protection front door; the
+    // organiser direct-update path has no dedicated server route, so this client
+    // check + the Phase A initialize/webhook gates are the real enforcement.
+    if (formData.allow_flexpay) {
+      for (const t of formData.ticketTypes) {
+        const alloc = t.flexpay_allocation;
+        if (alloc === null || alloc === undefined) continue; // unlimited
+
+        if (!Number.isInteger(alloc) || alloc < 0) {
+          throw new Error(
+            `FlexPay allocation for "${t.name || "Unnamed Tier"}" must be a whole number of 0 or more.`
+          );
+        }
+        if (typeof t.capacity === "number" && alloc > t.capacity) {
+          throw new Error(
+            `FlexPay allocation for "${t.name || "Unnamed Tier"}" (${alloc}) can't exceed its tier capacity (${t.capacity}).`
+          );
+        }
+        // Reduce-not-below-used: only when editing and we successfully loaded the
+        // used count for this tier. Missing entry => fail open (skip the check).
+        if (event?.id && t.name && Object.prototype.hasOwnProperty.call(usedByTier, t.name)) {
+          const used = usedByTier[t.name];
+          if (alloc < used) {
+            throw new Error(
+              `Allocation for "${t.name}" can't be below ${used} — that many FlexPay slots are already in use.`
+            );
+          }
+        }
+      }
+    }
 
     // Resolve and validate slug – always produce a URL-safe value
     const resolvedSlug =
@@ -651,6 +735,63 @@ export default function EventCreationWizard({
                     />
                   </div>
                 </div>
+
+                {/* ── FlexPay configuration (per tier) ───────────────────── */}
+                <div className="pt-4 mt-1 border-t border-zinc-200 dark:border-white/10">
+                  <div className="flex items-center gap-2 mb-3">
+                    <CreditCard className="w-4 h-4" style={{ color: "#FF3D1F" }} />
+                    <span className="text-xs font-bold uppercase tracking-wide text-zinc-700 dark:text-zinc-300">
+                      FlexPay
+                    </span>
+                  </div>
+
+                  {formData.allow_flexpay ? (
+                    <>
+                      <label className="flex items-start gap-2.5 text-sm font-bold text-zinc-800 dark:text-zinc-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={ticket.flexpay_enabled ?? true}
+                          onChange={(e) => updateTicketType(idx, "flexpay_enabled", e.target.checked)}
+                          className="w-4 h-4 mt-0.5 rounded border-zinc-300 dark:border-white/10 bg-white dark:bg-white/5 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-600 dark:focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
+                        />
+                        <span className="block">Allow Asikko FlexPay for this ticket type</span>
+                      </label>
+
+                      {(ticket.flexpay_enabled ?? true) && (
+                        <div className="mt-3 pl-6">
+                          <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">FlexPay Allocation (Optional)</label>
+                          <input
+                            type="number"
+                            min={0}
+                            step={1}
+                            value={ticket.flexpay_allocation ?? ""}
+                            onChange={(e) =>
+                              updateTicketType(
+                                idx,
+                                "flexpay_allocation",
+                                e.target.value === "" ? null : parseInt(e.target.value)
+                              )
+                            }
+                            placeholder="No limit"
+                            className="w-full mt-1 bg-white dark:bg-black/20 border border-zinc-300 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none"
+                          />
+                          <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+                            Maximum tickets in this tier that can be bought with FlexPay. Leave blank for no limit.
+                          </p>
+                          {event?.id && ticket.name && Object.prototype.hasOwnProperty.call(usedByTier, ticket.name) && usedByTier[ticket.name] > 0 && (
+                            <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+                              {usedByTier[ticket.name]} FlexPay slot{usedByTier[ticket.name] === 1 ? "" : "s"} already in use — can&apos;t go below this.
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                      FlexPay is turned off for this event.
+                    </p>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -776,7 +917,7 @@ export default function EventCreationWizard({
       ),
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  ], [formData, slugManuallySet]);
+  ], [formData, slugManuallySet, usedByTier]);
 
   return (
     <div className="max-w-3xl mx-auto mt-8">

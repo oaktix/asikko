@@ -197,8 +197,17 @@ export default async function DiscoverEvents({
                         <span className="absolute top-4 left-4 bg-indigo-500 text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">
                           {event.category}
                         </span>
+                        {/* Optimistic list-level FlexPay badge. We intentionally do
+                            NOT run per-tier allocation RPCs in this list loop (could
+                            be many calls). Show the badge when the event allows
+                            FlexPay AND has at least one paid tier with FlexPay
+                            enabled. The authoritative per-tier availability gate
+                            lives on the event detail page + checkout initialize. */}
                         {event.allow_flexpay !== false &&
-                          Number(event.price_naira || event.ticket_types?.[0]?.price || 0) > 0 && (
+                          (event.ticket_types || []).some(
+                            (tier: { price?: number | string | null; flexpay_enabled?: boolean | null }) =>
+                              tier.flexpay_enabled !== false && Number(tier.price) > 0,
+                          ) && (
                             <span
                               title="Reserve with just 30% upfront."
                               className="absolute top-4 right-4 bg-orange-500 text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-sm"

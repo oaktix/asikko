@@ -4,9 +4,32 @@ import { redirect } from "next/navigation";
 import { ShieldAlert, CreditCard } from "lucide-react";
 import { getPlanProgress } from "@/lib/flexpay/engine";
 import type { PaymentPlan, FlexPayRefundRequest } from "@/lib/flexpay/types";
-import AdminFlexPayConsole, { type AdminPlanRow, type AdminRefundRow } from "@/components/admin/AdminFlexPayConsole";
+import { getTierFlexpayConfig } from "@/lib/flexpay/allocation";
+import AdminFlexPayConsole, {
+  type AdminPlanRow,
+  type AdminRefundRow,
+  type AdminAllocationRow,
+} from "@/components/admin/AdminFlexPayConsole";
 
 export const dynamic = "force-dynamic";
+
+/** Minimal tier shape read from events.ticket_types JSONB. */
+interface TicketTypeRow {
+  name?: string;
+  capacity?: number | null;
+  price?: number | string | null;
+  flexpay_enabled?: boolean | null;
+  flexpay_allocation?: number | null;
+}
+interface EventRow {
+  id: string;
+  allow_flexpay?: boolean | null;
+  ticket_types?: TicketTypeRow[] | null;
+}
+
+const USED_STATUSES = ["active_installment", "fully_paid", "ticket_issued"];
+const COMPLETED_PLAN_STATUSES = ["fully_paid", "ticket_issued"];
+const CANCELLED_PLAN_STATUSES = ["cancelled_incomplete", "refunded"];
 
 export default async function AdminFlexPayPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
@@ -81,6 +104,58 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
     };
   });
 
+  // ── Allocation overview: aggregate ALL plans by (event, ticket type) ───────
+  // Uses a dedicated, UNLIMITED query (only the needed columns) so allocation
+  // totals stay accurate on high-volume events. The 500-row cap above is only
+  // for the recent-plans table + search, and would otherwise undercount here.
+  const { data: allocPlansData } = await svc
+    .from("payment_plans")
+    .select("status, subject_id, metadata");
+  const allocPlans = (allocPlansData as PaymentPlan[]) ?? [];
+
+  const eventIds = [...new Set(allocPlans.map((p) => p.subject_id).filter(Boolean))];
+  const eventById = new Map<string, EventRow>();
+  if (eventIds.length > 0) {
+    const { data: eventsData } = await svc
+      .from("events")
+      .select("id, allow_flexpay, ticket_types")
+      .in("id", eventIds);
+    for (const ev of (eventsData as EventRow[]) ?? []) eventById.set(ev.id, ev);
+  }
+
+  const planQty = (p: PaymentPlan) => Number(p.metadata?.quantity ?? 1) || 1;
+  const allocAcc = new Map<string, AdminAllocationRow>();
+  for (const p of allocPlans) {
+    const tierName = String(p.metadata?.ticket_type_name ?? "").trim();
+    if (!p.subject_id || !tierName) continue;
+    const key = `${p.subject_id}::${tierName}`;
+    let row = allocAcc.get(key);
+    if (!row) {
+      const ev = eventById.get(p.subject_id);
+      const tier = (ev?.ticket_types ?? []).find((t) => String(t.name ?? "").trim() === tierName);
+      const cfg = tier ? getTierFlexpayConfig(tier, ev ?? {}) : { enabled: false, allocation: null };
+      row = {
+        eventId: p.subject_id,
+        eventTitle: String(p.metadata?.event_title ?? "—"),
+        ticketTypeName: tierName,
+        allocation: cfg.allocation,
+        used: 0,
+        active: 0,
+        completed: 0,
+        cancelled: 0,
+      };
+      allocAcc.set(key, row);
+    }
+    const qty = planQty(p);
+    if (USED_STATUSES.includes(p.status)) row.used += qty;
+    if (p.status === "active_installment") row.active += qty;
+    if (COMPLETED_PLAN_STATUSES.includes(p.status)) row.completed += qty;
+    if (CANCELLED_PLAN_STATUSES.includes(p.status)) row.cancelled += qty;
+  }
+  const allocationRows: AdminAllocationRow[] = [...allocAcc.values()].sort(
+    (a, b) => a.eventTitle.localeCompare(b.eventTitle) || a.ticketTypeName.localeCompare(b.ticketTypeName),
+  );
+
   // Refund requests (with plan + user context).
   const { data: refundData } = await svc
     .from("flexpay_refund_requests")
@@ -127,6 +202,7 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
       <AdminFlexPayConsole
         plans={planRows}
         refunds={refundRows}
+        allocationRows={allocationRows}
         query={q ?? ""}
         totalPlans={allPlans.length}
         shown={planRows.length}

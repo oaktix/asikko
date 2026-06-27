@@ -159,6 +159,35 @@ export async function POST(req: Request) {
       }
     }
 
+    // Per-ticket-type FlexPay availability (first-payment path only).
+    // 1) Tier explicitly opted out of FlexPay (even if event-level allow_flexpay is true).
+    if (tier.flexpay_enabled === false) {
+      return NextResponse.json(
+        {
+          error: "flexpay_unavailable",
+          message: "FlexPay is no longer available for this ticket type. Please continue with full payment.",
+        },
+        { status: 409 },
+      );
+    }
+    // 2) Per-type allocation cap. null/undefined = unlimited (backward compatible).
+    if (typeof tier.flexpay_allocation === "number") {
+      const { data: allocUsedData } = await supabase.rpc("flexpay_allocation_used", {
+        p_event_id: event_id,
+        p_ticket_type_name: ticket_type_name,
+      });
+      const allocationUsed = Number(allocUsedData ?? 0);
+      if (allocationUsed + Number(quantity) > tier.flexpay_allocation) {
+        return NextResponse.json(
+          {
+            error: "flexpay_unavailable",
+            message: "FlexPay is no longer available for this ticket type. Please continue with full payment.",
+          },
+          { status: 409 },
+        );
+      }
+    }
+
     // Effective price (respect early bird), then full grand total incl. platform fee.
     let effectivePrice = Number(tier.price);
     const now = new Date();

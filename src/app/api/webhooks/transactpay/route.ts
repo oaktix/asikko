@@ -146,6 +146,50 @@ export async function POST(req: Request) {
       // First payment → create the plan now (avoids reserving inventory for abandoned checkouts).
       if (!planId) {
         const fp = metadata.flexpay || {};
+
+        // Backstop: re-check the per-ticket-type FlexPay allocation before creating
+        // the plan. The initialize route already gates this, but two buyers can pass
+        // that check concurrently — only one should consume the final slot(s). We do
+        // not create the plan if it would exceed the tier's allocation, and we return
+        // gracefully (the held funds are handled by the refund flow), never falling
+        // through to full-payment ticket issuance.
+        try {
+          const { data: backstopEvent } = await supabase
+            .from("events")
+            .select("ticket_types")
+            .eq("id", dbTx.event_id)
+            .maybeSingle();
+          const backstopTier = (backstopEvent?.ticket_types || []).find(
+            (t: { name?: string }) => t?.name === ticket_type_name,
+          ) as { flexpay_allocation?: number | null } | undefined;
+          if (backstopTier && typeof backstopTier.flexpay_allocation === "number") {
+            const { data: allocUsedData } = await supabase.rpc("flexpay_allocation_used", {
+              p_event_id: dbTx.event_id,
+              p_ticket_type_name: ticket_type_name,
+            });
+            const allocationUsed = Number(allocUsedData ?? 0);
+            const qty = Number(quantity) || 1;
+            if (allocationUsed + qty > backstopTier.flexpay_allocation) {
+              console.warn(
+                "FlexPay allocation backstop: plan creation blocked for event",
+                dbTx.event_id,
+                "tier",
+                ticket_type_name,
+                `(used ${allocationUsed} + ${qty} > ${backstopTier.flexpay_allocation})`,
+                "reference",
+                transactionDetails.orderReference,
+              );
+              return NextResponse.json(
+                { success: true, flexpay: true, allocation_exceeded: true },
+                { status: 200 },
+              );
+            }
+          }
+        } catch (backstopErr) {
+          // Non-fatal: a backstop read failure should not block a paid customer.
+          console.error("FlexPay allocation backstop check failed (continuing):", backstopErr);
+        }
+
         const plan = await createPaymentPlan(
           {
             userId: buyerId,

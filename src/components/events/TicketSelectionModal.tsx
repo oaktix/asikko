@@ -27,6 +27,8 @@ interface TicketSelectionModalProps {
     capacity?: number;
     sold_count?: number;
     early_bird_until?: string;
+    /** Per-tier FlexPay availability boolean computed server-side. No counts. */
+    flexpay_available?: boolean;
   };
   user: {
     id: string;
@@ -147,6 +149,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
   const flexPayEligible =
     Boolean(user) &&
     event.allow_flexpay !== false &&
+    ticketType.flexpay_available !== false &&
     flexTotal > 0 &&
     eventNotStarted;
 
