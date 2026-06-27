@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { X, Minus, Plus, Loader2, ArrowLeft, Mail, User as UserIcon, Phone } from "lucide-react";
+import { createPortal } from "react-dom";
 import TransactpayButton from "../checkout/TransactpayButton";
 import FlexPayPanel from "../checkout/FlexPayPanel";
 import Link from "next/link";
@@ -269,10 +270,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
 
   const activeUser = user || guestUser;
 
-  return (
+  // Render in a portal on <body> so the modal escapes any transformed/sticky
+  // ancestor stacking context (e.g. the sticky `data-reveal` organizer card),
+  // which would otherwise paint over the modal.
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      
+
       <div className="w-full max-w-md p-5 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
         <button aria-label="Close modal" onClick={onClose} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 transition-colors cursor-pointer">
           <X className="w-6 h-6" />
@@ -612,6 +617,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

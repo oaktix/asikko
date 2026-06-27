@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { toast } from "sonner";
 import { X, CalendarClock, Receipt } from "lucide-react";
@@ -246,8 +247,8 @@ export default function FlexPayDashboard({
         </div>
       )}
 
-      {/* Continue payment modal */}
-      {continuePlan && (
+      {/* Continue payment modal — portal to body to escape transformed/sticky ancestors */}
+      {continuePlan && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setContinuePlan(null)} />
           <div className="w-full max-w-md p-5 sm:p-7 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
@@ -275,7 +276,8 @@ export default function FlexPayDashboard({
               }}
             />
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
