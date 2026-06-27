@@ -7,6 +7,7 @@ import {
   sendRegistrationWaitlistEmail,
   sendOrganizerPendingRequestEmail,
 } from "@/lib/email";
+import { socialLinksEmailHtml } from "@/lib/social";
 
 export async function POST(req: Request) {
   let body: {
@@ -473,6 +474,7 @@ export async function POST(req: Request) {
               <p style="font-size:11px; color:#A89F8F; margin:0;">
                 Need help? Contact us at <a href="mailto:hello@asikko.com" style="color:#FF3D1F; text-decoration:underline;">hello@asikko.com</a>
               </p>
+              ${socialLinksEmailHtml()}
             </td>
           </tr>
 
@@ -645,6 +647,7 @@ export async function POST(req: Request) {
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
                 ASIKKO Partner Hub · Nigeria's Favourite Event Marketplace
               </p>
+              ${socialLinksEmailHtml()}
             </td>
           </tr>
 
