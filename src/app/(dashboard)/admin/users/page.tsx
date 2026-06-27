@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { Users, ShieldAlert } from "lucide-react";
 import UserRoleManager from "@/components/admin/UserRoleManager";
+import { getUsersWithEmails } from "@/lib/admin/users";
 
 export default async function AdminUsersPage() {
   const supabase = await createClient();
@@ -30,13 +31,9 @@ export default async function AdminUsersPage() {
     );
   }
 
-  // Fetch all profiles from the database to populate the role manager
-  const { data: allProfiles } = await supabase
-    .from("profiles")
-    .select("*")
-    .order("full_name", { ascending: true });
-
-  const safeProfiles = allProfiles || [];
+  // Fetch all profiles merged with their auth emails (emails live in auth.users,
+  // not in the profiles table, so this uses the service-role helper).
+  const safeProfiles = await getUsersWithEmails();
 
   return (
     <div className="space-y-8 pb-12">

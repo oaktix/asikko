@@ -40,20 +40,28 @@ export default function UserRoleManager({ initialUsers, currentUserId }: UserRol
   const [searchTargetEmail, setSearchTargetEmail] = useState("");
   const supabase = createClient();
 
+  // Profiles carry no email column — emails come from auth.users via a service-role
+  // endpoint. Always refresh through it so emails survive every update.
+  async function refreshUsers() {
+    try {
+      const res = await fetch("/api/admin/users");
+      if (res.ok) {
+        const { users: fresh } = await res.json();
+        setUsers(fresh as Profile[]);
+      }
+    } catch {
+      /* non-fatal — keep current list */
+    }
+  }
+
   useEffect(() => {
     const channel = supabase
       .channel("profiles-realtime")
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "profiles" },
-        async () => {
-          const { data } = await supabase
-            .from("profiles")
-            .select("*")
-            .order("full_name", { ascending: true });
-          if (data) {
-            setUsers(data);
-          }
+        () => {
+          void refreshUsers();
         }
       )
       .subscribe();
@@ -74,54 +82,23 @@ export default function UserRoleManager({ initialUsers, currentUserId }: UserRol
     setErrorMsg(null);
     setOpenDropdownId(null);
 
-    // Check if profile with this email already exists
-    const { data: existing, error: fetchError } = await supabase
-      .from("profiles")
-      .select("id")
-      .eq("email", email)
-      .maybeSingle();
-
-    if (fetchError) {
-      setErrorMsg(`Database check failed: ${fetchError.message}`);
-      setUpdatingId(null);
-      return;
-    }
-
-    if (existing) {
-      // Update existing profile's role
-      const { error: updateError } = await supabase
-        .from("profiles")
-        .update({ role: newRole })
-        .eq("id", existing.id);
-
-      if (updateError) {
-        setErrorMsg(`Failed to update user role: ${updateError.message}`);
+    try {
+      // Resolve the user by their auth email (profiles has no email column) and set their role.
+      const res = await fetch("/api/admin/users/promote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, role: newRole }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Failed to assign role.");
       } else {
-        const { data: refreshed } = await supabase
-          .from("profiles")
-          .select("*")
-          .order("full_name", { ascending: true });
-        setUsers(refreshed || []);
+        await refreshUsers();
         setSuccessMsg("User role updated successfully!");
         setTimeout(() => setSuccessMsg(null), 3000);
       }
-    } else {
-      // Insert new profile with this email and role
-      const { error: insertError } = await supabase
-        .from("profiles")
-        .insert({ email, role: newRole });
-
-      if (insertError) {
-        setErrorMsg(`Failed to assign role to new user: ${insertError.message}`);
-      } else {
-        const { data: refreshed } = await supabase
-          .from("profiles")
-          .select("*")
-          .order("full_name", { ascending: true });
-        setUsers(refreshed || []);
-        setSuccessMsg("New profile created and role assigned successfully!");
-        setTimeout(() => setSuccessMsg(null), 3000);
-      }
+    } catch {
+      setErrorMsg("Network error. Please try again.");
     }
     setUpdatingId(null);
   }
@@ -140,11 +117,7 @@ export default function UserRoleManager({ initialUsers, currentUserId }: UserRol
     if (error) {
       setErrorMsg(`Failed to update role: ${error.message}`);
     } else {
-      const { data: refreshed } = await supabase
-        .from("profiles")
-        .select("*")
-        .order("full_name", { ascending: true });
-      setUsers(refreshed || []);
+      await refreshUsers();
       setSuccessMsg("User role updated successfully!");
       setTimeout(() => setSuccessMsg(null), 3000);
     }
