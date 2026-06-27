@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { SOCIAL_HANDLE } from "@/lib/social";
 
 const dmSans = DM_Sans({
   variable: "--font-sans",
@@ -68,6 +69,8 @@ export const metadata: Metadata = {
     title: "ASIKKO — Africa's Event Operating System",
     description: "The right time for every event. Discover concerts, conferences, festivals, and more. Buy tickets in seconds, walk in with a QR code.",
     images: ["/logo-header.png"],
+    site: SOCIAL_HANDLE,
+    creator: SOCIAL_HANDLE,
   },
 };
 

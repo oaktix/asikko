@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { SOCIAL_LINKS } from '@/lib/social';
 
 // Initialise Resend client – same API key used throughout the project
 const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
@@ -1142,8 +1143,15 @@ function registrationShell(opts: {
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
-              <p style="font-size:11px; color:#A89F8F; margin:0;">
+              <p style="font-size:11px; color:#A89F8F; margin:0 0 8px;">
                 hello@asikko.com
+              </p>
+              <p style="font-size:11px; color:#A89F8F; margin:0;">
+                <a href="${SOCIAL_LINKS.instagram}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">Instagram</a>
+                &nbsp;·&nbsp;
+                <a href="${SOCIAL_LINKS.x}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">X</a>
+                &nbsp;·&nbsp;
+                <a href="${SOCIAL_LINKS.tiktok}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">TikTok</a>
               </p>
             </td>
           </tr>

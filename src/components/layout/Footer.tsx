@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import BrandLogo from "@/components/layout/BrandLogo";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 interface FooterProps {
   theme?: "light" | "dark";
@@ -118,9 +119,9 @@ export default function Footer({ theme = "light" }: FooterProps) {
       <div className="max-w-6xl mx-auto px-6 pt-12 mt-12 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-wider border-[#E0DAD0] dark:border-zinc-800/80 text-zinc-500">
         <p>© 2026 ASIKKO. All rights reserved.</p>
         <div className="flex gap-4">
-          <span className="hover:text-indigo-500 cursor-pointer">Instagram</span>
-          <span className="hover:text-indigo-500 cursor-pointer">Twitter</span>
-          <span className="hover:text-indigo-500 cursor-pointer">TikTok</span>
+          <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">Instagram</a>
+          <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">X</a>
+          <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">TikTok</a>
         </div>
       </div>
     </footer>

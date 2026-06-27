@@ -2,6 +2,7 @@ import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { SOCIAL_LINKS, SOCIAL_HANDLE } from "@/lib/social";
 import type { Metadata } from 'next';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
@@ -18,7 +19,9 @@ export const generateMetadata = async (): Promise<Metadata> => ({
     card: "summary_large_image",
     title: "Contact ASIKKO",
     description: "Get in touch with ASIKKO support and sales.",
-    images: ["/logo-header.png"]
+    images: ["/logo-header.png"],
+    site: SOCIAL_HANDLE,
+    creator: SOCIAL_HANDLE
   }
 });
 
@@ -77,9 +80,10 @@ export default async function ContactPage() {
 
             <div className="pt-6 border-t border-[#E0DAD0] dark:border-white/10 space-y-3">
               <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Official Channels</h4>
-              <div className="flex gap-4 text-xs font-bold text-zinc-500">
-                <span className="hover:text-indigo-500 cursor-pointer">Instagram (@asikko)</span>
-                <span className="hover:text-indigo-500 cursor-pointer">TikTok (@asikko)</span>
+              <div className="flex flex-wrap gap-4 text-xs font-bold text-zinc-500">
+                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">Instagram (@asikkotickets)</a>
+                <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">X (@asikkotickets)</a>
+                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">TikTok (@asikkotickets)</a>
               </div>
             </div>
           </div>
