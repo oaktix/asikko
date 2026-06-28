@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
-import { Ticket, Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
+import { Ticket, Menu, X, ChevronRight, ChevronDown, LayoutDashboard, LogOut, Rocket, Wallet, Briefcase } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 interface NavbarProps {
@@ -13,7 +13,16 @@ interface NavbarProps {
 
 export default function Navbar({ theme = "light", user = null }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [offersOpen, setOffersOpen] = useState(false);
+  const [offersMobileOpen, setOffersMobileOpen] = useState(false);
   const supabase = createClient();
+
+  // Grouped under the "Do More" dropdown — Asikko's offerings beyond browsing events.
+  const offerLinks = [
+    { href: "/amplify", label: "Amplify", desc: "Promote events. Earn rewards.", Icon: Rocket },
+    { href: "/flexpay", label: "FlexPay", desc: "Reserve now. Pay your way.", Icon: Wallet },
+    { href: "/professionals", label: "Professionals", desc: "Hire vetted event pros.", Icon: Briefcase },
+  ];
 
   const handleSignOut = () => {
     // Best-effort client clear (don't await), then hand off to the server route
@@ -60,9 +69,48 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
           <Link href="/events" className={`hover:text-indigo-500 transition-colors`}>
             Browse Events
           </Link>
-          <Link href="/professionals" className={`hover:text-indigo-500 transition-colors`}>
-            Professionals
-          </Link>
+          <div
+            className="relative"
+            onMouseEnter={() => setOffersOpen(true)}
+            onMouseLeave={() => setOffersOpen(false)}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={offersOpen}
+              onClick={() => setOffersOpen((v) => !v)}
+              className="flex items-center gap-1 hover:text-indigo-500 transition-colors"
+            >
+              Do More
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${offersOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {offersOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 z-50">
+                <div className="rounded-2xl border border-[#E0DAD0] dark:border-zinc-800/80 bg-[#F5F0E8] dark:bg-[#0D0D0D] shadow-xl shadow-black/5 p-2">
+                  {offerLinks.map(({ href, label, desc, Icon }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setOffersOpen(false)}
+                      className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                    >
+                      <Icon className="w-5 h-5 text-[#FF3D1F] shrink-0 mt-0.5" />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-bold text-zinc-800 dark:text-zinc-100">
+                          {label}
+                        </span>
+                        <span className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 leading-snug">
+                          {desc}
+                        </span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
           <Link href="/categories" className={`hover:text-indigo-500 transition-colors`}>
             Categories
           </Link>
@@ -182,13 +230,33 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               >
                 Browse Events <ChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
-              <Link
-                href="/professionals"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-indigo-500 transition-colors"
-              >
-                Professionals <ChevronRight className="w-4 h-4 text-zinc-400" />
-              </Link>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setOffersMobileOpen((v) => !v)}
+                  aria-expanded={offersMobileOpen}
+                  className="w-full flex items-center justify-between hover:text-indigo-500 transition-colors"
+                >
+                  Do More
+                  <ChevronDown
+                    className={`w-4 h-4 text-zinc-400 transition-transform ${offersMobileOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {offersMobileOpen && (
+                  <div className="mt-3 ml-1 flex flex-col gap-3 border-l border-[#E0DAD0] dark:border-white/10 pl-4">
+                    {offerLinks.map(({ href, label, Icon }) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-2 text-sm font-bold hover:text-indigo-500 transition-colors"
+                      >
+                        <Icon className="w-4 h-4 text-[#FF3D1F]" /> {label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
               <Link
                 href="/categories"
                 onClick={() => setIsOpen(false)}
