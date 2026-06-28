@@ -1,12 +1,43 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { X, Minus, Plus, Loader2, ArrowLeft, Mail, User as UserIcon, Phone } from "lucide-react";
 import { createPortal } from "react-dom";
 import TransactpayButton from "../checkout/TransactpayButton";
 import FlexPayPanel from "../checkout/FlexPayPanel";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+
+/** A single per-attendee registration question configured on the event. */
+interface RegistrationField {
+  key: string;
+  label: string;
+  type: "text" | "tel" | "email" | "select" | "number";
+  required: boolean;
+  options?: string[];
+}
+
+/**
+ * One per-ticket holder assignment built from the Attendees step. Matches the
+ * backend `Assignment` contract consumed by the webhook (metadata.assignments),
+ * the FlexPay adapter, and the free-checkout route (body.assignments).
+ */
+interface Assignment {
+  self?: boolean;
+  holder_name?: string;
+  holder_email?: string;
+  holder_user_id?: string;
+  registration?: Record<string, unknown>;
+}
+
+/** Local UI state for one attendee row in the Attendees step. */
+interface AttendeeRow {
+  assignToSelf: boolean;
+  name: string;
+  email: string;
+  /** Answers keyed by RegistrationField.key. */
+  registration: Record<string, string>;
+}
 
 interface TicketSelectionModalProps {
   event: {
@@ -18,6 +49,9 @@ interface TicketSelectionModalProps {
     allow_flexpay?: boolean;
     start_date?: string;
     pricing_type?: string;
+    order_min?: number | null;
+    order_max?: number | null;
+    registration_fields?: RegistrationField[] | null;
   };
   ticketType: {
     name: string;
@@ -38,7 +72,27 @@ interface TicketSelectionModalProps {
 }
 
 export default function TicketSelectionModal({ event, ticketType, user, onClose }: TicketSelectionModalProps) {
-  const [quantity, setQuantity] = useState(1);
+  // Per-order min/max. Fall back to [1, 10] when the columns are absent/null.
+  const orderMin = Math.max(1, Number(event.order_min) > 0 ? Number(event.order_min) : 1);
+  const orderMaxRaw = Number(event.order_max) > 0 ? Number(event.order_max) : 10;
+  const orderMax = Math.max(orderMin, orderMaxRaw);
+
+  // Per-attendee registration questions (only when the organizer configured any).
+  const registrationFields = useMemo<RegistrationField[]>(
+    () => (Array.isArray(event.registration_fields) ? event.registration_fields : []),
+    [event.registration_fields],
+  );
+  const hasRegistrationFields = registrationFields.length > 0;
+
+  const [quantity, setQuantity] = useState(orderMin);
+
+  // Attendee assignment rows. Row 0 defaults to "Assign to me"; the rest default
+  // to "Someone else" so the buyer fills in who each extra ticket is for.
+  const makeRow = useCallback(
+    (assignToSelf: boolean): AttendeeRow => ({ assignToSelf, name: "", email: "", registration: {} }),
+    [],
+  );
+  const [attendees, setAttendees] = useState<AttendeeRow[]>([makeRow(true)]);
   const [isGuestMode, setIsGuestMode] = useState(false);
   const [guestEmail, setGuestEmail] = useState("");
   const [guestName, setGuestName] = useState("");
@@ -159,6 +213,82 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     : 999;
   const remainingCapacity = isEarlyBirdActive ? Math.min(regularRemaining, earlyBirdRemaining) : regularRemaining;
 
+  // Effective stepper bounds: never exceed remaining capacity or the order max.
+  const effectiveMax = Math.max(orderMin, Math.min(orderMax, remainingCapacity));
+
+  // Keep the attendee rows in lock-step with the quantity. Growing adds rows
+  // defaulted to "Someone else"; shrinking truncates. Preserves existing entries.
+  useEffect(() => {
+    setAttendees((prev) => {
+      if (prev.length === quantity) return prev;
+      if (quantity < prev.length) return prev.slice(0, quantity);
+      const next = prev.slice();
+      while (next.length < quantity) {
+        // Row 0 is the buyer by default; every additional row is "someone else".
+        next.push(makeRow(next.length === 0));
+      }
+      return next;
+    });
+  }, [quantity, makeRow]);
+
+  // Clamp the quantity into the valid window if capacity/min/max shifts under it.
+  useEffect(() => {
+    setQuantity((q) => Math.min(Math.max(q, orderMin), effectiveMax));
+  }, [orderMin, effectiveMax]);
+
+  const updateAttendee = useCallback((index: number, patch: Partial<AttendeeRow>) => {
+    setAttendees((prev) => prev.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  }, []);
+
+  const updateAttendeeRegistration = useCallback((index: number, key: string, value: string) => {
+    setAttendees((prev) =>
+      prev.map((row, i) => (i === index ? { ...row, registration: { ...row.registration, [key]: value } } : row)),
+    );
+  }, []);
+
+  // Build the assignments[] payload from the attendee rows (length == quantity).
+  const buildAssignments = useCallback((): Assignment[] => {
+    return attendees.map((row) => {
+      const registration: Record<string, unknown> = {};
+      for (const field of registrationFields) {
+        const val = (row.registration[field.key] ?? "").trim();
+        if (val !== "") registration[field.key] = val;
+      }
+      const hasRegistration = Object.keys(registration).length > 0;
+      if (row.assignToSelf) {
+        return { self: true, ...(hasRegistration ? { registration } : {}) };
+      }
+      return {
+        holder_name: row.name.trim(),
+        holder_email: row.email.trim(),
+        ...(hasRegistration ? { registration } : {}),
+      };
+    });
+  }, [attendees, registrationFields]);
+
+  // Validation: every "someone else" row needs name + email, and every required
+  // registration field must be filled on every attendee row.
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const attendeesValid = useMemo(() => {
+    return attendees.every((row) => {
+      if (!row.assignToSelf) {
+        if (!row.name.trim()) return false;
+        if (!emailRe.test(row.email.trim())) return false;
+      }
+      for (const field of registrationFields) {
+        if (field.required && !(row.registration[field.key] ?? "").trim()) return false;
+      }
+      return true;
+    });
+  // emailRe is a stable literal; attendees + fields drive validity.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attendees, registrationFields]);
+
+  // Only show the Attendees step when it adds value: multiple tickets, OR the
+  // organizer configured registration questions. A single self-assigned ticket
+  // with no questions keeps the original one-tap UX.
+  const showAttendeesStep = quantity > 1 || hasRegistrationFields;
+
   const handleApplyCoupon = async () => {
     if (!couponCode.trim()) return;
     setApplyingCoupon(true);
@@ -256,6 +386,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           quantity,
           user_id: checkoutUser.id,
           guest_name: !user ? guestName : undefined,
+          assignments: buildAssignments(),
         }),
       });
       const data = await res.json();
@@ -269,7 +400,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     } finally {
       setFreeLoading(false);
     }
-  }, [user, guestUser, event.id, ticketType.name, quantity, guestName, handleSuccess]);
+  }, [user, guestUser, event.id, ticketType.name, quantity, guestName, handleSuccess, buildAssignments]);
 
   const activeUser = user || guestUser;
 
@@ -314,24 +445,32 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
               )}
             </div>
             <div className="flex items-center gap-4">
-              <button 
+              <button
                 aria-label="Decrease quantity"
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="w-8 h-8 rounded-lg bg-zinc-200/60 hover:bg-zinc-200 flex items-center justify-center text-zinc-700 transition-colors cursor-pointer"
+                onClick={() => setQuantity(Math.max(orderMin, quantity - 1))}
+                disabled={quantity <= orderMin}
+                className="w-8 h-8 rounded-lg bg-zinc-200/60 hover:bg-zinc-200 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center text-zinc-700 transition-colors cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
               </button>
               <span className="font-bold w-4 text-center text-zinc-800">{quantity}</span>
-              <button 
+              <button
                 aria-label="Increase quantity"
-                onClick={() => setQuantity(Math.min(remainingCapacity, quantity + 1))}
-                disabled={quantity >= remainingCapacity}
+                onClick={() => setQuantity(Math.min(effectiveMax, quantity + 1))}
+                disabled={quantity >= effectiveMax}
                 className="w-8 h-8 rounded-lg bg-zinc-200/60 hover:bg-zinc-200 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center text-zinc-700 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
               </button>
             </div>
           </div>
+
+          {/* Order min/max helper — only when the event constrains the range. */}
+          {(orderMin > 1 || orderMax < 10) && (
+            <p className="-mt-3 text-[11px] text-zinc-500 font-semibold">
+              This event allows {orderMin}{orderMax > orderMin ? `–${orderMax}` : ""} ticket{orderMax === 1 ? "" : "s"} per order.
+            </p>
+          )}
 
           {/* Pricing Details */}
           <div className="space-y-3">
@@ -412,6 +551,122 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
             )}
           </div>
 
+          {/* Attendees Step — per-ticket holder assignment + registration answers.
+              Hidden for the simple single-ticket / no-questions case to keep the
+              original one-tap checkout. */}
+          {showAttendeesStep && (
+            <div className="pt-4 border-t border-zinc-200/60 space-y-3">
+              <div>
+                <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider block">
+                  Attendees
+                </label>
+                <p className="text-[11px] text-zinc-400 mt-0.5">
+                  Assign each ticket to yourself or someone else
+                  {hasRegistrationFields ? ", and answer the organizer's questions." : "."}
+                </p>
+              </div>
+
+              {attendees.map((row, i) => (
+                <div key={i} className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-zinc-700">Ticket {i + 1}</span>
+                  </div>
+
+                  {/* Assign toggle */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => updateAttendee(i, { assignToSelf: true })}
+                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${row.assignToSelf ? "border-[#FF3D1F] bg-[#FF3D1F]/5 text-[#FF3D1F]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
+                    >
+                      Assign to Me
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateAttendee(i, { assignToSelf: false })}
+                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${!row.assignToSelf ? "border-[#FF3D1F] bg-[#FF3D1F]/5 text-[#FF3D1F]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
+                    >
+                      Someone Else
+                    </button>
+                  </div>
+
+                  {/* Holder name + email (someone else only) */}
+                  {!row.assignToSelf && (
+                    <div className="space-y-2">
+                      <div className="relative">
+                        <UserIcon className="absolute left-3 top-3 w-4 h-4 text-zinc-400" />
+                        <input
+                          type="text"
+                          required
+                          placeholder="Attendee full name"
+                          value={row.name}
+                          onChange={(e) => updateAttendee(i, { name: e.target.value })}
+                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                        />
+                      </div>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-3 w-4 h-4 text-zinc-400" />
+                        <input
+                          type="email"
+                          required
+                          placeholder="attendee@example.com"
+                          value={row.email}
+                          onChange={(e) => updateAttendee(i, { email: e.target.value })}
+                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Registration questions (per attendee). */}
+                  {hasRegistrationFields && (
+                    <div className="space-y-2">
+                      {registrationFields.map((field) => {
+                        const value = row.registration[field.key] ?? "";
+                        return (
+                          <div key={field.key} className="space-y-1">
+                            <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
+                              {field.label}
+                              {field.required && <span className="text-[#FF3D1F]"> *</span>}
+                            </label>
+                            {field.type === "select" ? (
+                              <select
+                                required={field.required}
+                                value={value}
+                                onChange={(e) => updateAttendeeRegistration(i, field.key, e.target.value)}
+                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 text-sm"
+                              >
+                                <option value="">Select…</option>
+                                {(field.options ?? []).map((opt) => (
+                                  <option key={opt} value={opt}>{opt}</option>
+                                ))}
+                              </select>
+                            ) : (
+                              <input
+                                type={field.type === "number" ? "number" : field.type === "tel" ? "tel" : field.type === "email" ? "email" : "text"}
+                                required={field.required}
+                                value={value}
+                                onChange={(e) => updateAttendeeRegistration(i, field.key, e.target.value)}
+                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                              />
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {!attendeesValid && (
+                <p className="text-[11px] text-zinc-400 font-semibold">
+                  Add a name + email for each &quot;Someone Else&quot; ticket
+                  {hasRegistrationFields ? " and complete all required questions" : ""} to continue.
+                </p>
+              )}
+            </div>
+          )}
+
           {/* User Auth or Guest Flow */}
           {totalAmount === 0 ? (
             /* FREE TICKET FLOW */
@@ -482,8 +737,8 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   {freeError && <p className="text-red-500 text-xs font-bold text-center">{freeError}</p>}
                   <button
                     onClick={handleClaimFree}
-                    disabled={freeLoading}
-                    className="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 disabled:opacity-60"
+                    disabled={freeLoading || !attendeesValid}
+                    className="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {freeLoading ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "🎟 Get Free Ticket"}
                   </button>
@@ -523,7 +778,22 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                     </div>
                   )}
 
-                  {flexPayEligible && payMethod === "flexpay" ? (
+                  {!attendeesValid ? (
+                    /* Block payment until every attendee row is complete. */
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        disabled
+                        className="w-full py-4 rounded-xl bg-zinc-200 text-zinc-500 font-bold text-lg cursor-not-allowed"
+                      >
+                        Complete attendee details
+                      </button>
+                      <p className="text-center text-[11px] text-zinc-400 font-semibold">
+                        Add a name + email for each &quot;Someone Else&quot; ticket
+                        {hasRegistrationFields ? " and answer all required questions" : ""} to continue.
+                      </p>
+                    </div>
+                  ) : flexPayEligible && payMethod === "flexpay" ? (
                     <FlexPayPanel
                       total={flexTotal}
                       alreadyPaid={0}
@@ -542,6 +812,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                         quantity,
                         amount: amt,
                         terms_accepted: terms,
+                        assignments: buildAssignments(),
                       })}
                       onSuccess={handleSuccess}
                     />
@@ -558,7 +829,8 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                         ticket_type_name: ticketType.name,
                         quantity: quantity,
                         user_id: activeUser.id,
-                        guest_name: !user ? guestName : undefined
+                        guest_name: !user ? guestName : undefined,
+                        assignments: buildAssignments(),
                       }}
                       onSuccess={handleSuccess}
                       onClose={() => console.log('Payment closed')}

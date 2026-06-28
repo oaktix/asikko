@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
-    const { email, amount, event_id, ticket_type_name, quantity, user_id, guest_name, coupon_code, ref } = await req.json();
+    const { email, amount, event_id, ticket_type_name, quantity, user_id, guest_name, coupon_code, ref, assignments } = await req.json();
 
     if (!email || !amount || !event_id || !ticket_type_name || !quantity) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -218,6 +218,10 @@ export async function POST(req: Request) {
       // Amplify: attribution code + pure ticket value (pre-fee) for commission.
       ref: refCode,
       ticket_value: Number(discountedSubtotal.toFixed(2)),
+      // Orders (issue #8): per-ticket holder assignments. Persisted as-is so the
+      // webhook can read metadata.assignments. Absent → omitted (webhook defaults
+      // every holder to the buyer, preserving legacy behaviour).
+      ...(Array.isArray(assignments) ? { assignments } : {}),
     };
 
     const { error: txError } = await supabase

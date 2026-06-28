@@ -37,6 +37,15 @@ interface EventDetailsClientProps {
     show_ticket_volume?: boolean;
     allow_flexpay?: boolean;
     pricing_type?: string;
+    order_min?: number | null;
+    order_max?: number | null;
+    registration_fields?: Array<{
+      key: string;
+      label: string;
+      type: "text" | "tel" | "email" | "select" | "number";
+      required: boolean;
+      options?: string[];
+    }> | null;
   };
   user: {
     id: string;

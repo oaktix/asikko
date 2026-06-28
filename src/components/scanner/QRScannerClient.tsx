@@ -29,7 +29,18 @@ interface TicketRecord {
   };
 }
 
+interface Attendee {
+  name?: string;
+  email?: string | null;
+  ticket_ref?: string | null;
+  ticket_type?: {
+    name?: string;
+  } | null;
+  unique_code?: string;
+}
+
 interface VerificationResponse {
+  attendee?: Attendee;
   ticket?: TicketRecord;
 }
 
@@ -115,8 +126,8 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
       saveToHistory({
         code: ticketCode,
         status: "success",
-        name: data.ticket?.profiles?.full_name || "Guest",
-        tier: data.ticket?.ticket_type?.name || "GA",
+        name: data.attendee?.name || data.ticket?.profiles?.full_name || "Guest",
+        tier: data.attendee?.ticket_type?.name || data.ticket?.ticket_type?.name || "GA",
         time: new Date().toLocaleTimeString(),
       });
 
@@ -252,13 +263,17 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
                 <CheckCircle2 className="w-20 h-20 text-emerald-400 animate-bounce" />
                 <div>
                   <p className="text-xs text-emerald-400 font-bold uppercase tracking-widest">Access Granted</p>
-                  <h3 className="text-2xl font-bold font-heading text-white mt-1">
-                    {scanResult.ticket?.profiles?.full_name || "Guest"}
+                  <p className="text-[10px] text-emerald-300/80 font-bold uppercase tracking-widest mt-2">Attendee</p>
+                  <h3 className="text-2xl font-bold font-heading text-white mt-0.5">
+                    {scanResult.attendee?.name || scanResult.ticket?.profiles?.full_name || "Guest"}
                   </h3>
                   <p className="text-zinc-300 text-sm mt-1">
-                    Tier: <span className="font-bold">{scanResult.ticket?.ticket_type?.name || "General Admission"}</span>
+                    Tier: <span className="font-bold">{scanResult.attendee?.ticket_type?.name || scanResult.ticket?.ticket_type?.name || "General Admission"}</span>
                   </p>
-                  <p className="text-zinc-500 text-xs mt-2">Code: {scanResult.ticket?.unique_code}</p>
+                  {(scanResult.attendee?.ticket_ref) && (
+                    <p className="text-zinc-400 text-xs mt-1">Ref: <span className="font-mono">{scanResult.attendee.ticket_ref}</span></p>
+                  )}
+                  <p className="text-zinc-500 text-xs mt-2">Code: {scanResult.attendee?.unique_code || scanResult.ticket?.unique_code}</p>
                 </div>
                 <button 
                   onClick={resumeScanning}
