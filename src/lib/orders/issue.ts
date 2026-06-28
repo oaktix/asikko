@@ -14,6 +14,9 @@
  *     legacy / no-assignment purchases behave exactly as before — they are just
  *     now linked to an order.
  */
+import QRCode from "qrcode";
+import { randomInt } from "crypto";
+
 /**
  * The codebase uses loosely-typed service-role Supabase clients (no generated
  * `Database` generic), created via `adminSupabase()` or an inline
@@ -56,17 +59,87 @@ export type CreateOrderInput = {
   metadata?: Record<string, unknown>;
 };
 
+const CODE_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const QR_BUCKET = "qr-codes";
+
+/** N cryptographically-random uppercase base36 characters. */
+function randomCode(len: number): string {
+  let out = "";
+  for (let i = 0; i < len; i++) out += CODE_CHARS[randomInt(0, CODE_CHARS.length)];
+  return out;
+}
+
 /**
- * Generate a human-facing ticket reference: "ASK-TKT-XXXXXX" with 6 uppercase
- * base36 characters. Mirrors the unique_code style used in the webhook.
+ * Human-facing ticket reference: "ASK-TKT-XXXXXXXX" — 8 crypto-random base36
+ * chars (~2.8e12 space). Uniqueness is additionally enforced at insert time by
+ * `issueTicket`, which regenerates on a unique-violation.
  */
 export function genTicketRef(): string {
-  const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  let out = "";
-  for (let i = 0; i < 6; i++) {
-    out += chars[Math.floor(Math.random() * chars.length)];
+  return `ASK-TKT-${randomCode(8)}`;
+}
+
+/**
+ * QR scan code: "OAK-XXXXXXXXXXXXXX" — 14 crypto-random base36 chars
+ * (~6e21 space). Stored on the ticket and embedded in the QR payload; matched
+ * on scan. Collision-checked at insert by `issueTicket`.
+ */
+export function genUniqueCode(): string {
+  return `OAK-${randomCode(14)}`;
+}
+
+/**
+ * Issue ONE ticket row with collision-safe codes. Generates unique_code +
+ * ticket_ref, builds + uploads the QR image, then inserts the row — retrying
+ * with FRESH codes (and a fresh QR) on a Postgres unique-violation (23505) so a
+ * code collision can never silently drop a ticket. Returns the codes + public
+ * QR URL on success, or null on a non-recoverable error (the caller logs and
+ * continues). NEVER throws.
+ *
+ * `row` must contain every ticket column EXCEPT unique_code / qr_code_url /
+ * ticket_ref (those are generated here).
+ */
+export async function issueTicket(
+  admin: AdminClient,
+  params: { eventId: string; row: Record<string, unknown>; bucket?: string; maxAttempts?: number },
+): Promise<{ uniqueCode: string; ticketRef: string; qrCodeUrl: string } | null> {
+  const bucket = params.bucket ?? QR_BUCKET;
+  const maxAttempts = Math.max(1, params.maxAttempts ?? 5);
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const uniqueCode = genUniqueCode();
+    const ticketRef = genTicketRef();
+    try {
+      const qrData = JSON.stringify({ code: uniqueCode, event_id: params.eventId });
+      const qrBuffer = await QRCode.toBuffer(qrData, { width: 400 });
+
+      const { error: upErr } = await admin.storage
+        .from(bucket)
+        .upload(`${uniqueCode}.png`, qrBuffer, { contentType: "image/png", upsert: true });
+      if (upErr) {
+        console.error("issueTicket: QR upload failed:", upErr);
+        return null;
+      }
+      const qrCodeUrl = admin.storage.from(bucket).getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
+
+      const { error: insErr } = await admin
+        .from("tickets")
+        .insert({ ...params.row, unique_code: uniqueCode, qr_code_url: qrCodeUrl, ticket_ref: ticketRef });
+
+      if (!insErr) return { uniqueCode, ticketRef, qrCodeUrl };
+
+      // Postgres unique_violation on unique_code or ticket_ref → regenerate + retry.
+      if ((insErr as { code?: string })?.code === "23505") {
+        console.warn(`issueTicket: unique-code collision on attempt ${attempt}; regenerating`);
+        continue;
+      }
+      console.error("issueTicket: ticket insert failed:", insErr);
+      return null;
+    } catch (err) {
+      console.error("issueTicket: unexpected error (returning null):", err);
+      return null;
+    }
   }
-  return `ASK-TKT-${out}`;
+  console.error("issueTicket: exhausted retries after repeated unique-code collisions");
+  return null;
 }
 
 /** Coerce one raw element into a clean Assignment (drops unknown / invalid shapes). */

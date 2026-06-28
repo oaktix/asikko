@@ -7,13 +7,12 @@
  * `ticket_issued`, and fires the celebratory email. The core engine stays
  * free of any ticket knowledge.
  */
-import QRCode from "qrcode";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { markTicketIssued, round2 } from "./engine";
 import type { PaymentPlan } from "./types";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
 import { recordConversionAndNotify } from "@/lib/referrals/notify";
-import { createOrder, normalizeAssignments, resolveHolder, genTicketRef } from "@/lib/orders/issue";
+import { createOrder, normalizeAssignments, resolveHolder, issueTicket } from "@/lib/orders/issue";
 import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
 
 interface IssuedTicket {
@@ -114,48 +113,31 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssueResul
   }
 
   for (let i = 0; i < toCreate; i++) {
-    const uniqueCode = `OAK-${Math.random().toString(36).substring(2, 10).toUpperCase()}-${Date.now()
-      .toString()
-      .slice(-4)}`;
-
-    const qrData = JSON.stringify({ code: uniqueCode, event_id: eventId });
-    const qrBuffer = await QRCode.toBuffer(qrData, { width: 400 });
-
-    const { error: storageError } = await supabase.storage
-      .from("qr-codes")
-      .upload(`${uniqueCode}.png`, qrBuffer, { contentType: "image/png" });
-    if (storageError) {
-      console.error("FlexPay QR storage error:", storageError);
-      continue;
-    }
-
-    const qrCodeUrl = supabase.storage.from("qr-codes").getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
-
     // Resolve the holder for this ticket (defaults to the buyer).
     const holder = await resolveHolder(supabase, assignments[i], purchaser);
-    const ticketRef = genTicketRef();
 
-    await supabase.from("tickets").insert({
-      unique_code: uniqueCode,
-      qr_code_url: qrCodeUrl,
-      event_id: eventId,
-      buyer_id: plan.user_id,
-      ticket_type: { name: ticketTypeName, price: pricePerTicket },
-      price_paid: pricePerTicket,
-      status: "active",
-      payment_plan_id: plan.id,
-      order_id: order?.id ?? null,
-      holder_id: holder.holder_id,
-      holder_name: holder.holder_name,
-      holder_email: holder.holder_email,
-      ticket_ref: ticketRef,
-      registration: assignments[i]?.registration ?? {},
+    const issuedTicket = await issueTicket(supabase, {
+      eventId,
+      row: {
+        event_id: eventId,
+        buyer_id: plan.user_id,
+        ticket_type: { name: ticketTypeName, price: pricePerTicket },
+        price_paid: pricePerTicket,
+        status: "active",
+        payment_plan_id: plan.id,
+        order_id: order?.id ?? null,
+        holder_id: holder.holder_id,
+        holder_name: holder.holder_name,
+        holder_email: holder.holder_email,
+        registration: assignments[i]?.registration ?? {},
+      },
     });
+    if (!issuedTicket) continue;
 
     issued.push({
-      uniqueCode,
-      qrCodeUrl,
-      ticketRef,
+      uniqueCode: issuedTicket.uniqueCode,
+      qrCodeUrl: issuedTicket.qrCodeUrl,
+      ticketRef: issuedTicket.ticketRef,
       holderId: holder.holder_id,
       holderName: holder.holder_name,
       holderEmail: holder.holder_email,
