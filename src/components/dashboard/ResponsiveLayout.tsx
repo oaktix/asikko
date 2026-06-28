@@ -27,7 +27,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
         <div className="fixed inset-0 z-50 lg:hidden flex">
           {/* Backdrop overlay */}
           <div 
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" 
+            className="fixed inset-0 bg-black/60 transition-opacity"
             onClick={() => setIsSidebarOpen(false)}
           />
 
@@ -55,7 +55,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Mobile Header Bar (hidden on desktop) */}
-        <header className="lg:hidden w-full h-16 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl border-b border-[#E0DAD0] dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-30 relative">
+        <header className="lg:hidden w-full h-16 bg-white/95 dark:bg-zinc-950/95 border-b border-[#E0DAD0] dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-30 relative">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-black via-orange-500 to-green-500 dark:hidden" />
           <Link href="/" className="flex items-center">
             <BrandLogo className="h-7 w-auto object-contain" />
