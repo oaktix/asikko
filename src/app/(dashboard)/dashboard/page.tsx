@@ -47,7 +47,15 @@ export default async function UserDashboard() {
             </Link>
           </div>
         </div>
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 blur-3xl -mr-20 -mt-20 rounded-full" />
+        {/* Soft glow via radial-gradient (no filter:blur — avoids mobile GPU
+            compositing artifacts; same look, clean on every device). */}
+        <div
+          className="absolute top-0 right-0 w-64 h-64 -mr-20 -mt-20 rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(79,70,229,0.22) 0%, rgba(79,70,229,0.08) 45%, transparent 72%)",
+          }}
+        />
       </div>
 
       {/* FlexPay progress widget (renders only when there's an active plan) */}
