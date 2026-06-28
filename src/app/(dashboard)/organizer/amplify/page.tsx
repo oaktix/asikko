@@ -255,6 +255,18 @@ export default async function OrganizerAmplifyPage() {
         />
       </div>
 
+      {affiliatesJoined === 0 && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-4 py-3">
+          <Rocket className="w-4 h-4 text-[#FF3D1F] shrink-0 mt-0.5" />
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            <strong className="text-zinc-700 dark:text-zinc-200">No affiliate activity yet.</strong>{" "}
+            {campaigns && campaigns.length > 0
+              ? "Your campaigns are live — share them or invite affiliates below. These numbers update as affiliates join and drive ticket sales."
+              : "Enable Amplify on one of your events below to set a commission and start recruiting affiliates. Your stats will populate here once affiliates join and start selling."}
+          </p>
+        </div>
+      )}
+
       {/* Top performers */}
       {topAffiliates.length > 0 && (
         <section className="rounded-2xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 p-5">

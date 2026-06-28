@@ -81,23 +81,32 @@ export async function POST(req: Request) {
       }, { status: 400 });
     }
 
-    // 6. Insert new withdrawal request using admin client to guarantee execution
+    // 6. Atomically re-check balance and insert via a DB-level guard (prevents
+    //    the double-submit race where two concurrent requests both pass the
+    //    balance check above and both insert).
     const admin = createAdminSupabase(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!
     );
 
     const { data: withdrawal, error: insertError } = await admin
-      .from("withdrawals")
-      .insert({
-        vendor_id: user.id,
-        amount: amount,
-        status: "pending"
+      .rpc("request_organizer_withdrawal", {
+        p_vendor_id: user.id,
+        p_amount: amount,
       })
-      .select()
       .single();
 
     if (insertError) {
+      const msg = insertError.message || "";
+      if (msg.includes("INSUFFICIENT_BALANCE")) {
+        return NextResponse.json(
+          { error: "Insufficient balance for this withdrawal. Your available balance may have changed — please refresh and try again." },
+          { status: 400 }
+        );
+      }
+      if (msg.includes("INVALID_AMOUNT")) {
+        return NextResponse.json({ error: "Invalid withdrawal amount" }, { status: 400 });
+      }
       console.error("Failed to insert withdrawal request:", insertError);
       return NextResponse.json({ error: "Failed to request withdrawal" }, { status: 500 });
     }

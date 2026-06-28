@@ -112,18 +112,26 @@ export async function POST(req: Request) {
       );
     }
 
+    // Atomically re-check balance and insert via a DB-level guard (prevents the
+    // double-submit race). The pre-check above stays for friendly messaging.
     const { data: withdrawal, error: insertError } = await admin
-      .from("withdrawals")
-      .insert({
-        vendor_id: user.id,
-        amount,
-        status: "pending",
-        kind: "affiliate",
+      .rpc("request_affiliate_withdrawal", {
+        p_affiliate_id: user.id,
+        p_amount: amount,
       })
-      .select()
       .single();
 
     if (insertError) {
+      const msg = insertError.message || "";
+      if (msg.includes("INSUFFICIENT_BALANCE")) {
+        return NextResponse.json(
+          { error: `Insufficient balance for this withdrawal. Your available balance may have changed — please refresh and try again.` },
+          { status: 400 },
+        );
+      }
+      if (msg.includes("INVALID_AMOUNT")) {
+        return NextResponse.json({ error: "Invalid withdrawal amount" }, { status: 400 });
+      }
       console.error("⚠ amplify: affiliate withdrawal insert failed:", insertError);
       return NextResponse.json({ error: "Failed to request withdrawal" }, { status: 500 });
     }
