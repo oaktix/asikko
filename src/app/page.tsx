@@ -427,6 +427,54 @@ export default async function Home() {
             </div>
           </div>
 
+          {/* 5.4 Asikko Amplify — always-on promo (earn by promoting events) */}
+          <div data-reveal className="w-full mt-12 mb-8 relative z-10">
+            <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+
+              <div className="lg:col-span-3 space-y-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
+                  <Rocket className="w-3.5 h-3.5" /> Asikko Amplify
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight leading-tight">
+                  Promote events. Earn rewards.
+                </h2>
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
+                  Turn your audience into income. Join a campaign, share your unique link or promo code, and earn commission on every ticket you drive — no fee to join, no approval needed.
+                </p>
+
+                <div className="flex flex-wrap gap-4 pt-2">
+                  <Link
+                    href="/amplify"
+                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF3D1F] to-[#E62F12] hover:opacity-90 text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
+                  >
+                    Start earning
+                  </Link>
+                  <Link
+                    href="/amplify"
+                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
+                  >
+                    Browse campaigns
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-2 grid grid-cols-2 gap-4">
+                {[
+                  { title: "₦0", desc: "To join" },
+                  { title: "Per sale", desc: "You earn" },
+                  { title: "30-day", desc: "Link tracking" },
+                  { title: "Instant", desc: "Link + promo" },
+                ].map((stat, i) => (
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/10 dark:border-[#FF3D1F]/15 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
+                    <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </div>
+
           {/* 5.5 Past Events Archive Section */}
           {archiveEvents.length > 0 && (
             <div data-reveal className="w-full mt-12 relative z-10">
