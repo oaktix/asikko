@@ -52,7 +52,18 @@ export async function POST(req: Request) {
     const { data: ticket, error: ticketError } = await supabase
       .from("tickets")
       .select(`
-        *,
+        id,
+        unique_code,
+        ticket_ref,
+        ticket_type,
+        status,
+        scanned_at,
+        scanned_by,
+        event_id,
+        holder_id,
+        holder_name,
+        holder_email,
+        buyer_id,
         profiles:buyer_id (
           full_name,
           email
@@ -98,7 +109,18 @@ export async function POST(req: Request) {
       })
       .eq("id", ticket.id)
       .select(`
-        *,
+        id,
+        unique_code,
+        ticket_ref,
+        ticket_type,
+        status,
+        scanned_at,
+        scanned_by,
+        event_id,
+        holder_id,
+        holder_name,
+        holder_email,
+        buyer_id,
         profiles:buyer_id (
           full_name,
           email
@@ -110,9 +132,25 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Failed to verify ticket" }, { status: 500 });
     }
 
+    // Resolve the attendee (ticket holder). Legacy tickets have null holder
+    // fields, in which case the original buyer is treated as the holder.
+    // Only attendee-safe fields are exposed — no purchaser/payment info.
+    const buyerProfile = Array.isArray(updatedTicket.profiles)
+      ? updatedTicket.profiles[0]
+      : updatedTicket.profiles;
+
+    const attendee = {
+      name: updatedTicket.holder_name ?? buyerProfile?.full_name ?? "Guest",
+      email: updatedTicket.holder_email ?? buyerProfile?.email ?? null,
+      ticket_ref: updatedTicket.ticket_ref ?? null,
+      ticket_type: updatedTicket.ticket_type ?? null,
+      unique_code: updatedTicket.unique_code,
+    };
+
     return NextResponse.json({
       success: true,
       message: "Ticket successfully verified!",
+      attendee,
       ticket: updatedTicket
     });
 

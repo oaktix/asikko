@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { format } from "date-fns";
-import { Calendar, MapPin, Download, Share2, QrCode, ChevronDown, ChevronUp, Star } from "lucide-react";
+import { Calendar, MapPin, Download, Share2, QrCode, ChevronDown, ChevronUp, Star, Send } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import TransferTicketModal from "@/components/dashboard/TransferTicketModal";
 
 interface TicketCardProps {
   ticket: {
@@ -13,6 +14,9 @@ interface TicketCardProps {
     status?: string;
     event_id?: string;
     buyer_id?: string;
+    holder_id?: string | null;
+    holder_name?: string | null;
+    holder_email?: string | null;
     ticket_type?: { name: string };
     qr_code_url?: string;
     payment_plan_id?: string | null;
@@ -25,9 +29,15 @@ interface TicketCardProps {
       venue_details?: { name?: string; address?: string };
     };
   };
+  /** The signed-in user's id, used to decide "You" vs the holder's name and to
+   *  gate the Transfer action to the current holder. */
+  currentUserId?: string;
+  /** Email of a pending outgoing transfer for this ticket, if any. When set, the
+   *  card surfaces a "Transfer pending" state instead of the Transfer button. */
+  pendingTransferEmail?: string | null;
 }
 
-export default function TicketCard({ ticket }: TicketCardProps) {
+export default function TicketCard({ ticket, currentUserId, pendingTransferEmail }: TicketCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
@@ -36,8 +46,19 @@ export default function TicketCard({ ticket }: TicketCardProps) {
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
+  const [showTransferModal, setShowTransferModal] = useState(false);
 
   const supabase = createClient();
+
+  // Holder resolution: holder_id null => legacy ticket, the buyer is the holder.
+  const effectiveHolderId = ticket.holder_id ?? ticket.buyer_id ?? null;
+  const isCurrentUserHolder =
+    !!currentUserId && !!effectiveHolderId && currentUserId === effectiveHolderId;
+  // Display name: "You" when the viewer is the holder, else the stored holder name.
+  const holderDisplayName = isCurrentUserHolder
+    ? "You"
+    : ticket.holder_name?.trim() || "Ticket holder";
+  const canTransfer = ticket.status === "active" && isCurrentUserHolder && !!ticket.id;
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -191,16 +212,40 @@ export default function TicketCard({ ticket }: TicketCardProps) {
             >
               <Download className="w-4 h-4" />
             </button>
-            <button 
+            <button
               onClick={handleShare}
               aria-label="Share Event"
               className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors text-zinc-300"
             >
               <Share2 className="w-4 h-4" />
             </button>
+
+            {/* Transfer action — only the current holder of an active ticket. */}
+            {pendingTransferEmail ? (
+              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold">
+                <Send className="w-3.5 h-3.5" />
+                Transfer pending to {pendingTransferEmail}
+              </span>
+            ) : canTransfer ? (
+              <button
+                onClick={() => setShowTransferModal(true)}
+                className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 font-bold text-sm transition-colors"
+              >
+                <Send className="w-4 h-4" />
+                Transfer ticket
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
+
+      {showTransferModal && ticket.id && (
+        <TransferTicketModal
+          ticketId={ticket.id}
+          eventTitle={event?.title || "this event"}
+          onClose={() => setShowTransferModal(false)}
+        />
+      )}
 
       {/* Expanded QR Code Section */}
       {isExpanded && (
@@ -230,7 +275,7 @@ export default function TicketCard({ ticket }: TicketCardProps) {
               </div>
               <div>
                 <p className="text-xs text-zinc-500 uppercase font-bold tracking-wider">Ticket Holder</p>
-                <p className="text-lg font-bold text-white">You</p>
+                <p className="text-lg font-bold text-white">{holderDisplayName}</p>
               </div>
               {startDate && startDate < new Date() ? (
                 <div className="inline-block px-3 py-1 rounded-full bg-zinc-500/10 border border-zinc-500/20 text-zinc-400 text-xs font-bold uppercase tracking-wider">

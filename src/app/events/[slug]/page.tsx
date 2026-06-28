@@ -282,7 +282,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     ticket_types: ticketTypes,
                     absorb_fees: event.absorb_fees,
                     allow_flexpay: event.allow_flexpay,
-                    show_ticket_volume: event.show_ticket_volume
+                    show_ticket_volume: event.show_ticket_volume,
+                    order_min: event.order_min,
+                    order_max: event.order_max,
+                    registration_fields: event.registration_fields
                   }}
                   user={user ? { id: user.id, email: user.email || "" } : null} 
                 />

@@ -13,7 +13,7 @@ export default async function UserDashboard() {
     redirect("/login");
   }
 
-  // Fetch tickets for the current user
+  // Fetch tickets the user holds: bought (legacy holder_id null) OR transferred in.
   const { data: tickets } = await supabase
     .from("tickets")
     .select(`
@@ -27,10 +27,15 @@ export default async function UserDashboard() {
         featured_image
       )
     `)
-    .eq("buyer_id", user.id)
+    .or(`buyer_id.eq.${user.id},holder_id.eq.${user.id}`)
     .order("created_at", { ascending: false });
 
-  const activeTickets = tickets || [];
+  // Keep only tickets where the user is the effective holder (a ticket they
+  // bought but transferred away is no longer theirs).
+  const activeTickets = (tickets || []).filter((t) => {
+    const effectiveHolderId = t.holder_id ?? t.buyer_id;
+    return effectiveHolderId === user.id;
+  });
   const upcomingCount = activeTickets.filter(t => t.status === "active").length;
   const attendedCount = activeTickets.filter(t => t.status === "used" || t.status === "checked_in").length;
 
@@ -105,7 +110,11 @@ export default async function UserDashboard() {
           {activeTickets.length > 0 ? (
             <div className="grid grid-cols-1 gap-4">
               {activeTickets.slice(0, 2).map((ticket) => (
-                <TicketCard key={ticket.id || ticket.unique_code} ticket={ticket} />
+                <TicketCard
+                  key={ticket.id || ticket.unique_code}
+                  ticket={ticket}
+                  currentUserId={user.id}
+                />
               ))}
             </div>
           ) : (

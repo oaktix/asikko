@@ -11,22 +11,41 @@ import QRCode from "qrcode";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { markTicketIssued, round2 } from "./engine";
 import type { PaymentPlan } from "./types";
-import { sendFlexPayTicketIssuedEmail } from "@/lib/email";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
 import { recordConversionAndNotify } from "@/lib/referrals/notify";
+import { createOrder, normalizeAssignments, resolveHolder, genTicketRef } from "@/lib/orders/issue";
+import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
 
 interface IssuedTicket {
   uniqueCode: string;
   qrCodeUrl: string;
+  ticketRef: string;
+  holderId: string | null;
+  holderName: string | null;
+  holderEmail: string | null;
+}
+
+interface IssueResult {
+  tickets: IssuedTicket[];
+  /** Order created for this completion (null on a redelivered no-op completion). */
+  order: { id: string; order_number: string } | null;
+  /** The purchaser/buyer resolved for holder grouping + receipt. */
+  purchaser: { id: string | null; name: string | null; email: string | null };
+  ticketTypeName: string;
 }
 
 /**
  * Issue ticket(s) for a fully-paid event-ticket plan. Idempotent-ish: if tickets
  * already exist for this plan (tracked via metadata.issued), it skips.
  */
-export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTicket[]> {
-  if (plan.subject_type !== "event_ticket") return [];
-  if (plan.status === "ticket_issued") return [];
+export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssueResult> {
+  const emptyPurchaser = { id: plan.user_id ?? null, name: null, email: null };
+  if (plan.subject_type !== "event_ticket") {
+    return { tickets: [], order: null, purchaser: emptyPurchaser, ticketTypeName: "Ticket" };
+  }
+  if (plan.status === "ticket_issued") {
+    return { tickets: [], order: null, purchaser: emptyPurchaser, ticketTypeName: "Ticket" };
+  }
 
   const supabase = adminSupabase();
   const eventId = plan.subject_id;
@@ -44,6 +63,55 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTick
 
   const issued: IssuedTicket[] = [];
   const toCreate = Math.max(0, quantity - (existingCount ?? 0));
+
+  // Orders (issue #8) — wrap the fully-paid plan in ONE order row. FlexPay funds
+  // are released to the organizer at completion, so settlement_status is
+  // 'released'. Holder assignments may ride on plan metadata (length == quantity);
+  // when absent the holder defaults to the buyer.
+  const assignments = normalizeAssignments(plan.metadata?.assignments, quantity);
+
+  // Resolve the buyer's display name + email for the holder default.
+  const { data: buyerProfile } = await supabase
+    .from("profiles")
+    .select("full_name, email")
+    .eq("id", plan.user_id)
+    .maybeSingle();
+  const purchaser = {
+    id: plan.user_id,
+    name: (buyerProfile?.full_name as string | null) ?? null,
+    email:
+      (buyerProfile?.email as string | null) ??
+      (plan.metadata?.buyer_email ? String(plan.metadata.buyer_email) : null),
+  };
+
+  // Only create/link an order when we actually have tickets to issue (avoids a
+  // duplicate order on a redelivered completion where the tickets already exist).
+  let order: { id: string; order_number: string } | null = null;
+  if (toCreate > 0) {
+    order = await createOrder(supabase, {
+      purchaserId: plan.user_id,
+      eventId,
+      reference: null,
+      status: "paid",
+      settlementStatus: "released",
+      subtotal: round2(Number(plan.total_amount)),
+      discountAmount: 0,
+      platformFee: round2(Number(plan.platform_fee_total ?? 0)),
+      total: round2(Number(plan.total_amount)),
+      vendorNet: round2(Number(plan.organizer_net_total ?? 0)),
+      quantity,
+      couponCode: null,
+      paymentPlanId: plan.id,
+      metadata: { ticket_type_name: ticketTypeName, assignments, flexpay: true },
+    });
+
+    // Link every installment transaction for this plan to the order.
+    if (order) {
+      await supabase.from("transactions").update({ order_id: order.id }).eq("payment_plan_id", plan.id);
+    } else {
+      console.error("FlexPay: order creation returned null; issuing tickets with order_id null for plan", plan.id);
+    }
+  }
 
   for (let i = 0; i < toCreate; i++) {
     const uniqueCode = `OAK-${Math.random().toString(36).substring(2, 10).toUpperCase()}-${Date.now()
@@ -63,6 +131,10 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTick
 
     const qrCodeUrl = supabase.storage.from("qr-codes").getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
 
+    // Resolve the holder for this ticket (defaults to the buyer).
+    const holder = await resolveHolder(supabase, assignments[i], purchaser);
+    const ticketRef = genTicketRef();
+
     await supabase.from("tickets").insert({
       unique_code: uniqueCode,
       qr_code_url: qrCodeUrl,
@@ -72,13 +144,26 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTick
       price_paid: pricePerTicket,
       status: "active",
       payment_plan_id: plan.id,
+      order_id: order?.id ?? null,
+      holder_id: holder.holder_id,
+      holder_name: holder.holder_name,
+      holder_email: holder.holder_email,
+      ticket_ref: ticketRef,
+      registration: assignments[i]?.registration ?? {},
     });
 
-    issued.push({ uniqueCode, qrCodeUrl });
+    issued.push({
+      uniqueCode,
+      qrCodeUrl,
+      ticketRef,
+      holderId: holder.holder_id,
+      holderName: holder.holder_name,
+      holderEmail: holder.holder_email,
+    });
   }
 
   await markTicketIssued(plan.id, supabase as never);
-  return issued;
+  return { tickets: issued, order, purchaser, ticketTypeName };
 }
 
 /**
@@ -87,7 +172,8 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssuedTick
 export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
   const supabase = adminSupabase();
 
-  const tickets = await issueTicketsForPlan(plan);
+  const issueResult = await issueTicketsForPlan(plan);
+  const { tickets, order, purchaser, ticketTypeName } = issueResult;
 
   // Pulse — auto-follow the organizer on the buyer's behalf (opt-out). The plan's
   // subject_id is the event id; resolve its organizer.
@@ -140,7 +226,7 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
 
   // Resolve buyer email (metadata first, then profile, then auth).
   let buyerEmail = String(plan.metadata?.buyer_email ?? "");
-  let buyerName = "there";
+  let buyerName = purchaser.name ?? "there";
   const { data: profile } = await supabase
     .from("profiles")
     .select("full_name, email")
@@ -148,24 +234,100 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
     .maybeSingle();
   if (profile?.full_name) buyerName = profile.full_name;
   if (!buyerEmail && profile?.email) buyerEmail = profile.email;
+  if (!buyerEmail && purchaser.email) buyerEmail = purchaser.email;
   if (!buyerEmail) {
     const { data: authUser } = await supabase.auth.admin.getUserById(plan.user_id);
     buyerEmail = authUser?.user?.email ?? "";
   }
 
-  if (buyerEmail) {
-    try {
-      await sendFlexPayTicketIssuedEmail({
-        to: buyerEmail,
-        recipientName: buyerName,
-        eventTitle: String(plan.metadata?.event_title ?? "your event"),
-        eventSlug: String(plan.metadata?.event_slug ?? ""),
-        totalPaid: round2(Number(plan.total_amount)),
-        ticketCount: Math.max(tickets.length, Number(plan.metadata?.quantity ?? 1)),
-        eventBanner: (plan.metadata?.event_banner as string) ?? null,
+  const eventTitle = String(plan.metadata?.event_title ?? "your event");
+
+  // Resolve a human event date + venue for the holder ticket emails. Best-effort.
+  let eventDateText: string | null = null;
+  let eventVenueText: string | null = null;
+  try {
+    if (plan.subject_id) {
+      const { data: ev } = await supabase
+        .from("events")
+        .select("start_date, venue_details, location")
+        .eq("id", plan.subject_id)
+        .maybeSingle();
+      if (ev?.start_date) {
+        eventDateText = new Date(ev.start_date as string).toLocaleString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+      eventVenueText =
+        (ev?.venue_details as { name?: string } | null)?.name ??
+        (ev?.location as string | null) ??
+        null;
+    }
+  } catch (err) {
+    console.error("FlexPay event detail lookup failed (non-fatal):", err);
+  }
+
+  // PURCHASER receipt — the buyer who paid the plan. Receipt only, NO QR. On a
+  // redelivered no-op completion (no fresh tickets/order) we skip to avoid a
+  // duplicate receipt.
+  if (buyerEmail && order && tickets.length > 0) {
+    await sendPurchaserReceipt({
+      to: buyerEmail,
+      purchaserName: buyerName,
+      orderNumber: order.order_number,
+      eventTitle,
+      eventDate: eventDateText,
+      lineItems: [
+        {
+          name: ticketTypeName,
+          quantity: Math.max(1, Number(plan.metadata?.quantity ?? tickets.length)),
+          amount: round2(Number(plan.total_amount)),
+        },
+      ],
+      subtotal: round2(Number(plan.total_amount)),
+      discount: 0,
+      platformFee: round2(Number(plan.platform_fee_total ?? 0)),
+      total: round2(Number(plan.total_amount)),
+      ticketCount: Math.max(tickets.length, Number(plan.metadata?.quantity ?? 1)),
+    });
+  }
+
+  // HOLDER ticket emails — one per distinct holder, only their QR tickets, no
+  // prices. FlexPay never auto-creates guest accounts here, so no credentials.
+  if (tickets.length > 0) {
+    const purchaserForGroup = {
+      id: purchaser.id,
+      name: buyerName,
+      email: buyerEmail || purchaser.email,
+    };
+    const holderGroups = groupTicketsByHolder(
+      tickets.map((t) => ({
+        holder_id: t.holderId,
+        holder_name: t.holderName,
+        holder_email: t.holderEmail,
+        ticket_ref: t.ticketRef,
+        unique_code: t.uniqueCode,
+        qr_code_url: t.qrCodeUrl,
+        ticket_type_name: ticketTypeName,
+      })),
+      purchaserForGroup,
+    );
+
+    for (const group of holderGroups) {
+      await sendHolderTickets({
+        to: group.to,
+        holderName: group.holderName,
+        eventTitle,
+        eventDate: eventDateText,
+        eventVenue: eventVenueText,
+        orderNumber: order?.order_number ?? null,
+        tickets: group.tickets,
+        credentials: null,
       });
-    } catch (err) {
-      console.error("FlexPay ticket-issued email failed:", err);
     }
   }
 }

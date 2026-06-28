@@ -26,6 +26,8 @@ import {
   CreditCard,
   Megaphone,
   Rocket,
+  Receipt,
+  Search,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -53,6 +55,7 @@ export function Sidebar({ role }: SidebarProps) {
     user: [
       { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
       { name: "My Tickets", href: "/dashboard/tickets", icon: Ticket },
+      { name: "Orders", href: "/dashboard/orders", icon: Receipt },
       { name: "FlexPay", href: "/dashboard/flexpay", icon: CreditCard },
       { name: "Amplify", href: "/dashboard/amplify", icon: Rocket },
       { name: "Saved Events", href: "/dashboard/saved", icon: Heart },
@@ -91,6 +94,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Events", href: "/admin/events", icon: Calendar },
       { name: "Professionals", href: "/admin/professionals", icon: Briefcase },
       { name: "Transactions", href: "/admin/transactions", icon: Wallet },
+      { name: "Order Lookup", href: "/admin/orders", icon: Search },
       { name: "FlexPay", href: "/admin/flexpay", icon: CreditCard },
       { name: "Amplify", href: "/admin/amplify", icon: Rocket },
       { name: "Withdrawals", href: "/admin/withdrawals", icon: Banknote },
@@ -108,6 +112,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Events", href: "/admin/events", icon: Calendar },
       { name: "Professionals", href: "/admin/professionals", icon: Briefcase },
       { name: "Transactions", href: "/admin/transactions", icon: Wallet },
+      { name: "Order Lookup", href: "/admin/orders", icon: Search },
       { name: "FlexPay", href: "/admin/flexpay", icon: CreditCard },
       { name: "Amplify", href: "/admin/amplify", icon: Rocket },
       { name: "Withdrawals", href: "/admin/withdrawals", icon: Banknote },

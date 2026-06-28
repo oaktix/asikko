@@ -17,6 +17,13 @@ import {
 import { socialLinksEmailHtml } from "@/lib/social";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
 import { recordConversionAndNotify } from "@/lib/referrals/notify";
+import {
+  createOrder,
+  normalizeAssignments,
+  resolveHolder,
+  genTicketRef,
+} from "@/lib/orders/issue";
+import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PaymentPlan } from "@/lib/flexpay/types";
 
@@ -215,6 +222,10 @@ export async function POST(req: Request) {
               ref: fp.ref ?? null,
               ticket_value: fp.ticket_value ?? null,
               event_end: fp.event_end ?? fp.deadline ?? null,
+              // Orders (issue #8): carry per-ticket holder assignments onto the
+              // plan so the FlexPay adapter can resolve holders on full payment.
+              // Absent → adapter defaults every holder to the buyer.
+              ...(Array.isArray(fp.assignments) ? { assignments: fp.assignments } : {}),
             },
           },
           supabase,
@@ -487,12 +498,63 @@ export async function POST(req: Request) {
     }
   }
 
-  const generatedTickets = [];
+  const generatedTickets: Array<{
+    uniqueCode: string;
+    qrCodeUrl: string;
+    ticketRef: string;
+    holderId: string | null;
+    holderName: string | null;
+    holderEmail: string | null;
+  }> = [];
+
+  // 3b. Orders (issue #8) — wrap this purchase in ONE order row, link the
+  // transaction to it, and resolve a per-ticket holder. Holder assignments are
+  // carried in the transaction metadata (length == quantity); when absent the
+  // holder defaults to the buyer so legacy purchases behave exactly as before.
+  const assignments = normalizeAssignments(metadata.assignments, Number(quantity) || 1);
+
+  // Resolve the buyer's display name for the holder default.
+  let purchaserName: string | null = guest_name || null;
+  if (buyerId) {
+    const { data: buyerProfile } = await supabase
+      .from("profiles")
+      .select("full_name")
+      .eq("id", buyerId)
+      .maybeSingle();
+    if (buyerProfile?.full_name) purchaserName = buyerProfile.full_name as string;
+  }
+  const purchaser = { id: buyerId ?? null, name: purchaserName, email: email ?? null };
+
+  const order = await createOrder(supabase, {
+    purchaserId: buyerId ?? null,
+    eventId: dbTx.event_id,
+    reference: dbTx.reference ?? transactionDetails.orderReference,
+    status: "paid",
+    settlementStatus: "immediate",
+    subtotal: Number(dbTx.vendor_net ?? 0) + Number(dbTx.platform_fee ?? 0),
+    discountAmount: Number(dbTx.discount_amount ?? 0),
+    platformFee: Number(dbTx.platform_fee ?? 0),
+    total: amount,
+    vendorNet: Number(dbTx.vendor_net ?? 0),
+    quantity: Number(quantity) || 1,
+    couponCode: dbTx.coupon_code ?? null,
+    paymentPlanId: null,
+    metadata: { ticket_type_name, assignments },
+  });
+
+  if (order) {
+    await supabase.from("transactions").update({ order_id: order.id }).eq("id", dbTx.id);
+  } else {
+    console.error(
+      "Order creation returned null; issuing tickets with order_id null for reference",
+      transactionDetails.orderReference,
+    );
+  }
 
   // 4. Generate Tickets
   for (let i = 0; i < quantity; i++) {
     const uniqueCode = `OAK-${Math.random().toString(36).substring(2, 10).toUpperCase()}-${Date.now().toString().slice(-4)}`;
-    
+
     // Generate QR Code
     const qrData = JSON.stringify({ code: uniqueCode, event_id: dbTx.event_id });
     const qrBuffer = await QRCode.toBuffer(qrData, { width: 400 });
@@ -511,6 +573,10 @@ export async function POST(req: Request) {
 
     const qrCodeUrl = supabase.storage.from("qr-codes").getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
 
+    // Resolve the holder for this ticket (defaults to the buyer).
+    const holder = await resolveHolder(supabase, assignments[i], purchaser);
+    const ticketRef = genTicketRef();
+
     // Create Ticket record
     await supabase.from("tickets").insert({
       unique_code: uniqueCode,
@@ -519,10 +585,23 @@ export async function POST(req: Request) {
       buyer_id: buyerId,
       ticket_type: { name: ticket_type_name, price: amount / quantity },
       price_paid: amount / quantity,
-      status: "active"
+      status: "active",
+      order_id: order?.id ?? null,
+      holder_id: holder.holder_id,
+      holder_name: holder.holder_name,
+      holder_email: holder.holder_email,
+      ticket_ref: ticketRef,
+      registration: assignments[i]?.registration ?? {},
     });
 
-    generatedTickets.push({ uniqueCode, qrCodeUrl });
+    generatedTickets.push({
+      uniqueCode,
+      qrCodeUrl,
+      ticketRef,
+      holderId: holder.holder_id,
+      holderName: holder.holder_name,
+      holderEmail: holder.holder_email,
+    });
   }
 
   // 4b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
@@ -562,165 +641,64 @@ export async function POST(req: Request) {
     console.error("Amplify conversion recording failed (non-fatal):", amplifyErr);
   }
 
-  // 5. Dispatch branded HTML email confirmation via Resend
+  // 5. Dispatch emails — PURCHASER receipt (no QR) + one HOLDER ticket email
+  //    per distinct holder (only their QR tickets, no prices). Issue #8 split.
   const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder');
   const buyerEmail = email || "hello@asikko.com";
 
-  let ticketsHtml = "";
-  for (const t of generatedTickets) {
-    ticketsHtml += `
-      <div style="background:#ffffff; border:1px solid #E0DAD0; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
-        <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#A89F8F; letter-spacing:1px; text-transform:uppercase;">${ticket_type_name}</p>
-        <p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:#FF3D1F; font-family:monospace;">${t.uniqueCode}</p>
-        
-        <div style="margin:16px auto; width:200px; height:200px; text-align:center;">
-          <img src="${t.qrCodeUrl}" alt="Ticket QR Code" style="width:200px; height:200px; border-radius:8px;" />
-        </div>
-        
-        <p style="margin:12px 0 0 0; font-size:12px; color:#7A7570;">Scan this QR code at the entrance for verification.</p>
-      </div>
-    `;
-  }
+  // 5a. Purchaser receipt — the person who PAID. Receipt/invoice only, NO QR.
+  await sendPurchaserReceipt({
+    to: email || null,
+    purchaserName: purchaserName,
+    orderNumber: order?.order_number ?? null,
+    eventTitle,
+    eventDate: eventDateText,
+    lineItems: [
+      { name: ticket_type_name, quantity: Number(quantity) || 1, amount: amount },
+    ],
+    subtotal: Number(dbTx.vendor_net ?? 0) + Number(dbTx.platform_fee ?? 0),
+    discount: Number(dbTx.discount_amount ?? 0),
+    platformFee: Number(dbTx.platform_fee ?? 0),
+    total: amount,
+    ticketCount: Number(quantity) || 1,
+  });
 
-  const emailHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your ASIKKO Tickets</title>
-</head>
-<body style="margin:0; padding:0; background-color:#F5F0E8; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8; padding:48px 16px;">
-    <tr>
-      <td align="center">
-        <table width="100%" style="max-width:560px; background:#ffffff; border-radius:24px; border:1px solid #E0DAD0; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background:linear-gradient(135deg,#FF3D1F 0%,#E62F12 100%); padding:32px 40px; text-align:center;">
-              <span style="font-size:28px;">🎟️</span>
-              <div style="margin-top:8px;">
-                <span style="font-size:26px; font-weight:800; color:#ffffff; letter-spacing:-0.5px;">
-                  <span style="color:#FF6E50;">Oak</span>Tix
-                </span>
-              </div>
-              <p style="color:rgba(255,255,255,0.7); font-size:12px; margin:4px 0 0; text-transform:uppercase; letter-spacing:1px;">Booking Confirmed</p>
-            </td>
-          </tr>
+  // 5b. Holder ticket emails — group issued tickets by distinct holder and send
+  //     each holder ONLY their tickets. The purchaser's auto-created credentials
+  //     (generatedPassword, set only when a NEW account was made for the buyer)
+  //     ride along on the holder group that resolves to the purchaser.
+  const holderGroups = groupTicketsByHolder(
+    generatedTickets.map((t) => ({
+      holder_id: t.holderId,
+      holder_name: t.holderName,
+      holder_email: t.holderEmail,
+      ticket_ref: t.ticketRef,
+      unique_code: t.uniqueCode,
+      qr_code_url: t.qrCodeUrl,
+      ticket_type_name: ticket_type_name,
+    })),
+    { id: buyerId ?? null, name: purchaserName, email: email ?? null },
+  );
 
-          <!-- Body -->
-          <tr>
-            <td style="padding:40px 40px 24px 40px;">
-              <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Your tickets are ready! 🎉</h2>
-              <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-                Thank you for choosing ASIKKO. Below are your dynamic tickets and QR codes for entry. Please keep this email safe and present the QR codes at the gate.
-              </p>
+  for (const group of holderGroups) {
+    const isPurchaserGroup =
+      group.key === "purchaser" ||
+      (!!email && !!group.to && group.to.toLowerCase() === email.toLowerCase());
+    const credentials =
+      generatedPassword && isPurchaserGroup && email
+        ? { email, password: generatedPassword }
+        : null;
 
-              <!-- Account Created Notice (Only for new guest signups) -->
-              ${generatedPassword ? `
-              <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:20px; margin-bottom:32px;">
-                <h4 style="margin:0 0 6px 0; font-size:14px; font-weight:700; color:#335A3E;">Your ASIKKO Account Is Ready! 🔑</h4>
-                <p style="margin:0 0 12px 0; font-size:13px; color:#284734; line-height:1.5;">
-                  We have automatically set up a customer account for you to track this ticket and any future event bookings.
-                </p>
-                <table width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; border:1px solid #E0DAD0; padding:12px; margin-top:8px;">
-                  <tr>
-                    <td style="font-size:12px; color:#7A7570; padding:4px 0;"><strong>Sign In URL:</strong> <a href="https://asikko.com/login" style="color:#FF3D1F; font-weight:bold; text-decoration:underline;">asikko.com/login</a></td>
-                  </tr>
-                  <tr>
-                    <td style="font-size:12px; color:#7A7570; padding:4px 0;"><strong>Username:</strong> ${buyerEmail}</td>
-                  </tr>
-                  <tr>
-                    <td style="font-size:12px; color:#7A7570; padding:4px 0;"><strong>Password:</strong> <span style="font-family:monospace; background:#F5F0E8; border:1px solid #E0DAD0; padding:2px 8px; border-radius:6px; font-weight:bold; color:#FF3D1F; font-size:13px;">${generatedPassword}</span></td>
-                  </tr>
-                </table>
-                <p style="margin:12px 0 0 0; font-size:11px; color:#A89F8F; font-style:italic;">
-                  We recommend logging in and changing your password in your settings profile as soon as possible.
-                </p>
-              </div>
-              ` : ""}
-
-              <!-- Event Details Card -->
-              <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:32px;">
-                ${eventBannerUrl ? `<img src="${eventBannerUrl}" alt="Event Banner" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;" />` : ""}
-                <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:700; color:#FF3D1F;">${eventTitle}</h3>
-                
-                <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">
-                  <tr>
-                    <td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Date:</strong> ${eventDateText}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Venue:</strong> ${eventLocationText}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Reference:</strong> ${transactionDetails.orderReference}</td>
-                  </tr>
-                </table>
-              </div>
-
-              <h4 style="font-size:14px; font-weight:700; color:#1A1A1A; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your Tickets (${quantity})</h4>
-              
-              ${ticketsHtml}
-
-            </td>
-          </tr>
-
-          <!-- Divider -->
-          <tr>
-            <td style="padding:0 40px;">
-              <div style="height:1px; background:#E0DAD0;"></div>
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style="padding:24px 40px; text-align:center;">
-              <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
-                ASIKKO Ticket Delivery · Nigeria's Favourite Event Marketplace
-              </p>
-              <p style="font-size:11px; color:#A89F8F; margin:0;">
-                Need help? Contact us at <a href="mailto:hello@asikko.com" style="color:#FF3D1F; text-decoration:underline;">hello@asikko.com</a>
-              </p>
-              ${socialLinksEmailHtml()}
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>`;
-
-  try {
-    const emailSendResult = await resend.emails.send({
-      from: "ASIKKO <hello@asikko.com>",
-      to: buyerEmail,
-      subject: `Your ASIKKO Tickets: ${eventTitle}`,
-      html: emailHtml,
+    await sendHolderTickets({
+      to: group.to,
+      holderName: group.holderName,
+      eventTitle,
+      eventDate: eventDateText,
+      eventVenue: eventLocationText,
+      orderNumber: order?.order_number ?? null,
+      tickets: group.tickets,
+      credentials,
     });
-
-    if (emailSendResult.error) {
-      console.warn("Primary domain dispatch failed, retrying with sandbox onboarding@resend.dev...", emailSendResult.error);
-      await resend.emails.send({
-        from: "ASIKKO <onboarding@resend.dev>",
-        to: buyerEmail,
-        subject: `[Sandbox] Your ASIKKO Tickets: ${eventTitle}`,
-        html: emailHtml,
-      });
-    }
-  } catch (err) {
-    console.error("Resend delivery crashed, retrying with sandbox email from address:", err);
-    try {
-      await resend.emails.send({
-        from: "ASIKKO <onboarding@resend.dev>",
-        to: buyerEmail,
-        subject: `[Sandbox] Your ASIKKO Tickets: ${eventTitle}`,
-        html: emailHtml,
-      });
-    } catch (fallbackErr) {
-      console.error("Sandbox fallback dispatch failed:", fallbackErr);
-    }
   }
 
   // 6. Dispatch notification to the event organizer/vendor

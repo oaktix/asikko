@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Plus, Trash2, MapPin, Calendar, Image as ImageIcon, Ticket, CreditCard } from "lucide-react";
+import { Plus, Trash2, MapPin, Calendar, Image as ImageIcon, Ticket, CreditCard, ClipboardList } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Wizard, type WizardStep } from "@/components/ui/wizard";
@@ -23,6 +23,17 @@ const DEFAULT_CATEGORIES = [
   "Workshops",
   "Parties"
 ];
+
+/** A configurable per-ticket registration field collected at checkout. */
+interface RegistrationField {
+  key: string;
+  label: string;
+  type: "text" | "tel" | "email" | "select" | "number";
+  required: boolean;
+  options?: string[];
+}
+
+const REG_FIELD_TYPES: RegistrationField["type"][] = ["text", "tel", "email", "select", "number"];
 
 interface TicketType {
   name: string;
@@ -70,6 +81,9 @@ interface EventData {
   status?: string;
   show_ticket_volume?: boolean;
   allow_flexpay?: boolean;
+  order_min?: number | null;
+  order_max?: number | null;
+  registration_fields?: RegistrationField[] | null;
 }
 
 interface EventCreationWizardProps {
@@ -136,6 +150,9 @@ export default function EventCreationWizard({
     absorb_fees: event?.absorb_fees || false,
     show_ticket_volume: event?.show_ticket_volume || false,
     allow_flexpay: event?.allow_flexpay ?? true,
+    order_min: event?.order_min != null ? String(event.order_min) : "1",
+    order_max: event?.order_max != null ? String(event.order_max) : "10",
+    registration_fields: (event?.registration_fields ?? []) as RegistrationField[],
     ticketTypes: (event?.ticket_types?.map(t => ({ ...t, capacity: t.capacity ?? undefined, early_bird_until: t.early_bird_until ?? undefined, early_bird_capacity: t.early_bird_capacity ?? undefined })) as TicketType[]) || [
       { name: "General Admission", price: 0, early_bird_price: undefined, early_bird_capacity: undefined, description: "Basic entry to the event.", perks: [] as string[], capacity: undefined, early_bird_until: undefined }
     ] as TicketType[],
@@ -201,6 +218,46 @@ export default function EventCreationWizard({
       [key]: value
     };
     setFormData((prev) => ({ ...prev, ticketTypes: newTickets }));
+  };
+
+  // ── Registration field editor helpers ───────────────────────────────────
+  const toFieldKey = (label: string) =>
+    label
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+
+  const addRegistrationField = () => {
+    setFormData((prev) => ({
+      ...prev,
+      registration_fields: [
+        ...prev.registration_fields,
+        { key: "", label: "", type: "text", required: false } as RegistrationField,
+      ],
+    }));
+  };
+
+  const updateRegistrationField = <K extends keyof RegistrationField>(
+    index: number,
+    key: K,
+    value: RegistrationField[K]
+  ) => {
+    setFormData((prev) => {
+      const fields = [...prev.registration_fields];
+      const next = { ...fields[index], [key]: value } as RegistrationField;
+      // Keep `key` derived from the label so it's a stable, machine-safe id.
+      if (key === "label") next.key = toFieldKey(String(value));
+      fields[index] = next;
+      return { ...prev, registration_fields: fields };
+    });
+  };
+
+  const removeRegistrationField = (index: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      registration_fields: prev.registration_fields.filter((_, i) => i !== index),
+    }));
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -277,6 +334,45 @@ export default function EventCreationWizard({
       throw new Error("Event title is required to generate a URL slug.");
     }
 
+    // ── Order limits validation ──────────────────────────────────────────────
+    const orderMin = parseInt(formData.order_min, 10);
+    const orderMax = parseInt(formData.order_max, 10);
+    if (!Number.isInteger(orderMin) || orderMin < 1) {
+      throw new Error("Minimum tickets per order must be a whole number of at least 1.");
+    }
+    if (!Number.isInteger(orderMax) || orderMax < 1) {
+      throw new Error("Maximum tickets per order must be a whole number of at least 1.");
+    }
+    if (orderMax < orderMin) {
+      throw new Error("Maximum tickets per order can't be below the minimum.");
+    }
+
+    // ── Registration fields validation + normalisation ───────────────────────
+    // Drop empty rows, require a label, derive a stable key, and split the
+    // comma-separated options for 'select' fields.
+    const normalizedFields: RegistrationField[] = [];
+    for (const f of formData.registration_fields) {
+      const label = (f.label || "").trim();
+      if (!label) continue; // skip blank rows silently
+      const key = f.key || toSlug(label).replace(/-/g, "_");
+      const field: RegistrationField = {
+        key,
+        label,
+        type: REG_FIELD_TYPES.includes(f.type) ? f.type : "text",
+        required: !!f.required,
+      };
+      if (field.type === "select") {
+        const opts = (f.options || [])
+          .map((o) => o.trim())
+          .filter(Boolean);
+        if (opts.length === 0) {
+          throw new Error(`Select field "${label}" needs at least one option.`);
+        }
+        field.options = opts;
+      }
+      normalizedFields.push(field);
+    }
+
     let featured_image_url = event?.featured_image || null;
 
     // 1. Upload Image (only if a new one is selected)
@@ -318,6 +414,9 @@ export default function EventCreationWizard({
       status: event?.status || "published",
       show_ticket_volume: formData.show_ticket_volume,
       allow_flexpay: formData.allow_flexpay,
+      order_min: orderMin,
+      order_max: orderMax,
+      registration_fields: normalizedFields,
     };
 
     if (isAdminMode) {
@@ -860,7 +959,151 @@ export default function EventCreationWizard({
         </div>
       ),
     },
-    // Step 6: Review
+    // Step 6: Registration & Order Limits — configure per-order ticket bounds
+    // and the custom registration questions collected per ticket at checkout.
+    {
+      key: "registration",
+      title: "Registration & Order Limits",
+      subtitle: "Control how many tickets per order and what you ask attendees.",
+      render: () => (
+        <div className="space-y-8">
+          {/* Order limits */}
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Ticket className="w-4 h-4 text-indigo-600 dark:text-indigo-500" />
+              <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Tickets Per Order</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Minimum per order</label>
+                <input
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={formData.order_min}
+                  onChange={(e) => updateForm("order_min", e.target.value)}
+                  placeholder="1"
+                  className="w-full mt-1 bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl px-4 py-3 focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Maximum per order</label>
+                <input
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={formData.order_max}
+                  onChange={(e) => updateForm("order_max", e.target.value)}
+                  placeholder="10"
+                  className="w-full mt-1 bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl px-4 py-3 focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none"
+                />
+              </div>
+            </div>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              Buyers must purchase between these many tickets in a single order.
+            </p>
+          </div>
+
+          {/* Registration fields */}
+          <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <ClipboardList className="w-4 h-4 text-indigo-600 dark:text-indigo-500" />
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Registration Questions</h3>
+              </div>
+              <button
+                type="button"
+                onClick={addRegistrationField}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-50 dark:bg-white/5 hover:bg-indigo-100 dark:hover:bg-white/10 text-indigo-700 dark:text-white text-sm font-bold transition-colors"
+              >
+                <Plus className="w-4 h-4" /> Add Field
+              </button>
+            </div>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4">
+              These questions are asked for each ticket during checkout (e.g. T-shirt size, dietary needs).
+            </p>
+
+            {formData.registration_fields.length === 0 ? (
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 italic">
+                No custom questions yet. We always collect attendee name and email.
+              </p>
+            ) : (
+              <div className="space-y-4">
+                {formData.registration_fields.map((field, idx) => (
+                  <div key={idx} className="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 space-y-3 relative">
+                    <button
+                      type="button"
+                      title="Remove field"
+                      aria-label="Remove field"
+                      onClick={() => removeRegistrationField(idx)}
+                      className="absolute top-4 right-4 text-zinc-500 hover:text-red-400"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-8">
+                      <div>
+                        <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Question Label</label>
+                        <input
+                          type="text"
+                          value={field.label}
+                          onChange={(e) => updateRegistrationField(idx, "label", e.target.value)}
+                          placeholder="E.g., T-shirt size"
+                          className="w-full mt-1 bg-white dark:bg-black/20 border border-zinc-300 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Type</label>
+                        <select
+                          title="Field type"
+                          aria-label="Field type"
+                          value={field.type}
+                          onChange={(e) => updateRegistrationField(idx, "type", e.target.value as RegistrationField["type"])}
+                          className="w-full mt-1 bg-white dark:bg-black/20 border border-zinc-300 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none capitalize"
+                        >
+                          {REG_FIELD_TYPES.map((t) => (
+                            <option key={t} value={t} className="capitalize">{t}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {field.type === "select" && (
+                      <div>
+                        <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Options (comma-separated)</label>
+                        <input
+                          type="text"
+                          value={(field.options || []).join(", ")}
+                          onChange={(e) =>
+                            updateRegistrationField(
+                              idx,
+                              "options",
+                              e.target.value.split(",").map((o) => o.trim()).filter(Boolean)
+                            )
+                          }
+                          placeholder="Small, Medium, Large"
+                          className="w-full mt-1 bg-white dark:bg-black/20 border border-zinc-300 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none"
+                        />
+                      </div>
+                    )}
+
+                    <label className="flex items-center gap-2 text-sm font-bold text-zinc-800 dark:text-zinc-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={field.required}
+                        onChange={(e) => updateRegistrationField(idx, "required", e.target.checked)}
+                        className="w-4 h-4 rounded border-zinc-300 dark:border-white/10 bg-white dark:bg-white/5 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-600 dark:focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
+                      />
+                      Required
+                    </label>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ),
+    },
+    // Step 7: Review
     {
       key: "review",
       title: "Review & Publish",

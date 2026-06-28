@@ -16,6 +16,18 @@ interface TransactpayButtonProps {
     quantity: number;
     user_id: string;
     guest_name?: string;
+    /**
+     * Per-ticket holder assignments (issue #8). Forwarded to
+     * /api/checkout/initialize, which persists them into the pending
+     * transaction's metadata so the webhook can read metadata.assignments.
+     */
+    assignments?: Array<{
+      self?: boolean;
+      holder_name?: string;
+      holder_email?: string;
+      holder_user_id?: string;
+      registration?: Record<string, unknown>;
+    }>;
   };
   onSuccess: (reference: string) => void;
   onClose: () => void;
@@ -109,6 +121,7 @@ export default function TransactpayButton({
           user_id: metadata.user_id,
           guest_name: metadata.guest_name,
           coupon_code: couponCode,
+          assignments: metadata.assignments,
           ref,
         }),
       });

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Download, ArrowUpDown, Check, X, Loader2 } from "lucide-react";
+import { Search, Download, ArrowUpDown, Check, X, Loader2, ArrowRightLeft } from "lucide-react";
 
 interface Profile {
+  id?: string;
   full_name?: string | null;
   email?: string | null;
 }
@@ -26,16 +27,39 @@ interface TicketType {
   early_bird_until?: string;
 }
 
+interface Order {
+  id?: string;
+  order_number?: string | null;
+  purchaser_id?: string | null;
+  purchaser?: Profile | null;
+}
+
+interface Transfer {
+  to_name?: string | null;
+  to_email?: string | null;
+  status?: string | null;
+  created_at?: string | null;
+  responded_at?: string | null;
+}
+
 interface Ticket {
   id: string;
   event_id: string;
   unique_code?: string;
+  ticket_ref?: string | null;
   price_paid?: number;
   status?: string;
   registration_status?: string;
+  registration?: Record<string, unknown> | null;
+  scanned_at?: string | null;
+  holder_id?: string | null;
+  holder_name?: string | null;
+  holder_email?: string | null;
   profiles?: Profile | null;
   events?: Event | null;
   ticket_type?: TicketType | null;
+  order?: Order | null;
+  transfer?: Transfer | null;
 }
 
 interface AttendeeTableProps {
@@ -53,6 +77,47 @@ const regBadgeClasses: Record<string, string> = {
   waitlist: "bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400",
   rejected: "bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400",
 };
+
+/**
+ * Resolve a ticket's display holder. The Orders model splits purchaser from
+ * holder; legacy tickets (holder_* null) fall back to the buyer profile.
+ */
+function holderName(t: Ticket): string {
+  return t.holder_name || t.profiles?.full_name || "Anonymous";
+}
+function holderEmail(t: Ticket): string {
+  return t.holder_email || t.profiles?.email || "";
+}
+function purchaserName(t: Ticket): string {
+  return t.order?.purchaser?.full_name || t.profiles?.full_name || "—";
+}
+function purchaserEmail(t: Ticket): string {
+  return t.order?.purchaser?.email || t.profiles?.email || "";
+}
+
+/** Flatten a ticket's registration answers into a readable string. */
+function registrationSummary(reg: Record<string, unknown> | null | undefined): string {
+  if (!reg || typeof reg !== "object") return "";
+  const parts: string[] = [];
+  for (const [k, v] of Object.entries(reg)) {
+    if (v === null || v === undefined || v === "") continue;
+    const value = Array.isArray(v) ? v.join(", ") : String(v);
+    parts.push(`${k}: ${value}`);
+  }
+  return parts.join(" • ");
+}
+
+/**
+ * CSV cell builder with formula-injection guard. A cell beginning with = + - @
+ * (or tab/CR) can execute in Excel/Sheets — prefix with an apostrophe to
+ * neutralise it. Mirrors the pattern in src/app/api/organizer/amplify/export.
+ */
+function csvCell(value: unknown): string {
+  let s = String(value ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
 
 export default function AttendeeTable({ initialTickets, events }: AttendeeTableProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -76,17 +141,20 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
       let valB = "";
 
       if (key === "name") {
-        valA = a.profiles?.full_name || "";
-        valB = b.profiles?.full_name || "";
+        valA = holderName(a);
+        valB = holderName(b);
       } else if (key === "email") {
-        valA = a.profiles?.email || "";
-        valB = b.profiles?.email || "";
+        valA = holderEmail(a);
+        valB = holderEmail(b);
       } else if (key === "event") {
         valA = a.events?.title || "";
         valB = b.events?.title || "";
       } else if (key === "code") {
-        valA = a.unique_code || "";
-        valB = b.unique_code || "";
+        valA = a.ticket_ref || a.unique_code || "";
+        valB = b.ticket_ref || b.unique_code || "";
+      } else if (key === "order") {
+        valA = a.order?.order_number || "";
+        valB = b.order?.order_number || "";
       }
 
       if (valA < valB) return direction === "asc" ? -1 : 1;
@@ -98,12 +166,20 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
   };
 
   const filteredTickets = tickets.filter((t) => {
-    const name = t.profiles?.full_name?.toLowerCase() || "";
-    const email = t.profiles?.email?.toLowerCase() || "";
-    const code = t.unique_code?.toLowerCase() || "";
     const search = searchTerm.toLowerCase();
+    const haystack = [
+      holderName(t),
+      holderEmail(t),
+      purchaserName(t),
+      purchaserEmail(t),
+      t.unique_code || "",
+      t.ticket_ref || "",
+      t.order?.order_number || "",
+    ]
+      .join(" ")
+      .toLowerCase();
 
-    const matchesSearch = name.includes(search) || email.includes(search) || code.includes(search);
+    const matchesSearch = haystack.includes(search);
     const matchesEvent = selectedEvent === "all" || t.event_id === selectedEvent;
     const reg = t.registration_status || "approved";
     const matchesStatus = selectedStatus === "all" || reg === selectedStatus;
@@ -174,28 +250,56 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
   };
 
   const exportCSV = () => {
-    const headers = ["Attendee Name", "Email", "Event", "Ticket Code", "Tier", "Price Paid (NGN)", "Status", "Registration"];
+    const headers = [
+      "Purchaser Name",
+      "Purchaser Email",
+      "Order Number",
+      "Holder Name",
+      "Holder Email",
+      "Event",
+      "Ticket Ref",
+      "Tier",
+      "Price Paid (NGN)",
+      "Status",
+      "Registration",
+      "Checked In",
+      "Checked In At",
+      "Registration Answers",
+      "Transfer",
+    ];
+
     const rows = filteredTickets.map((t) => [
-      t.profiles?.full_name || "N/A",
-      t.profiles?.email || "N/A",
-      t.events?.title || "N/A",
-      t.unique_code || "",
+      purchaserName(t),
+      purchaserEmail(t),
+      t.order?.order_number || "",
+      holderName(t),
+      holderEmail(t),
+      t.events?.title || "",
+      t.ticket_ref || t.unique_code || "",
       t.ticket_type?.name || "General Admission",
-      t.price_paid || 0,
+      Number(t.price_paid || 0),
       t.status || "active",
       t.registration_status || "approved",
+      t.scanned_at ? "Yes" : "No",
+      t.scanned_at ? new Date(t.scanned_at).toLocaleString() : "",
+      registrationSummary(t.registration),
+      t.transfer
+        ? `${t.transfer.status || "pending"} → ${t.transfer.to_name || t.transfer.to_email || ""}`
+        : "",
     ]);
 
-    const csvContent = "data:text/csv;charset=utf-8,"
-      + [headers.join(","), ...rows.map(e => e.map(val => `"${val}"`).join(","))].join("\n");
+    const csvContent =
+      [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
 
-    const encodedUri = encodeURI(csvContent);
+    const blob = new Blob(["﻿" + csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
+    link.href = url;
     link.setAttribute("download", `attendees_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const allVisibleSelected =
@@ -210,7 +314,7 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
             <Search className="w-5 h-5 text-zinc-400 dark:text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search by name, email, or ticket code..."
+              placeholder="Search name, email, order number, or ticket ref..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 transition-colors placeholder:text-zinc-500 text-zinc-900 dark:text-white text-sm"
@@ -291,19 +395,22 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
                   />
                 </th>
                 <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("name")}>
-                  <div className="flex items-center gap-1">Attendee <ArrowUpDown className="w-3 h-3" /></div>
+                  <div className="flex items-center gap-1">Attendee (Holder) <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
-                <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("email")}>
-                  <div className="flex items-center gap-1">Email <ArrowUpDown className="w-3 h-3" /></div>
+                <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("order")}>
+                  <div className="flex items-center gap-1">Order <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
+                <th className="p-4">Purchaser</th>
                 <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("event")}>
                   <div className="flex items-center gap-1">Event <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
                 <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("code")}>
-                  <div className="flex items-center gap-1">Ticket Code <ArrowUpDown className="w-3 h-3" /></div>
+                  <div className="flex items-center gap-1">Ticket Ref <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
                 <th className="p-4">Tier</th>
+                <th className="p-4">Registration Answers</th>
                 <th className="p-4">Price Paid</th>
+                <th className="p-4">Check-in</th>
                 <th className="p-4">Status</th>
                 <th className="p-4">Registration</th>
                 <th className="p-4">Actions</th>
@@ -312,7 +419,7 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
             <tbody>
               {filteredTickets.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="p-12 text-center text-zinc-500">
+                  <td colSpan={13} className="p-12 text-center text-zinc-500">
                     No attendees found.
                   </td>
                 </tr>
@@ -321,8 +428,9 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
                   const reg = t.registration_status || "approved";
                   const busy = pendingIds.has(t.id);
                   const canAct = reg === "pending" || reg === "waitlist";
+                  const regSummary = registrationSummary(t.registration);
                   return (
-                    <tr key={t.id} className="border-b border-zinc-200 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-white/5 transition-colors text-sm text-zinc-900 dark:text-white">
+                    <tr key={t.id} className="border-b border-zinc-200 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-white/5 transition-colors text-sm text-zinc-900 dark:text-white align-top">
                       <td className="p-4">
                         <input
                           type="checkbox"
@@ -333,16 +441,43 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
                           className="w-4 h-4 rounded border-zinc-300 dark:border-white/10 text-indigo-600 focus:ring-indigo-600 focus:ring-offset-0 cursor-pointer"
                         />
                       </td>
-                      <td className="p-4 font-bold">{t.profiles?.full_name || "Anonymous"}</td>
-                      <td className="p-4 text-zinc-600 dark:text-zinc-400">{t.profiles?.email || "N/A"}</td>
+                      <td className="p-4">
+                        <div className="font-bold">{holderName(t)}</div>
+                        <div className="text-xs text-zinc-600 dark:text-zinc-400">{holderEmail(t) || "N/A"}</div>
+                        {t.transfer && (
+                          <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400">
+                            <ArrowRightLeft className="w-3 h-3" />
+                            Transfer {t.transfer.status || "pending"} → {t.transfer.to_name || t.transfer.to_email}
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-4 font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                        {t.order?.order_number || "—"}
+                      </td>
+                      <td className="p-4">
+                        <div className="font-medium">{purchaserName(t)}</div>
+                        <div className="text-xs text-zinc-600 dark:text-zinc-400">{purchaserEmail(t)}</div>
+                      </td>
                       <td className="p-4 font-medium">{t.events?.title || "N/A"}</td>
-                      <td className="p-4 font-mono text-zinc-600 dark:text-zinc-400">{t.unique_code}</td>
+                      <td className="p-4 font-mono text-zinc-600 dark:text-zinc-400">{t.ticket_ref || t.unique_code || "—"}</td>
                       <td className="p-4">
                         <span className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-xs text-zinc-700 dark:text-zinc-300">
                           {t.ticket_type?.name || "GA"}
                         </span>
                       </td>
+                      <td className="p-4 text-xs text-zinc-600 dark:text-zinc-400 max-w-[16rem]">
+                        {regSummary ? <span className="line-clamp-3" title={regSummary}>{regSummary}</span> : "—"}
+                      </td>
                       <td className="p-4 font-bold">₦{Number(t.price_paid || 0).toLocaleString()}</td>
+                      <td className="p-4">
+                        {t.scanned_at ? (
+                          <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" title={new Date(t.scanned_at).toLocaleString()}>
+                            Checked in
+                          </span>
+                        ) : (
+                          <span className="text-xs text-zinc-400 dark:text-zinc-500">Not yet</span>
+                        )}
+                      </td>
                       <td className="p-4">
                         <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                           t.status === 'active' ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400'

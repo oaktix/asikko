@@ -17,7 +17,7 @@ import { IN_PROGRESS_STATUSES, MIN_FIRST_PAYMENT_PCT } from "@/lib/flexpay/const
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { event_id, ticket_type_name, quantity, amount, plan_id, terms_accepted, ref } = body;
+    const { event_id, ticket_type_name, quantity, amount, plan_id, terms_accepted, ref, assignments } = body;
 
     // Amplify attribution: explicit `ref` body field, falling back to the
     // `asikko_ref` cookie (set by middleware on `?ref=` links).
@@ -280,6 +280,10 @@ export async function POST(req: Request) {
         ref: refCode,
         ticket_value: round2(subtotal),
         event_end: event.start_date,
+        // Orders (issue #8): per-ticket holder assignments ride on the flexpay
+        // metadata so the webhook can copy them onto the plan; the FlexPay ticket
+        // adapter reads plan.metadata.assignments when issuing on full payment.
+        ...(Array.isArray(assignments) ? { assignments } : {}),
       },
     };
 
