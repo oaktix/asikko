@@ -73,8 +73,19 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
         {/* Scrollable Children Container */}
         <main className="flex-1 overflow-y-auto px-4 pt-4 pb-[calc(5.5rem+var(--safe-bottom))] md:px-8 md:pt-8 lg:pb-8 relative bg-[#F5F0E8] dark:bg-zinc-950 text-[#1A1A1A] dark:text-zinc-100">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-black via-orange-500 to-green-500 dark:hidden hidden lg:block" />
-          {/* Ambient glow background */}
-          <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-indigo-600/5 blur-[80px] md:blur-[120px] rounded-full pointer-events-none -z-10" />
+          {/* Ambient glow background — rendered as a soft radial gradient rather
+              than a blurred solid. A large filter:blur() (blur-[80px]/[120px]) on
+              an element inside this overflow-y-auto container triggers GPU
+              compositing pixel-corruption/streaking on some mobile browsers
+              (Android Chrome/WebKit). A radial-gradient produces the same ambient
+              glow with no filter, so it composites cleanly on every device. */}
+          <div
+            className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full pointer-events-none -z-10"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(79,70,229,0.10) 0%, rgba(79,70,229,0.04) 42%, transparent 70%)",
+            }}
+          />
           <div className="max-w-7xl mx-auto h-full">
             {children}
           </div>
