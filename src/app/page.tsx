@@ -264,8 +264,8 @@ export default async function Home() {
                 <h2 className="text-3xl font-bold font-heading text-indigo-500 tracking-tight">Trending now</h2>
                 <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">The events everyone&apos;s talking about right now.</p>
               </div>
-              <Link href="/events" className="flex items-center gap-1.5 text-indigo-500 hover:text-indigo-600 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
-                View all events <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <Link href="/events" className="flex items-center gap-1.5 text-[#FE5B3A] hover:opacity-80 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
+                View all events <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
 
@@ -276,15 +276,15 @@ export default async function Home() {
                 </div>
                 <Link 
                   href="/events"
-                  className="px-8 py-4 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all shadow-lg shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
+                  className="px-8 py-4 rounded-2xl bg-[#FE5B3A] hover:bg-[#FE5B3A]/90 text-white font-bold text-sm transition-all shadow-lg shadow-[#FE5B3A]/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
                 >
                   View More Events
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             ) : (
               <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-3xl shadow-sm">
-                <Ticket className="w-12 h-12 text-indigo-500/30 mx-auto mb-3 animate-pulse" />
+                <HiTicket className="w-12 h-12 text-[#FE5B3A]/30 mx-auto mb-3 animate-pulse" />
                 <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">Nothing on the calendar — yet.</h3>
                 <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">Check back soon, or become an organizer and be the first to light up the lineup.</p>
               </div>
@@ -296,10 +296,10 @@ export default async function Home() {
             <div data-reveal className="w-full mb-24 relative z-10">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
-                    <Rocket className="w-3.5 h-3.5" /> Asikko Amplify
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FE5B3A]/10 text-[#FE5B3A] text-xs font-bold uppercase tracking-wide mb-2">
+                    <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
                   </span>
-                  <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
+                  <h2 className="text-3xl font-bold font-heading text-[#FE5B3A] tracking-tight">
                     Earn With Asikko
                   </h2>
                   <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
@@ -308,10 +308,10 @@ export default async function Home() {
                 </div>
                 <Link
                   href="/amplify"
-                  className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
+                  className="flex items-center gap-1.5 text-[#FE5B3A] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
                 >
                   Browse all campaigns{" "}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
 
@@ -434,7 +434,7 @@ export default async function Home() {
 
               <div className="lg:col-span-3 space-y-6">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
-                  <Rocket className="w-3.5 h-3.5" /> Asikko Amplify
+                  <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight leading-tight">
                   Promote events. Earn rewards.
@@ -485,7 +485,7 @@ export default async function Home() {
                   <p className="text-zinc-500 text-sm mt-1">Relive the moments that brought everyone together.</p>
                 </div>
                 <Link href="/archive" className="flex items-center gap-1.5 text-zinc-400 hover:text-zinc-500 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
-                  See more <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  See more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
 
@@ -499,7 +499,7 @@ export default async function Home() {
                           <img src={event.featured_image} alt={event.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                         ) : (
                           <div className="w-full h-full bg-zinc-900 flex items-center justify-center">
-                            <Ticket className="w-8 h-8 text-zinc-700" />
+                            <HiTicket className="w-8 h-8 text-zinc-700" />
                           </div>
                         )}
                         <div className="absolute top-2 right-2 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] font-bold text-zinc-300 uppercase tracking-wider">
