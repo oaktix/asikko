@@ -226,7 +226,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-between hover:text-indigo-500 transition-colors"
               >
-                Browse Events <ChevronRight className="w-4 h-4 text-zinc-400" />
+                Browse Events <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <div>
                 <button
@@ -236,7 +236,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                   className="w-full flex items-center justify-between hover:text-indigo-500 transition-colors"
                 >
                   Do More
-                  <ChevronDown
+                  <HiChevronDown
                     className={`w-4 h-4 text-zinc-400 transition-transform ${offersMobileOpen ? "rotate-180" : ""}`}
                   />
                 </button>
@@ -260,28 +260,28 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-between hover:text-indigo-500 transition-colors"
               >
-                Categories <ChevronRight className="w-4 h-4 text-zinc-400" />
+                Categories <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <Link
                 href="/vendors"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-between hover:text-indigo-500 transition-colors"
               >
-                Organisers <ChevronRight className="w-4 h-4 text-zinc-400" />
+                Organisers <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <Link
                 href="/about"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-between hover:text-indigo-500 transition-colors"
               >
-                About <ChevronRight className="w-4 h-4 text-zinc-400" />
+                About <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-between hover:text-indigo-500 transition-colors"
               >
-                Contact <ChevronRight className="w-4 h-4 text-zinc-400" />
+                Contact <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
             </div>
           </div>
