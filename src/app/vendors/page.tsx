@@ -1,4 +1,4 @@
-import { Users, Calendar } from "lucide-react";
+import { HiUsers, HiCalendarDays } from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import Navbar from "@/components/layout/Navbar";
@@ -88,43 +88,43 @@ export default async function VendorsPage() {
     : fallbackVendors;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
-        <div data-reveal className="text-center mb-16 space-y-4 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Event organisers</h1>
-          <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">Discover the creators behind Nigeria&apos;s best events.</p>
+        <div data-reveal className="text-center mb-16 space-y-3 animate-fade-up">
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FE5B3A] tracking-tight">Event organisers</h1>
+          <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">Discover the creators behind Nigeria&apos;s best events.</p>
         </div>
 
         <div data-reveal className="stagger grid grid-cols-1 md:grid-cols-2 gap-6">
           {vendors.map((vendor) => (
             <div
               key={vendor.id}
-              className="glass-card hover-lift p-6 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md hover:shadow-indigo-500/5"
+              className="apple-card-glow p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-3.5 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-indigo-500/10 flex items-center justify-center font-bold text-indigo-500 text-lg">
+                  <div className="w-12 h-12 rounded-full bg-[#FE5B3A]/10 flex items-center justify-center font-extrabold text-[#FE5B3A] text-lg">
                     {vendor.full_name.charAt(0)}
                   </div>
                   <div>
                     <h3 className="font-bold text-lg text-zinc-800 dark:text-zinc-100">{vendor.full_name}</h3>
-                    <div className="flex items-center gap-4 text-[10px] text-zinc-400 font-bold uppercase tracking-wider mt-0.5">
-                      <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {vendor.events_count} Events</span>
-                      <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5" /> {vendor.followers_count} Followers</span>
+                    <div className="flex items-center gap-4 text-[10px] text-zinc-400 font-semibold uppercase tracking-wider mt-0.5">
+                      <span className="flex items-center gap-1"><HiCalendarDays className="w-3.5 h-3.5" /> {vendor.events_count} Events</span>
+                      <span className="flex items-center gap-1"><HiUsers className="w-3.5 h-3.5" /> {vendor.followers_count} Followers</span>
                     </div>
                   </div>
                 </div>
-                <p className="text-zinc-500 text-sm leading-relaxed">{vendor.description}</p>
+                <p className="text-zinc-500 text-sm leading-relaxed font-medium">{vendor.description}</p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-[#E0DAD0] dark:border-white/10 flex justify-end">
+              <div className="mt-8 pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex justify-end">
                 <Link
                   href={`/organizers/${vendor.id}`}
-                  className="press px-5 py-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 font-bold text-xs hover:bg-indigo-500 hover:text-white transition-all cursor-pointer"
+                  className="press px-5 py-2 rounded-full bg-[#FE5B3A]/10 text-[#FE5B3A] font-semibold text-xs hover:bg-[#FE5B3A] hover:text-white transition-all cursor-pointer"
                 >
                   View Profile
                 </Link>

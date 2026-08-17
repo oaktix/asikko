@@ -59,15 +59,15 @@ export default async function CategoriesPage() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal="scale" className="text-center mb-16 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Browse by category</h1>
-          <p className="text-zinc-500 text-sm mt-2 leading-relaxed">Find exactly what you are looking for</p>
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FE5B3A] tracking-tight">Browse by category</h1>
+          <p className="text-zinc-500 text-sm mt-2 font-medium">Find exactly what you are looking for</p>
         </div>
 
         <div data-reveal className="stagger grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -75,11 +75,11 @@ export default async function CategoriesPage() {
             <Link
               href={`/events?category=${cat.label}`}
               key={i}
-              className="press hover-lift glass-card p-8 text-center hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md hover:shadow-indigo-500/5 group flex flex-col items-center justify-center bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10"
+              className="press hover-lift apple-card-glow p-8 text-center transition-all duration-300 group flex flex-col items-center justify-center"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform">{cat.emoji}</div>
               <h4 className="font-bold text-base text-zinc-800 dark:text-zinc-100">{cat.label}</h4>
-              <span className="text-xs text-zinc-400 font-bold uppercase tracking-wider block mt-2">{cat.count}</span>
+              <span className="text-xs text-zinc-400 font-semibold uppercase tracking-wider block mt-2">{cat.count}</span>
             </Link>
           ))}
         </div>
