@@ -72,7 +72,7 @@ function VideoPreview({ url }: { url: string }) {
   if (!url) return null;
   if (!meta)
     return (
-      <p className="text-xs text-[#FF5C00] flex items-center gap-1">
+      <p className="text-xs text-[#FF3D1F] flex items-center gap-1">
         ⚠ Unsupported link. Please use YouTube, Instagram Reel, or TikTok.
       </p>
     );
@@ -83,7 +83,7 @@ function VideoPreview({ url }: { url: string }) {
   if (meta.embedUrl) {
     return (
       <div className="rounded-xl overflow-hidden bg-black border border-zinc-200 dark:border-zinc-700">
-        <p className="text-[10px] font-bold text-[#9432F9] uppercase tracking-wider px-3 py-1.5 bg-zinc-50 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700">
+        <p className="text-[10px] font-bold text-[#FF3D1F] uppercase tracking-wider px-3 py-1.5 bg-zinc-50 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700">
           {meta.label} preview
         </p>
         <div className={`w-full ${isPortrait ? "aspect-[9/16] max-h-72 max-w-[162px] mx-auto" : "aspect-video"}`}>
@@ -107,7 +107,7 @@ function VideoPreview({ url }: { url: string }) {
         {emoji}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold text-[#9432F9] dark:text-[#8155AD]">{meta.label} link detected</p>
+        <p className="text-xs font-bold text-[#FF3D1F] dark:text-[#FF3D1F]">{meta.label} link detected</p>
         {meta.platform === "instagram" && (
           <p className="text-[10px] text-zinc-400 mt-0.5">Instagram videos can't be embedded — clients will tap to open.</p>
         )}
@@ -352,7 +352,7 @@ export default function ProfessionalPortfolioPage() {
   if (loading) {
     return (
       <div className="p-8 flex items-center justify-center min-h-[300px]">
-        <div className="w-8 h-8 border-4 border-[#9432F9] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-[#FF3D1F] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -364,7 +364,7 @@ export default function ProfessionalPortfolioPage() {
           <Image className="w-12 h-12 text-zinc-300 mx-auto mb-3" />
           <h2 className="font-bold text-zinc-900 dark:text-white mb-2">No Professional Profile</h2>
           <p className="text-zinc-500 text-sm mb-4">You need a professional profile before you can manage your portfolio.</p>
-          <a href="/professionals/register" className="inline-block px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all">
+          <a href="/professionals/register" className="inline-block px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all">
             Create Profile
           </a>
         </div>
@@ -399,7 +399,7 @@ export default function ProfessionalPortfolioPage() {
           </div>
         )}
         <div className="glass-card p-8 text-center">
-          <AlertCircle className="w-12 h-12 text-[#FF5C00] mx-auto mb-3" />
+          <AlertCircle className="w-12 h-12 text-[#FF3D1F] mx-auto mb-3" />
           <h2 className="font-bold text-zinc-900 dark:text-white mb-2">Profile Pending Approval</h2>
           <p className="text-zinc-500 text-sm">
             Your profile is currently <strong>{professional.status}</strong>. You can manage your portfolio once it&apos;s approved.
@@ -448,7 +448,7 @@ export default function ProfessionalPortfolioPage() {
         {portfolio.length < 20 && !editingItem && (
           <button
             onClick={() => { setShowForm(!showForm); setError(null); }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             Add Item
@@ -458,7 +458,7 @@ export default function ProfessionalPortfolioPage() {
 
       {/* Success banner */}
       {success && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#8155AD]/10 border border-[#8155AD]/20 text-[#8155AD] text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-sm">
           <CheckCircle className="w-4 h-4" /> {success}
         </div>
       )}
@@ -468,7 +468,7 @@ export default function ProfessionalPortfolioPage() {
         <form onSubmit={handleEdit} className="glass-card p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Pencil className="w-4 h-4 text-[#9432F9]" />
+              <Pencil className="w-4 h-4 text-[#FF3D1F]" />
               Edit Portfolio Item
             </h3>
             <button type="button" onClick={() => { setEditingItem(null); setError(null); }} className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600">
@@ -477,7 +477,7 @@ export default function ProfessionalPortfolioPage() {
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] text-sm">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-sm">
               <AlertCircle className="w-4 h-4" /> {error}
             </div>
           )}
@@ -489,7 +489,7 @@ export default function ProfessionalPortfolioPage() {
                 type="text"
                 value={editForm.title}
                 onChange={(e) => setEditForm((p) => ({ ...p, title: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF3D1F]/30"
               />
             </div>
 
@@ -501,7 +501,7 @@ export default function ProfessionalPortfolioPage() {
                   value={editForm.media_url}
                   onChange={(e) => setEditForm((p) => ({ ...p, media_url: e.target.value }))}
                   placeholder="Paste a YouTube, Instagram Reel, or TikTok link..."
-                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:border-[#9432F9] transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:border-[#FF3D1F] transition-colors"
                 />
                 <VideoPreview url={editForm.media_url} />
                 <p className="text-xs text-zinc-400">Supported: YouTube, Instagram Reels, TikTok</p>
@@ -523,10 +523,10 @@ export default function ProfessionalPortfolioPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={URL.createObjectURL(editFile)} alt="New" className="w-full h-40 object-cover rounded-xl border border-zinc-200" />
                     <button type="button" onClick={() => setEditFile(null)}
-                      className="absolute top-2 right-2 w-6 h-6 bg-[#FF5C00] text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                      className="absolute top-2 right-2 w-6 h-6 bg-[#FF3D1F] text-white rounded-full text-xs flex items-center justify-center">✕</button>
                   </div>
                 )}
-                <label className="flex items-center gap-2 cursor-pointer text-sm text-[#9432F9] dark:text-[#8155AD] font-bold">
+                <label className="flex items-center gap-2 cursor-pointer text-sm text-[#FF3D1F] dark:text-[#FF3D1F] font-bold">
                   <Upload className="w-4 h-4" />
                   {editFile ? "Change image" : "Replace image"}
                   <input type="file" accept="image/*" className="sr-only"
@@ -541,18 +541,18 @@ export default function ProfessionalPortfolioPage() {
                 value={editForm.description}
                 onChange={(e) => setEditForm((p) => ({ ...p, description: e.target.value }))}
                 rows={2}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF3D1F]/30 resize-none"
               />
             </div>
           </div>
 
           <div className="flex gap-3">
             <button type="submit" disabled={editSaving}
-              className="px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all disabled:opacity-60">
+              className="px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all disabled:opacity-60">
               {editSaving ? "Saving..." : "Save Changes"}
             </button>
             <button type="button" onClick={() => { setEditingItem(null); setError(null); }}
-              className="px-5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+              className="px-5 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
               Cancel
             </button>
           </div>
@@ -564,7 +564,7 @@ export default function ProfessionalPortfolioPage() {
         <form onSubmit={handleAdd} className="glass-card p-6 space-y-4">
           <h3 className="font-bold text-zinc-900 dark:text-white">Add Portfolio Item</h3>
           {error && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] text-sm">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-sm">
               <AlertCircle className="w-4 h-4" /> {error}
             </div>
           )}
@@ -578,8 +578,8 @@ export default function ProfessionalPortfolioPage() {
                   onClick={() => setForm((p) => ({ ...p, media_type: mt.value }))}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
                     form.media_type === mt.value
-                      ? "bg-[#9432F9] text-white"
-                      : "border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                      ? "bg-[#FF3D1F] text-white"
+                      : "border border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   }`}
                 >
                   <mt.icon className="w-4 h-4" />
@@ -595,7 +595,7 @@ export default function ProfessionalPortfolioPage() {
               <input type="text" value={form.title}
                 onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g. DJ Set at Lagos Carnival 2024"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF3D1F]/30"
               />
             </div>
 
@@ -608,12 +608,12 @@ export default function ProfessionalPortfolioPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={URL.createObjectURL(mediaFile)} alt="Preview" className="w-full h-40 object-cover rounded-lg" />
                       <button type="button" onClick={() => setMediaFile(null)}
-                        className="absolute top-2 right-2 w-6 h-6 bg-[#FF5C00] text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                        className="absolute top-2 right-2 w-6 h-6 bg-[#FF3D1F] text-white rounded-full text-xs flex items-center justify-center">✕</button>
                     </div>
                   ) : (
                     <label className="flex flex-col items-center gap-2 cursor-pointer py-4">
                       <Upload className="w-8 h-8 text-zinc-400" />
-                      <span className="text-sm font-bold text-[#9432F9] dark:text-[#8155AD]">Click to upload image</span>
+                      <span className="text-sm font-bold text-[#FF3D1F] dark:text-[#FF3D1F]">Click to upload image</span>
                       <span className="text-xs text-zinc-400">JPG, PNG, WebP up to 10MB</span>
                       <input type="file" accept="image/*" className="sr-only"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) setMediaFile(f); }} />
@@ -627,7 +627,7 @@ export default function ProfessionalPortfolioPage() {
                 <input type="url" value={form.media_url}
                   onChange={(e) => setForm((p) => ({ ...p, media_url: e.target.value }))}
                   placeholder="Paste a YouTube, Instagram Reel, or TikTok link..."
-                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:border-[#9432F9] transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:border-[#FF3D1F] transition-colors"
                 />
                 <VideoPreview url={form.media_url} />
                 <p className="text-xs text-zinc-400">Supported: YouTube, Instagram Reels, TikTok</p>
@@ -639,18 +639,18 @@ export default function ProfessionalPortfolioPage() {
               <textarea value={form.description}
                 onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                 rows={2} placeholder="Brief description of this work..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF3D1F]/30 resize-none"
               />
             </div>
           </div>
 
           <div className="flex gap-3">
             <button type="submit" disabled={saving}
-              className="px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all disabled:opacity-60">
+              className="px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all disabled:opacity-60">
               {saving ? "Adding..." : "Add to Portfolio"}
             </button>
             <button type="button" onClick={() => { setShowForm(false); setError(null); setMediaFile(null); }}
-              className="px-5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+              className="px-5 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
               Cancel
             </button>
           </div>
@@ -664,7 +664,7 @@ export default function ProfessionalPortfolioPage() {
           <h3 className="font-bold text-zinc-900 dark:text-white mb-1">No portfolio items yet</h3>
           <p className="text-zinc-500 text-sm mb-4">Start showcasing your work. Add photos and videos to attract clients.</p>
           <button onClick={() => setShowForm(true)}
-            className="px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all">
+            className="px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all">
             Add Your First Item
           </button>
         </div>
@@ -680,8 +680,8 @@ export default function ProfessionalPortfolioPage() {
                 key={item.id}
                 className={`rounded-2xl overflow-hidden border transition-all ${
                   isEditing
-                    ? "border-[#9432F9] ring-2 ring-[#9432F9]/20"
-                    : "border-[#8155AD] dark:border-white/10"
+                    ? "border-[#FF3D1F] ring-2 ring-[#FF3D1F]/20"
+                    : "border-[#FF3D1F] dark:border-white/10"
                 } bg-white dark:bg-zinc-900`}
               >
                 {/* Thumbnail */}
@@ -708,7 +708,7 @@ export default function ProfessionalPortfolioPage() {
                 </div>
 
                 {/* Always-visible action bar */}
-                <div className="flex items-center gap-1 px-2 py-2 border-t border-[#8155AD] dark:border-white/10">
+                <div className="flex items-center gap-1 px-2 py-2 border-t border-[#FF3D1F] dark:border-white/10">
                   <p className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300 truncate flex-1 min-w-0">
                     {item.title}
                   </p>
@@ -724,15 +724,15 @@ export default function ProfessionalPortfolioPage() {
                   <button onClick={() => openEdit(item)}
                     className={`flex-shrink-0 p-1.5 rounded-lg transition-all ${
                       isEditing
-                        ? "text-[#9432F9] bg-[#8155AD]/10 dark:bg-[#311251]/30"
-                        : "text-zinc-400 hover:text-[#9432F9] hover:bg-[#8155AD]/10 dark:hover:bg-[#311251]/20"
+                        ? "text-[#FF3D1F] bg-[#FF3D1F]/10 dark:bg-[#0D0D0D]/30"
+                        : "text-zinc-400 hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 dark:hover:bg-[#0D0D0D]/20"
                     }`}
                     title="Edit">
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                   {/* Delete */}
                   <button onClick={() => handleDelete(item.id)} disabled={deletingId === item.id}
-                    className="flex-shrink-0 p-1.5 rounded-lg text-zinc-400 hover:text-[#FF5C00] hover:bg-[#FF5C00]/10 dark:hover:bg-[#FF5C00]/10 transition-all disabled:opacity-40"
+                    className="flex-shrink-0 p-1.5 rounded-lg text-zinc-400 hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 dark:hover:bg-[#FF3D1F]/10 transition-all disabled:opacity-40"
                     title="Delete">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -748,19 +748,19 @@ export default function ProfessionalPortfolioPage() {
         <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-3">Portfolio Tips</h3>
         <ul className="space-y-2 text-sm text-zinc-500">
           <li className="flex items-start gap-2">
-            <span className="text-[#8155AD] font-bold mt-0.5">✓</span>
+            <span className="text-[#FF3D1F] font-bold mt-0.5">✓</span>
             <span>Add at least 5–8 high-quality photos from real events you&apos;ve worked.</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-[#8155AD] font-bold mt-0.5">✓</span>
+            <span className="text-[#FF3D1F] font-bold mt-0.5">✓</span>
             <span>Include video highlights — clients who see videos book 3× more often.</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-[#8155AD] font-bold mt-0.5">✓</span>
+            <span className="text-[#FF3D1F] font-bold mt-0.5">✓</span>
             <span>Use descriptive titles that mention the event type and city.</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-[#8155AD] font-bold mt-0.5">✓</span>
+            <span className="text-[#FF3D1F] font-bold mt-0.5">✓</span>
             <span>Keep your portfolio fresh — update it after every major event.</span>
           </li>
         </ul>

@@ -16,24 +16,24 @@ const STATUS_CONFIG: Record<
   { icon: React.ReactNode; label: string; bg: string; text: string; message: string }
 > = {
   pending: {
-    icon: <Clock className="w-4 h-4 text-[#FF5C00]" />,
+    icon: <Clock className="w-4 h-4 text-[#FF3D1F]" />,
     label: "Under Review",
-    bg: "bg-[#FF5C00]/10 border-[#FF5C00]/20",
-    text: "text-[#FF5C00]",
+    bg: "bg-[#FF3D1F]/10 border-[#FF3D1F]/20",
+    text: "text-[#FF3D1F]",
     message: "Being reviewed by our team. Typically takes 1–2 business days.",
   },
   approved: {
-    icon: <CheckCircle className="w-4 h-4 text-[#8155AD]" />,
+    icon: <CheckCircle className="w-4 h-4 text-[#FF3D1F]" />,
     label: "Active & Live",
-    bg: "bg-[#8155AD]/10 border-[#8155AD]/20",
-    text: "text-[#8155AD]",
+    bg: "bg-[#FF3D1F]/10 border-[#FF3D1F]/20",
+    text: "text-[#FF3D1F]",
     message: "This profile is live and visible to all visitors.",
   },
   rejected: {
-    icon: <AlertCircle className="w-4 h-4 text-[#FF5C00]" />,
+    icon: <AlertCircle className="w-4 h-4 text-[#FF3D1F]" />,
     label: "Not Approved",
-    bg: "bg-[#FF5C00]/10 border-[#FF5C00]/20",
-    text: "text-[#FF5C00]",
+    bg: "bg-[#FF3D1F]/10 border-[#FF3D1F]/20",
+    text: "text-[#FF3D1F]",
     message: "This profile was not approved. Please contact support.",
   },
   suspended: {
@@ -76,7 +76,7 @@ export default async function ProfessionalDashboardPage() {
           </p>
           <Link
             href="/professionals/register"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all shadow-md shadow-[#9432F9]/10"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
           >
             <Plus className="w-4 h-4" /> Create Professional Profile
           </Link>
@@ -99,7 +99,7 @@ export default async function ProfessionalDashboardPage() {
         </div>
         <Link
           href="/professionals/register"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all shadow-md shadow-[#9432F9]/10 whitespace-nowrap"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10 whitespace-nowrap"
         >
           <Plus className="w-4 h-4" /> Register in a new category
         </Link>
@@ -137,7 +137,7 @@ function ProfileCard({ professional }: { professional: Professional }) {
               </span>
             )}
             {professional.featured && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] border border-[#FF5C00]/20 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20 uppercase tracking-wider">
                 <Sparkles className="w-3 h-3" /> Featured
               </span>
             )}
@@ -154,14 +154,14 @@ function ProfileCard({ professional }: { professional: Professional }) {
             <Link
               href={`/professionals/${professional.slug}`}
               target="_blank"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
             >
               <ExternalLink className="w-3.5 h-3.5" /> View
             </Link>
           )}
           <Link
             href={`/professional/settings?profile=${professional.id}`}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all"
           >
             <Edit className="w-3.5 h-3.5" /> Manage
           </Link>
@@ -180,23 +180,23 @@ function ProfileCard({ professional }: { professional: Professional }) {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Stat
-          icon={<Eye className="w-4 h-4 text-[#9432F9]" />}
+          icon={<Eye className="w-4 h-4 text-[#FF3D1F]" />}
           value={professional.profile_views.toLocaleString()}
           label="Profile Views"
         />
         <Stat
-          icon={<MessageSquare className="w-4 h-4 text-[#FF5C00]" />}
+          icon={<MessageSquare className="w-4 h-4 text-[#FF3D1F]" />}
           value={professional.inquiry_count.toLocaleString()}
           label="Inquiries"
           href={`/professional/inquiries?profile=${professional.id}`}
         />
         <Stat
-          icon={<Star className="w-4 h-4 text-[#FF5C00] fill-[#FF5C00]" />}
+          icon={<Star className="w-4 h-4 text-[#FF3D1F] fill-[#FF3D1F]" />}
           value={professional.total_reviews > 0 ? professional.average_rating.toFixed(1) : "—"}
           label={`${professional.total_reviews} Reviews`}
         />
         <Stat
-          icon={<TrendingUp className="w-4 h-4 text-[#8155AD]" />}
+          icon={<TrendingUp className="w-4 h-4 text-[#FF3D1F]" />}
           value={professional.total_bookings.toLocaleString()}
           label="Bookings"
         />
@@ -239,14 +239,14 @@ function Stat({
     return (
       <Link
         href={href}
-        className="rounded-xl border border-[#8155AD] dark:border-white/10 p-4 hover:border-[#9432F9]/30 transition-all block"
+        className="rounded-xl border border-[#FF3D1F] dark:border-white/10 p-4 hover:border-[#FF3D1F]/30 transition-all block"
       >
         {inner}
       </Link>
     );
   }
   return (
-    <div className="rounded-xl border border-[#8155AD] dark:border-white/10 p-4">{inner}</div>
+    <div className="rounded-xl border border-[#FF3D1F] dark:border-white/10 p-4">{inner}</div>
   );
 }
 
@@ -264,11 +264,11 @@ function ProfileLink({
   return (
     <Link
       href={href}
-      className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-[#9432F9] transition-all"
+      className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#FF3D1F] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-[#FF3D1F] transition-all"
     >
       <span>{emoji}</span> {label}
       {badge && (
-        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#FF5C00] text-white">
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#FF3D1F] text-white">
           {badge}
         </span>
       )}

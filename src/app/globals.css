@@ -63,7 +63,7 @@
   color-scheme: light dark;
   --bg: #F5F0E8;
   --fg: #0D0D0D;
-  --surface: #FFFFFF;
+  --surface: #F5F0E8;
   --surface-border: rgba(13,13,13,0.08);
   --muted: #7A7570;
   --primary: #FF3D1F;
@@ -226,7 +226,7 @@ html.reveal-ready [data-reveal][data-reveal="scale"].in-view { transform: none; 
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: var(--color-zinc-200, #8155AD);
+  background: var(--color-zinc-200, #FF3D1F);
   border-radius: 10px;
 }
 .dark .skeleton { background: rgba(254,254,254,0.08); }

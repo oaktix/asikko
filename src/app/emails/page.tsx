@@ -37,7 +37,7 @@ export default async function SuperAdminEmailsPage() {
       {/* Main Core Container */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-6 py-12 relative z-10">
         {/* Glow effect matching rich aesthetic system */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#8155AD]/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#FF3D1F]/10 blur-3xl pointer-events-none" />
         
         <EmailsDashboardClient />
       </main>

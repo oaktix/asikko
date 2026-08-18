@@ -21,7 +21,7 @@ export default async function OrganizerSettings() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-          <Settings className="w-8 h-8 text-[#9432F9]" /> Account Settings
+          <Settings className="w-8 h-8 text-[#FF3D1F]" /> Account Settings
         </h1>
         <p className="text-zinc-500">Configure your organizer details, security preferences, and account deletion details.</p>
       </div>

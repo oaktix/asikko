@@ -30,7 +30,7 @@ export async function sendViaEmail(
         ${
           payload.link
             ? `<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-                 <a href="${payload.link}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">View →</a>
+                 <a href="${payload.link}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">View →</a>
                </td></tr></table>`
             : ''
         }`,

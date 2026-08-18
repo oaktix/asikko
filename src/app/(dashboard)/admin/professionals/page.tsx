@@ -37,7 +37,7 @@ export default async function AdminProfessionalsPage({ searchParams }: PageProps
         </div>
         <Link
           href="/admin/professionals/categories"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
         >
           Manage Categories
         </Link>
@@ -47,9 +47,9 @@ export default async function AdminProfessionalsPage({ searchParams }: PageProps
       <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {[
           { key: "all", label: "All", count: counts.all, icon: <Users className="w-3.5 h-3.5" /> },
-          { key: "pending", label: "Pending", count: counts.pending, icon: <Clock className="w-3.5 h-3.5 text-[#FF5C00]" /> },
-          { key: "approved", label: "Approved", count: counts.approved, icon: <CheckCircle className="w-3.5 h-3.5 text-[#8155AD]" /> },
-          { key: "rejected", label: "Rejected", count: counts.rejected, icon: <XCircle className="w-3.5 h-3.5 text-[#FF5C00]" /> },
+          { key: "pending", label: "Pending", count: counts.pending, icon: <Clock className="w-3.5 h-3.5 text-[#FF3D1F]" /> },
+          { key: "approved", label: "Approved", count: counts.approved, icon: <CheckCircle className="w-3.5 h-3.5 text-[#FF3D1F]" /> },
+          { key: "rejected", label: "Rejected", count: counts.rejected, icon: <XCircle className="w-3.5 h-3.5 text-[#FF3D1F]" /> },
           { key: "suspended", label: "Suspended", count: counts.suspended, icon: <Ban className="w-3.5 h-3.5 text-zinc-400" /> },
         ].map((tab) => (
           <Link
@@ -57,8 +57,8 @@ export default async function AdminProfessionalsPage({ searchParams }: PageProps
             href={`/admin/professionals?status=${tab.key}`}
             className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
               (sp.status ?? "all") === tab.key
-                ? "bg-[#9432F9] text-white border-[#9432F9]"
-                : "bg-white dark:bg-zinc-900 border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-[#9432F9]/30"
+                ? "bg-[#FF3D1F] text-white border-[#FF3D1F]"
+                : "bg-white dark:bg-zinc-900 border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-[#FF3D1F]/30"
             }`}
           >
             {tab.icon}

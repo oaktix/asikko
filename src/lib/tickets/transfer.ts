@@ -12,7 +12,7 @@ import { sendEmail, registrationShell } from "@/lib/email";
 
 const PRIMARY = "#0249E1";
 const SECONDARY = "#80B0EC";
-const WHITE = "#FFFFFF";
+const WHITE = "#F5F0E8";
 const TEXT = "#111111";
 const SUCCESS = "#DAFB71";
 const ALERT = "#EE3D5A";
@@ -191,7 +191,7 @@ export async function sendTransferInviteEmail(opts: {
         QR code and all.
       </p>
 
-      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:28px;">
+      <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:28px;">
         <table width="100%" cellpadding="0" cellspacing="0">
           ${eventMetaRows}
         </table>
@@ -199,7 +199,7 @@ export async function sendTransferInviteEmail(opts: {
 
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
         <tr><td align="center">
-          <a href="${acceptUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px; letter-spacing:0.3px;">
+          <a href="${acceptUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px; letter-spacing:0.3px;">
             Review &amp; accept your ticket →
           </a>
         </td></tr>
@@ -247,7 +247,7 @@ export async function sendTransferSenderConfirmationEmail(opts: {
         Your ticket for <strong style="color:#111111;">${eventTitle}</strong> is now with
         <strong style="color:#111111;">${recipientLabel}</strong>. They've got the QR code — you're all set.
       </p>
-      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:14px; padding:18px 22px;">
+      <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:14px; padding:18px 22px;">
         <p style="margin:0; font-size:13px; color:#DAFB71; font-weight:700;">🎟️ Ownership moved</p>
         <p style="margin:8px 0 0; font-size:13px; color:#80B0EC; line-height:1.6;">
           This ticket no longer appears under your account. If this wasn't you, contact

@@ -55,14 +55,14 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#8155AD]/5 blur-[100px] rounded-full pointer-events-none -z-10" />
+    <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#FF3D1F]/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <Link href="/" className="flex items-center mb-8 relative z-10 group">
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 shadow-sm">
         {success ? (
           <div className="flex flex-col items-center text-center py-4">
             <div className="w-16 h-16 rounded-full bg-DAFB71 flex items-center justify-center mb-4 border border-green-200">
@@ -85,7 +85,7 @@ export default function ResetPasswordPage() {
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+                    className="w-full bg-white dark:bg-zinc-950 border border-[#FF3D1F] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-[#FF3D1F] transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -106,7 +106,7 @@ export default function ResetPasswordPage() {
                     type={showConfirmPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+                    className="w-full bg-white dark:bg-zinc-950 border border-[#FF3D1F] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-[#FF3D1F] transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -119,12 +119,12 @@ export default function ResetPasswordPage() {
                 </div>
               </div>
 
-              {error && <p className="text-[#FF5C00] text-xs font-bold text-center mt-2">{error}</p>}
+              {error && <p className="text-[#FF3D1F] text-xs font-bold text-center mt-2">{error}</p>}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-[#9432F9]/10 mt-6 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-[#FF3D1F]/10 mt-6 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Reset Password"}
               </button>

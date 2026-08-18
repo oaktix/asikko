@@ -28,14 +28,14 @@ export default async function PricingPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal="scale" className="text-center mb-16 space-y-3 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF5C00] tracking-tight">Simple, transparent fees</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF3D1F] tracking-tight">Simple, transparent fees</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">No setup fees, no monthly costs. We only make money when you do.</p>
         </div>
 
@@ -46,52 +46,52 @@ export default async function PricingPage() {
               <span className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">For free events</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Free</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FF5C00]">₦0</span>
+                <span className="text-4xl font-extrabold text-[#FF3D1F]">₦0</span>
                 <span className="text-xs text-zinc-400 font-semibold uppercase ml-1">/ ticket</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
               <ul className="space-y-3.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Free events only</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Unlimited tickets</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Instant QR delivery</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Basic analytics</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Check-in app</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Free events only</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Unlimited tickets</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Instant QR delivery</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Basic analytics</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Check-in app</li>
               </ul>
             </div>
 
             <Link
               href="/signup"
-              className="press mt-8 w-full py-3.5 rounded-full border border-[#FF5C00]/30 text-[#FF5C00] text-center font-semibold text-sm hover:bg-[#FF5C00]/5 transition-colors"
+              className="press mt-8 w-full py-3.5 rounded-full border border-[#FF3D1F]/30 text-[#FF3D1F] text-center font-semibold text-sm hover:bg-[#FF3D1F]/5 transition-colors"
             >
               Start for free
             </Link>
           </div>
 
           {/* Standard */}
-          <div className="apple-card-glow p-8 border-2 border-[#FF5C00] relative flex flex-col justify-between shadow-xl shadow-[#FF5C00]/10">
-            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF5C00] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+          <div className="apple-card-glow p-8 border-2 border-[#FF3D1F] relative flex flex-col justify-between shadow-xl shadow-[#FF3D1F]/10">
+            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF3D1F] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
               Most Popular
             </span>
             <div>
-              <span className="text-[11px] uppercase font-bold text-[#FF5C00] tracking-wider">For paid events</span>
+              <span className="text-[11px] uppercase font-bold text-[#FF3D1F] tracking-wider">For paid events</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Standard</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FF5C00]">4%</span>
+                <span className="text-4xl font-extrabold text-[#FF3D1F]">4%</span>
                 <span className="text-xs text-zinc-400 font-semibold uppercase ml-1">/ ticket sold</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
               <ul className="space-y-3.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Up to ₦2,000 max fee per ticket</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Transactpay checkout integration</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> 24h automatic payouts</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Advanced sales analytics</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Organizer app & scanner</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Up to ₦2,000 max fee per ticket</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Transactpay checkout integration</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> 24h automatic payouts</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Advanced sales analytics</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Organizer app & scanner</li>
               </ul>
             </div>
 
             <Link
               href="/signup"
-              className="press mt-8 w-full py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#FF5C00]/90 text-white text-center font-semibold text-sm transition-all shadow-lg shadow-[#FF5C00]/20"
+              className="press mt-8 w-full py-3.5 rounded-full bg-[#FF3D1F] hover:bg-[#FF3D1F]/90 text-white text-center font-semibold text-sm transition-all shadow-lg shadow-[#FF3D1F]/20"
             >
               List your event
             </Link>
@@ -103,21 +103,21 @@ export default async function PricingPage() {
               <span className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">For high-volume ticket sellers</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Enterprise</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FF5C00]">Custom</span>
+                <span className="text-4xl font-extrabold text-[#FF3D1F]">Custom</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
               <ul className="space-y-3.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Lower commission rates</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Dedicated account support</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Custom white-label branding</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> Advanced API & webhook access</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#5BCD90]" /> On-site check-in support</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Lower commission rates</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Dedicated account support</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Custom white-label branding</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Advanced API & webhook access</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> On-site check-in support</li>
               </ul>
             </div>
 
             <Link
               href="/contact"
-              className="press mt-8 w-full py-3.5 rounded-full border border-[#FF5C00]/30 text-[#FF5C00] text-center font-semibold text-sm hover:bg-[#FF5C00]/5 transition-colors"
+              className="press mt-8 w-full py-3.5 rounded-full border border-[#FF3D1F]/30 text-[#FF3D1F] text-center font-semibold text-sm hover:bg-[#FF3D1F]/5 transition-colors"
             >
               Contact sales
             </Link>

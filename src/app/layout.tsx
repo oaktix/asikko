@@ -22,8 +22,8 @@ const spaceMono = Space_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFCFC" },
-    { media: "(prefers-color-scheme: dark)", color: "#311251" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F0E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0D0D" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -113,7 +113,7 @@ export default function RootLayout({
             toastOptions={{
               style: {
                 borderRadius: "14px",
-                border: "1px solid var(--color-zinc-200, #8155AD)",
+                border: "1px solid var(--color-zinc-200, #FF3D1F)",
                 fontFamily: "var(--font-sans), sans-serif",
               },
               className: "asikko-toast",

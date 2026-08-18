@@ -73,8 +73,8 @@ export default async function OrganizerUpdatesPage() {
   return (
     <div className="space-y-8 pb-12">
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-12 h-12 rounded-xl bg-[#9432F9]/10 flex items-center justify-center">
-          <Megaphone className="w-6 h-6 text-[#9432F9]" />
+        <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+          <Megaphone className="w-6 h-6 text-[#FF3D1F]" />
         </div>
         <div>
           <h1 className="text-3xl font-bold font-heading">Updates</h1>
@@ -95,14 +95,14 @@ export default async function OrganizerUpdatesPage() {
           <h2 className="text-xl font-bold font-heading">Recent Updates</h2>
           <div className="space-y-3 max-h-[640px] overflow-y-auto pr-1">
             {updates.length === 0 ? (
-              <div className="glass-card p-8 text-center text-sm text-zinc-500 bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 rounded-2xl">
+              <div className="glass-card p-8 text-center text-sm text-zinc-500 bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 rounded-2xl">
                 No updates yet. Post your first one to reach your followers.
               </div>
             ) : (
               updates.map((u) => (
                 <div
                   key={u.id}
-                  className="p-4 rounded-2xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 space-y-2"
+                  className="p-4 rounded-2xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-900 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 line-clamp-2">
@@ -117,10 +117,10 @@ export default async function OrganizerUpdatesPage() {
                   </p>
                   {u.events?.title && (
                     <p className="text-[10px] text-zinc-400 flex items-center gap-1.5">
-                      <CalendarDays className="w-3 h-3 text-[#9432F9]" /> {u.events.title}
+                      <CalendarDays className="w-3 h-3 text-[#FF3D1F]" /> {u.events.title}
                     </p>
                   )}
-                  <div className="pt-2 border-t border-[#8155AD] dark:border-white/5">
+                  <div className="pt-2 border-t border-[#FF3D1F] dark:border-white/5">
                     <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
                       Sent to {followerCount.toLocaleString()} follower
                       {followerCount === 1 ? "" : "s"}

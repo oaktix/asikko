@@ -24,7 +24,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
       setIsNativeShareSupported(true);
     }
 
-    QRCode.toDataURL(url, { width: 400, margin: 2, color: { dark: "#000000", light: "#ffffff" } }, (err, generatedUrl) => {
+    QRCode.toDataURL(url, { width: 400, margin: 2, color: { dark: "#000000", light: "#F5F0E8" } }, (err, generatedUrl) => {
       if (!err) setQrCodeUrl(generatedUrl);
       else console.error("Failed to generate QR Code:", err);
     });

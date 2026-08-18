@@ -97,7 +97,7 @@ export default function CampaignAffiliateActions({
   }
 
   const btn =
-    "inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-[11px] font-bold border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-[#9432F9]/40 hover:text-[#9432F9] transition-colors disabled:opacity-60";
+    "inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-[11px] font-bold border border-[#FF3D1F] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-[#FF3D1F]/40 hover:text-[#FF3D1F] transition-colors disabled:opacity-60";
 
   return (
     <div className="flex flex-col items-end gap-1.5">
@@ -126,7 +126,7 @@ export default function CampaignAffiliateActions({
             step="0.01"
             value={newValue}
             onChange={(e) => setNewValue(e.target.value)}
-            className="w-20 px-2 py-1 rounded-lg border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 text-xs outline-none focus:border-[#9432F9]"
+            className="w-20 px-2 py-1 rounded-lg border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-900 text-xs outline-none focus:border-[#FF3D1F]"
           />
           <span className="text-[11px] text-zinc-400">
             {commissionType === "percentage" ? "%" : "₦/ticket"}
@@ -135,7 +135,7 @@ export default function CampaignAffiliateActions({
             onClick={increase}
             disabled={loading === "increase"}
             className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-[11px] font-bold text-white disabled:opacity-60"
-            style={{ background: "#9432F9" }}
+            style={{ background: "#FF3D1F" }}
           >
             {loading === "increase" ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

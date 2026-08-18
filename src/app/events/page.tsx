@@ -71,7 +71,7 @@ export default async function DiscoverEvents({
   });
 
   return (
-    <div className="min-h-screen bg-[#311251] text-white overflow-hidden flex flex-col justify-between">
+    <div className="min-h-screen bg-[#0D0D0D] text-white overflow-hidden flex flex-col justify-between">
       
       {/* 1. Header Navigation - Styled Dark */}
       <Navbar user={user} theme="dark" />
@@ -88,10 +88,10 @@ export default async function DiscoverEvents({
 
             <div className="flex items-center gap-2">
               <button aria-label="Switch to map view" className="press flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-all text-sm font-bold text-zinc-300">
-                <MapPin className="w-4 h-4 text-[#9432F9]" /> Map View
+                <MapPin className="w-4 h-4 text-[#FF3D1F]" /> Map View
               </button>
               <div className="flex p-1 bg-zinc-900 rounded-xl border border-zinc-800">
-                <button aria-label="Grid view" className="press p-2 rounded-lg bg-[#9432F9] text-white shadow-lg">
+                <button aria-label="Grid view" className="press p-2 rounded-lg bg-[#FF3D1F] text-white shadow-lg">
                   <Grid className="w-4 h-4" />
                 </button>
                 <button aria-label="List view" className="press p-2 rounded-lg text-zinc-500 hover:text-white">
@@ -103,8 +103,8 @@ export default async function DiscoverEvents({
 
           {/* 3. Search & Filter Bar - HIGH CONTRAST DARK MODE */}
           <form data-reveal method="GET" action="/events" className="p-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl flex flex-col lg:flex-row items-center gap-4">
-            <div className="flex-1 w-full flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl focus-within:border-[#9432F9] transition-all">
-              <Search className="w-5 h-5 text-[#9432F9]" />
+            <div className="flex-1 w-full flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl focus-within:border-[#FF3D1F] transition-all">
+              <Search className="w-5 h-5 text-[#FF3D1F]" />
               <input 
                 name="query"
                 type="text" 
@@ -115,7 +115,7 @@ export default async function DiscoverEvents({
             </div>
             
             <div className="w-full lg:w-48 flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl">
-              <MapPin className="w-5 h-5 text-[#9432F9]" />
+              <MapPin className="w-5 h-5 text-[#FF3D1F]" />
               <select 
                 aria-label="Filter by location" 
                 title="Location" 
@@ -129,7 +129,7 @@ export default async function DiscoverEvents({
             </div>
             
             <div className="w-full lg:w-48 flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl">
-              <Calendar className="w-5 h-5 text-[#9432F9]" />
+              <Calendar className="w-5 h-5 text-[#FF3D1F]" />
               <select 
                 aria-label="Filter by date" 
                 title="Date" 
@@ -142,7 +142,7 @@ export default async function DiscoverEvents({
               </select>
             </div>
 
-            <button type="submit" className="press w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#FF5C00] text-white font-bold transition-all text-sm cursor-pointer shadow-lg shadow-[#FF5C00]/10">
+            <button type="submit" className="press w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#FF3D1F] text-white font-bold transition-all text-sm cursor-pointer shadow-lg shadow-[#FF3D1F]/10">
               <SlidersHorizontal className="w-4 h-4" /> Search
             </button>
           </form>
@@ -157,7 +157,7 @@ export default async function DiscoverEvents({
                   key={cat}
                   className={`press px-6 py-2.5 rounded-full border text-sm font-bold whitespace-nowrap transition-all ${
                     isActive 
-                      ? "bg-[#9432F9] text-white border-[#9432F9]/40 shadow-md shadow-[#9432F9]/10" 
+                      ? "bg-[#FF3D1F] text-white border-[#FF3D1F]/40 shadow-md shadow-[#FF3D1F]/10" 
                       : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
                   }`}
                 >
@@ -178,7 +178,7 @@ export default async function DiscoverEvents({
                   <Link
                     key={event.id}
                     href={event.slug ? `/events/${event.slug}` : '#'}
-                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-[#9432F9]/40 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-[#9432F9]/5 press hover-lift"
+                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-[#FF3D1F]/40 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-[#FF3D1F]/5 press hover-lift"
                   >
                     <div>
                       <div className="h-56 relative overflow-hidden bg-zinc-900 border-b border-zinc-850">
@@ -190,11 +190,11 @@ export default async function DiscoverEvents({
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (
-                          <div className={`absolute inset-0 bg-[#311251] flex items-center justify-center p-6 group-hover:scale-105 transition-transform duration-500`}>
-                            <Ticket className="w-12 h-12 text-[#8155AD]/30" />
+                          <div className={`absolute inset-0 bg-[#0D0D0D] flex items-center justify-center p-6 group-hover:scale-105 transition-transform duration-500`}>
+                            <Ticket className="w-12 h-12 text-[#FF3D1F]/30" />
                           </div>
                         )}
-                        <span className="absolute top-4 left-4 bg-[#9432F9] text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">
+                        <span className="absolute top-4 left-4 bg-[#FF3D1F] text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">
                           {event.category}
                         </span>
                         {/* Optimistic list-level FlexPay badge. We intentionally do
@@ -210,7 +210,7 @@ export default async function DiscoverEvents({
                           ) && (
                             <span
                               title="Reserve with just 30% upfront."
-                              className="absolute top-4 right-4 bg-[#FF5C00] text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-sm"
+                              className="absolute top-4 right-4 bg-[#FF3D1F] text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-sm"
                             >
                               🟠 FlexPay
                             </span>
@@ -218,11 +218,11 @@ export default async function DiscoverEvents({
                       </div>
                       
                       <div className="p-6">
-                        <div className="flex items-center gap-2 text-[#8155AD] text-xs font-bold mb-2 uppercase tracking-wider">
+                        <div className="flex items-center gap-2 text-[#FF3D1F] text-xs font-bold mb-2 uppercase tracking-wider">
                           <Calendar className="w-3.5 h-3.5" />
                           <span>{formattedDate}</span>
                         </div>
-                        <h3 className="text-xl font-bold mb-2 font-heading text-white group-hover:text-[#8155AD] transition-colors line-clamp-1">{event.title}</h3>
+                        <h3 className="text-xl font-bold mb-2 font-heading text-white group-hover:text-[#FF3D1F] transition-colors line-clamp-1">{event.title}</h3>
                         <div className="flex items-center gap-1.5 text-zinc-500 text-sm mb-4">
                           <MapPin className="w-3.5 h-3.5 text-zinc-650" />
                           <span className="line-clamp-1">{event.location || event.venue_details?.name || "Virtual"}</span>
@@ -241,7 +241,7 @@ export default async function DiscoverEvents({
                           })()}
                         </span>
                       </div>
-                      <span className="px-5 py-2.5 rounded-xl bg-[#8155AD]/10 text-[#8155AD] group-hover:bg-[#9432F9] group-hover:text-white transition-all font-bold text-xs">
+                      <span className="px-5 py-2.5 rounded-xl bg-[#FF3D1F]/10 text-[#FF3D1F] group-hover:bg-[#FF3D1F] group-hover:text-white transition-all font-bold text-xs">
                         Book Tickets
                       </span>
                     </div>

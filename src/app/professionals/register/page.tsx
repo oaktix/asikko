@@ -38,12 +38,12 @@ export default async function RegisterProfessionalPage() {
   const isAdditional = existingProfiles.length > 0;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251]">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D]">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div data-reveal="scale" className="bg-[#9432F9] pt-28 pb-12 px-6 text-center animate-fade-up">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5C00]/15 text-[#FF5C00]/20 text-xs font-bold uppercase tracking-wider mb-4">
+      <div data-reveal="scale" className="bg-[#FF3D1F] pt-28 pb-12 px-6 text-center animate-fade-up">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/15 text-[#FF3D1F]/20 text-xs font-bold uppercase tracking-wider mb-4">
           Join ASIKKO Professionals
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold font-heading text-white mb-3">
@@ -64,7 +64,7 @@ export default async function RegisterProfessionalPage() {
             "Verified Badge",
           ].map((b) => (
             <span key={b} className="flex items-center gap-1.5">
-              <CheckCircle className="w-3.5 h-3.5 text-[#FF5C00]" /> {b}
+              <CheckCircle className="w-3.5 h-3.5 text-[#FF3D1F]" /> {b}
             </span>
           ))}
         </div>
@@ -72,15 +72,15 @@ export default async function RegisterProfessionalPage() {
 
       <main data-reveal className="flex-1 max-w-3xl mx-auto w-full px-6 py-12">
         {isAdditional && (
-          <div className="mb-6 flex items-start gap-3 p-4 rounded-2xl bg-[#8155AD]/10 border border-[#9432F9]/40">
-            <Layers className="w-5 h-5 text-[#9432F9] flex-shrink-0 mt-0.5" />
+          <div className="mb-6 flex items-start gap-3 p-4 rounded-2xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/40">
+            <Layers className="w-5 h-5 text-[#FF3D1F] flex-shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold text-sm text-[#9432F9] dark:text-[#8155AD]">
+              <p className="font-bold text-sm text-[#FF3D1F] dark:text-[#FF3D1F]">
                 You&apos;re adding another professional profile.
               </p>
               <p className="text-xs text-zinc-500 mt-0.5">
                 Pick a category you don&apos;t already have an active profile in.{" "}
-                <Link href="/professional" className="text-[#9432F9] hover:text-[#4E1A8C] font-medium">
+                <Link href="/professional" className="text-[#FF3D1F] hover:text-[#E02C10] font-medium">
                   View your profiles
                 </Link>
                 .
@@ -92,12 +92,12 @@ export default async function RegisterProfessionalPage() {
       </main>
 
       {/* Trust footer */}
-      <div data-reveal className="border-t border-[#8155AD] dark:border-white/5 bg-white dark:bg-zinc-900 py-6 px-6">
+      <div data-reveal className="border-t border-[#FF3D1F] dark:border-white/5 bg-white dark:bg-zinc-900 py-6 px-6">
         <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-8 text-xs text-zinc-400">
           <span>🔒 Your data is secure</span>
           <span>📧 We&apos;ll notify you upon approval</span>
           <span>✅ Free forever — no hidden fees</span>
-          <Link href="/professionals" className="press text-[#9432F9] hover:text-[#4E1A8C] font-medium flex items-center gap-1 transition-colors">
+          <Link href="/professionals" className="press text-[#FF3D1F] hover:text-[#E02C10] font-medium flex items-center gap-1 transition-colors">
             Browse professionals <ArrowRight className="w-3 h-3" />
           </Link>
         </div>

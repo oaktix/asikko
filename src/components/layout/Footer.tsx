@@ -11,7 +11,7 @@ interface FooterProps {
 export default function Footer({ theme = "light" }: FooterProps) {
   return (
     <footer
-      className="border-t py-16 transition-all duration-300 border-black/[0.06] dark:border-white/[0.08] bg-[#FAFCFC] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
+      className="border-t py-16 transition-all duration-300 border-black/[0.06] dark:border-white/[0.08] bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
     >
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-10">
         <div className="md:col-span-2 space-y-6">

@@ -556,18 +556,18 @@ export async function POST(req: Request) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Ticket Claimed!</title>
 </head>
-<body style="margin:0; padding:0; background-color:#FFFFFF; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF; padding:48px 16px;">
+<body style="margin:0; padding:0; background-color:#F5F0E8; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8; padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:560px; background:#ffffff; border-radius:24px; border:1px solid #80B0EC; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
+        <table width="100%" style="max-width:560px; background:#F5F0E8; border-radius:24px; border:1px solid #80B0EC; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
 
           <!-- Header -->
           <tr>
             <td style="background:linear-gradient(135deg,#0249E1 0%,#EE3D5A 100%); padding:32px 40px; text-align:center;">
               <span style="font-size:28px;">💰</span>
               <div style="margin-top:8px;">
-                <span style="font-size:26px; font-weight:800; color:#ffffff; letter-spacing:-0.5px;">
+                <span style="font-size:26px; font-weight:800; color:#F5F0E8; letter-spacing:-0.5px;">
                   New Ticket Claimed!
                 </span>
               </div>
@@ -584,7 +584,7 @@ export async function POST(req: Request) {
               </p>
 
               <!-- Transaction details card -->
-              <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:20px;">
+              <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:20px;">
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Buyer Name:</strong> ${buyerName}</td>

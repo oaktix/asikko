@@ -17,9 +17,9 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <span className="text-2xl font-extrabold tracking-tight">
-            <span className="text-[#FFFFFF]">ASI</span>
-            <span className="text-[#9432F9]">KK</span>
-            <span className="text-[#FFFFFF]">O</span>
+            <span className="text-[#F5F0E8]">ASI</span>
+            <span className="text-[#FF3D1F]">KK</span>
+            <span className="text-[#F5F0E8]">O</span>
           </span>
         </div>
         <div className="glass-card p-6 sm:p-8">{children}</div>
@@ -40,7 +40,7 @@ export default async function TransferAcceptPage({ searchParams }: PageProps) {
           <p className="text-sm text-zinc-400">
             This link is missing its token. Please use the link from your email.
           </p>
-          <Link href="/" className="inline-block text-[#FF5C00] font-semibold text-sm hover:underline">
+          <Link href="/" className="inline-block text-[#FF3D1F] font-semibold text-sm hover:underline">
             Back to ASIKKO
           </Link>
         </div>
@@ -70,7 +70,7 @@ export default async function TransferAcceptPage({ searchParams }: PageProps) {
           <p className="text-sm text-zinc-400">
             This transfer link is invalid or has expired.
           </p>
-          <Link href="/" className="inline-block text-[#FF5C00] font-semibold text-sm hover:underline">
+          <Link href="/" className="inline-block text-[#FF3D1F] font-semibold text-sm hover:underline">
             Back to ASIKKO
           </Link>
         </div>
@@ -104,7 +104,7 @@ export default async function TransferAcceptPage({ searchParams }: PageProps) {
           <p className="text-sm text-zinc-400">{label}</p>
           <Link
             href="/dashboard/tickets"
-            className="inline-block text-[#FF5C00] font-semibold text-sm hover:underline"
+            className="inline-block text-[#FF3D1F] font-semibold text-sm hover:underline"
           >
             View my tickets
           </Link>
@@ -123,8 +123,8 @@ export default async function TransferAcceptPage({ searchParams }: PageProps) {
     <Shell>
       <div className="space-y-6">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-xl bg-[#FF5C00]/10 flex items-center justify-center mx-auto mb-3">
-            <TicketIcon className="w-6 h-6 text-[#FF5C00]" />
+          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center mx-auto mb-3">
+            <TicketIcon className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <h1 className="text-2xl font-bold font-heading">A ticket for you</h1>
           <p className="text-sm text-zinc-400 mt-1">
@@ -135,17 +135,17 @@ export default async function TransferAcceptPage({ searchParams }: PageProps) {
 
         {/* Event summary */}
         <div className="rounded-xl border border-white/10 bg-white/5 p-5 space-y-3">
-          <p className="text-xs text-[#FF5C00] font-bold uppercase tracking-widest">
+          <p className="text-xs text-[#FF3D1F] font-bold uppercase tracking-widest">
             {ticketTypeName}
           </p>
           <h2 className="text-lg font-bold">{event?.title || "Event"}</h2>
           <div className="flex flex-col gap-2 text-sm text-zinc-400">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#FF5C00]" />
+              <Calendar className="w-4 h-4 text-[#FF3D1F]" />
               <span>{startDate ? format(startDate, "MMM do, yyyy 'at' p") : "Date TBA"}</span>
             </div>
             <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#FF5C00]" />
+              <MapPin className="w-4 h-4 text-[#FF3D1F]" />
               <span>{venue || "Virtual Event"}</span>
             </div>
           </div>

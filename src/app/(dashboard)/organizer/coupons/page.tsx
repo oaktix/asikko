@@ -150,12 +150,12 @@ export default function VendorCouponsPage() {
       return { label: "Scheduled", color: "bg-blue-500/10 text-blue-400 border-blue-500/25" };
     }
     if (coupon.valid_until && new Date(coupon.valid_until) < now) {
-      return { label: "Expired", color: "bg-[#FF5C00]/10 text-[#FF5C00] border-[#FF5C00]/25" };
+      return { label: "Expired", color: "bg-[#FF3D1F]/10 text-[#FF3D1F] border-[#FF3D1F]/25" };
     }
     if (coupon.max_uses !== null && coupon.used_count >= coupon.max_uses) {
-      return { label: "Limit Reached", color: "bg-[#FF5C00]/10 text-[#FF5C00] border-[#FF5C00]/25" };
+      return { label: "Limit Reached", color: "bg-[#FF3D1F]/10 text-[#FF3D1F] border-[#FF3D1F]/25" };
     }
-    return { label: "Active", color: "bg-[#8155AD]/10 text-[#8155AD] border-[#8155AD]/25" };
+    return { label: "Active", color: "bg-[#FF3D1F]/10 text-[#FF3D1F] border-[#FF3D1F]/25" };
   };
 
   return (
@@ -163,8 +163,8 @@ export default function VendorCouponsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
-            <Tag className="w-6 h-6 text-[#9432F9]" />
+          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+            <Tag className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
             <h1 className="text-3xl font-bold font-heading">My Coupons</h1>
@@ -173,7 +173,7 @@ export default function VendorCouponsPage() {
         </div>
         <button
           onClick={() => setOpenModal(true)}
-          className="px-6 py-3 rounded-xl bg-[#9432F9] text-white font-bold hover:bg-[#311251] transition-colors flex items-center gap-2 cursor-pointer"
+          className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold hover:bg-[#0D0D0D] transition-colors flex items-center gap-2 cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Create Coupon
         </button>
@@ -181,7 +181,7 @@ export default function VendorCouponsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="w-8 h-8 animate-spin text-[#9432F9]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#FF3D1F]" />
         </div>
       ) : coupons.length === 0 ? (
         <div className="glass-card p-12 flex flex-col items-center text-center space-y-4 border-dashed border-white/5 bg-transparent">
@@ -225,7 +225,7 @@ export default function VendorCouponsPage() {
                       </td>
                       <td className="p-4 sm:p-5 text-zinc-300">
                         {coupon.events?.title ? (
-                          <span className="text-[#8155AD] font-medium line-clamp-1 max-w-[200px]" title={coupon.events.title}>
+                          <span className="text-[#FF3D1F] font-medium line-clamp-1 max-w-[200px]" title={coupon.events.title}>
                             {coupon.events.title}
                           </span>
                         ) : (
@@ -256,7 +256,7 @@ export default function VendorCouponsPage() {
                       <td className="p-4 sm:p-5 text-right">
                         <button
                           onClick={() => handleDeleteCoupon(coupon.id)}
-                          className="p-2 rounded-xl text-zinc-500 hover:text-[#FF5C00] hover:bg-[#FF5C00]/10 transition-all cursor-pointer"
+                          className="p-2 rounded-xl text-zinc-500 hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 transition-all cursor-pointer"
                           title="Delete coupon"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -277,7 +277,7 @@ export default function VendorCouponsPage() {
           <div className="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
-                <Tag className="w-5 h-5 text-[#9432F9]" />
+                <Tag className="w-5 h-5 text-[#FF3D1F]" />
                 <h3 className="text-lg font-bold font-heading text-white">Create Coupon</h3>
               </div>
               <button
@@ -290,7 +290,7 @@ export default function VendorCouponsPage() {
             </div>
 
             {errorMessage && (
-              <div className="p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] text-xs font-semibold">
+              <div className="p-3 rounded-xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-xs font-semibold">
                 {errorMessage}
               </div>
             )}
@@ -305,7 +305,7 @@ export default function VendorCouponsPage() {
                     placeholder="E.g., FESTIVAL20"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none uppercase font-bold text-white"
+                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none uppercase font-bold text-white"
                   />
                 </div>
                 <div>
@@ -313,7 +313,7 @@ export default function VendorCouponsPage() {
                   <select
                     value={eventId}
                     onChange={(e) => setEventId(e.target.value)}
-                    className="w-full mt-1 bg-zinc-850 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none text-white cursor-pointer"
+                    className="w-full mt-1 bg-zinc-850 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none text-white cursor-pointer"
                   >
                     <option value="">All My Events</option>
                     {events.map((evt) => (
@@ -329,7 +329,7 @@ export default function VendorCouponsPage() {
                   <select
                     value={discountType}
                     onChange={(e) => setDiscountType(e.target.value as "percentage" | "fixed")}
-                    className="w-full mt-1 bg-zinc-850 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none text-white cursor-pointer"
+                    className="w-full mt-1 bg-zinc-850 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none text-white cursor-pointer"
                   >
                     <option value="percentage">Percentage (%)</option>
                     <option value="fixed">Fixed Amount (₦)</option>
@@ -347,7 +347,7 @@ export default function VendorCouponsPage() {
                     placeholder={discountType === "percentage" ? "10" : "1500"}
                     value={discountValue}
                     onChange={(e) => setDiscountValue(e.target.value)}
-                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none text-white"
+                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none text-white"
                   />
                 </div>
               </div>
@@ -360,7 +360,7 @@ export default function VendorCouponsPage() {
                   placeholder="Leave blank for unlimited uses"
                   value={maxUses}
                   onChange={(e) => setMaxUses(e.target.value)}
-                  className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none text-white"
+                  className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none text-white"
                 />
               </div>
 
@@ -371,7 +371,7 @@ export default function VendorCouponsPage() {
                     type="datetime-local"
                     value={validFrom}
                     onChange={(e) => setValidFrom(e.target.value)}
-                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none text-white"
+                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none text-white"
                   />
                 </div>
                 <div>
@@ -380,7 +380,7 @@ export default function VendorCouponsPage() {
                     type="datetime-local"
                     value={validUntil}
                     onChange={(e) => setValidUntil(e.target.value)}
-                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#9432F9] outline-none text-white"
+                    className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus:border-[#FF3D1F] outline-none text-white"
                   />
                 </div>
               </div>
@@ -396,7 +396,7 @@ export default function VendorCouponsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#311251] text-white font-bold transition-all flex items-center gap-2 text-sm cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#0D0D0D] text-white font-bold transition-all flex items-center gap-2 text-sm cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? (
                     <>

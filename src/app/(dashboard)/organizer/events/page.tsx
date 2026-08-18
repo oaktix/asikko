@@ -25,8 +25,8 @@ export default async function VendorEventsPage() {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
-            <Calendar className="w-6 h-6 text-[#9432F9]" />
+          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+            <Calendar className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
             <h1 className="text-3xl font-bold font-heading">My Events</h1>
@@ -35,7 +35,7 @@ export default async function VendorEventsPage() {
         </div>
         <Link 
           href="/organizer/events/new"
-          className="px-6 py-3 rounded-xl bg-[#9432F9] text-white font-bold hover:bg-[#311251] transition-colors flex items-center gap-2"
+          className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold hover:bg-[#0D0D0D] transition-colors flex items-center gap-2"
         >
           <Plus className="w-4 h-4" /> Create Event
         </Link>
@@ -58,22 +58,22 @@ export default async function VendorEventsPage() {
             const ticketsSold = event.tickets?.[0]?.count || 0;
 
             return (
-              <div key={event.id} className="glass-card p-4 sm:p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between hover:border-[#9432F9]/30 transition-colors group">
+              <div key={event.id} className="glass-card p-4 sm:p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between hover:border-[#FF3D1F]/30 transition-colors group">
                 <div className="flex items-center gap-6 w-full sm:w-auto">
                   <div className="w-24 h-24 rounded-xl bg-zinc-800 overflow-hidden relative shrink-0">
                     {event.featured_image ? (
                       <Image src={event.featured_image} alt={event.title} fill className="object-cover" />
                     ) : (
-                      <div className="w-full h-full bg-[#311251]/50 flex items-center justify-center">
-                        <Calendar className="w-8 h-8 text-[#9432F9]/50" />
+                      <div className="w-full h-full bg-[#0D0D0D]/50 flex items-center justify-center">
+                        <Calendar className="w-8 h-8 text-[#FF3D1F]/50" />
                       </div>
                     )}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold font-heading group-hover:text-[#8155AD] transition-colors">{event.title}</h3>
+                    <h3 className="text-xl font-bold font-heading group-hover:text-[#FF3D1F] transition-colors">{event.title}</h3>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-sm text-zinc-400">
                       <div className="flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-[#9432F9]" />
+                        <Calendar className="w-4 h-4 text-[#FF3D1F]" />
                         {startDate ? startDate.toLocaleDateString() : "TBA"}
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -88,7 +88,7 @@ export default async function VendorEventsPage() {
                   <div className="text-center">
                     <p className="text-xs text-zinc-500 uppercase font-bold tracking-wider mb-1">Status</p>
                     <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold uppercase ${
-                      event.status === 'published' ? 'bg-[#8155AD]/10 text-[#8155AD]' : 'bg-[#FF5C00]/10 text-[#FF5C00]'
+                      event.status === 'published' ? 'bg-[#FF3D1F]/10 text-[#FF3D1F]' : 'bg-[#FF3D1F]/10 text-[#FF3D1F]'
                     }`}>
                       {event.status}
                     </span>
@@ -103,7 +103,7 @@ export default async function VendorEventsPage() {
                         href={`/events/${event.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#8155AD]/10 border border-white/10 hover:border-[#8155AD]/30 hover:text-[#8155AD] transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                        className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#FF3D1F]/10 border border-white/10 hover:border-[#FF3D1F]/30 hover:text-[#FF3D1F] transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
                       >
                         <Eye className="w-4 h-4" /> Preview
                       </Link>
@@ -125,13 +125,13 @@ export default async function VendorEventsPage() {
                     />
                     <Link 
                       href={`/organizer/events/${event.id}/edit`}
-                      className="px-4 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#311251] text-white transition-all text-sm font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                      className="px-4 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#0D0D0D] text-white transition-all text-sm font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto"
                     >
                       Edit
                     </Link>
                     <Link
                       href={`/organizer/events/${event.id}/live`}
-                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#8155AD]/10 border border-white/10 hover:border-[#8155AD]/30 hover:text-[#8155AD] transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#FF3D1F]/10 border border-white/10 hover:border-[#FF3D1F]/30 hover:text-[#FF3D1F] transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
                     >
                       <Radio className="w-4 h-4" /> Live
                     </Link>

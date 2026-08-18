@@ -117,7 +117,7 @@ export default async function Home() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       
       {/* 1. Header Navigation */}
       <Navbar user={user} theme="light" />
@@ -177,13 +177,13 @@ export default async function Home() {
             {/* Micro Feature Indicators */}
             <div className="flex flex-wrap items-center justify-center gap-8 mt-12 text-xs font-semibold text-white/80 tracking-wide">
               <span className="flex items-center gap-2">
-                <HiShieldCheck className="w-4 h-4 text-[#5BCD90]" /> Secure Checkout
+                <HiShieldCheck className="w-4 h-4 text-[#3D6B4A]" /> Secure Checkout
               </span>
               <span className="flex items-center gap-2">
-                <HiBolt className="w-4 h-4 text-[#FF5C00]" /> Instant Digital Ticket
+                <HiBolt className="w-4 h-4 text-[#FF3D1F]" /> Instant Digital Ticket
               </span>
               <span className="flex items-center gap-2">
-                <HiSparkles className="w-4 h-4 text-[#9432F9]" /> Zero Hidden Fees
+                <HiSparkles className="w-4 h-4 text-[#FF3D1F]" /> Zero Hidden Fees
               </span>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default async function Home() {
 
           {/* 2.5 Asikko FlexPay feature strip */}
           <div data-reveal className="w-full mb-16 relative z-10">
-            <div className="rounded-2xl border border-[#FF5C00]/20 dark:border-[#FF5C00]/20 bg-[#FF5C00]/10 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/20 bg-[#FF3D1F]/10 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <span className="text-2xl shrink-0">🟠</span>
                 <div>
@@ -206,7 +206,7 @@ export default async function Home() {
               </div>
               <Link
                 href="/flexpay"
-                className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#FF5C00] text-white font-bold text-sm hover:opacity-95 transition shadow-md shadow-[#FF5C00]/20"
+                className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#FF3D1F] text-white font-bold text-sm hover:opacity-95 transition shadow-md shadow-[#FF3D1F]/20"
               >
                 Learn More
               </Link>
@@ -227,7 +227,7 @@ export default async function Home() {
           {/* 3. Browse by Category */}
           <div data-reveal className="w-full mb-24 relative z-10">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold font-heading text-[#9432F9] tracking-tight">Browse by category</h2>
+              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Browse by category</h2>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">Whatever moves you, it&apos;s here.</p>
             </div>
 
@@ -236,7 +236,7 @@ export default async function Home() {
                 <Link 
                   href={`/events?category=${cat.label}`} 
                   key={i} 
-                  className="glass-card p-5 text-center hover:border-[#9432F9]/40 transition-all duration-300 hover:shadow-md hover:shadow-[#9432F9]/5 group press hover-lift"
+                  className="glass-card p-5 text-center hover:border-[#FF3D1F]/40 transition-all duration-300 hover:shadow-md hover:shadow-[#FF3D1F]/5 group press hover-lift"
                 >
                   <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">{cat.emoji}</div>
                   <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">{cat.label}</h4>
@@ -250,10 +250,10 @@ export default async function Home() {
           <div data-reveal className="w-full mb-24 relative z-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
               <div>
-                <h2 className="text-3xl font-bold font-heading text-[#9432F9] tracking-tight">Trending now</h2>
+                <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Trending now</h2>
                 <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">The events everyone&apos;s talking about right now.</p>
               </div>
-              <Link href="/events" className="flex items-center gap-1.5 text-[#FF5C00] hover:opacity-80 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
+              <Link href="/events" className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
                 View all events <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
@@ -265,15 +265,15 @@ export default async function Home() {
                 </div>
                 <Link 
                   href="/events"
-                  className="px-8 py-4 rounded-2xl bg-[#FF5C00] hover:bg-[#FF5C00]/90 text-white font-bold text-sm transition-all shadow-lg shadow-[#FF5C00]/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
+                  className="px-8 py-4 rounded-2xl bg-[#FF3D1F] hover:bg-[#FF3D1F]/90 text-white font-bold text-sm transition-all shadow-lg shadow-[#FF3D1F]/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
                 >
                   View More Events
                   <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             ) : (
-              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 rounded-3xl shadow-sm">
-                <HiTicket className="w-12 h-12 text-[#FF5C00]/30 mx-auto mb-3 animate-pulse" />
+              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 rounded-3xl shadow-sm">
+                <HiTicket className="w-12 h-12 text-[#FF3D1F]/30 mx-auto mb-3 animate-pulse" />
                 <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">Nothing on the calendar — yet.</h3>
                 <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">Check back soon, or become an organizer and be the first to light up the lineup.</p>
               </div>
@@ -285,10 +285,10 @@ export default async function Home() {
             <div data-reveal className="w-full mb-24 relative z-10">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] text-xs font-bold uppercase tracking-wide mb-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
                     <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
                   </span>
-                  <h2 className="text-3xl font-bold font-heading text-[#FF5C00] tracking-tight">
+                  <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
                     Earn With Asikko
                   </h2>
                   <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
@@ -297,7 +297,7 @@ export default async function Home() {
                 </div>
                 <Link
                   href="/amplify"
-                  className="flex items-center gap-1.5 text-[#FF5C00] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
+                  className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
                 >
                   Browse all campaigns{" "}
                   <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -320,13 +320,13 @@ export default async function Home() {
 
           {/* 4.5 For Event Professionals CTA Section */}
           <div data-reveal className="w-full mb-12 relative z-10">
-            <div className="rounded-3xl bg-[#8155AD]/10 dark:bg-[#8155AD]/5 border border-[#9432F9]/40 dark:border-[#9432F9]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+            <div className="rounded-3xl bg-[#FF3D1F]/10 dark:bg-[#FF3D1F]/5 border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
 
               <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8155AD]/10 text-xs font-bold text-[#9432F9] uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
                   For Event Professionals
                 </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#9432F9] dark:text-[#8155AD] tracking-tight leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] dark:text-[#FF3D1F] tracking-tight leading-tight">
                   Get booked for the events that need you.
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
@@ -336,13 +336,13 @@ export default async function Home() {
                 <div className="flex flex-wrap gap-4 pt-2">
                   <Link
                     href="/professionals/register"
-                    className="px-6 py-3 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all shadow-md shadow-[#9432F9]/10"
+                    className="px-6 py-3 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
                   >
                     Create Your Profile
                   </Link>
                   <Link
                     href="/login?next=/professional"
-                    className="px-6 py-3 rounded-xl border border-[#9432F9]/40 text-[#9432F9] dark:text-[#8155AD] hover:bg-[#8155AD]/5 font-bold text-sm transition-all"
+                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/40 text-[#FF3D1F] dark:text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
                   >
                     Professional Login
                   </Link>
@@ -356,8 +356,8 @@ export default async function Home() {
                   { title: "1,000+", desc: "monthly searches" },
                   { title: "Direct", desc: "client contact" },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#9432F9]/40 dark:border-[#9432F9]/40 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#9432F9] mb-1 break-words">{stat.title}</div>
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
                     <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
                   </div>
                 ))}
@@ -371,13 +371,13 @@ export default async function Home() {
 
           {/* 5. For Event Organisers Section */}
           <div data-reveal className="w-full mb-8 relative z-10">
-            <div className="rounded-3xl bg-[#8155AD]/10 dark:bg-[#8155AD]/5 border border-[#9432F9]/40 dark:border-[#9432F9]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+            <div className="rounded-3xl bg-[#FF3D1F]/10 dark:bg-[#FF3D1F]/5 border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
               
               <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8155AD]/10 text-xs font-bold text-[#9432F9] uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
                   For event organisers
                 </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#9432F9] dark:text-[#8155AD] tracking-tight leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] dark:text-[#FF3D1F] tracking-tight leading-tight">
                   Sell tickets in minutes. Get paid in hours.
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
@@ -387,13 +387,13 @@ export default async function Home() {
                 <div className="flex flex-wrap gap-4 pt-2">
                   <Link 
                     href="/signup" 
-                    className="px-6 py-3 rounded-xl bg-[#FF5C00] text-white font-bold text-sm transition-all shadow-md shadow-[#FF5C00]/10"
+                    className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
                   >
                     List your event
                   </Link>
                   <Link 
                     href="/login" 
-                    className="px-6 py-3 rounded-xl border border-[#9432F9]/40 text-[#9432F9] dark:text-[#8155AD] hover:bg-[#8155AD]/5 font-bold text-sm transition-all"
+                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/40 text-[#FF3D1F] dark:text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
                   >
                     Organiser login
                   </Link>
@@ -407,8 +407,8 @@ export default async function Home() {
                   { title: "24h", desc: "Payout time" },
                   { title: "QR", desc: "Instant check-in" }
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#9432F9]/40 dark:border-[#9432F9]/40 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#9432F9] mb-1 break-words">{stat.title}</div>
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
                     <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
                   </div>
                 ))}
@@ -419,13 +419,13 @@ export default async function Home() {
 
           {/* 5.4 Asikko Amplify — always-on promo (earn by promoting events) */}
           <div data-reveal className="w-full mt-12 mb-8 relative z-10">
-            <div className="rounded-3xl bg-[#9432F9]/[0.06] dark:bg-[#9432F9]/[0.05] border border-[#9432F9]/20 dark:border-[#9432F9]/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+            <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
 
               <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9432F9]/10 text-xs font-bold text-[#9432F9] uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
                   <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
                 </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#9432F9] tracking-tight leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight leading-tight">
                   Promote events. Earn rewards.
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
@@ -435,13 +435,13 @@ export default async function Home() {
                 <div className="flex flex-wrap gap-4 pt-2">
                   <Link
                     href="/amplify"
-                    className="px-6 py-3 rounded-xl bg-[#9432F9] hover:opacity-90 text-white font-bold text-sm transition-all shadow-md shadow-[#9432F9]/10"
+                    className="px-6 py-3 rounded-xl bg-[#FF3D1F] hover:opacity-90 text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
                   >
                     Start earning
                   </Link>
                   <Link
                     href="/amplify"
-                    className="px-6 py-3 rounded-xl border border-[#9432F9]/30 text-[#9432F9] hover:bg-[#9432F9]/5 font-bold text-sm transition-all"
+                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
                   >
                     Browse campaigns
                   </Link>
@@ -455,8 +455,8 @@ export default async function Home() {
                   { title: "30-day", desc: "Link tracking" },
                   { title: "Instant", desc: "Link + promo" },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#9432F9]/10 dark:border-[#9432F9]/15 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#9432F9] mb-1 break-words">{stat.title}</div>
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/10 dark:border-[#FF3D1F]/15 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
                     <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
                   </div>
                 ))}

@@ -26,7 +26,7 @@ export default async function AdminBroadcastPage() {
 
   if (userRole !== "admin" && userRole !== "super_admin") {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#8155AD] rounded-2xl shadow-sm">
+      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#FF3D1F] rounded-2xl shadow-sm">
         <ShieldAlert className="w-16 h-16 text-rose-500 mb-4" />
         <h1 className="text-2xl font-bold font-heading text-zinc-800">
           Unauthorized Access
@@ -56,7 +56,7 @@ export default async function AdminBroadcastPage() {
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="text-3xl font-bold font-heading flex items-center gap-2.5">
-          <Megaphone className="w-8 h-8 text-[#9432F9]" /> Broadcast
+          <Megaphone className="w-8 h-8 text-[#FF3D1F]" /> Broadcast
         </h1>
         <p className="text-zinc-500 mt-1">
           Send a push, in-app, and optional email notification to a broad

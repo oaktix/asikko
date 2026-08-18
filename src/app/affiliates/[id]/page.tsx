@@ -168,11 +168,11 @@ export default async function AffiliateProfilePage({ params }: PageProps) {
     : null;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="bg-[#311251] pt-28 pb-16 px-6">
+      <div className="bg-[#0D0D0D] pt-28 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           <Link
             href="/amplify"
@@ -215,7 +215,7 @@ export default async function AffiliateProfilePage({ params }: PageProps) {
           {goldFinishes > 0 && (
             <div className="flex flex-wrap items-center gap-2.5 mt-6">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white text-xs font-bold">
-                <Trophy className="w-3.5 h-3.5 text-[#FF5C00]/20" />
+                <Trophy className="w-3.5 h-3.5 text-[#FF3D1F]/20" />
                 {goldFinishes} #1 finish{goldFinishes === 1 ? "" : "es"} 🥇
               </span>
             </div>
@@ -226,29 +226,29 @@ export default async function AffiliateProfilePage({ params }: PageProps) {
       <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-12">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
-            icon={<Layers className="w-5 h-5 text-[#9432F9]" />}
+            icon={<Layers className="w-5 h-5 text-[#FF3D1F]" />}
             label="Campaigns Promoted"
             value={campaignsPromoted.toLocaleString()}
           />
           <StatCard
-            icon={<Ticket className="w-5 h-5 text-[#FF5C00]" />}
+            icon={<Ticket className="w-5 h-5 text-[#FF3D1F]" />}
             label="Tickets Sold"
             value={ticketsSold.toLocaleString()}
           />
           <StatCard
-            icon={<TrendingUp className="w-5 h-5 text-[#8155AD]" />}
+            icon={<TrendingUp className="w-5 h-5 text-[#FF3D1F]" />}
             label="Success Rate"
             value={`${successRate}%`}
           />
           {showEarnings ? (
             <StatCard
-              icon={<Wallet className="w-5 h-5 text-[#9432F9]" />}
+              icon={<Wallet className="w-5 h-5 text-[#FF3D1F]" />}
               label="Total Earnings"
               value={`₦${totalEarnings.toLocaleString()}`}
             />
           ) : (
             <StatCard
-              icon={<Trophy className="w-5 h-5 text-[#FF5C00]" />}
+              icon={<Trophy className="w-5 h-5 text-[#FF3D1F]" />}
               label="#1 Finishes"
               value={goldFinishes.toLocaleString()}
             />
@@ -256,7 +256,7 @@ export default async function AffiliateProfilePage({ params }: PageProps) {
         </div>
 
         {campaignsPromoted === 0 && (
-          <div className="mt-10 text-center rounded-2xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 p-10">
+          <div className="mt-10 text-center rounded-2xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-900 p-10">
             <Rocket className="w-10 h-10 text-zinc-300 dark:text-zinc-600 mx-auto mb-3" />
             <p className="font-bold text-zinc-700 dark:text-zinc-200">
               Not promoting any events yet
@@ -283,7 +283,7 @@ function StatCard({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
+    <div className="rounded-2xl border border-[#FF3D1F] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
       <div className="flex items-center gap-2 mb-2">{icon}</div>
       <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100 tabular-nums">
         {value}

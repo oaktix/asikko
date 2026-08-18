@@ -21,7 +21,7 @@ export default async function AdminNewEventPage() {
 
   if (userRole !== "admin" && userRole !== "super_admin") {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#8155AD] rounded-2xl shadow-sm">
+      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#FF3D1F] rounded-2xl shadow-sm">
         <ShieldAlert className="w-16 h-16 text-rose-500 mb-4" />
         <h1 className="text-2xl font-bold font-heading text-zinc-800">
           Unauthorized Access
@@ -36,8 +36,8 @@ export default async function AdminNewEventPage() {
   return (
     <div className="space-y-8 pb-12">
       <div className="flex items-center gap-3 mb-8">
-        <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
-          <Calendar className="w-6 h-6 text-[#9432F9]" />
+        <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+          <Calendar className="w-6 h-6 text-[#FF3D1F]" />
         </div>
         <div>
           <h1 className="text-3xl font-bold font-heading">Create Event</h1>

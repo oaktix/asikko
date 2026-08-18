@@ -77,19 +77,19 @@ export default async function AdminDashboardPage() {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[var(--color-muted)] pb-6">
         <div>
-          <h1 className="text-3xl font-bold font-heading mb-1 text-[#9432F9]">
+          <h1 className="text-3xl font-bold font-heading mb-1 text-[#FF3D1F]">
             Platform Health
           </h1>
           <p className="text-[var(--color-muted)] text-sm">
             Live overview of all admin sections.{" "}
             {alertCount > 0 && (
-              <span className="text-[#FF5C00] font-bold">{alertCount} section{alertCount > 1 ? "s" : ""} need attention.</span>
+              <span className="text-[#FF3D1F] font-bold">{alertCount} section{alertCount > 1 ? "s" : ""} need attention.</span>
             )}
             {alertCount === 0 && warningCount > 0 && (
-              <span className="text-[#FF5C00] font-bold">{warningCount} section{warningCount > 1 ? "s" : ""} with warnings.</span>
+              <span className="text-[#FF3D1F] font-bold">{warningCount} section{warningCount > 1 ? "s" : ""} with warnings.</span>
             )}
             {alertCount === 0 && warningCount === 0 && (
-              <span className="text-[#8155AD] font-bold">All systems normal.</span>
+              <span className="text-[#FF3D1F] font-bold">All systems normal.</span>
             )}
           </p>
         </div>

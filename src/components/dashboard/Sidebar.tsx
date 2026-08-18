@@ -132,7 +132,7 @@ export function Sidebar({ role }: SidebarProps) {
   const items = navItems[role] || navItems.user;
 
   return (
-    <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-[#FAFCFC] dark:bg-[#252236] border-r border-black/[0.06] dark:border-white/[0.08] relative">
+    <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-[#F5F0E8] dark:bg-[#252236] border-r border-black/[0.06] dark:border-white/[0.08] relative">
       <Link href="/" className="flex items-center mb-8 px-2" aria-label="Back to main website">
         <BrandLogo className="h-7 w-auto object-contain" />
       </Link>
@@ -153,11 +153,11 @@ export function Sidebar({ role }: SidebarProps) {
               href={item.href}
               className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all duration-200 group text-sm font-semibold ${
                 isActive
-                  ? "bg-[#FF5C00]/10 text-[#FF5C00] shadow-xs font-bold"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-[#FF5C00] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
+                  ? "bg-[#FF3D1F]/10 text-[#FF3D1F] shadow-xs font-bold"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-[#FF3D1F] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
               }`}
             >
-              <item.icon className={`w-5 h-5 ${isActive ? "text-[#FF5C00]" : "text-zinc-400 group-hover:text-[#FF5C00]"}`} />
+              <item.icon className={`w-5 h-5 ${isActive ? "text-[#FF3D1F]" : "text-zinc-400 group-hover:text-[#FF3D1F]"}`} />
               <span>{item.name}</span>
             </Link>
           );
@@ -167,7 +167,7 @@ export function Sidebar({ role }: SidebarProps) {
       {role === 'vendor' && (
         <Link 
           href="/organizer/events/new"
-          className="mb-4 mt-2 flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#FF5C00] text-white font-semibold hover:bg-[#FF5C00]/90 transition-all shadow-md shadow-[#FF5C00]/20 text-sm"
+          className="mb-4 mt-2 flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#FF3D1F] text-white font-semibold hover:bg-[#FF3D1F]/90 transition-all shadow-md shadow-[#FF3D1F]/20 text-sm"
         >
           <HiPlusCircle className="w-5 h-5" />
           Create Event
@@ -177,14 +177,14 @@ export function Sidebar({ role }: SidebarProps) {
       <div className="mt-auto border-t border-black/[0.06] dark:border-white/[0.08] pt-4 space-y-1">
         <Link
           href="/"
-          className="flex items-center gap-3 px-3.5 py-2.5 w-full rounded-2xl text-zinc-500 hover:text-[#FF5C00] hover:bg-black/5 dark:hover:bg-white/5 transition-all text-sm font-medium"
+          className="flex items-center gap-3 px-3.5 py-2.5 w-full rounded-2xl text-zinc-500 hover:text-[#FF3D1F] hover:bg-black/5 dark:hover:bg-white/5 transition-all text-sm font-medium"
         >
           <HiGlobeAlt className="w-5 h-5 text-zinc-400" />
           <span>Main website</span>
         </Link>
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-3 px-3.5 py-2.5 w-full rounded-2xl text-zinc-500 hover:text-[#FF5C00] hover:bg-[#FF5C00]/10 transition-all text-sm font-medium cursor-pointer"
+          className="flex items-center gap-3 px-3.5 py-2.5 w-full rounded-2xl text-zinc-500 hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 transition-all text-sm font-medium cursor-pointer"
         >
           <HiArrowRightOnRectangle className="w-5 h-5" />
           <span>Sign Out</span>

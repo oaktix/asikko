@@ -49,7 +49,7 @@ export default function EventLikeShare({
         margin: 2,
         color: {
           dark: "#000000",
-          light: "#ffffff",
+          light: "#F5F0E8",
         },
       },
       (err, generatedUrl) => {

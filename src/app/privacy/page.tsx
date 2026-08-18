@@ -26,14 +26,14 @@ export default async function PrivacyPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-3xl mx-auto w-full pt-32 pb-24 px-6 relative space-y-8">
         <div data-reveal className="text-center mb-10">
-          <h1 className="text-4xl font-bold font-heading text-[#9432F9] tracking-tight">Privacy Policy</h1>
+          <h1 className="text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight">Privacy Policy</h1>
           <p className="text-zinc-500 text-sm mt-2">Last Updated: May 2026</p>
         </div>
 

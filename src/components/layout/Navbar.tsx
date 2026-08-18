@@ -46,7 +46,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
         className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
           isTransparent
             ? "bg-transparent border-white/10 text-white"
-            : "bg-[#FAFCFC]/80 dark:bg-[#0D0D0D]/80 backdrop-blur-2xl border-black/[0.06] dark:border-white/[0.08] text-zinc-900 dark:text-white"
+            : "bg-[#F5F0E8]/80 dark:bg-[#0D0D0D]/80 backdrop-blur-2xl border-black/[0.06] dark:border-white/[0.08] text-zinc-900 dark:text-white"
         } px-6 py-4 flex items-center justify-between`}
       >
         <Link href="/" className="flex items-center gap-2 group">
@@ -86,7 +86,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
             </button>
             {offersOpen && (
               <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 z-50 animate-fade-up">
-                <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-[#FAFCFC]/95 dark:bg-[#141414]/95 backdrop-blur-2xl shadow-2xl shadow-black/10 p-2">
+                <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F0E8]/95 dark:bg-[#141414]/95 backdrop-blur-2xl shadow-2xl shadow-black/10 p-2">
                   {offerLinks.map(({ href, label, desc, Icon }) => (
                     <Link
                       key={href}

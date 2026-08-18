@@ -34,11 +34,11 @@ export async function POST(req: Request) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Verify your ASIKKO account</title>
 </head>
-<body style="margin:0;padding:0;background-color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;padding:48px 16px;">
+<body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #80B0EC;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
+        <table width="100%" style="max-width:520px;background:#F5F0E8;border-radius:20px;border:1px solid #80B0EC;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
 
           <!-- Header -->
           <tr>

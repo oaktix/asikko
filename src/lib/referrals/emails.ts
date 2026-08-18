@@ -29,7 +29,7 @@ function naira(n: number): string {
 function ctaButton(href: string, label: string): string {
   return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
     <tr><td align="center">
-      <a href="${esc(href)}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">${label}</a>
+      <a href="${esc(href)}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">${label}</a>
     </td></tr>
   </table>`;
 }
@@ -45,7 +45,7 @@ export function campaignJoinedEmail(opts: {
   const bodyHtml = `
     <h2 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 8px;">You're in, ${esc(affiliateName)}.</h2>
     <p style="font-size:14px;color:#80B0EC;line-height:1.7;margin:0 0 24px;">You're now an affiliate for <strong>${esc(eventTitle)}</strong>. Share your link, spread the word, and earn on every ticket you drive.</p>
-    <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:28px;">
+    <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:28px;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">Your referral link</p>
       <p style="margin:0 0 16px;font-size:14px;color:#111111;word-break:break-all;">${esc(refLink)}</p>
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">Your promo code</p>
@@ -65,7 +65,7 @@ export function saleRecordedEmail(opts: {
   const bodyHtml = `
     <h2 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 8px;">Nice one, ${esc(affiliateName)}! 🎉</h2>
     <p style="font-size:14px;color:#80B0EC;line-height:1.7;margin:0 0 24px;">Someone just bought a ticket to <strong>${esc(eventTitle)}</strong> through your link.</p>
-    <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;">
+    <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">Commission earned</p>
       <p style="margin:0;font-size:30px;font-weight:800;color:#111111;">${naira(commission)}</p>
     </div>
@@ -83,7 +83,7 @@ export function commissionWithdrawableEmail(opts: {
   const bodyHtml = `
     <h2 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 8px;">Your earnings are ready, ${esc(affiliateName)}.</h2>
     <p style="font-size:14px;color:#80B0EC;line-height:1.7;margin:0 0 24px;"><strong>${esc(eventTitle)}</strong> has wrapped, so your commission is now cleared and ready to withdraw.</p>
-    <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;">
+    <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">Now withdrawable</p>
       <p style="margin:0;font-size:30px;font-weight:800;color:#111111;">${naira(amount)}</p>
     </div>
@@ -117,7 +117,7 @@ export function affiliateInviteEmail(opts: {
     <p style="font-size:12px;font-weight:700;color:#0249E1;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 8px;">Invitation from ${esc(organizerName)}</p>
     <h2 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 12px;">Earn by promoting ${esc(eventTitle)}.</h2>
     <p style="font-size:14px;color:#80B0EC;line-height:1.7;margin:0 0 20px;">${esc(organizerName)} would love you to help spread the word for <strong>${esc(eventTitle)}</strong>. Share your link and earn on every ticket you drive.</p>
-    <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:28px;text-align:center;">
+    <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:28px;text-align:center;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">You earn</p>
       <p style="margin:0;font-size:24px;font-weight:800;color:#111111;">${esc(commissionLabel)}</p>
     </div>
@@ -150,7 +150,7 @@ export function organizerFirstSaleEmail(opts: {
   const bodyHtml = `
     <h2 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 8px;">Your campaign is working, ${esc(organizerName)}! 🎉</h2>
     <p style="font-size:14px;color:#80B0EC;line-height:1.7;margin:0 0 24px;"><strong>${esc(affiliateName)}</strong> just made the first affiliate sale for <strong>${esc(eventTitle)}</strong>. The flywheel is spinning.</p>
-    <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;">
+    <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">Affiliate commission</p>
       <p style="margin:0;font-size:30px;font-weight:800;color:#111111;">${naira(commission)}</p>
     </div>

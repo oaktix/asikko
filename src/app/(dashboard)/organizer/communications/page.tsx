@@ -38,8 +38,8 @@ export default async function CommunicationsPage() {
   return (
     <div className="space-y-8 pb-12">
       <div className="flex items-center gap-3 mb-8">
-        <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
-          <Mail className="w-6 h-6 text-[#9432F9]" />
+        <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+          <Mail className="w-6 h-6 text-[#FF3D1F]" />
         </div>
         <div>
           <h1 className="text-3xl font-bold font-heading">Communications Console</h1>

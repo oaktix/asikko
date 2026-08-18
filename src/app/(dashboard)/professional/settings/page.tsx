@@ -166,7 +166,7 @@ export default function ProfessionalSettingsPage() {
   if (loading) {
     return (
       <div className="p-8 flex items-center gap-3 text-zinc-500">
-        <div className="w-5 h-5 border-2 border-[#9432F9] border-t-transparent rounded-full animate-spin" />
+        <div className="w-5 h-5 border-2 border-[#FF3D1F] border-t-transparent rounded-full animate-spin" />
         Loading settings...
       </div>
     );
@@ -182,19 +182,19 @@ export default function ProfessionalSettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all disabled:opacity-60 shadow-md shadow-[#9432F9]/10"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all disabled:opacity-60 shadow-md shadow-[#FF3D1F]/10"
         >
           {saving ? <span className="animate-pulse">Saving...</span> : <><Save className="w-4 h-4" /> Save Changes</>}
         </button>
       </div>
 
       {success && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#8155AD]/10 border border-[#8155AD]/20 text-[#8155AD] text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-sm">
           <CheckCircle className="w-4 h-4" /> Profile updated successfully!
         </div>
       )}
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-sm">
           <AlertCircle className="w-4 h-4" /> {error}
         </div>
       )}
@@ -257,14 +257,14 @@ export default function ProfessionalSettingsPage() {
                   className="w-24 h-24 rounded-full object-cover"
                 />
                 <button type="button" onClick={() => { setProfilePhotoFile(null); update("profile_photo", ""); }}
-                  className="absolute -top-1 -right-1 w-6 h-6 bg-[#FF5C00] text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                  className="absolute -top-1 -right-1 w-6 h-6 bg-[#FF3D1F] text-white rounded-full text-xs flex items-center justify-center">✕</button>
               </div>
             ) : (
               <div className="w-24 h-24 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                 <Upload className="w-8 h-8 text-zinc-400" />
               </div>
             )}
-            <label className="cursor-pointer px-4 py-2 rounded-lg bg-[#8155AD]/10 text-[#9432F9] dark:text-[#8155AD] text-sm font-bold hover:bg-[#8155AD]/20 transition-colors">
+            <label className="cursor-pointer px-4 py-2 rounded-lg bg-[#FF3D1F]/10 text-[#FF3D1F] dark:text-[#FF3D1F] text-sm font-bold hover:bg-[#FF3D1F]/20 transition-colors">
               {profilePhotoFile ? "Change Photo" : "Upload Photo"}
               <input type="file" accept="image/*" className="sr-only"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) setProfilePhotoFile(f); }} />
@@ -285,14 +285,14 @@ export default function ProfessionalSettingsPage() {
                   className="w-full h-24 object-cover rounded-xl"
                 />
                 <button type="button" onClick={() => { setCoverImageFile(null); update("cover_image", ""); }}
-                  className="absolute top-1 right-1 w-6 h-6 bg-[#FF5C00] text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                  className="absolute top-1 right-1 w-6 h-6 bg-[#FF3D1F] text-white rounded-full text-xs flex items-center justify-center">✕</button>
               </div>
             ) : (
               <div className="w-full h-24 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                 <Upload className="w-8 h-8 text-zinc-400" />
               </div>
             )}
-            <label className="cursor-pointer px-4 py-2 rounded-lg bg-[#8155AD]/10 text-[#9432F9] dark:text-[#8155AD] text-sm font-bold hover:bg-[#8155AD]/20 transition-colors">
+            <label className="cursor-pointer px-4 py-2 rounded-lg bg-[#FF3D1F]/10 text-[#FF3D1F] dark:text-[#FF3D1F] text-sm font-bold hover:bg-[#FF3D1F]/20 transition-colors">
               {coverImageFile ? "Change Cover" : "Upload Cover"}
               <input type="file" accept="image/*" className="sr-only"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) setCoverImageFile(f); }} />
@@ -338,7 +338,7 @@ export default function ProfessionalSettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all disabled:opacity-60 shadow-md shadow-[#9432F9]/10"
+          className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all disabled:opacity-60 shadow-md shadow-[#FF3D1F]/10"
         >
           {saving ? "Saving..." : <><Save className="w-4 h-4" /> Save All Changes</>}
         </button>
@@ -349,7 +349,7 @@ export default function ProfessionalSettingsPage() {
           width: 100%;
           padding: 0.625rem 0.875rem;
           border-radius: 0.75rem;
-          border: 1px solid #8155AD;
+          border: 1px solid #FF3D1F;
           background: white;
           font-size: 0.875rem;
           color: #1a1a1a;
@@ -373,7 +373,7 @@ export default function ProfessionalSettingsPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="glass-card p-6">
-      <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-5 pb-3 border-b border-[#8155AD] dark:border-white/5">
+      <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-5 pb-3 border-b border-[#FF3D1F] dark:border-white/5">
         {title}
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{children}</div>

@@ -120,7 +120,7 @@ export async function sendProfessionalInquiryEmail(opts: {
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
+        <table width="100%" style="max-width:520px;background:#F5F0E8;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
 
           <!-- Header -->
           <tr>
@@ -174,7 +174,7 @@ export async function sendProfessionalInquiryEmail(opts: {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center">
-                    <a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+                    <a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
                       Open the inquiry →
                     </a>
                   </td>
@@ -247,7 +247,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
+        <table width="100%" style="max-width:520px;background:#F5F0E8;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
 
           <!-- Header -->
           <tr>
@@ -300,7 +300,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center">
-                    <a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+                    <a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
                       Review profile →
                     </a>
                   </td>
@@ -369,7 +369,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
+        <table width="100%" style="max-width:520px;background:#F5F0E8;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
 
           <!-- Header -->
           <tr>
@@ -469,7 +469,7 @@ export async function sendProfessionalApprovalEmail(opts: {
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
+        <table width="100%" style="max-width:520px;background:#F5F0E8;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
 
           <!-- Header -->
           <tr>
@@ -502,7 +502,7 @@ export async function sendProfessionalApprovalEmail(opts: {
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
                 <tr>
                   <td align="center">
-                    <a href="${profileUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+                    <a href="${profileUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
                       See your live profile →
                     </a>
                   </td>
@@ -693,7 +693,7 @@ export async function sendCampaignEmail(opts: {
 <body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
-<table width="100%" style="max-width:560px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;">
+<table width="100%" style="max-width:560px;background:#F5F0E8;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;">
 
 <!-- Header — real ASIKKO logo -->
 <tr><td style="background:linear-gradient(135deg,#0D0D0D 0%,#1A1A1A 100%);padding:28px 40px 24px;text-align:center;">
@@ -724,7 +724,7 @@ ${inlineImagesHtml}
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;">
 <tr><td align="center">
 <a href="mailto:hello@asikko.com?subject=${replySubject}"
-   style="display:inline-block;padding:13px 30px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+   style="display:inline-block;padding:13px 30px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
   💬 Write back
 </a>
 </td></tr>
@@ -1014,7 +1014,7 @@ export async function sendAbandonedCheckoutEmail(opts: {
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${preheader}</div>
 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
 <tr><td align="center">
-<table width="100%" style="max-width:560px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;">
+<table width="100%" style="max-width:560px;background:#F5F0E8;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;">
 
 <!-- Header -->
 <tr><td style="background:linear-gradient(135deg,#0D0D0D 0%,#1A1A1A 100%);padding:28px 40px 24px;text-align:center;">
@@ -1063,7 +1063,7 @@ ${eventImageUrl ? `
 <!-- CTA -->
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
 <tr><td align="center">
-<a href="${checkoutUrl}" style="display:inline-block;padding:15px 36px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+<a href="${checkoutUrl}" style="display:inline-block;padding:15px 36px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
   🎟️ Finish my order
 </a>
 </td></tr>
@@ -1161,14 +1161,14 @@ export function registrationShell(opts: {
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8; padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:560px; background:#ffffff; border-radius:24px; border:1px solid #E0DAD0; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
+        <table width="100%" style="max-width:560px; background:#F5F0E8; border-radius:24px; border:1px solid #E0DAD0; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
 
           <!-- Header -->
           <tr>
             <td style="background:linear-gradient(135deg,#0D0D0D 0%,#1A1A1A 100%); padding:32px 40px; text-align:center;">
               <span style="font-size:28px;">${emoji}</span>
               <div style="margin-top:8px;">
-                <span style="font-size:26px; font-weight:800; color:#ffffff; letter-spacing:-0.5px;">
+                <span style="font-size:26px; font-weight:800; color:#F5F0E8; letter-spacing:-0.5px;">
                   <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
@@ -1285,7 +1285,7 @@ export async function sendRegistrationApprovedEmail(opts: {
   let ticketsHtml = "";
   for (const t of tickets) {
     ticketsHtml += `
-      <div style="background:#ffffff; border:1px solid #E0DAD0; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
+      <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
         <p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:#0249E1; font-family:monospace;">${t.uniqueCode}</p>
         <div style="margin:16px auto; width:200px; height:200px; text-align:center;">
           <img src="${t.qrCodeUrl}" alt="Ticket QR Code" style="width:200px; height:200px; border-radius:8px;" />
@@ -1300,7 +1300,7 @@ export async function sendRegistrationApprovedEmail(opts: {
       <p style="margin:0 0 6px 0; font-size:13px; color:#284734; line-height:1.5;">
         <strong>Meeting Link:</strong> <a href="${meetingLink}" style="color:#0249E1; font-weight:bold; text-decoration:underline; word-break:break-all;">${meetingLink}</a>
       </p>
-      ${meetingPassword ? `<p style="margin:0; font-size:13px; color:#284734;"><strong>Passcode:</strong> <span style="font-family:monospace; background:#ffffff; border:1px solid #D9E8DF; padding:2px 8px; border-radius:6px; font-weight:bold;">${meetingPassword}</span></p>` : ""}
+      ${meetingPassword ? `<p style="margin:0; font-size:13px; color:#284734;"><strong>Passcode:</strong> <span style="font-family:monospace; background:#F5F0E8; border:1px solid #D9E8DF; padding:2px 8px; border-radius:6px; font-weight:bold;">${meetingPassword}</span></p>` : ""}
     </div>` : "";
 
   const body = `
@@ -1396,7 +1396,7 @@ export async function sendOrganizerPendingRequestEmail(opts: {
     </div>
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr><td align="center">
-        <a href="https://asikko.com/organizer/attendees" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Review the request →</a>
+        <a href="https://asikko.com/organizer/attendees" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Review the request →</a>
       </td></tr>
     </table>`;
   await sendRegistrationEmail(to, subject, registrationShell({
@@ -1424,7 +1424,7 @@ function flexPayCta(href: string, label: string): string {
   return `
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr><td align="center">
-        <a href="${href}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">${label}</a>
+        <a href="${href}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">${label}</a>
       </td></tr>
     </table>`;
 }

@@ -59,14 +59,14 @@ export default async function CategoriesPage() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal="scale" className="text-center mb-16 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF5C00] tracking-tight">Browse by category</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF3D1F] tracking-tight">Browse by category</h1>
           <p className="text-zinc-500 text-sm mt-2 font-medium">Find exactly what you are looking for</p>
         </div>
 

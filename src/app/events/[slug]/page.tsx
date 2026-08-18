@@ -201,7 +201,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   );
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
+    <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
 
       {/* Pulse: record a recently-viewed impression (skip the organizer's own view). */}
       {user?.id !== event.organizer_id && <RecordView eventId={event.id} />}
@@ -223,7 +223,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className={`w-full h-full bg-[#311251]`} />
+            <div className={`w-full h-full bg-[#0D0D0D]`} />
           )}
           <div className="absolute inset-0 bg-black/50" />
           
@@ -236,18 +236,18 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> Back to Discover
                 </Link>
-                <div className="flex items-center gap-2 text-[#8155AD] font-bold text-sm uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-[#FF3D1F] font-bold text-sm uppercase tracking-widest">
                   <Calendar className="w-4 h-4" />
                   {format(startDate, "EEEE, MMMM do, yyyy")}
                 </div>
                 <h1 className="text-3xl md:text-5xl font-bold font-heading tracking-tight text-zinc-900 dark:text-white">{event.title}</h1>
                 <div className="flex flex-wrap items-center gap-6 text-zinc-700 dark:text-zinc-300">
                   <div className="flex items-center gap-1.5 text-sm font-bold">
-                    <MapPin className="w-4 h-4 text-[#9432F9]" />
+                    <MapPin className="w-4 h-4 text-[#FF3D1F]" />
                     {event.venue_details?.name || "Virtual Event"}
                   </div>
                   <div className="flex items-center gap-1.5 text-sm font-bold">
-                    <Users className="w-4 h-4 text-[#9432F9]" />
+                    <Users className="w-4 h-4 text-[#FF3D1F]" />
                     {event.max_attendees || "Uncapped"} Capacity
                   </div>
                 </div>
@@ -322,13 +322,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={event.organizer.avatar_url} alt={event.organizer.full_name} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-xl font-bold bg-[#8155AD]/10 text-[#8155AD]">
+                  <div className="w-full h-full flex items-center justify-center text-xl font-bold bg-[#FF3D1F]/10 text-[#FF3D1F]">
                     {event.organizer?.full_name?.[0] || "O"}
                   </div>
                 )}
               </div>
               <div className="flex-1 text-center sm:text-left">
-                <p className="text-[10px] text-[#9432F9] dark:text-[#8155AD] font-bold uppercase tracking-widest mb-1">Organized By</p>
+                <p className="text-[10px] text-[#FF3D1F] dark:text-[#FF3D1F] font-bold uppercase tracking-widest mb-1">Organized By</p>
                 <h3 className="text-lg font-bold font-heading mb-1 text-zinc-900 dark:text-white">{event.organizer?.vendor_details?.business_name || event.organizer?.full_name}</h3>
                 <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{event.organizer?.vendor_details?.bio || "A verified ASIKKO organizer curation."}</p>
                 {organizerFollowerCount > 0 && (
@@ -355,13 +355,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             {amplifyCampaign && (
               <section
                 data-reveal
-                className="p-6 rounded-2xl border border-[#9432F9]/30 bg-[#9432F9]/[0.04] flex flex-col sm:flex-row sm:items-center gap-5"
+                className="p-6 rounded-2xl border border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04] flex flex-col sm:flex-row sm:items-center gap-5"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white"
-                      style={{ background: "#9432F9" }}
+                      style={{ background: "#FF3D1F" }}
                     >
                       <Rocket className="w-3 h-3" /> ASIKKO AMPLIFY
                     </span>
@@ -371,7 +371,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     Share your link and earn{" "}
-                    <span className="font-bold text-[#9432F9]">
+                    <span className="font-bold text-[#FF3D1F]">
                       {amplifyCampaign.commissionLabel}
                     </span>{" "}
                     on every ticket you drive.
@@ -399,8 +399,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 <h3 className="font-bold font-heading text-lg text-zinc-900 dark:text-white">Event Details</h3>
                 <div className="space-y-4">
                   <div className="flex gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#8155AD]/10 flex items-center justify-center shrink-0">
-                      <Calendar className="w-5 h-5 text-[#9432F9]" />
+                    <div className="w-10 h-10 rounded-lg bg-[#FF3D1F]/10 flex items-center justify-center shrink-0">
+                      <Calendar className="w-5 h-5 text-[#FF3D1F]" />
                     </div>
                     <div>
                       <p className="font-bold text-sm text-zinc-900 dark:text-white">Date & Time</p>
@@ -409,8 +409,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     </div>
                   </div>
                   <div className="flex gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#FF5C00]/10 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-[#FF5C00]" />
+                    <div className="w-10 h-10 rounded-lg bg-[#FF3D1F]/10 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[#FF3D1F]" />
                     </div>
                     <div>
                       <p className="font-bold text-sm text-zinc-900 dark:text-white">Location</p>
@@ -435,11 +435,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
 
               <div className="space-y-3 pt-6 border-t border-zinc-200 dark:border-zinc-850/60">
                 <div className="flex items-center gap-2 text-xs text-zinc-500 font-bold">
-                  <ShieldCheck className="w-4 h-4 text-[#8155AD]" />
+                  <ShieldCheck className="w-4 h-4 text-[#FF3D1F]" />
                   Verified & Secure Transaction
                 </div>
                 <div className="flex items-center gap-2 text-xs text-zinc-500 font-bold">
-                  <Info className="w-4 h-4 text-[#9432F9]" />
+                  <Info className="w-4 h-4 text-[#FF3D1F]" />
                   Refunds available until 48h before
                 </div>
               </div>

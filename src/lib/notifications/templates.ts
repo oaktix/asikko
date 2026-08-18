@@ -29,7 +29,7 @@ function escMultiline(value: unknown): string {
 function ctaButton(href: string, label: string): string {
   return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
     <tr><td align="center">
-      <a href="${href}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">${label}</a>
+      <a href="${href}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">${label}</a>
     </td></tr>
   </table>`;
 }
@@ -67,7 +67,7 @@ export function newEventEmail(opts: {
   const bodyHtml = `
     <h2 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 8px;">${esc(organizerName)} just dropped something new.</h2>
     <p style="font-size:14px;color:#80B0EC;line-height:1.7;margin:0 0 24px;">You follow ${esc(organizerName)} — so you're first to know. Grab your spot before everyone else does.</p>
-    <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:28px;">
+    <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:20px;margin-bottom:28px;">
       ${bannerUrl ? `<img src="${esc(bannerUrl)}" alt="${esc(eventTitle)}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:16px;" />` : ''}
       <h3 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0249E1;">${esc(eventTitle)}</h3>
       <p style="margin:0;font-size:13px;color:#80B0EC;"><strong>When:</strong> ${esc(eventDate)}</p>
@@ -97,7 +97,7 @@ export function recommendationDigestEmail(opts: {
     .map(
       (e) => `
     <a href="${esc(e.url)}" style="text-decoration:none;display:block;">
-      <div style="background:#FFFFFF;border:1px solid #80B0EC;border-radius:16px;padding:16px;margin-bottom:16px;">
+      <div style="background:#F5F0E8;border:1px solid #80B0EC;border-radius:16px;padding:16px;margin-bottom:16px;">
         ${e.bannerUrl ? `<img src="${esc(e.bannerUrl)}" alt="${esc(e.title)}" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />` : ''}
         <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#0249E1;letter-spacing:1px;text-transform:uppercase;">${esc(e.reason)}</p>
         <h3 style="margin:0 0 4px;font-size:17px;font-weight:700;color:#111111;">${esc(e.title)}</h3>

@@ -217,7 +217,7 @@ export default function TeamAccessPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-            <Users className="w-8 h-8 text-[#9432F9]" /> Team Access
+            <Users className="w-8 h-8 text-[#FF3D1F]" /> Team Access
           </h1>
           <p className="text-zinc-500">
             Authorize staff members to scan tickets and manage guests at your event gates.
@@ -232,7 +232,7 @@ export default function TeamAccessPage() {
       )}
 
       {errorMsg && (
-        <div className="bg-[#FF5C00]/10 border border-[#FF5C00]/20 rounded-xl p-4 text-sm text-[#FF5C00] font-semibold shadow-sm">
+        <div className="bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 rounded-xl p-4 text-sm text-[#FF3D1F] font-semibold shadow-sm">
           {errorMsg}
         </div>
       )}
@@ -240,9 +240,9 @@ export default function TeamAccessPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Side: Add Staff Form */}
         <div className="lg:col-span-1">
-          <div className="glass-card p-6 bg-white border border-[#8155AD] shadow-sm space-y-6">
+          <div className="glass-card p-6 bg-white border border-[#FF3D1F] shadow-sm space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center text-[#9432F9] border border-[#8155AD]/20">
+              <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center text-[#FF3D1F] border border-[#FF3D1F]/20">
                 <PlusCircle className="w-6 h-6" />
               </div>
               <div>
@@ -258,7 +258,7 @@ export default function TeamAccessPage() {
                 </p>
                 <Link
                   href="/organizer/events/new"
-                  className="text-xs text-[#9432F9] font-bold hover:underline block mt-2"
+                  className="text-xs text-[#FF3D1F] font-bold hover:underline block mt-2"
                 >
                   Create an Event
                 </Link>
@@ -278,7 +278,7 @@ export default function TeamAccessPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="staff@example.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-zinc-200 text-sm outline-none font-medium focus:border-[#8155AD] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-zinc-200 text-sm outline-none font-medium focus:border-[#FF3D1F] transition-colors"
                     />
                   </div>
                 </div>
@@ -293,7 +293,7 @@ export default function TeamAccessPage() {
                       id="targetEvent"
                       value={selectedEventId}
                       onChange={(e) => setSelectedEventId(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-zinc-200 text-sm outline-none bg-white font-medium text-zinc-700 focus:border-[#8155AD] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-zinc-200 text-sm outline-none bg-white font-medium text-zinc-700 focus:border-[#FF3D1F] transition-colors"
                     >
                       {events.map((ev) => (
                         <option key={ev.id} value={ev.id}>
@@ -307,7 +307,7 @@ export default function TeamAccessPage() {
                 <button
                   type="submit"
                   disabled={actionLoading || !email.trim()}
-                  className="w-full py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-[#9432F9]/10 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-[#FF3D1F]/10 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {actionLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -326,10 +326,10 @@ export default function TeamAccessPage() {
 
           {loading ? (
             <div className="flex justify-center py-12">
-              <Loader2 className="w-8 h-8 text-[#9432F9] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#FF3D1F] animate-spin" />
             </div>
           ) : scanners.length === 0 ? (
-            <div className="glass-card p-12 text-center bg-white border border-[#8155AD] shadow-sm">
+            <div className="glass-card p-12 text-center bg-white border border-[#FF3D1F] shadow-sm">
               <Users className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
               <p className="font-bold text-zinc-700">No scanner staff authorized yet</p>
               <p className="text-zinc-500 text-sm mt-1">
@@ -337,17 +337,17 @@ export default function TeamAccessPage() {
               </p>
             </div>
           ) : (
-            <div className="glass-card overflow-hidden bg-white border border-[#8155AD] shadow-sm">
+            <div className="glass-card overflow-hidden bg-white border border-[#FF3D1F] shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-[#8155AD] bg-zinc-50/50">
+                    <tr className="border-b border-[#FF3D1F] bg-zinc-50/50">
                       <th className="p-4 font-bold text-zinc-600">Staff Member</th>
                       <th className="p-4 font-bold text-zinc-600">Authorized Event</th>
                       <th className="p-4 font-bold text-zinc-600 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#8155AD]">
+                  <tbody className="divide-y divide-[#FF3D1F]">
                     {scanners.map((scanner) => (
                       <tr key={scanner.id} className="hover:bg-zinc-50/50 transition-colors">
                         <td className="p-4">
@@ -365,7 +365,7 @@ export default function TeamAccessPage() {
                           <button
                             onClick={() => handleRemoveStaff(scanner.id)}
                             disabled={actionLoading}
-                            className="p-2 text-zinc-400 hover:text-[#FF5C00] hover:bg-[#FF5C00]/10 rounded-lg transition-all disabled:opacity-40"
+                            className="p-2 text-zinc-400 hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 rounded-lg transition-all disabled:opacity-40"
                             title="Revoke access"
                           >
                             <Trash2 className="w-4 h-4" />

@@ -24,7 +24,7 @@ import { sendEmail, registrationShell, TICKETS_EMAIL } from "@/lib/email";
 
 const PRIMARY = "#0249E1";
 const SECONDARY = "#80B0EC";
-const WHITE = "#FFFFFF";
+const WHITE = "#F5F0E8";
 const TEXT = "#111111";
 const SUCCESS = "#DAFB71";
 const ALERT = "#EE3D5A";
@@ -128,14 +128,14 @@ export async function sendPurchaserReceipt(opts: {
       </p>
 
       <!-- Order summary card -->
-      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:24px;">
+      <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:24px;">
         <table width="100%" cellpadding="0" cellspacing="0">
           ${eventMetaRows}
         </table>
       </div>
 
       <!-- Receipt card -->
-      <div style="background:#ffffff; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:8px;">
+      <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:8px;">
         <p style="margin:0 0 12px 0; font-size:11px; font-weight:700; color:#80B0EC; letter-spacing:1px; text-transform:uppercase;">Receipt</p>
         <table width="100%" cellpadding="0" cellspacing="0">
           ${lineRows}
@@ -220,7 +220,7 @@ export async function sendHolderTickets(opts: {
       const typeName = t.ticket_type_name || "Ticket";
       const ref = t.ticket_ref || t.unique_code || "";
       ticketsHtml += `
-        <div style="background:#ffffff; border:1px solid #80B0EC; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
+        <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
           <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#80B0EC; letter-spacing:1px; text-transform:uppercase;">${typeName}</p>
           ${ref ? `<p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:#0249E1; font-family:monospace;">${ref}</p>` : ""}
           ${
@@ -236,12 +236,12 @@ export async function sendHolderTickets(opts: {
 
     const credentialsBlock = credentials
       ? `
-      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:32px;">
+      <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:32px;">
         <h4 style="margin:0 0 6px 0; font-size:14px; font-weight:700; color:#DAFB71;">Your ASIKKO Account Is Ready! 🔑</h4>
         <p style="margin:0 0 12px 0; font-size:13px; color:#80B0EC; line-height:1.5;">
           We have automatically set up a customer account for you to track this ticket and any future event bookings.
         </p>
-        <table width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; border:1px solid #80B0EC; padding:12px; margin-top:8px;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8; border-radius:12px; border:1px solid #80B0EC; padding:12px; margin-top:8px;">
           <tr>
             <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Sign In URL:</strong> <a href="${SITE_URL}/login" style="color:#0249E1; font-weight:bold; text-decoration:underline;">asikko.com/login</a></td>
           </tr>
@@ -249,7 +249,7 @@ export async function sendHolderTickets(opts: {
             <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Username:</strong> ${credentials.email}</td>
           </tr>
           <tr>
-            <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Password:</strong> <span style="font-family:monospace; background:#FFFFFF; border:1px solid #80B0EC; padding:2px 8px; border-radius:6px; font-weight:bold; color:#0249E1; font-size:13px;">${credentials.password}</span></td>
+            <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Password:</strong> <span style="font-family:monospace; background:#F5F0E8; border:1px solid #80B0EC; padding:2px 8px; border-radius:6px; font-weight:bold; color:#0249E1; font-size:13px;">${credentials.password}</span></td>
           </tr>
         </table>
         <p style="margin:12px 0 0 0; font-size:11px; color:#80B0EC; font-style:italic;">
@@ -274,7 +274,7 @@ export async function sendHolderTickets(opts: {
       ${credentialsBlock}
 
       <!-- Event details card -->
-      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:32px;">
+      <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:32px;">
         <table width="100%" cellpadding="0" cellspacing="0">
           ${eventMetaRows}
         </table>

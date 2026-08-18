@@ -44,7 +44,7 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
   if (role !== "admin" && role !== "super_admin") {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center">
-        <ShieldAlert className="w-16 h-16 text-[#FF5C00] mb-4" />
+        <ShieldAlert className="w-16 h-16 text-[#FF3D1F] mb-4" />
         <h1 className="text-2xl font-bold font-heading">Unauthorized Access</h1>
         <p className="text-zinc-500 max-w-md mt-2 text-sm">FlexPay management is reserved for administrators.</p>
       </div>
@@ -195,7 +195,7 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-          <CreditCard className="w-8 h-8 text-[#FF5C00]" /> FlexPay Management
+          <CreditCard className="w-8 h-8 text-[#FF3D1F]" /> FlexPay Management
         </h1>
         <p className="text-zinc-500">Search plans, manage balances, process refunds, and export reports.</p>
       </div>

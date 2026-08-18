@@ -43,12 +43,12 @@ export default async function UserDashboard() {
   return (
     <div className="space-y-8 pb-12">
       {/* Welcome Banner */}
-      <div className="glass-card p-8 bg-[#9432F9]/10 border-[#9432F9]/20 relative overflow-hidden">
+      <div className="glass-card p-8 bg-[#FF3D1F]/10 border-[#FF3D1F]/20 relative overflow-hidden">
         <div className="relative z-10">
           <h1 className="text-3xl font-bold font-heading mb-2">Welcome back! 👋</h1>
           <p className="text-zinc-400">Ready for your next unforgettable experience?</p>
           <div className="flex gap-4 mt-6">
-            <Link href="/events" className="px-6 py-3 rounded-xl bg-[#9432F9] text-white font-bold hover:bg-[#311251] transition-colors flex items-center gap-2">
+            <Link href="/events" className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold hover:bg-[#0D0D0D] transition-colors flex items-center gap-2">
               <Search className="w-4 h-4" /> Discover Events
             </Link>
           </div>
@@ -70,8 +70,8 @@ export default async function UserDashboard() {
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="glass-card p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
-            <Ticket className="w-6 h-6 text-[#9432F9]" />
+          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+            <Ticket className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
             <p className="text-sm text-zinc-500">Upcoming Tickets</p>
@@ -88,8 +88,8 @@ export default async function UserDashboard() {
           </div>
         </div>
         <div className="glass-card p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#FF5C00]/10 flex items-center justify-center">
-            <Calendar className="w-6 h-6 text-[#FF5C00]" />
+          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+            <Calendar className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
             <p className="text-sm text-zinc-500">Events Attended</p>
@@ -103,7 +103,7 @@ export default async function UserDashboard() {
         <div className="lg:col-span-2 space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold font-heading">Upcoming for You</h2>
-            <Link href="/dashboard/tickets" className="text-sm text-[#8155AD] font-bold flex items-center gap-1 hover:text-[#8155AD]">
+            <Link href="/dashboard/tickets" className="text-sm text-[#FF3D1F] font-bold flex items-center gap-1 hover:text-[#FF3D1F]">
               View All <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -127,7 +127,7 @@ export default async function UserDashboard() {
                 <p className="text-lg font-bold">No upcoming events</p>
                 <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-1">Start exploring and book your first ticket today!</p>
               </div>
-              <Link href="/events" className="text-[#8155AD] font-bold hover:underline">
+              <Link href="/events" className="text-[#FF3D1F] font-bold hover:underline">
                 Browse the catalog
               </Link>
             </div>

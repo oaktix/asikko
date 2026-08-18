@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 export default async function OrganizerLivePage({
   params,
 }: {
-  params: Promise<{ eventId: string }>;
+  params: Promise<{ id: string }>;
 }) {
-  const { eventId } = await params;
+  const { id: eventId } = await params;
   const supabase = await createClient();
 
   const {

@@ -28,13 +28,13 @@ function statusBadgeClasses(status?: string): string {
     case "valid":
       return "bg-DAFB71/10 text-green-600 dark:text-green-400 border-green-500/20";
     case "pending":
-      return "bg-[#FF5C00]/10 text-[#FF5C00] dark:text-[#FF5C00] border-[#FF5C00]/20";
+      return "bg-[#FF3D1F]/10 text-[#FF3D1F] dark:text-[#FF3D1F] border-[#FF3D1F]/20";
     case "refunded":
     case "partially_refunded":
-      return "bg-[#8155AD]/10 text-[#9432F9] dark:text-[#8155AD] border-[#9432F9]/20";
+      return "bg-[#FF3D1F]/10 text-[#FF3D1F] dark:text-[#FF3D1F] border-[#FF3D1F]/20";
     case "failed":
     case "cancelled":
-      return "bg-[#FF5C00]/10 text-[#FF5C00] dark:text-[#FF5C00] border-[#FF5C00]/20";
+      return "bg-[#FF3D1F]/10 text-[#FF3D1F] dark:text-[#FF3D1F] border-[#FF3D1F]/20";
     default:
       return "bg-zinc-500/10 text-zinc-500 border-zinc-500/20";
   }
@@ -136,7 +136,7 @@ export default async function OrderDetailPage({
     <div className="mx-auto max-w-2xl space-y-6 pb-12 print:max-w-none">
       <Link
         href="/dashboard/orders"
-        className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-[#9432F9] transition-colors print:hidden"
+        className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-[#FF3D1F] transition-colors print:hidden"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to orders
@@ -146,8 +146,8 @@ export default async function OrderDetailPage({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-white/5 p-6">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
-              <Receipt className="w-5 h-5 text-[#9432F9]" />
+            <div className="w-11 h-11 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+              <Receipt className="w-5 h-5 text-[#FF3D1F]" />
             </div>
             <div>
               <h1 className="font-heading text-xl font-bold">Order receipt</h1>
@@ -232,7 +232,7 @@ export default async function OrderDetailPage({
             <span className="text-zinc-500">Payment:</span>
             <span className="font-medium">{statusLabel(order.status)}</span>
             {order.payment_plan_id && (
-              <span className="inline-flex items-center rounded-full border border-[#FF5C00]/20 bg-[#FF5C00]/10 px-2 py-0.5 font-bold uppercase tracking-wide text-[#FF5C00]">
+              <span className="inline-flex items-center rounded-full border border-[#FF3D1F]/20 bg-[#FF3D1F]/10 px-2 py-0.5 font-bold uppercase tracking-wide text-[#FF3D1F]">
                 FlexPay installments
               </span>
             )}
@@ -306,7 +306,7 @@ export default async function OrderDetailPage({
           </h2>
           <Link
             href="/dashboard/tickets"
-            className="text-xs font-bold text-[#9432F9] hover:text-[#8155AD] transition-colors print:hidden"
+            className="text-xs font-bold text-[#FF3D1F] hover:text-[#FF3D1F] transition-colors print:hidden"
           >
             View passes
           </Link>
@@ -350,7 +350,7 @@ export default async function OrderDetailPage({
                   </div>
                   <Link
                     href="/dashboard/tickets"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-xs font-bold text-zinc-300 hover:border-[#9432F9]/30 hover:text-[#8155AD] transition-colors print:hidden"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-xs font-bold text-zinc-300 hover:border-[#FF3D1F]/30 hover:text-[#FF3D1F] transition-colors print:hidden"
                   >
                     <QrCode className="w-4 h-4" />
                     QR

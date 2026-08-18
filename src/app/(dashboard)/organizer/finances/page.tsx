@@ -91,7 +91,7 @@ export default async function OrganizerFinances() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-            <Wallet className="w-8 h-8 text-[#9432F9]" /> Financial Overview
+            <Wallet className="w-8 h-8 text-[#FF3D1F]" /> Financial Overview
           </h1>
           <p className="text-zinc-500">Monitor your ticket sales earnings, withdrawals, and bank payout methods.</p>
         </div>
@@ -99,7 +99,7 @@ export default async function OrganizerFinances() {
 
       {/* Financial Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <div className="glass-card p-6 bg-white border border-[#8155AD] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#FF3D1F] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Available Balance</p>
           <p className="text-3xl font-bold font-heading text-green-600">₦{availableBalance.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
@@ -107,30 +107,30 @@ export default async function OrganizerFinances() {
           </div>
         </div>
 
-        <div className="glass-card p-6 bg-white border border-[#8155AD] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#FF3D1F] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Total Withdrawn</p>
-          <p className="text-3xl font-bold font-heading text-[#FF5C00]">₦{totalWithdrawnApproved.toLocaleString()}</p>
+          <p className="text-3xl font-bold font-heading text-[#FF3D1F]">₦{totalWithdrawnApproved.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
-            <Clock className="w-4 h-4 text-[#FF5C00]" /> Transferred to your bank
+            <Clock className="w-4 h-4 text-[#FF3D1F]" /> Transferred to your bank
           </div>
         </div>
 
-        <div className="glass-card p-6 bg-white border border-[#8155AD] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#FF3D1F] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Total Sales (Net)</p>
-          <p className="text-3xl font-bold font-heading text-[#9432F9]">₦{totalSales.toLocaleString()}</p>
+          <p className="text-3xl font-bold font-heading text-[#FF3D1F]">₦{totalSales.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
-            <ArrowDownCircle className="w-4 h-4 text-[#9432F9]" /> Excludes platform fees
+            <ArrowDownCircle className="w-4 h-4 text-[#FF3D1F]" /> Excludes platform fees
           </div>
         </div>
 
-        <div className="glass-card p-6 bg-white border border-[#8155AD] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#FF3D1F] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1 flex items-center gap-1.5">
             Pending Installments
-            <span className="px-1.5 py-0.5 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] text-[10px] font-bold uppercase tracking-wide">Held</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-[10px] font-bold uppercase tracking-wide">Held</span>
           </p>
-          <p className="text-3xl font-bold font-heading text-[#FF5C00]">₦{heldBalance.toLocaleString()}</p>
+          <p className="text-3xl font-bold font-heading text-[#FF3D1F]">₦{heldBalance.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
-            <Clock className="w-4 h-4 text-[#FF5C00]" /> FlexPay — releases when paid or event starts
+            <Clock className="w-4 h-4 text-[#FF3D1F]" /> FlexPay — releases when paid or event starts
           </div>
         </div>
       </div>
@@ -154,24 +154,24 @@ export default async function OrganizerFinances() {
             <h2 className="text-xl font-bold font-heading">Recent Transactions History</h2>
 
             {recentTransactions.length === 0 ? (
-              <div className="glass-card p-12 text-center bg-white border border-[#8155AD] shadow-sm">
+              <div className="glass-card p-12 text-center bg-white border border-[#FF3D1F] shadow-sm">
                 <Wallet className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
                 <p className="font-bold text-zinc-700">No payouts or earnings found</p>
                 <p className="text-zinc-500 text-sm mt-1">Funds will list here once ticket buyers order tickets.</p>
               </div>
             ) : (
-              <div className="glass-card overflow-hidden bg-white border border-[#8155AD] shadow-sm">
+              <div className="glass-card overflow-hidden bg-white border border-[#FF3D1F] shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
-                      <tr className="border-b border-[#8155AD] bg-zinc-50/50">
+                      <tr className="border-b border-[#FF3D1F] bg-zinc-50/50">
                         <th className="p-4 font-bold text-zinc-600">Buyer</th>
                         <th className="p-4 font-bold text-zinc-600">Event</th>
                         <th className="p-4 font-bold text-zinc-600">Date</th>
                         <th className="p-4 font-bold text-zinc-600 text-right">Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#8155AD]">
+                    <tbody className="divide-y divide-[#FF3D1F]">
                       {recentTransactions.map((tx) => (
                         <tr key={tx.id} className="hover:bg-zinc-50/50 transition-colors">
                           <td className="p-4">
@@ -182,7 +182,7 @@ export default async function OrganizerFinances() {
                           <td className="p-4 text-zinc-500 text-xs">
                             {tx.paid_at ? new Date(tx.paid_at).toLocaleDateString("en-NG", { dateStyle: "medium" }) : "--"}
                           </td>
-                          <td className="p-4 text-right font-bold text-[#9432F9]">
+                          <td className="p-4 text-right font-bold text-[#FF3D1F]">
                             ₦{Number(tx.amount).toLocaleString()}
                           </td>
                         </tr>
@@ -197,21 +197,21 @@ export default async function OrganizerFinances() {
           {/* Withdrawals History */}
           <div className="space-y-4">
             <h2 className="text-xl font-bold font-heading flex items-center gap-2">
-              <History className="w-5 h-5 text-[#9432F9]" /> Payout & Withdrawal Requests
+              <History className="w-5 h-5 text-[#FF3D1F]" /> Payout & Withdrawal Requests
             </h2>
 
             {(!withdrawals || withdrawals.length === 0) ? (
-              <div className="glass-card p-12 text-center bg-white border border-[#8155AD] shadow-sm">
+              <div className="glass-card p-12 text-center bg-white border border-[#FF3D1F] shadow-sm">
                 <Wallet className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
                 <p className="font-bold text-zinc-700">No withdrawal requests found</p>
                 <p className="text-zinc-500 text-sm mt-1">Initiated payouts and withdrawals will list here.</p>
               </div>
             ) : (
-              <div className="glass-card overflow-hidden bg-white border border-[#8155AD] shadow-sm">
+              <div className="glass-card overflow-hidden bg-white border border-[#FF3D1F] shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
-                      <tr className="border-b border-[#8155AD] bg-zinc-50/50">
+                      <tr className="border-b border-[#FF3D1F] bg-zinc-50/50">
                         <th className="p-4 font-bold text-zinc-600">Date Requested</th>
                         <th className="p-4 font-bold text-zinc-600">Amount</th>
                         <th className="p-4 font-bold text-zinc-600">Fee</th>
@@ -220,7 +220,7 @@ export default async function OrganizerFinances() {
                         <th className="p-4 font-bold text-zinc-600 text-right">Processed At</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#8155AD]">
+                    <tbody className="divide-y divide-[#FF3D1F]">
                       {withdrawals.map((w) => (
                         <tr key={w.id} className="hover:bg-zinc-50/50 transition-colors">
                           <td className="p-4 text-zinc-500 text-xs">
@@ -232,16 +232,16 @@ export default async function OrganizerFinances() {
                           <td className="p-4 text-zinc-500">
                             ₦50
                           </td>
-                          <td className="p-4 font-bold text-[#9432F9]">
+                          <td className="p-4 font-bold text-[#FF3D1F]">
                             ₦{(Number(w.amount) + 50).toLocaleString()}
                           </td>
                           <td className="p-4">
                             <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                               w.status === "pending"
-                                ? "bg-[#FF5C00]/10 text-[#FF5C00] border border-[#FF5C00]/20"
+                                ? "bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20"
                                 : w.status === "approved"
                                 ? "bg-green-50 text-green-700 border border-green-200"
-                                : "bg-[#FF5C00]/10 text-[#FF5C00] border border-[#FF5C00]/20"
+                                : "bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20"
                             }`}>
                               {w.status}
                             </span>

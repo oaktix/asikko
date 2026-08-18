@@ -117,7 +117,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
   };
 
   return (
-    <div className="glass-card overflow-hidden transition-all duration-300 hover:border-[#9432F9]/30">
+    <div className="glass-card overflow-hidden transition-all duration-300 hover:border-[#FF3D1F]/30">
       <div className="flex flex-col md:flex-row">
         {/* Event Thumbnail */}
         <div className="w-full md:w-48 h-48 md:h-auto bg-zinc-800 relative shrink-0">
@@ -129,7 +129,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
               className="object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-[#311251] flex items-center justify-center">
+            <div className="w-full h-full bg-[#0D0D0D] flex items-center justify-center">
               <span className="text-white/20 font-bold text-2xl">ASIKKO</span>
             </div>
           )}
@@ -142,11 +142,11 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
         <div className="p-6 flex-1 flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
-              <p className="text-xs text-[#8155AD] font-bold uppercase tracking-widest">
+              <p className="text-xs text-[#FF3D1F] font-bold uppercase tracking-widest">
                 {ticket.ticket_type?.name || "General Admission"}
               </p>
               {ticket.payment_plan_id && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF5C00] bg-[#FF5C00]/10 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF3D1F] bg-[#FF3D1F]/10 px-2 py-0.5 rounded-full uppercase tracking-wide">
                   🟠 FlexPay
                 </span>
               )}
@@ -155,13 +155,13 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
             
             <div className="flex flex-wrap gap-4 mt-4 text-sm text-zinc-400">
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#9432F9]" />
+                <Calendar className="w-4 h-4 text-[#FF3D1F]" />
                 <span>
                   {startDate ? format(startDate, "MMM do, yyyy 'at' p") : "TBA"}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#9432F9]" />
+                <MapPin className="w-4 h-4 text-[#FF3D1F]" />
                 <span className="line-clamp-1">{event?.venue_details?.name || "Virtual Event"}</span>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
           <div className="mt-6 flex items-center gap-3">
             <button 
               onClick={() => setIsExpanded(!isExpanded)}
-              className="px-4 py-2 rounded-lg bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-colors flex items-center gap-2"
+              className="px-4 py-2 rounded-lg bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-colors flex items-center gap-2"
             >
               <QrCode className="w-4 h-4" />
               {isExpanded ? "Hide Ticket" : "View Ticket"}
@@ -203,7 +203,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
 
             {/* Transfer action — only the current holder of an active ticket. */}
             {pendingTransferEmail ? (
-              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] text-xs font-bold">
+              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-xs font-bold">
                 <Send className="w-3.5 h-3.5" />
                 Transfer pending to {pendingTransferEmail}
               </span>
@@ -266,7 +266,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                   Event Concluded
                 </div>
               ) : (
-                <div className="inline-block px-3 py-1 rounded-full bg-[#8155AD]/10 border border-[#8155AD]/20 text-[#8155AD] text-xs font-bold uppercase tracking-wider">
+                <div className="inline-block px-3 py-1 rounded-full bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-xs font-bold uppercase tracking-wider">
                   Valid for Entry
                 </div>
               )}
@@ -277,7 +277,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
           {startDate && startDate < new Date() && (
             <div className="border-t border-white/5 pt-6 mt-2">
               {reviewSubmitted ? (
-                <div className="bg-[#8155AD]/10 border border-[#8155AD]/20 rounded-xl p-4 text-center text-[#8155AD] font-bold text-sm animate-in zoom-in duration-200">
+                <div className="bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 rounded-xl p-4 text-center text-[#FF3D1F] font-bold text-sm animate-in zoom-in duration-200">
                   ✓ Thank you! Your experience rating has been recorded successfully.
                 </div>
               ) : (
@@ -299,7 +299,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                           <Star
                             className={`w-6 h-6 transition-colors ${
                               star <= (hoverRating || rating)
-                                ? "text-[#FF5C00] fill-[#FF5C00]"
+                                ? "text-[#FF3D1F] fill-[#FF3D1F]"
                                 : "text-zinc-650"
                             }`}
                           />
@@ -316,7 +316,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Share what you loved or how the organizer can improve..."
                       rows={3}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#9432F9] text-sm font-semibold text-white resize-none placeholder:text-zinc-600 transition-colors"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#FF3D1F] text-sm font-semibold text-white resize-none placeholder:text-zinc-600 transition-colors"
                     />
                   </div>
 
@@ -326,7 +326,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                         type="checkbox"
                         checked={isAnonymous}
                         onChange={(e) => setIsAnonymous(e.target.checked)}
-                        className="rounded border-zinc-700 bg-zinc-800 text-[#9432F9] focus:ring-[#9432F9] w-4 h-4 cursor-pointer"
+                        className="rounded border-zinc-700 bg-zinc-800 text-[#FF3D1F] focus:ring-[#FF3D1F] w-4 h-4 cursor-pointer"
                       />
                       <span className="text-xs font-semibold text-zinc-400">Post review anonymously</span>
                     </label>
@@ -334,7 +334,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                     <button
                       type="submit"
                       disabled={isSubmittingReview}
-                      className="px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] disabled:opacity-50 text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] disabled:opacity-50 text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       {isSubmittingReview && <Star className="w-3.5 h-3.5 animate-spin" />}
                       Submit Review
