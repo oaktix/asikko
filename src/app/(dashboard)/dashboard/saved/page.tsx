@@ -52,7 +52,7 @@ export default async function SavedEventsPage() {
       </div>
 
       {events.length === 0 ? (
-        <div className="glass-card p-16 text-center bg-white border border-[#80B0EC] shadow-sm max-w-xl mx-auto rounded-2xl">
+        <div className="glass-card p-16 text-center bg-white border border-[#8155AD] shadow-sm max-w-xl mx-auto rounded-2xl">
           <div className="w-16 h-16 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center mx-auto mb-6">
             <Heart className="w-8 h-8 text-rose-500" />
           </div>
@@ -62,7 +62,7 @@ export default async function SavedEventsPage() {
           </p>
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all shadow-lg shadow-indigo-500/10"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold transition-all shadow-lg shadow-[#9432F9]/10"
           >
             Explore Events <ArrowRight className="w-4 h-4" />
           </Link>
@@ -70,7 +70,7 @@ export default async function SavedEventsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {events.map((event) => (
-            <div key={event.id} className="glass-card overflow-hidden bg-white border border-[#80B0EC] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col h-full rounded-2xl">
+            <div key={event.id} className="glass-card overflow-hidden bg-white border border-[#8155AD] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col h-full rounded-2xl">
               {/* Event Image */}
               <div className="h-48 w-full bg-zinc-100 relative overflow-hidden">
                 {event.image_url ? (
@@ -81,7 +81,7 @@ export default async function SavedEventsPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-indigo-50 text-indigo-500">
+                  <div className="w-full h-full flex items-center justify-center bg-[#8155AD]/10 text-[#9432F9]">
                     <Calendar className="w-12 h-12" />
                   </div>
                 )}
@@ -93,7 +93,7 @@ export default async function SavedEventsPage() {
               {/* Event Details */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <h3 className="font-bold text-lg font-heading text-zinc-900 line-clamp-1 group-hover:text-indigo-500 transition-colors">
+                  <h3 className="font-bold text-lg font-heading text-zinc-900 line-clamp-1 group-hover:text-[#9432F9] transition-colors">
                     {event.title}
                   </h3>
                   <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">
@@ -101,7 +101,7 @@ export default async function SavedEventsPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#80B0EC] mt-4 flex items-center justify-between text-xs text-zinc-500">
+                <div className="pt-4 border-t border-[#8155AD] mt-4 flex items-center justify-between text-xs text-zinc-500">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-zinc-400" />
                     <span>{new Date(event.start_date).toLocaleDateString("en-NG", { dateStyle: "medium" })}</span>
@@ -118,7 +118,7 @@ export default async function SavedEventsPage() {
                   </span>
                   <Link
                     href={`/events/${event.slug}`}
-                    className="text-xs font-bold text-indigo-500 hover:text-indigo-600 flex items-center gap-1"
+                    className="text-xs font-bold text-[#9432F9] hover:text-[#4E1A8C] flex items-center gap-1"
                   >
                     View details <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

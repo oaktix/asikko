@@ -155,14 +155,14 @@ function VerifyOTPForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#8155AD]/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <Link href="/" className="flex items-center mb-8 relative z-10 group">
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 shadow-sm">
         {success ? (
           <div className="flex flex-col items-center text-center py-4">
             <div className="w-16 h-16 rounded-full bg-DAFB71 flex items-center justify-center mb-4">
@@ -174,8 +174,8 @@ function VerifyOTPForm() {
         ) : (
           <>
             <div className="flex flex-col items-center mb-6 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mb-4">
-                <MailCheck className="w-7 h-7 text-indigo-500" />
+              <div className="w-14 h-14 rounded-2xl bg-[#8155AD]/10 border border-[#8155AD]/20 flex items-center justify-center mb-4">
+                <MailCheck className="w-7 h-7 text-[#9432F9]" />
               </div>
               <h1 className="text-2xl font-bold font-heading text-zinc-900 mb-1">Check your email</h1>
               <p className="text-zinc-500 text-sm leading-relaxed">We sent a 6-digit verification code to</p>
@@ -201,22 +201,22 @@ function VerifyOTPForm() {
                     onKeyDown={(e) => handleKeyDown(i, e)}
                     className={`w-9 sm:w-12 h-11 sm:h-14 text-center text-xl sm:text-2xl font-bold rounded-xl border-2 transition-all outline-none
                       ${digit
-                        ? "border-indigo-500 bg-indigo-50 text-indigo-600"
+                        ? "border-[#9432F9] bg-[#8155AD]/10 text-[#9432F9]"
                         : "border-zinc-200 bg-zinc-50 text-zinc-800"
-                      } focus:border-indigo-500 focus:bg-indigo-50`}
+                      } focus:border-[#9432F9] focus:bg-[#8155AD]/10`}
                   />
                 ))}
               </div>
             </fieldset>
 
             {error && (
-              <p className="text-EE3D5A text-xs font-bold text-center mb-4">{error}</p>
+              <p className="text-[#FF5C00] text-xs font-bold text-center mb-4">{error}</p>
             )}
 
             <button
               onClick={() => handleVerify()}
               disabled={loading || otp.some((d) => d === "")}
-              className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-[#9432F9]/10 cursor-pointer"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Verify Email"}
             </button>
@@ -226,7 +226,7 @@ function VerifyOTPForm() {
                 <button
                   onClick={handleResend}
                   disabled={resending}
-                  className="flex items-center gap-1.5 text-sm text-indigo-500 hover:text-indigo-600 font-bold transition-colors mx-auto cursor-pointer"
+                  className="flex items-center gap-1.5 text-sm text-[#9432F9] hover:text-[#4E1A8C] font-bold transition-colors mx-auto cursor-pointer"
                 >
                   {resending ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
                   Resend code
@@ -238,7 +238,7 @@ function VerifyOTPForm() {
               )}
             </div>
 
-            <div className="mt-6 pt-5 border-t border-[#80B0EC] text-center">
+            <div className="mt-6 pt-5 border-t border-[#8155AD] text-center">
               <Link href="/signup" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-zinc-600 transition-colors">
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to sign up
               </Link>
@@ -253,8 +253,8 @@ function VerifyOTPForm() {
 export default function VerifyPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+      <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-[#9432F9]" />
       </div>
     }>
       <VerifyOTPForm />

@@ -23,7 +23,7 @@ export default async function AdminEventsPage() {
 
   if (userRole !== "admin" && userRole !== "super_admin") {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#80B0EC] rounded-2xl shadow-sm">
+      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#8155AD] rounded-2xl shadow-sm">
         <ShieldAlert className="w-16 h-16 text-rose-500 mb-4" />
         <h1 className="text-2xl font-bold font-heading text-zinc-800">Unauthorized Access</h1>
         <p className="text-zinc-500 max-w-md mt-2 text-sm">
@@ -61,7 +61,7 @@ export default async function AdminEventsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2.5">
-            <Calendar className="w-8 h-8 text-indigo-500" /> Platform Events &amp; Moderation
+            <Calendar className="w-8 h-8 text-[#9432F9]" /> Platform Events &amp; Moderation
           </h1>
           <p className="text-[var(--color-muted)]">
             Monitor all listings, enforce safety standards, and handle event statuses.
@@ -69,7 +69,7 @@ export default async function AdminEventsPage() {
         </div>
         <Link
           href="/admin/events/new"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors shrink-0"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#311251] text-white text-sm font-bold transition-colors shrink-0"
         >
           <Plus className="w-4 h-4" /> Create Event
         </Link>

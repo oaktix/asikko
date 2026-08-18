@@ -7,24 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Apple-inspired palette with light/dark mode support
-        background: "var(--background, #FFFFFF)",
-        foreground: "var(--foreground, #111111)",
-        primary: "var(--primary, #0249E1)",
-        secondary: "var(--secondary, #80B0EC)",
-        muted: "var(--muted, #80B0EC)",
-        accent: "var(--accent, #EE3D5A)",
-        card: "var(--card, #FFFFFF)",
-        border: "var(--border, #E5E7EB)",
-        input: "var(--input, #F3F4F6)",
-        ring: "var(--ring, #0249E1)",
-        destructive: "var(--destructive, #EF4444)",
-        success: "var(--success, #10B981)",
-        warning: "var(--warning, #F59E0B)",
-        
-        // Gradient colors
-        gradientStart: "var(--gradient-start, #0249E1)",
-        gradientEnd: "var(--gradient-end, #EE3D5A)",
+        // Asikko brand palette — purple major, orange accent, no gradients
+        background: "var(--background, #FEFEFE)",
+        foreground: "var(--foreground, #252236)",
+        primary: "var(--primary, #9432F9)",
+        secondary: "var(--secondary, #8155AD)",
+        muted: "var(--muted, #8155AD)",
+        accent: "var(--accent, #FF5C00)",
+        card: "var(--card, #FEFEFE)",
+        border: "var(--border, #E4E2EB)",
+        input: "var(--input, #F2F0F6)",
+        ring: "var(--ring, #9432F9)",
+        destructive: "var(--destructive, #FF5C00)",
+        success: "var(--success, #8155AD)",
+        warning: "var(--warning, #FF5C00)",
       },
       borderRadius: {
         lg: "var(--radius, 0.5rem)",

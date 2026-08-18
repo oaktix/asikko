@@ -53,7 +53,7 @@ export default async function AdminVendorsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2.5">
-          <ShieldCheck className="w-8 h-8 text-indigo-500" /> Platform Partners & Vendors
+          <ShieldCheck className="w-8 h-8 text-[#9432F9]" /> Platform Partners & Vendors
         </h1>
         <p className="text-zinc-500">Monitor merchant accounts, review company details, and verify merchant partnerships.</p>
       </div>

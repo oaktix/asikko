@@ -74,7 +74,7 @@ export default async function VendorDashboard() {
         </div>
         <Link 
           href="/organizer/events/new"
-          className="px-6 py-3 rounded-xl bg-indigo-600 dark:bg-white text-white dark:text-black font-bold hover:bg-indigo-700 dark:hover:bg-zinc-200 transition-colors flex items-center gap-2"
+          className="px-6 py-3 rounded-xl bg-[#9432F9] dark:bg-white text-white dark:text-black font-bold hover:bg-[#311251] dark:hover:bg-zinc-200 transition-colors flex items-center gap-2"
         >
           <PlusCircle className="w-5 h-5" /> Create New Event
         </Link>
@@ -82,30 +82,30 @@ export default async function VendorDashboard() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="glass-card p-6 border-indigo-100 dark:border-white/10">
+        <div className="glass-card p-6 border-[#8155AD]/20 dark:border-white/10">
           <p className="text-sm text-zinc-600 dark:text-zinc-500 mb-1">Total Revenue</p>
-          <p className="text-2xl font-bold font-heading text-indigo-700 dark:text-white">₦{totalRevenue.toLocaleString()}</p>
+          <p className="text-2xl font-bold font-heading text-[#4E1A8C] dark:text-white">₦{totalRevenue.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-500">
             Real-time ticket earnings
           </div>
         </div>
-        <div className="glass-card p-6 border-indigo-100 dark:border-white/10">
+        <div className="glass-card p-6 border-[#8155AD]/20 dark:border-white/10">
           <p className="text-sm text-zinc-600 dark:text-zinc-500 mb-1">Tickets Sold</p>
-          <p className="text-2xl font-bold font-heading text-indigo-700 dark:text-white">{ticketsSold}</p>
+          <p className="text-2xl font-bold font-heading text-[#4E1A8C] dark:text-white">{ticketsSold}</p>
           <div className="mt-2 flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-500">
             Across {events?.length || 0} event tiers
           </div>
         </div>
-        <div className="glass-card p-6 border-indigo-100 dark:border-white/10">
+        <div className="glass-card p-6 border-[#8155AD]/20 dark:border-white/10">
           <p className="text-sm text-zinc-600 dark:text-zinc-500 mb-1">Active Events</p>
-          <p className="text-2xl font-bold font-heading text-indigo-700 dark:text-white">{activeEventsCount}</p>
+          <p className="text-2xl font-bold font-heading text-[#4E1A8C] dark:text-white">{activeEventsCount}</p>
           <div className="mt-2 flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-500">
             {nextEvent ? `Next: ${new Date(nextEvent.start_date).toLocaleDateString()}` : "No upcoming events"}
           </div>
         </div>
-        <div className="glass-card p-6 border-indigo-100 dark:border-white/10">
+        <div className="glass-card p-6 border-[#8155AD]/20 dark:border-white/10">
           <p className="text-sm text-zinc-600 dark:text-zinc-500 mb-1">Average Attendance</p>
-          <p className="text-2xl font-bold font-heading text-indigo-700 dark:text-white">--%</p>
+          <p className="text-2xl font-bold font-heading text-[#4E1A8C] dark:text-white">--%</p>
           <div className="mt-2 flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-500">
             Waiting for QR validation integration
           </div>
@@ -117,7 +117,7 @@ export default async function VendorDashboard() {
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-white">Recent Transactions</h2>
-            <Link href="/organizer/finances" className="text-sm text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-1 hover:text-indigo-700 dark:hover:text-indigo-300">
+            <Link href="/organizer/finances" className="text-sm text-[#9432F9] dark:text-[#8155AD] font-bold flex items-center gap-1 hover:text-[#311251] dark:hover:text-[#8155AD]">
               View All <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -140,7 +140,7 @@ export default async function VendorDashboard() {
                       <p className="text-xs text-zinc-600 dark:text-zinc-500">{tx.events?.title || "Unknown Event"}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-bold text-indigo-600 dark:text-indigo-400">₦{Number(tx.amount).toLocaleString()}</p>
+                      <p className="font-bold text-[#9432F9] dark:text-[#8155AD]">₦{Number(tx.amount).toLocaleString()}</p>
                       <p className="text-[10px] text-zinc-500">{tx.paid_at ? new Date(tx.paid_at).toLocaleDateString() : ""}</p>
                     </div>
                   </div>
@@ -154,16 +154,16 @@ export default async function VendorDashboard() {
         <div className="space-y-6">
           <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-white">Quick Actions</h2>
           <div className="space-y-3">
-            <Link href="/organizer/finances" className="block w-full text-left p-4 rounded-xl border border-zinc-200 dark:border-white/5 hover:border-indigo-300 dark:hover:border-white/10 hover:bg-indigo-50/50 dark:hover:bg-white/5 transition-all group">
-              <p className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Setup Payouts</p>
+            <Link href="/organizer/finances" className="block w-full text-left p-4 rounded-xl border border-zinc-200 dark:border-white/5 hover:border-[#8155AD]/40 dark:hover:border-white/10 hover:bg-[#8155AD]/10 dark:hover:bg-white/5 transition-all group">
+              <p className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#4E1A8C] dark:group-hover:text-[#8155AD] transition-colors">Setup Payouts</p>
               <p className="text-xs text-zinc-600 dark:text-zinc-500 mt-0.5">Link your payout bank account.</p>
             </Link>
-            <Link href="/organizer/team" className="block w-full text-left p-4 rounded-xl border border-zinc-200 dark:border-white/5 hover:border-indigo-300 dark:hover:border-white/10 hover:bg-indigo-50/50 dark:hover:bg-white/5 transition-all group">
-              <p className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Team Access</p>
+            <Link href="/organizer/team" className="block w-full text-left p-4 rounded-xl border border-zinc-200 dark:border-white/5 hover:border-[#8155AD]/40 dark:hover:border-white/10 hover:bg-[#8155AD]/10 dark:hover:bg-white/5 transition-all group">
+              <p className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#4E1A8C] dark:group-hover:text-[#8155AD] transition-colors">Team Access</p>
               <p className="text-xs text-zinc-600 dark:text-zinc-500 mt-0.5">Add staff members to scan tickets.</p>
             </Link>
-            <Link href="/organizer/communications" className="block w-full text-left p-4 rounded-xl border border-zinc-200 dark:border-white/5 hover:border-indigo-300 dark:hover:border-white/10 hover:bg-indigo-50/50 dark:hover:bg-white/5 transition-all group">
-              <p className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Marketing Tools</p>
+            <Link href="/organizer/communications" className="block w-full text-left p-4 rounded-xl border border-zinc-200 dark:border-white/5 hover:border-[#8155AD]/40 dark:hover:border-white/10 hover:bg-[#8155AD]/10 dark:hover:bg-white/5 transition-all group">
+              <p className="font-bold text-sm text-zinc-900 dark:text-white group-hover:text-[#4E1A8C] dark:group-hover:text-[#8155AD] transition-colors">Marketing Tools</p>
               <p className="text-xs text-zinc-600 dark:text-zinc-500 mt-0.5">Promote your events to your audience.</p>
             </Link>
           </div>

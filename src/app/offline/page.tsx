@@ -15,8 +15,8 @@ export const metadata: Metadata = {
  */
 export default function OfflinePage() {
   return (
-    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#FFFFFF] px-6 py-16 text-center dark:bg-[#0D0D0D]">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-500">
+    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#FFFFFF] px-6 py-16 text-center dark:bg-[#311251]">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#8155AD]/10 text-[#9432F9]">
         <CloudOff className="h-8 w-8" aria-hidden />
       </div>
 
@@ -34,7 +34,7 @@ export default function OfflinePage() {
         <OfflineRetryButton />
         <Link
           href="/dashboard/tickets"
-          className="inline-flex items-center gap-2 text-sm font-bold text-indigo-500 hover:text-indigo-600"
+          className="inline-flex items-center gap-2 text-sm font-bold text-[#9432F9] hover:text-[#4E1A8C]"
         >
           <Ticket className="h-4 w-4" aria-hidden />
           View my tickets
@@ -43,7 +43,7 @@ export default function OfflinePage() {
 
       <p className="mt-12 font-heading text-sm font-extrabold tracking-tight">
         <span className="text-zinc-900 dark:text-[#FFFFFF]">ASI</span>
-        <span className="text-[#0249E1]">KK</span>
+        <span className="text-[#9432F9]">KK</span>
         <span className="text-zinc-900 dark:text-[#FFFFFF]">O</span>
       </p>
     </main>

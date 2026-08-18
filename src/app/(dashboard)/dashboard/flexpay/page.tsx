@@ -97,7 +97,7 @@ export default async function FlexPayDashboardPage({
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-          <CreditCard className="w-8 h-8 text-orange-500" /> Asikko FlexPay
+          <CreditCard className="w-8 h-8 text-[#FF5C00]" /> Asikko FlexPay
         </h1>
         <p className="text-zinc-500">Reserve Now. Pay Your Way. Track your reservations and finish paying at your pace.</p>
       </div>

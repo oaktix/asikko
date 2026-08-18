@@ -149,16 +149,16 @@ export default async function OrganizerFlexPay() {
 
   const total = plans.length || 1;
   const statusCounts: { status: PlanStatus; count: number; color: string }[] = [
-    { status: "reserved", count: plans.filter((p) => p.status === "reserved").length, color: "bg-amber-400" },
-    { status: "active_installment", count: plans.filter((p) => p.status === "active_installment").length, color: "bg-orange-400" },
-    { status: "ticket_issued", count: issued.length, color: "bg-emerald-500" },
+    { status: "reserved", count: plans.filter((p) => p.status === "reserved").length, color: "bg-[#FF5C00]" },
+    { status: "active_installment", count: plans.filter((p) => p.status === "active_installment").length, color: "bg-[#FF5C00]" },
+    { status: "ticket_issued", count: issued.length, color: "bg-[#9432F9]" },
     { status: "cancelled_incomplete", count: cancelled.length, color: "bg-zinc-400" },
     { status: "refunded", count: refunded.length, color: "bg-blue-400" },
   ];
   const completionRate = plans.length > 0 ? Math.round((issued.length / plans.length) * 100) : 0;
 
   const stat = (label: string, value: string, icon: React.ReactNode, sub: string) => (
-    <div className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm">
+    <div className="glass-card p-5 bg-white border border-[#8155AD] shadow-sm">
       <p className="text-sm text-zinc-500 mb-1">{label}</p>
       <p className="text-2xl font-bold font-heading text-zinc-900">{value}</p>
       <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">{icon} {sub}</div>
@@ -169,25 +169,25 @@ export default async function OrganizerFlexPay() {
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-          <CreditCard className="w-8 h-8 text-orange-500" /> FlexPay Analytics
+          <CreditCard className="w-8 h-8 text-[#FF5C00]" /> FlexPay Analytics
         </h1>
         <p className="text-zinc-500">How your buyers are reserving and paying with Asikko FlexPay.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-        {stat("Tickets under FlexPay", String(plans.length), <CreditCard className="w-4 h-4 text-orange-500" />, "Total plans created")}
-        {stat("Fully paid", String(issued.length), <CheckCircle2 className="w-4 h-4 text-emerald-500" />, "Tickets issued")}
-        {stat("Outstanding balances", NGN(outstanding), <Clock className="w-4 h-4 text-amber-500" />, `${inProgress.length} active plan(s)`)}
+        {stat("Tickets under FlexPay", String(plans.length), <CreditCard className="w-4 h-4 text-[#FF5C00]" />, "Total plans created")}
+        {stat("Fully paid", String(issued.length), <CheckCircle2 className="w-4 h-4 text-[#8155AD]" />, "Tickets issued")}
+        {stat("Outstanding balances", NGN(outstanding), <Clock className="w-4 h-4 text-[#FF5C00]" />, `${inProgress.length} active plan(s)`)}
         {stat("Revenue received", NGN(released), <Wallet className="w-4 h-4 text-green-600" />, "Released to your wallet")}
-        {stat("Pending (held)", NGN(held), <Clock className="w-4 h-4 text-orange-500" />, "Releases when paid or event starts")}
-        {stat("Expected remaining", NGN(expectedRemaining), <TrendingUp className="w-4 h-4 text-indigo-500" />, "Your share of unpaid balances")}
+        {stat("Pending (held)", NGN(held), <Clock className="w-4 h-4 text-[#FF5C00]" />, "Releases when paid or event starts")}
+        {stat("Expected remaining", NGN(expectedRemaining), <TrendingUp className="w-4 h-4 text-[#9432F9]" />, "Your share of unpaid balances")}
       </div>
 
       {/* Completion trend */}
-      <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
+      <div className="glass-card p-6 bg-white border border-[#8155AD] shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold font-heading text-lg">Plan status breakdown</h2>
-          <span className="text-sm font-bold text-emerald-600">{completionRate}% completion rate</span>
+          <span className="text-sm font-bold text-[#8155AD]">{completionRate}% completion rate</span>
         </div>
         <div className="space-y-3">
           {statusCounts.map((s) => (
@@ -205,25 +205,25 @@ export default async function OrganizerFlexPay() {
       {/* Inventory metrics */}
       <div>
         <h2 className="font-bold font-heading text-lg flex items-center gap-2 mb-4">
-          <Layers className="w-5 h-5 text-orange-500" /> FlexPay inventory allocation
+          <Layers className="w-5 h-5 text-[#FF5C00]" /> FlexPay inventory allocation
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {stat(
             "Total FlexPay allocation",
             totalAllocation.toLocaleString(),
-            <Layers className="w-4 h-4 text-orange-500" />,
+            <Layers className="w-4 h-4 text-[#FF5C00]" />,
             unlimitedTiers > 0 ? `+ ${unlimitedTiers} unlimited tier(s)` : "Across capped tiers",
           )}
           {stat(
             "Utilization rate",
             `${utilizationRate}%`,
-            <Gauge className="w-4 h-4 text-indigo-500" />,
+            <Gauge className="w-4 h-4 text-[#9432F9]" />,
             "Used of capped allocation",
           )}
           {stat(
             "Active allocation",
             activeAllocation.toLocaleString(),
-            <CreditCard className="w-4 h-4 text-orange-500" />,
+            <CreditCard className="w-4 h-4 text-[#FF5C00]" />,
             "Tickets currently in use",
           )}
           {stat(
@@ -235,7 +235,7 @@ export default async function OrganizerFlexPay() {
           {stat(
             "Allocation remaining",
             allocationRemainingTotal.toLocaleString(),
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />,
+            <CheckCircle2 className="w-4 h-4 text-[#8155AD]" />,
             "Still available on capped tiers",
           )}
         </div>
@@ -245,13 +245,13 @@ export default async function OrganizerFlexPay() {
       {allocationRows.length > 0 && (
         <div className="space-y-3">
           <h2 className="font-bold font-heading text-lg flex items-center gap-2">
-            <Layers className="w-5 h-5 text-orange-500" /> Allocation by ticket type
+            <Layers className="w-5 h-5 text-[#FF5C00]" /> Allocation by ticket type
           </h2>
-          <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
+          <div className="glass-card overflow-hidden bg-white border border-[#8155AD]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
+                  <tr className="border-b border-[#8155AD] bg-zinc-50/50">
                     <th className="p-4 font-bold text-zinc-600">Event</th>
                     <th className="p-4 font-bold text-zinc-600">Ticket type</th>
                     <th className="p-4 font-bold text-zinc-600 text-right">Total tickets</th>
@@ -264,7 +264,7 @@ export default async function OrganizerFlexPay() {
                     <th className="p-4 font-bold text-zinc-600 text-right">Cancelled</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#80B0EC]">
+                <tbody className="divide-y divide-[#8155AD]">
                   {allocationRows.map((r) => {
                     const remaining = allocationRemaining(r.allocation, r.used);
                     const pct =
@@ -293,7 +293,7 @@ export default async function OrganizerFlexPay() {
                               <div className="flex-1 bg-zinc-100 rounded-full h-2.5 overflow-hidden">
                                 <div
                                   className="h-2.5 rounded-full"
-                                  style={{ width: `${pct}%`, backgroundColor: "#0249E1" }}
+                                  style={{ width: `${pct}%`, backgroundColor: "#9432F9" }}
                                 />
                               </div>
                               <span className="w-9 text-right text-xs font-bold text-zinc-600">{pct}%</span>
@@ -301,7 +301,7 @@ export default async function OrganizerFlexPay() {
                           )}
                         </td>
                         <td className="p-4 text-right text-zinc-700">{r.active.toLocaleString()}</td>
-                        <td className="p-4 text-right text-emerald-600 font-semibold">{r.completed.toLocaleString()}</td>
+                        <td className="p-4 text-right text-[#8155AD] font-semibold">{r.completed.toLocaleString()}</td>
                         <td className="p-4 text-right text-zinc-500">{r.cancelled.toLocaleString()}</td>
                       </tr>
                     );
@@ -315,18 +315,18 @@ export default async function OrganizerFlexPay() {
 
       {/* Recent plans */}
       <div className="space-y-3">
-        <h2 className="font-bold font-heading text-lg flex items-center gap-2"><XCircle className="w-5 h-5 text-orange-500" /> All FlexPay plans</h2>
+        <h2 className="font-bold font-heading text-lg flex items-center gap-2"><XCircle className="w-5 h-5 text-[#FF5C00]" /> All FlexPay plans</h2>
         {plans.length === 0 ? (
-          <div className="glass-card p-12 text-center bg-white border border-[#80B0EC]">
+          <div className="glass-card p-12 text-center bg-white border border-[#8155AD]">
             <p className="font-bold text-zinc-700">No FlexPay activity yet</p>
             <p className="text-zinc-500 text-sm mt-1">Plans appear here once buyers reserve your events with FlexPay.</p>
           </div>
         ) : (
-          <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
+          <div className="glass-card overflow-hidden bg-white border border-[#8155AD]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
+                  <tr className="border-b border-[#8155AD] bg-zinc-50/50">
                     <th className="p-4 font-bold text-zinc-600">Event</th>
                     <th className="p-4 font-bold text-zinc-600">Status</th>
                     <th className="p-4 font-bold text-zinc-600 text-right">Paid</th>
@@ -334,7 +334,7 @@ export default async function OrganizerFlexPay() {
                     <th className="p-4 font-bold text-zinc-600 text-right">Remaining</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#80B0EC]">
+                <tbody className="divide-y divide-[#8155AD]">
                   {plans.map((p) => {
                     const pr = getPlanProgress(p);
                     return (
@@ -343,7 +343,7 @@ export default async function OrganizerFlexPay() {
                         <td className="p-4 text-zinc-600">{PLAN_STATUS_LABEL[p.status]}</td>
                         <td className="p-4 text-right text-zinc-700">{NGN(pr.paid)}</td>
                         <td className="p-4 text-right text-zinc-700">{NGN(pr.total)}</td>
-                        <td className="p-4 text-right font-bold text-orange-600">{NGN(pr.remaining)}</td>
+                        <td className="p-4 text-right font-bold text-[#FF5C00]">{NGN(pr.remaining)}</td>
                       </tr>
                     );
                   })}

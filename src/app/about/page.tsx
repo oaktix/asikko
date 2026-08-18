@@ -36,9 +36,9 @@ const PILLARS = [
 ];
 
 const VOICE = [
-  { word: "Electric", color: "text-indigo-500", note: "High energy, charged" },
-  { word: "Warm", color: "text-amber-500", note: "Community, belonging" },
-  { word: "Sharp", color: "text-emerald-500", note: "Precise, no filler" },
+  { word: "Electric", color: "text-[#9432F9]", note: "High energy, charged" },
+  { word: "Warm", color: "text-[#FF5C00]", note: "Community, belonging" },
+  { word: "Sharp", color: "text-[#8155AD]", note: "Precise, no filler" },
   { word: "Grounded", color: "text-[#FFFFFF]", note: "African roots, global vision" },
 ];
 
@@ -47,23 +47,23 @@ export default async function AboutPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 w-full">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-[#0D0D0D] px-6 pt-36 pb-24 text-center">
-          <div className="absolute left-1/2 top-1/3 -z-0 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/15 blur-[120px]" />
+        <section className="relative overflow-hidden bg-[#311251] px-6 pt-36 pb-24 text-center">
+          <div className="absolute left-1/2 top-1/3 -z-0 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8155AD]/15 blur-[120px]" />
           <div className="relative z-10 mx-auto max-w-3xl stagger">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5C00]/30 bg-[#FF5C00]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#FF5C00]">
               Africa&apos;s Event Operating System
             </span>
             <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#FFFFFF] md:text-6xl">
-              The right time for <span className="text-indigo-500">every event.</span>
+              The right time for <span className="text-[#9432F9]">every event.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#FFFFFF]/70 md:text-lg">
               From Yoruba, <em className="not-italic font-semibold text-[#FFFFFF]">asiko</em> means{" "}
-              <em className="not-italic font-semibold text-indigo-400">&quot;the right time.&quot;</em> We doubled the K
+              <em className="not-italic font-semibold text-[#8155AD]">&quot;the right time.&quot;</em> We doubled the K
               because we double the moment.
             </p>
           </div>
@@ -72,7 +72,7 @@ export default async function AboutPage() {
         <div className="mx-auto w-full max-w-5xl space-y-24 px-6 py-24">
           {/* Origin story */}
           <Reveal as="section" className="mx-auto max-w-3xl text-center">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-indigo-500">Origin</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#9432F9]">Origin</h2>
             <h3 className="mt-2 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Why ASIKKO.</h3>
             <p className="mt-6 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 md:text-lg">
               Every great event is an <em className="not-italic font-semibold text-zinc-900 dark:text-zinc-100">asiko</em> —
@@ -92,7 +92,7 @@ export default async function AboutPage() {
               {PILLARS.map((p) => (
                 <div
                   key={p.name}
-                  className="press rounded-2xl border border-[#80B0EC] bg-white p-6 dark:border-white/10 dark:bg-zinc-900"
+                  className="press rounded-2xl border border-[#8155AD] bg-white p-6 dark:border-white/10 dark:bg-zinc-900"
                 >
                   <div className="text-3xl">{p.emoji}</div>
                   <h4 className="mt-4 font-heading text-lg font-extrabold text-zinc-900 dark:text-zinc-100">{p.name}</h4>
@@ -104,14 +104,14 @@ export default async function AboutPage() {
 
           {/* Meet KKo */}
           <Reveal as="section">
-            <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-[#80B0EC] bg-white p-8 dark:border-white/10 dark:bg-zinc-900 md:grid-cols-5 md:p-12">
+            <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-[#8155AD] bg-white p-8 dark:border-white/10 dark:bg-zinc-900 md:grid-cols-5 md:p-12">
               <div className="flex justify-center md:col-span-2">
-                <div className="grid h-40 w-40 place-items-center rounded-3xl bg-[#0D0D0D] shadow-xl">
+                <div className="grid h-40 w-40 place-items-center rounded-3xl bg-[#311251] shadow-xl">
                   <img src="/favicon.svg" alt="KKo, the ASIKKO panda" className="h-32 w-32" />
                 </div>
               </div>
               <div className="md:col-span-3">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-500">The mascot</h3>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#9432F9]">The mascot</h3>
                 <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight">Meet KKo.</h2>
                 <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 md:text-base">
                   Our panda isn&apos;t cute for cute&apos;s sake. KKo — named from the double-KK — is calm, confident and
@@ -123,8 +123,8 @@ export default async function AboutPage() {
           </Reveal>
 
           {/* Voice */}
-          <Reveal as="section" className="rounded-3xl bg-[#0D0D0D] p-8 md:p-12">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-500">Our voice</h3>
+          <Reveal as="section" className="rounded-3xl bg-[#311251] p-8 md:p-12">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[#9432F9]">Our voice</h3>
             <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#FFFFFF]">In four words.</h2>
             <div className="mt-8 grid grid-cols-2 gap-4 stagger lg:grid-cols-4">
               {VOICE.map((v) => (
@@ -137,7 +137,7 @@ export default async function AboutPage() {
           </Reveal>
 
           {/* CTA */}
-          <Reveal as="section" className="rounded-3xl bg-indigo-500 p-8 text-center text-white md:p-12">
+          <Reveal as="section" className="rounded-3xl bg-[#9432F9] p-8 text-center text-white md:p-12">
             <h2 className="font-heading text-3xl font-extrabold">Ready to host your next event?</h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/80">
               Join the organisers using ASIKKO to fill rooms, stadiums and everything in between.
@@ -145,7 +145,7 @@ export default async function AboutPage() {
             <div className="mt-7 flex flex-wrap justify-center gap-4">
               <Link
                 href="/signup"
-                className="press rounded-xl bg-white px-6 py-3 text-sm font-bold text-indigo-900 transition-colors hover:bg-zinc-100"
+                className="press rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#311251] transition-colors hover:bg-zinc-100"
               >
                 List your event
               </Link>

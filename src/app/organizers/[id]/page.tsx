@@ -138,13 +138,13 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div data-reveal="scale" className="bg-gradient-to-br from-[#0249E1] to-[#E62F12] pt-28 pb-16 px-6">
+      <div data-reveal="scale" className="bg-[#311251] pt-28 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
-          <Link href="/vendors" className="inline-flex items-center gap-1.5 text-indigo-200/70 hover:text-white text-xs font-medium mb-6 transition-colors">
+          <Link href="/vendors" className="inline-flex items-center gap-1.5 text-[#FEFEFE]/70 hover:text-white text-xs font-medium mb-6 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to organizers
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
@@ -159,7 +159,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
               </div>
               <div>
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-heading">{displayName}</h1>
-                <p className="text-indigo-200/70 text-sm mt-1 flex items-center gap-1.5">
+                <p className="text-[#FEFEFE]/70 text-sm mt-1 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" /> Member since {memberSince}
                 </p>
               </div>
@@ -178,7 +178,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
             </div>
           </div>
           {bio && (
-            <p className="text-indigo-100/80 text-sm mt-6 max-w-2xl leading-relaxed">{bio}</p>
+            <p className="text-[#FEFEFE]/80 text-sm mt-6 max-w-2xl leading-relaxed">{bio}</p>
           )}
 
           {/* Social-proof stat chips */}
@@ -204,7 +204,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
         {updates.length > 0 && (
           <section data-reveal>
             <div className="flex items-center gap-2 mb-6">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#0249E1]"></span>
+              <span className="inline-block w-2 h-2 rounded-full bg-[#9432F9]"></span>
               <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
                 Latest Updates
                 <span className="ml-2 text-sm font-semibold text-zinc-400">({updates.length})</span>
@@ -214,7 +214,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
               {updates.map((u) => (
                 <article
                   key={u.id}
-                  className="glass-card bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-2xl p-5"
+                  className="glass-card bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 rounded-2xl p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-bold text-zinc-900 dark:text-zinc-100 leading-snug">{u.title}</h3>
@@ -234,7 +234,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
         {/* Active Events */}
         <section data-reveal>
           <div className="flex items-center gap-2 mb-6">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span className="inline-block w-2 h-2 rounded-full bg-[#8155AD]"></span>
             <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
               Active Events
               {activeEvents && activeEvents.length > 0 && (
@@ -244,7 +244,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
           </div>
 
           {!activeEvents || activeEvents.length === 0 ? (
-            <div className="glass-card p-10 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 text-center rounded-2xl">
+            <div className="glass-card p-10 bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 text-center rounded-2xl">
               <Calendar className="w-10 h-10 text-zinc-300 dark:text-zinc-600 mx-auto mb-3" />
               <p className="font-bold text-zinc-700 dark:text-zinc-200">No active events right now</p>
               <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Check back later for upcoming events from this organizer.</p>
@@ -313,8 +313,8 @@ function EventCard({ event, active }: {
   const venue = (event.venue_details as any)?.name || "Venue TBA";
 
   const CardContent = () => (
-    <div className={`glass-card bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-2xl overflow-hidden hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:shadow-md hover:shadow-indigo-500/5 transition-all duration-300 ${active ? "press hover-lift" : "opacity-75"}`}>
-      <div className="h-40 bg-gradient-to-br from-indigo-900 to-zinc-900 relative overflow-hidden">
+    <div className={`glass-card bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#9432F9]/40 dark:hover:border-[#9432F9]/40 hover:shadow-md hover:shadow-[#9432F9]/5 transition-all duration-300 ${active ? "press hover-lift" : "opacity-75"}`}>
+      <div className="h-40 bg-[#311251] relative overflow-hidden">
         {event.featured_image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={event.featured_image} alt={event.title} className="w-full h-full object-cover" />
@@ -332,14 +332,14 @@ function EventCard({ event, active }: {
       <div className="p-4">
         <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm leading-snug line-clamp-2 mb-2">{event.title}</h3>
         <p className="text-xs text-zinc-500 flex items-center gap-1.5 mb-1">
-          <Calendar className="w-3 h-3 text-indigo-400" /> {dateStr}
+          <Calendar className="w-3 h-3 text-[#8155AD]" /> {dateStr}
         </p>
         <p className="text-xs text-zinc-400 flex items-center gap-1.5">
-          <MapPin className="w-3 h-3 text-indigo-400" /> {venue}
+          <MapPin className="w-3 h-3 text-[#8155AD]" /> {venue}
         </p>
         {active && event.slug && (
-          <div className="mt-3 pt-3 border-t border-[#80B0EC] dark:border-white/10">
-            <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-500 text-xs font-bold hover:bg-indigo-500 hover:text-white transition-all">
+          <div className="mt-3 pt-3 border-t border-[#8155AD] dark:border-white/10">
+            <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#8155AD]/10 text-[#9432F9] text-xs font-bold hover:bg-[#9432F9] hover:text-white transition-all">
               Book Tickets →
             </span>
           </div>

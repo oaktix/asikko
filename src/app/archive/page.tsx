@@ -32,19 +32,19 @@ export default async function ArchivePage() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#111111] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100">
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 flex flex-col w-full max-w-6xl mx-auto px-6 md:px-12 py-32">
         <div data-reveal className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-indigo-500 tracking-tight">Past Events Archive</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#9432F9] tracking-tight">Past Events Archive</h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-lg mt-3 max-w-2xl">
             A collection of unforgettable experiences that have already taken place. Browse through past events hosted on ASIKKO.
           </p>
         </div>
 
         {pastEvents.length === 0 ? (
-          <div data-reveal className="w-full text-center py-24 px-6 bg-white dark:bg-zinc-900/50 border border-[#80B0EC] dark:border-white/10 rounded-3xl shadow-sm">
+          <div data-reveal className="w-full text-center py-24 px-6 bg-white dark:bg-zinc-900/50 border border-[#8155AD] dark:border-white/10 rounded-3xl shadow-sm">
             <Ticket className="w-12 h-12 text-zinc-300 dark:text-zinc-700 mx-auto mb-4" />
             <h3 className="text-xl font-bold text-zinc-800 dark:text-zinc-200">No past events yet</h3>
             <p className="text-zinc-500 text-sm mt-2 max-w-sm mx-auto">Events will appear here once their scheduled dates have passed.</p>
@@ -68,7 +68,7 @@ export default async function ArchivePage() {
                     </div>
                   </div>
                   <div className="p-5 flex flex-col flex-1">
-                    <h3 className="font-bold text-lg font-heading text-zinc-800 dark:text-zinc-100 line-clamp-2 mb-2 group-hover:text-indigo-500 transition-colors">{event.title}</h3>
+                    <h3 className="font-bold text-lg font-heading text-zinc-800 dark:text-zinc-100 line-clamp-2 mb-2 group-hover:text-[#9432F9] transition-colors">{event.title}</h3>
                     
                     <div className="mt-auto space-y-2 pt-4 border-t border-zinc-100 dark:border-white/5">
                       <p className="text-xs text-zinc-500 flex items-center gap-1.5">

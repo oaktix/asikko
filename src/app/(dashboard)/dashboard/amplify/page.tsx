@@ -78,7 +78,7 @@ export default async function AffiliateDashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-            <Rocket className="w-8 h-8 text-[#0249E1]" /> Amplify
+            <Rocket className="w-8 h-8 text-[#9432F9]" /> Amplify
           </h1>
           <p className="text-zinc-500">
             Promote Events. Earn Rewards. Track your links, sales and commissions.
@@ -87,7 +87,7 @@ export default async function AffiliateDashboardPage() {
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white shadow-sm transition-all active:scale-[0.97]"
-          style={{ background: "linear-gradient(135deg,#0249E1,#EE3D5A)" }}
+          style={{ background: "#9432F9" }}
         >
           <Rocket className="w-4 h-4" /> Browse Campaigns
         </Link>
@@ -98,8 +98,8 @@ export default async function AffiliateDashboardPage() {
       <OfflineAmplifyStats userId={user.id} initialStats={stats} />
 
       {/* Transparency note */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-4 py-3">
-        <Info className="w-4 h-4 text-[#0249E1] shrink-0 mt-0.5" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-4 py-3">
+        <Info className="w-4 h-4 text-[#9432F9] shrink-0 mt-0.5" />
         <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
           <strong className="text-zinc-700 dark:text-zinc-200">How earnings clear:</strong>{" "}
           Pending earnings become <strong>Withdrawable</strong> after the event has
@@ -111,7 +111,7 @@ export default async function AffiliateDashboardPage() {
       {/* Withdraw earnings — gated behind KYC approval */}
       <section>
         <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
-          <Wallet className="w-5 h-5 text-emerald-500" /> Withdraw Earnings
+          <Wallet className="w-5 h-5 text-[#8155AD]" /> Withdraw Earnings
         </h2>
         <KYCGate kycData={kycData}>
           <AffiliateWithdrawForm
@@ -144,7 +144,7 @@ export default async function AffiliateDashboardPage() {
               <Link
                 href="/amplify"
                 className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white shadow-sm transition-all active:scale-[0.97]"
-                style={{ background: "linear-gradient(135deg,#0249E1,#EE3D5A)" }}
+                style={{ background: "#9432F9" }}
               >
                 <Rocket className="w-4 h-4" /> Browse Campaigns
               </Link>

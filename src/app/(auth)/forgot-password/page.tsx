@@ -41,19 +41,19 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-[#8155AD]/10 blur-[120px] rounded-full pointer-events-none -z-10" />
 
       <Link href="/" className="press flex items-center mb-8 relative z-10">
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-xl shadow-black/[0.03]">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 shadow-xl shadow-black/[0.03]">
         {step === "email" ? (
           <>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
-                <Mail className="w-5 h-5 text-indigo-500" />
+              <div className="w-10 h-10 rounded-xl bg-[#8155AD]/10 flex items-center justify-center flex-shrink-0">
+                <Mail className="w-5 h-5 text-[#9432F9]" />
               </div>
               <div>
                 <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">Forgot password?</h1>
@@ -69,16 +69,16 @@ export default function ForgotPasswordPage() {
                   type="email"
                   required
                   placeholder="name@example.com"
-                  className="w-full bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+                  className="w-full bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#9432F9] focus:ring-2 focus:ring-[#9432F9]/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
                 />
               </div>
 
-              {error && <p className="text-EE3D5A text-xs font-bold text-center">{error}</p>}
+              {error && <p className="text-[#FF5C00] text-xs font-bold text-center">{error}</p>}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="press w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 hover:-translate-y-0.5 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 disabled:opacity-60"
+                className="press w-full py-3.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] hover:-translate-y-0.5 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#9432F9]/20 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" style={{ animationDuration: "0.6s" }} /> : "Send reset link"}
               </button>
@@ -86,8 +86,8 @@ export default function ForgotPasswordPage() {
           </>
         ) : (
           <div className="text-center">
-            <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-500/10 animate-scale-in">
-              <MailCheck className="h-8 w-8 text-indigo-500" />
+            <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-[#8155AD]/10 animate-scale-in">
+              <MailCheck className="h-8 w-8 text-[#9432F9]" />
             </div>
             <h1 className="font-heading text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">Check your email</h1>
             <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -96,7 +96,7 @@ export default function ForgotPasswordPage() {
             <button
               type="button"
               onClick={handleResend}
-              className="press mt-6 w-full rounded-xl bg-indigo-500 py-3.5 font-bold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-600 hover:-translate-y-0.5"
+              className="press mt-6 w-full rounded-xl bg-[#9432F9] py-3.5 font-bold text-white shadow-lg shadow-[#9432F9]/20 transition-all hover:bg-[#4E1A8C] hover:-translate-y-0.5"
             >
               {resent ? "Link sent again ✓" : "Resend link"}
             </button>
@@ -104,7 +104,7 @@ export default function ForgotPasswordPage() {
         )}
 
         <div className="mt-6 text-center">
-          <Link href="/login" className="inline-flex items-center gap-2 text-zinc-500 hover:text-indigo-500 font-bold text-xs uppercase tracking-wide transition-colors">
+          <Link href="/login" className="inline-flex items-center gap-2 text-zinc-500 hover:text-[#9432F9] font-bold text-xs uppercase tracking-wide transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to login
           </Link>
         </div>

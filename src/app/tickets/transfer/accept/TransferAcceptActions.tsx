@@ -50,7 +50,7 @@ export default function TransferAcceptActions({ token, isLoggedIn, recipientEmai
 
   if (done === "accepted") {
     return (
-      <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-4 text-center text-emerald-400 font-bold text-sm">
+      <div className="rounded-xl bg-[#8155AD]/10 border border-[#8155AD]/20 p-4 text-center text-[#8155AD] font-bold text-sm">
         ✓ Ticket accepted. Taking you to your tickets…
       </div>
     );
@@ -74,7 +74,7 @@ export default function TransferAcceptActions({ token, isLoggedIn, recipientEmai
             href={`/login?next=${encodeURIComponent(
               `/tickets/transfer/accept?token=${token}`,
             )}`}
-            className="text-orange-400 font-semibold hover:underline"
+            className="text-[#FF5C00] font-semibold hover:underline"
           >
             Sign in
           </a>
@@ -85,7 +85,7 @@ export default function TransferAcceptActions({ token, isLoggedIn, recipientEmai
         <button
           onClick={() => act("accept")}
           disabled={busy !== null}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-bold text-sm transition-colors"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#FF5C00] disabled:opacity-50 text-white font-bold text-sm transition-colors"
         >
           {busy === "accept" ? (
             <Loader2 className="w-4 h-4 animate-spin" />

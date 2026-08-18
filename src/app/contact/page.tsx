@@ -30,14 +30,14 @@ export default async function ContactPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal className="text-center mb-16 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-bold font-heading text-indigo-500 tracking-tight">Get in touch</h1>
+          <h1 className="text-4xl md:text-5xl font-bold font-heading text-[#9432F9] tracking-tight">Get in touch</h1>
           <p className="text-zinc-500 text-sm mt-2 leading-relaxed">Have questions? We are here to help.</p>
         </div>
 
@@ -48,27 +48,27 @@ export default async function ContactPage() {
             
             <div className="space-y-6">
               <div className="flex gap-4 items-start">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#8155AD]/10 flex items-center justify-center text-[#9432F9] shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">Email Address</h4>
-                  <a href="mailto:hello@asikko.com" className="text-indigo-500 text-sm font-bold hover:underline">hello@asikko.com</a>
+                  <a href="mailto:hello@asikko.com" className="text-[#9432F9] text-sm font-bold hover:underline">hello@asikko.com</a>
                 </div>
               </div>
 
               <div className="flex gap-4 items-start">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#8155AD]/10 flex items-center justify-center text-[#9432F9] shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">Phone Support</h4>
-                  <a href="tel:+2348129411912" className="text-indigo-500 text-sm font-bold hover:underline">0812 941 1912</a>
+                  <a href="tel:+2348129411912" className="text-[#9432F9] text-sm font-bold hover:underline">0812 941 1912</a>
                 </div>
               </div>
 
               <div className="flex gap-4 items-start">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#8155AD]/10 flex items-center justify-center text-[#9432F9] shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -78,25 +78,25 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#80B0EC] dark:border-white/10 space-y-3">
+            <div className="pt-6 border-t border-[#8155AD] dark:border-white/10 space-y-3">
               <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Official Channels</h4>
               <div className="flex flex-wrap gap-4 text-xs font-bold text-zinc-500">
-                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">Instagram (@asikkotickets)</a>
-                <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">X (@asikkotickets)</a>
-                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">TikTok (@asikkotickets)</a>
+                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#9432F9] transition-colors">Instagram (@asikkotickets)</a>
+                <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#9432F9] transition-colors">X (@asikkotickets)</a>
+                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-[#9432F9] transition-colors">TikTok (@asikkotickets)</a>
               </div>
             </div>
           </div>
 
           {/* Form */}
-          <div data-reveal className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#80B0EC] dark:border-white/10">
+          <div data-reveal className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#8155AD] dark:border-white/10">
             <form className="space-y-5">
               <div>
                 <label className="text-xs font-bold text-zinc-400 uppercase tracking-wide">Full name</label>
                 <input 
                   type="text" 
                   placeholder="Enter your name" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -105,7 +105,7 @@ export default async function ContactPage() {
                 <input 
                   type="email" 
                   placeholder="you@example.com" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -114,7 +114,7 @@ export default async function ContactPage() {
                 <input 
                   type="text" 
                   placeholder="How can we help?" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -123,13 +123,13 @@ export default async function ContactPage() {
                 <textarea 
                   rows={5} 
                   placeholder="Write your message details..." 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#8155AD] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
               <button 
                 type="button" 
-                className="press w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer"
+                className="press w-full py-3.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#9432F9]/10 cursor-pointer"
               >
                 <Send className="w-4 h-4" /> Send Message
               </button>

@@ -5,72 +5,86 @@
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
 
---color-background: var(--bg, #FAFCFC);
-  --color-foreground: var(--fg, #0D0D0D);
+  --color-background: var(--bg, #FEFEFE);
+  --color-foreground: var(--fg, #252236);
 
-  /* Apple-inspired palette */
-  --color-primary: #0249E1;
-  --color-primary-dark: #0133A0;
-  --color-secondary: #80B0EC;
-  --color-secondary-dark: #5096D4;
-  --color-accent: #EE3D5A;
-  --color-accent-dark: #C42E40;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
+  /* Asikko brand palette — purple family as major, orange accent,
+     near-white and a shade of black. Solid fills only, no gradients. */
+  --color-primary: #9432F9;
+  --color-primary-dark: #311251;
+  --color-secondary: #8155AD;
+  --color-secondary-dark: #311251;
+  --color-accent: #FF5C00;
+  --color-accent-dark: #FF5C00;
+  --color-success: #8155AD;
+  --color-warning: #FF5C00;
+  --color-error: #FF5C00;
 
-  /* Clean neutral scale */
-  --color-zinc-950: #0D0D0D;
-  --color-zinc-900: #141414;
-  --color-zinc-800: #1F1F22;
-  --color-zinc-700: #333338;
-  --color-zinc-600: #52525B;
-  --color-zinc-500: #71717A;
-  --color-zinc-400: #A1A1AA;
-  --color-zinc-300: #D4D4D8;
-  --color-zinc-200: #E4E4E7;
-  --color-zinc-100: #FAFCFC;
---color-zinc-50: #F9FAFB;
+  /* Purple scale (shades of the brand purple) */
+  --color-purple-50: #F9F5FD;
+  --color-purple-100: #F1E9FA;
+  --color-purple-200: #E3D4F4;
+  --color-purple-300: #C9AAEC;
+  --color-purple-400: #8155AD;
+  --color-purple-500: #A75CFC;
+  --color-purple-600: #9432F9;
+  --color-purple-700: #6A1FC4;
+  --color-purple-800: #4E1A8C;
+  --color-purple-900: #311251;
+  --color-purple-950: #1E0B38;
+
+  /* Clean neutral scale (shade of black #252236 as the anchor) */
+  --color-zinc-950: #252236;
+  --color-zinc-900: #2A2736;
+  --color-zinc-800: #333041;
+  --color-zinc-700: #4A4657;
+  --color-zinc-600: #5F5B6E;
+  --color-zinc-500: #777388;
+  --color-zinc-400: #9B97A9;
+  --color-zinc-300: #C4C0CF;
+  --color-zinc-200: #E4E2EB;
+  --color-zinc-100: #F2F0F6;
+  --color-zinc-50: #F9F8FB;
 }
 
 @layer utilities {
-  /* Apple-style frosted glassmorphic containers */
+  /* Apple-style frosted glassmorphic containers — purple accent border */
   .glass-card {
-    @apply bg-white/70 dark:bg-[#141414]/70 backdrop-blur-2xl border border-black/[0.06] dark:border-white/[0.08] rounded-2xl shadow-sm text-zinc-900 dark:text-zinc-100 hover:border-black/10 dark:hover:border-white/15 transition-all duration-300;
+    @apply bg-white/70 dark:bg-[#252236]/70 backdrop-blur-2xl border border-purple-200/70 dark:border-purple-300/15 rounded-2xl shadow-sm text-zinc-900 dark:text-zinc-100 hover:border-purple-300 dark:hover:border-purple-300/30 transition-all duration-300;
   }
   .apple-card-glow {
-    @apply relative overflow-hidden rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white/60 dark:bg-zinc-900/60 backdrop-blur-2xl transition-all duration-300 hover:shadow-2xl hover:shadow-black/5 dark:hover:shadow-white/5;
+    @apply relative overflow-hidden rounded-3xl border border-purple-200/70 dark:border-purple-300/15 bg-white/60 dark:bg-zinc-900/60 backdrop-blur-2xl transition-all duration-300 hover:shadow-2xl hover:shadow-purple-900/10 dark:hover:shadow-black/30;
   }
 }
 
 :root {
   color-scheme: light dark;
-  --bg: #FAFCFC;
-  --fg: #111111;
-  --surface: #FFFFFF;
-  --surface-border: rgba(0,0,0,0.06);
-  --muted: #71717A;
-  --primary: #0249E1;
-  --primary-dark: #0133A0;
-  --secondary: #80B0EC;
-  --secondary-dark: #5096D4;
-  --accent: #EE3D5A;
-  --accent-dark: #C42E40;
+  --bg: #FEFEFE;
+  --fg: #252236;
+  --surface: #FEFEFE;
+  --surface-border: rgba(37,34,54,0.08);
+  --muted: #8155AD;
+  --primary: #9432F9;
+  --primary-dark: #311251;
+  --secondary: #8155AD;
+  --secondary-dark: #311251;
+  --accent: #FF5C00;
+  --accent-dark: #FF5C00;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0D0D0D;
-    --fg: #FAFCFC;
-    --surface: #141414;
-    --surface-border: rgba(255,255,255,0.08);
-    --muted: #A1A1AA;
-    --primary: #0249E1;
-    --primary-dark: #0133A0;
-    --secondary: #80B0EC;
-    --secondary-dark: #5096D4;
-    --accent: #EE3D5A;
-    --accent-dark: #C42E40;
+    --bg: #311251;
+    --fg: #FEFEFE;
+    --surface: #252236;
+    --surface-border: rgba(254,254,254,0.10);
+    --muted: #C9AAEC;
+    --primary: #9432F9;
+    --primary-dark: #311251;
+    --secondary: #8155AD;
+    --secondary-dark: #311251;
+    --accent: #FF5C00;
+    --accent-dark: #FF5C00;
   }
 }
 
@@ -108,12 +122,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 61, 31, 0.15);
+  background: rgba(255, 92, 0, 0.18);
   border-radius: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 61, 31, 0.3);
+  background: rgba(255, 92, 0, 0.35);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -210,20 +224,20 @@ html.reveal-ready [data-reveal][data-reveal="scale"].in-view { transform: none; 
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: var(--color-zinc-200, #80B0EC);
+  background: var(--color-zinc-200, #8155AD);
   border-radius: 10px;
 }
-.dark .skeleton { background: rgba(255,255,255,0.06); }
+.dark .skeleton { background: rgba(254,254,254,0.08); }
 .skeleton::after {
   content: "";
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  background: rgba(148,50,249,0.18);
   animation: asikko-shimmer 1.25s var(--ease-in-out) infinite;
 }
 .dark .skeleton::after {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  background: rgba(254,254,254,0.12);
 }
 
 /* Hide scrollbar but keep scrolling (tab strips, carousels) */

@@ -68,8 +68,8 @@ export default async function ConflictsPage() {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
-          <AlertTriangle className="w-6 h-6 text-amber-500" />
+        <div className="w-12 h-12 rounded-xl bg-[#FF5C00]/10 flex items-center justify-center">
+          <AlertTriangle className="w-6 h-6 text-[#FF5C00]" />
         </div>
         <div>
           <h1 className="text-3xl font-bold font-heading">Duplicate Scans</h1>
@@ -82,7 +82,7 @@ export default async function ConflictsPage() {
 
       {conflicts.length === 0 ? (
         <div className="glass-card p-12 flex flex-col items-center text-center space-y-3 border-dashed border-white/5 bg-transparent">
-          <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-emerald-500">
+          <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-[#8155AD]">
             <AlertTriangle className="w-8 h-8" />
           </div>
           <p className="text-lg font-bold">No conflicts</p>
@@ -98,15 +98,15 @@ export default async function ConflictsPage() {
             return (
               <div
                 key={c.id}
-                className="glass-card p-5 border-amber-500/20 space-y-2"
+                className="glass-card p-5 border-[#FF5C00]/20 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <p className="font-bold">{ev?.title ?? "Event"}</p>
                   <span
                     className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                       c.resolution === "unresolved"
-                        ? "bg-amber-500/15 text-amber-400"
-                        : "bg-emerald-500/15 text-emerald-400"
+                        ? "bg-[#FF5C00]/15 text-[#FF5C00]"
+                        : "bg-[#8155AD]/15 text-[#8155AD]"
                     }`}
                   >
                     {c.resolution ?? "unresolved"}

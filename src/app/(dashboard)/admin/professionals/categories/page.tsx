@@ -68,14 +68,14 @@ export default function AdminProfessionalCategoriesPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all"
         >
           <Plus className="w-4 h-4" /> New Category
         </button>
       </div>
 
       {success && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#8155AD]/10 border border-[#8155AD]/20 text-[#8155AD] text-sm">
           <CheckCircle className="w-4 h-4" /> Category created successfully!
         </div>
       )}
@@ -85,33 +85,33 @@ export default function AdminProfessionalCategoriesPage() {
         <form onSubmit={handleCreate} className="glass-card p-6 space-y-4">
           <h3 className="font-bold text-zinc-900 dark:text-white">Create New Category</h3>
           {error && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] text-sm">
               <AlertCircle className="w-4 h-4" /> {error}
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Name *</label>
-              <input type="text" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Wedding DJs" className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+              <input type="text" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Wedding DJs" className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30" />
             </div>
             <div>
               <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Slug * (auto-generated)</label>
-              <input type="text" value={form.slug} onChange={(e) => update("slug", e.target.value)} placeholder="e.g. wedding-djs" className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 font-mono" />
+              <input type="text" value={form.slug} onChange={(e) => update("slug", e.target.value)} placeholder="e.g. wedding-djs" className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30 font-mono" />
             </div>
             <div>
               <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Icon (emoji)</label>
-              <input type="text" value={form.icon} onChange={(e) => update("icon", e.target.value)} placeholder="🎧" maxLength={4} className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 text-2xl" />
+              <input type="text" value={form.icon} onChange={(e) => update("icon", e.target.value)} placeholder="🎧" maxLength={4} className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30 text-2xl" />
             </div>
             <div>
               <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Description</label>
-              <input type="text" value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="Short description of this category" className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+              <input type="text" value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="Short description of this category" className="w-full px-3.5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30" />
             </div>
           </div>
           <div className="flex gap-3">
-            <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all disabled:opacity-60">
+            <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all disabled:opacity-60">
               {saving ? "Creating..." : "Create Category"}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+            <button type="button" onClick={() => setShowForm(false)} className="px-5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
               Cancel
             </button>
           </div>
@@ -130,7 +130,7 @@ export default function AdminProfessionalCategoriesPage() {
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-zinc-900 dark:text-white text-sm">{cat.name}</h3>
                   {cat.is_active && (
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 uppercase">Active</span>
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#8155AD]/10 text-[#8155AD] uppercase">Active</span>
                   )}
                 </div>
                 <p className="text-[11px] text-zinc-400 font-mono mt-0.5">/professionals/{cat.slug}</p>

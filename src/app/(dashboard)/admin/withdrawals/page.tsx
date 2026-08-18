@@ -69,7 +69,7 @@ export default function AdminWithdrawalsPage() {
 
   return (
     <div className="space-y-8 pb-12">
-      <h1 className="text-3xl font-bold font-heading bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-cyan-500">
+      <h1 className="text-3xl font-bold font-heading text-[#9432F9]">
         Withdrawal Requests
       </h1>
       {loading ? (

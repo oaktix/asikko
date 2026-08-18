@@ -89,16 +89,16 @@ function LoginForm() {
   // ── Unverified email notice (link-based verification) ───────────────────────
   if (step === "unverified") {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-[#8155AD]/10 blur-[120px] rounded-full pointer-events-none -z-10" />
 
         <Link href="/" className="press flex items-center mb-8 relative z-10">
           <BrandLogo className="h-10 w-auto object-contain" />
         </Link>
 
-        <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-xl shadow-black/[0.03] text-center">
-          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-500/10 animate-scale-in">
-            <MailCheck className="h-8 w-8 text-indigo-500" />
+        <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 shadow-xl shadow-black/[0.03] text-center">
+          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-[#8155AD]/10 animate-scale-in">
+            <MailCheck className="h-8 w-8 text-[#9432F9]" />
           </div>
           <h1 className="font-heading text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">Verify your email</h1>
           <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -108,14 +108,14 @@ function LoginForm() {
           <button
             type="button"
             onClick={handleResendLink}
-            className="press mt-6 w-full rounded-xl bg-indigo-500 py-3.5 font-bold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-600 hover:-translate-y-0.5"
+            className="press mt-6 w-full rounded-xl bg-[#9432F9] py-3.5 font-bold text-white shadow-lg shadow-[#9432F9]/20 transition-all hover:bg-[#4E1A8C] hover:-translate-y-0.5"
           >
             {resent ? "Link sent again ✓" : "Resend verification link"}
           </button>
           <button
             type="button"
             onClick={() => { setStep("login"); setError(null); setResent(false); }}
-            className="mt-3 w-full text-center text-xs font-bold uppercase tracking-wide text-zinc-400 transition-colors hover:text-indigo-500"
+            className="mt-3 w-full text-center text-xs font-bold uppercase tracking-wide text-zinc-400 transition-colors hover:text-[#9432F9]"
           >
             ← Back to log in
           </button>
@@ -126,10 +126,10 @@ function LoginForm() {
 
   // ── Login form ─────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#8155AD]/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
-      <Link href="/" className="press absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-indigo-500 transition-colors">
+      <Link href="/" className="press absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-[#9432F9] transition-colors">
         ← Back to main website
       </Link>
 
@@ -137,9 +137,9 @@ function LoginForm() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 shadow-sm">
         {isPro && (
-          <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full bg-indigo-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-indigo-500">
+          <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full bg-[#8155AD]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#9432F9]">
             <Briefcase className="h-3.5 w-3.5" /> Professional workspace
           </div>
         )}
@@ -153,7 +153,7 @@ function LoginForm() {
         </p>
 
         {message && (
-          <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 mb-6 text-sm text-indigo-500 text-center">
+          <div className="bg-[#8155AD]/10 border border-[#9432F9]/20 rounded-xl p-4 mb-6 text-sm text-[#9432F9] text-center">
             {message}
           </div>
         )}
@@ -166,14 +166,14 @@ function LoginForm() {
               type="email"
               required
               placeholder="name@example.com"
-              className="w-full bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+              className="w-full bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
             />
           </div>
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-zinc-400 uppercase tracking-wide">Password</label>
-              <Link href="/forgot-password" className="text-xs font-bold text-indigo-500 hover:text-indigo-600 transition-colors">
+              <Link href="/forgot-password" className="text-xs font-bold text-[#9432F9] hover:text-[#4E1A8C] transition-colors">
                 Forgot password?
               </Link>
             </div>
@@ -183,7 +183,7 @@ function LoginForm() {
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="••••••••"
-                className="w-full bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+                className="w-full bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-[#9432F9] transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
               />
               <button
                 type="button"
@@ -196,12 +196,12 @@ function LoginForm() {
             </div>
           </div>
 
-          {error && <p className="text-EE3D5A text-xs font-bold text-center mt-2">{error}</p>}
+          {error && <p className="text-[#FF5C00] text-xs font-bold text-center mt-2">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="press w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 hover:-translate-y-0.5 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 mt-6 disabled:opacity-60"
+            className="press w-full py-3.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] hover:-translate-y-0.5 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#9432F9]/20 mt-6 disabled:opacity-60"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" style={{ animationDuration: "0.6s" }} /> : "Log in"}
           </button>
@@ -210,13 +210,13 @@ function LoginForm() {
         <div className="mt-8 text-center space-y-3">
           <p className="text-zinc-500 text-sm">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-indigo-500 hover:text-indigo-600 font-bold transition-colors">
+            <Link href="/signup" className="text-[#9432F9] hover:text-[#4E1A8C] font-bold transition-colors">
               Sign up
             </Link>
           </p>
           <p className="text-zinc-400 text-xs">
             Event professional?{" "}
-            <Link href="/login?next=/professional" className="text-indigo-500 hover:text-indigo-600 font-bold transition-colors">
+            <Link href="/login?next=/professional" className="text-[#9432F9] hover:text-[#4E1A8C] font-bold transition-colors">
               Professional Login
             </Link>
           </p>
@@ -228,7 +228,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex items-center justify-center font-bold">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 flex items-center justify-center font-bold">Loading...</div>}>
       <LoginForm />
     </Suspense>
   );

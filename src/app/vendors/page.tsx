@@ -88,14 +88,14 @@ export default async function VendorsPage() {
     : fallbackVendors;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal className="text-center mb-16 space-y-3 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FE5B3A] tracking-tight">Event organisers</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF5C00] tracking-tight">Event organisers</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">Discover the creators behind Nigeria&apos;s best events.</p>
         </div>
 
@@ -107,7 +107,7 @@ export default async function VendorsPage() {
             >
               <div>
                 <div className="flex items-center gap-3.5 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-[#FE5B3A]/10 flex items-center justify-center font-extrabold text-[#FE5B3A] text-lg">
+                  <div className="w-12 h-12 rounded-full bg-[#FF5C00]/10 flex items-center justify-center font-extrabold text-[#FF5C00] text-lg">
                     {vendor.full_name.charAt(0)}
                   </div>
                   <div>
@@ -124,7 +124,7 @@ export default async function VendorsPage() {
               <div className="mt-8 pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex justify-end">
                 <Link
                   href={`/organizers/${vendor.id}`}
-                  className="press px-5 py-2 rounded-full bg-[#FE5B3A]/10 text-[#FE5B3A] font-semibold text-xs hover:bg-[#FE5B3A] hover:text-white transition-all cursor-pointer"
+                  className="press px-5 py-2 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] font-semibold text-xs hover:bg-[#FF5C00] hover:text-white transition-all cursor-pointer"
                 >
                   View Profile
                 </Link>

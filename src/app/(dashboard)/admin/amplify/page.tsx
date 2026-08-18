@@ -171,7 +171,7 @@ export default async function AdminAmplifyPage() {
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="text-3xl font-bold font-heading flex items-center gap-2">
-          <Rocket className="w-8 h-8 text-[#0249E1]" /> Amplify Oversight
+          <Rocket className="w-8 h-8 text-[#9432F9]" /> Amplify Oversight
         </h1>
         <p className="text-zinc-500 mt-1">
           Review flagged conversions and monitor affiliate activity across the platform.
@@ -180,14 +180,14 @@ export default async function AdminAmplifyPage() {
 
       {/* Overview */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat icon={<Layers className="w-5 h-5 text-indigo-500" />} label="Campaigns" value={(totalCampaigns ?? 0).toLocaleString()} />
-        <Stat icon={<Users className="w-5 h-5 text-indigo-500" />} label="Active Affiliates" value={(totalAffiliates ?? 0).toLocaleString()} />
-        <Stat icon={<Clock className="w-5 h-5 text-amber-500" />} label="Pending Commission" value={`₦${pendingTotal.toLocaleString()}`} />
-        <Stat icon={<CheckCircle2 className="w-5 h-5 text-emerald-500" />} label="Approved Commission" value={`₦${approvedTotal.toLocaleString()}`} accent />
+        <Stat icon={<Layers className="w-5 h-5 text-[#9432F9]" />} label="Campaigns" value={(totalCampaigns ?? 0).toLocaleString()} />
+        <Stat icon={<Users className="w-5 h-5 text-[#9432F9]" />} label="Active Affiliates" value={(totalAffiliates ?? 0).toLocaleString()} />
+        <Stat icon={<Clock className="w-5 h-5 text-[#FF5C00]" />} label="Pending Commission" value={`₦${pendingTotal.toLocaleString()}`} />
+        <Stat icon={<CheckCircle2 className="w-5 h-5 text-[#8155AD]" />} label="Approved Commission" value={`₦${approvedTotal.toLocaleString()}`} accent />
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat icon={<Clock className="w-5 h-5 text-amber-500" />} label="Pending Conversions" value={statusCounts.pending.toLocaleString()} />
-        <Stat icon={<CheckCircle2 className="w-5 h-5 text-emerald-500" />} label="Approved Conversions" value={statusCounts.approved.toLocaleString()} />
+        <Stat icon={<Clock className="w-5 h-5 text-[#FF5C00]" />} label="Pending Conversions" value={statusCounts.pending.toLocaleString()} />
+        <Stat icon={<CheckCircle2 className="w-5 h-5 text-[#8155AD]" />} label="Approved Conversions" value={statusCounts.approved.toLocaleString()} />
         <Stat icon={<XCircle className="w-5 h-5 text-rose-500" />} label="Cancelled Conversions" value={statusCounts.cancelled.toLocaleString()} />
         <Stat icon={<Banknote className="w-5 h-5 text-rose-500" />} label="Cancelled Commission" value={`₦${cancelledTotal.toLocaleString()}`} />
       </div>
@@ -212,8 +212,8 @@ function Stat({
     <div
       className={`rounded-2xl border p-4 ${
         accent
-          ? "border-[#0249E1]/30 bg-[#0249E1]/[0.04]"
-          : "border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900"
+          ? "border-[#9432F9]/30 bg-[#9432F9]/[0.04]"
+          : "border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900"
       }`}
     >
       <div className="flex items-center gap-2 mb-2">{icon}</div>

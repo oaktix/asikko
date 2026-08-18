@@ -28,14 +28,14 @@ export default async function PricingPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FAFCFC] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
       {/* Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal="scale" className="text-center mb-16 space-y-3 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FE5B3A] tracking-tight">Simple, transparent fees</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF5C00] tracking-tight">Simple, transparent fees</h1>
           <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">No setup fees, no monthly costs. We only make money when you do.</p>
         </div>
 
@@ -46,7 +46,7 @@ export default async function PricingPage() {
               <span className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">For free events</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Free</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FE5B3A]">₦0</span>
+                <span className="text-4xl font-extrabold text-[#FF5C00]">₦0</span>
                 <span className="text-xs text-zinc-400 font-semibold uppercase ml-1">/ ticket</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
@@ -61,22 +61,22 @@ export default async function PricingPage() {
 
             <Link
               href="/signup"
-              className="press mt-8 w-full py-3.5 rounded-full border border-[#FE5B3A]/30 text-[#FE5B3A] text-center font-semibold text-sm hover:bg-[#FE5B3A]/5 transition-colors"
+              className="press mt-8 w-full py-3.5 rounded-full border border-[#FF5C00]/30 text-[#FF5C00] text-center font-semibold text-sm hover:bg-[#FF5C00]/5 transition-colors"
             >
               Start for free
             </Link>
           </div>
 
           {/* Standard */}
-          <div className="apple-card-glow p-8 border-2 border-[#FE5B3A] relative flex flex-col justify-between shadow-xl shadow-[#FE5B3A]/10">
-            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FE5B3A] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+          <div className="apple-card-glow p-8 border-2 border-[#FF5C00] relative flex flex-col justify-between shadow-xl shadow-[#FF5C00]/10">
+            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF5C00] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
               Most Popular
             </span>
             <div>
-              <span className="text-[11px] uppercase font-bold text-[#FE5B3A] tracking-wider">For paid events</span>
+              <span className="text-[11px] uppercase font-bold text-[#FF5C00] tracking-wider">For paid events</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Standard</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FE5B3A]">4%</span>
+                <span className="text-4xl font-extrabold text-[#FF5C00]">4%</span>
                 <span className="text-xs text-zinc-400 font-semibold uppercase ml-1">/ ticket sold</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
@@ -91,7 +91,7 @@ export default async function PricingPage() {
 
             <Link
               href="/signup"
-              className="press mt-8 w-full py-3.5 rounded-full bg-[#FE5B3A] hover:bg-[#FE5B3A]/90 text-white text-center font-semibold text-sm transition-all shadow-lg shadow-[#FE5B3A]/20"
+              className="press mt-8 w-full py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#FF5C00]/90 text-white text-center font-semibold text-sm transition-all shadow-lg shadow-[#FF5C00]/20"
             >
               List your event
             </Link>
@@ -103,7 +103,7 @@ export default async function PricingPage() {
               <span className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">For high-volume ticket sellers</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Enterprise</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FE5B3A]">Custom</span>
+                <span className="text-4xl font-extrabold text-[#FF5C00]">Custom</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
               <ul className="space-y-3.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
@@ -117,7 +117,7 @@ export default async function PricingPage() {
 
             <Link
               href="/contact"
-              className="press mt-8 w-full py-3.5 rounded-full border border-[#FE5B3A]/30 text-[#FE5B3A] text-center font-semibold text-sm hover:bg-[#FE5B3A]/5 transition-colors"
+              className="press mt-8 w-full py-3.5 rounded-full border border-[#FF5C00]/30 text-[#FF5C00] text-center font-semibold text-sm hover:bg-[#FF5C00]/5 transition-colors"
             >
               Contact sales
             </Link>

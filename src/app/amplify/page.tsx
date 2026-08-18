@@ -42,11 +42,11 @@ export default async function AmplifyMarketplacePage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#0249E1] to-[#EE3D5A] pt-28 pb-16 px-6">
+      <div className="bg-[#311251] pt-28 pb-16 px-6">
         <div className="max-w-6xl mx-auto">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white text-xs font-bold mb-5">
             <Rocket className="w-3.5 h-3.5" /> ASIKKO AMPLIFY
@@ -70,7 +70,7 @@ export default async function AmplifyMarketplacePage() {
             {user && (
               <Link
                 href="/dashboard/amplify"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#EE3D5A] text-xs font-bold hover:bg-white/90 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#FF5C00] text-xs font-bold hover:bg-white/90 transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5" /> My Amplify Dashboard
               </Link>

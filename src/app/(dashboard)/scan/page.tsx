@@ -52,8 +52,8 @@ export default async function ScanDashboardPage() {
   return (
     <div className="space-y-8 pb-12">
       <div className="flex items-center gap-3 mb-8">
-        <div className="w-12 h-12 rounded-xl bg-indigo-600/10 flex items-center justify-center">
-          <Ticket className="w-6 h-6 text-indigo-500" />
+        <div className="w-12 h-12 rounded-xl bg-[#8155AD]/10 flex items-center justify-center">
+          <Ticket className="w-6 h-6 text-[#9432F9]" />
         </div>
         <div className="flex-1">
           <h1 className="text-3xl font-bold font-heading">Ticket Scanner</h1>
@@ -61,7 +61,7 @@ export default async function ScanDashboardPage() {
         </div>
         <Link
           href="/scan/conflicts"
-          className="flex items-center gap-1.5 text-xs font-bold text-amber-500 hover:text-amber-400"
+          className="flex items-center gap-1.5 text-xs font-bold text-[#FF5C00] hover:text-[#FF5C00]"
         >
           <AlertTriangle className="w-4 h-4" /> Conflicts
         </Link>
@@ -84,10 +84,10 @@ export default async function ScanDashboardPage() {
           {scanEvents.map((event) => {
             const startDate = event.start_date ? new Date(event.start_date) : null;
             return (
-              <div key={event.id} className="glass-card p-6 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300">
+              <div key={event.id} className="glass-card p-6 flex flex-col justify-between hover:border-[#9432F9]/30 transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/5 text-indigo-400 border border-white/5 uppercase">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/5 text-[#8155AD] border border-white/5 uppercase">
                       {event.role}
                     </span>
                     <span className="text-xs text-zinc-500 font-bold uppercase">
@@ -96,14 +96,14 @@ export default async function ScanDashboardPage() {
                   </div>
                   <h3 className="text-xl font-bold font-heading mb-2 line-clamp-1">{event.title}</h3>
                   <p className="text-zinc-500 text-xs flex items-center gap-1.5 mt-2">
-                    <Calendar className="w-4 h-4 text-indigo-500" />
+                    <Calendar className="w-4 h-4 text-[#9432F9]" />
                     {startDate ? startDate.toLocaleString() : "No Date Set"}
                   </p>
                 </div>
                 
                 <Link 
                   href={`/scan/${event.id}`}
-                  className="mt-6 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all text-center flex items-center justify-center gap-2 group text-sm"
+                  className="mt-6 w-full py-3 rounded-xl bg-[#9432F9] hover:bg-[#311251] text-white font-bold transition-all text-center flex items-center justify-center gap-2 group text-sm"
                 >
                   Launch Scanner 
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -21,7 +21,7 @@ export default async function UserSettings() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-          <Settings className="w-8 h-8 text-indigo-500" /> Account Settings
+          <Settings className="w-8 h-8 text-[#9432F9]" /> Account Settings
         </h1>
         <p className="text-zinc-500">Configure your profile details, password security, and preference configurations.</p>
       </div>

@@ -100,13 +100,13 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
     ]);
 
     return (
-      <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#111111]">
+      <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251]">
         <Navbar user={user} theme="light" />
 
         {/* Category Hero */}
-        <div data-reveal="scale" className="bg-[#0249E1] pt-28 pb-14 px-6 md:px-12">
+        <div data-reveal="scale" className="bg-[#9432F9] pt-28 pb-14 px-6 md:px-12">
           <div className="max-w-6xl mx-auto">
-            <div className="flex items-center gap-2 text-indigo-200/60 text-xs font-medium mb-4">
+            <div className="flex items-center gap-2 text-[#FEFEFE]/60 text-xs font-medium mb-4">
               <Link href="/professionals" className="hover:text-white transition-colors">Professionals</Link>
               <ChevronRight className="w-3 h-3" />
               <span className="text-white">{category.name}</span>
@@ -118,9 +118,9 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                   {category.name}
                 </h1>
                 {category.description && (
-                  <p className="text-indigo-100/80 text-sm mt-1.5 max-w-xl">{category.description}</p>
+                  <p className="text-[#FEFEFE]/80 text-sm mt-1.5 max-w-xl">{category.description}</p>
                 )}
-                <p className="text-indigo-200/60 text-xs mt-2">{total} professional{total !== 1 ? "s" : ""} available</p>
+                <p className="text-[#FEFEFE]/60 text-xs mt-2">{total} professional{total !== 1 ? "s" : ""} available</p>
               </div>
             </div>
           </div>
@@ -133,13 +133,13 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
 
           <div data-reveal className="mt-8">
             {professionals.length === 0 ? (
-              <div className="text-center py-16 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/5 rounded-3xl">
+              <div className="text-center py-16 bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/5 rounded-3xl">
                 <span className="text-4xl block mb-4">{category.icon}</span>
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-2">No {category.name} found yet</h3>
                 <p className="text-zinc-400 text-sm mb-6">Be the first to register in this category!</p>
                 <Link
                   href="/professionals/register"
-                  className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+                  className="press px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all"
                 >
                   Register as a {category.name.slice(0, -1)}
                 </Link>
@@ -154,11 +154,11 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 {(page > 1 || hasMore) && (
                   <div className="flex items-center justify-center gap-3 mt-12">
                     {page > 1 && (
-                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page - 1) }).toString()}`} className="press px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">← Previous</Link>
+                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page - 1) }).toString()}`} className="press px-5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">← Previous</Link>
                     )}
                     <span className="text-sm text-zinc-400">Page {page}</span>
                     {hasMore && (
-                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page + 1) }).toString()}`} className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all">Next →</Link>
+                      <Link href={`?${new URLSearchParams({ ...sp, page: String(page + 1) }).toString()}`} className="press px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all">Next →</Link>
                     )}
                   </div>
                 )}
@@ -187,7 +187,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
   const hasSocialMedia = professional.instagram || professional.facebook || professional.twitter || professional.youtube || professional.tiktok;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#111111]">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251]">
       <Navbar user={user} theme="light" />
 
       {/* Hero / Cover */}
@@ -196,11 +196,11 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
           // eslint-disable-next-line @next/next/no-img-element
           <img src={professional.cover_image} alt="Cover" className="w-full h-full object-cover opacity-80" />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-indigo-500/30 to-amber-500/20 flex items-center justify-center">
+          <div className="w-full h-full bg-[#8155AD]/20 flex items-center justify-center">
             <span className="text-8xl opacity-20">{professional.category?.icon ?? "🎯"}</span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-black/50" />
 
         {/* Breadcrumb */}
         <div className="absolute top-4 left-6 flex items-center gap-2 text-white/60 text-xs font-medium">
@@ -221,7 +221,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
       </div>
 
       {/* Profile Info Bar */}
-      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#80B0EC] dark:border-white/8 px-6 md:px-12 pb-6">
+      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#8155AD] dark:border-white/8 px-6 md:px-12 pb-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col sm:flex-row gap-5 sm:items-end">
             {/* Profile photo */}
@@ -231,7 +231,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={professional.profile_photo} alt={professional.business_name || professional.professional_name} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-indigo-500/10">
+                  <div className="w-full h-full flex items-center justify-center bg-[#8155AD]/10">
                     <span className="text-4xl">{professional.category?.icon ?? "🎯"}</span>
                   </div>
                 )}
@@ -247,12 +247,12 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                       {professional.business_name || professional.professional_name}
                     </h1>
                     {professional.verified && (
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-bold">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#8155AD]/10 text-[#9432F9] text-xs font-bold">
                         <BadgeCheck className="w-3.5 h-3.5" /> Verified
                       </span>
                     )}
                     {professional.featured && (
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 text-xs font-bold">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] text-xs font-bold">
                         <Flame className="w-3.5 h-3.5" /> Featured
                       </span>
                     )}
@@ -262,7 +262,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-sm">
                 {professional.category && (
-                  <Link href={`/professionals/${professional.category.slug}`} className="text-indigo-500 font-semibold hover:text-indigo-600 transition-colors">
+                  <Link href={`/professionals/${professional.category.slug}`} className="text-[#9432F9] font-semibold hover:text-[#4E1A8C] transition-colors">
                     {professional.category.icon} {professional.category.name}
                   </Link>
                 )}
@@ -278,7 +278,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 </span>
                 {professional.total_reviews > 0 && (
                   <span className="flex items-center gap-1 text-zinc-700 dark:text-zinc-300">
-                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                    <Star className="w-3.5 h-3.5 text-[#FF5C00] fill-[#FF5C00]" />
                     <strong>{professional.average_rating.toFixed(1)}</strong>
                     <span className="text-zinc-400">({professional.total_reviews} reviews)</span>
                   </span>
@@ -307,10 +307,10 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
           </div>
 
           {/* Stats row */}
-          <div className="flex flex-wrap gap-6 mt-5 pt-4 border-t border-[#80B0EC] dark:border-white/5">
+          <div className="flex flex-wrap gap-6 mt-5 pt-4 border-t border-[#8155AD] dark:border-white/5">
             {[
               { icon: <Users className="w-4 h-4" />, value: professional.total_bookings, label: "Bookings" },
-              { icon: <Star className="w-4 h-4 text-amber-500" />, value: professional.total_reviews, label: "Reviews" },
+              { icon: <Star className="w-4 h-4 text-[#FF5C00]" />, value: professional.total_reviews, label: "Reviews" },
               { icon: <TrendingUp className="w-4 h-4" />, value: professional.profile_views, label: "Profile Views" },
               { icon: <Award className="w-4 h-4" />, value: professional.years_of_experience + " yrs", label: "Experience" },
             ].map((stat, i) => (
@@ -381,7 +381,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                     href={`https://wa.me/${professional.whatsapp.replace(/\D/g, "")}?text=Hello ${encodeURIComponent(professional.business_name || professional.professional_name)}, I found your profile on ASIKKO and I'd like to discuss an event.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-[#8155AD] hover:bg-[#8155AD] text-white font-bold text-sm transition-all"
                   >
                     <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
                   </a>
@@ -389,17 +389,17 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 {professional.phone && (
                   <a
                     href={`tel:${professional.phone}`}
-                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
                   >
-                    <Phone className="w-4 h-4 text-indigo-500" /> Call
+                    <Phone className="w-4 h-4 text-[#9432F9]" /> Call
                   </a>
                 )}
                 {professional.email && (
                   <a
                     href={`mailto:${professional.email}?subject=Inquiry from ASIKKO`}
-                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
                   >
-                    <Mail className="w-4 h-4 text-indigo-500" /> Email
+                    <Mail className="w-4 h-4 text-[#9432F9]" /> Email
                   </a>
                 )}
                 {professional.website && (
@@ -407,9 +407,9 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                     href={professional.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
+                    className="press flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm transition-all"
                   >
-                    <Globe className="w-4 h-4 text-indigo-500" /> Website <ExternalLink className="w-3 h-3 ml-auto text-zinc-400" />
+                    <Globe className="w-4 h-4 text-[#9432F9]" /> Website <ExternalLink className="w-3 h-3 ml-auto text-zinc-400" />
                   </a>
                 )}
               </div>
@@ -421,7 +421,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-3">Social Media</h3>
                 <div className="flex flex-wrap gap-2">
                   {professional.instagram && (
-                    <a href={`https://instagram.com/${professional.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
+                    <a href={`https://instagram.com/${professional.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#9432F9] text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       <Camera className="w-3.5 h-3.5" /> Instagram
                     </a>
                   )}
@@ -431,7 +431,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                     </a>
                   )}
                   {professional.youtube && (
-                    <a href={professional.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-EE3D5A text-white text-xs font-bold hover:opacity-90 transition-opacity press">
+                    <a href={professional.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5C00] text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       <Play className="w-3.5 h-3.5" /> YouTube
                     </a>
                   )}
@@ -461,19 +461,19 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
               <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-3">Credentials</h3>
               <div className="space-y-2.5">
                 {professional.verified && (
-                  <div className="flex items-center gap-2 text-sm text-emerald-600">
+                  <div className="flex items-center gap-2 text-sm text-[#8155AD]">
                     <BadgeCheck className="w-4 h-4" />
                     <span className="font-medium">Verified Professional</span>
                   </div>
                 )}
                 {professional.top_rated && (
-                  <div className="flex items-center gap-2 text-sm text-amber-600">
-                    <Star className="w-4 h-4 fill-amber-500" />
+                  <div className="flex items-center gap-2 text-sm text-[#FF5C00]">
+                    <Star className="w-4 h-4 fill-[#FF5C00]" />
                     <span className="font-medium">Top Rated</span>
                   </div>
                 )}
                 {professional.most_booked && (
-                  <div className="flex items-center gap-2 text-sm text-indigo-600">
+                  <div className="flex items-center gap-2 text-sm text-[#9432F9]">
                     <TrendingUp className="w-4 h-4" />
                     <span className="font-medium">Most Booked</span>
                   </div>
@@ -507,7 +507,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
               {professional.category && (
                 <Link
                   href={`/professionals/${professional.category.slug}`}
-                  className="text-sm text-indigo-500 hover:text-indigo-600 font-bold transition-colors flex items-center gap-1 group"
+                  className="text-sm text-[#9432F9] hover:text-[#4E1A8C] font-bold transition-colors flex items-center gap-1 group"
                 >
                   View all <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>

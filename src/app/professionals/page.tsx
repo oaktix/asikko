@@ -67,11 +67,11 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
     : null;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D]">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251]">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="relative w-full overflow-hidden bg-[#0249E1] pt-28 pb-16 px-6 md:px-12">
+      <div className="relative w-full overflow-hidden bg-[#9432F9] pt-28 pb-16 px-6 md:px-12">
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -79,22 +79,22 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             alt="Event professionals"
             className="w-full h-full object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0249E1]/90 to-[#0249E1]" />
+          <div className="absolute inset-0 bg-[#9432F9]" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto text-center animate-fade-up">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/20 text-xs font-bold text-amber-300 mb-5 uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF5C00]/15 border border-[#FF5C00]/20 text-xs font-bold text-[#FF5C00]/20 mb-5 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" /> Event Professionals Marketplace
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight mb-4">
             Find the perfect{" "}
-            <span className="text-amber-500">event professional</span>
+            <span className="text-[#FF5C00]">event professional</span>
           </h1>
           <p className="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto mb-4">
             Browse {total > 0 ? `${total}+` : "Nigeria's top"} verified event professionals — MCs, DJs, Caterers, Photographers, Decorators, and more.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 mt-6 text-xs font-bold text-white/70 uppercase tracking-wider">
             <span className="flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-amber-500" /> {total}+ Professionals
+              <Users className="w-4 h-4 text-[#FF5C00]" /> {total}+ Professionals
             </span>
             <span className="flex items-center gap-1.5">✓ Verified Profiles</span>
             <span className="flex items-center gap-1.5">✓ Direct Contact</span>
@@ -104,14 +104,14 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
       </div>
 
       {/* Category Quick Filters */}
-      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#80B0EC] dark:border-white/5 overflow-x-auto">
+      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#8155AD] dark:border-white/5 overflow-x-auto">
         <div className="max-w-6xl mx-auto px-6 py-4 flex gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             href="/professionals"
             className={`press flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
               !params.category
-                ? "bg-indigo-500 text-white"
-                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-indigo-500/10 hover:text-indigo-500"
+                ? "bg-[#9432F9] text-white"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#8155AD]/10 hover:text-[#9432F9]"
             }`}
           >
             All
@@ -122,8 +122,8 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
               href={`/professionals/${cat.slug}`}
               className={`press flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 params.category === cat.slug
-                  ? "bg-indigo-500 text-white"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-indigo-500/10 hover:text-indigo-500"
+                  ? "bg-[#9432F9] text-white"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-[#8155AD]/10 hover:text-[#9432F9]"
               }`}
             >
               {cat.icon} {cat.name}
@@ -166,7 +166,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
 
         {/* Results Grid/List */}
         {professionals.length === 0 ? (
-          <div data-reveal className="text-center py-20 px-6 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/5 rounded-3xl">
+          <div data-reveal className="text-center py-20 px-6 bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/5 rounded-3xl">
             <Users className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
             <h3 className="font-bold text-zinc-900 dark:text-white mb-2 text-lg">No professionals found</h3>
             <p className="text-zinc-400 text-sm mb-6 max-w-sm mx-auto">
@@ -174,7 +174,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             </p>
             <Link
               href="/professionals"
-              className="press inline-block px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+              className="press inline-block px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all"
             >
               Clear Filters
             </Link>
@@ -199,7 +199,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             {page > 1 && (
               <Link
                 href={`?${new URLSearchParams({ ...params, page: String(page - 1) }).toString()}`}
-                className="press px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="press px-5 py-2.5 rounded-xl border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 ← Previous
               </Link>
@@ -208,7 +208,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             {hasMore && (
               <Link
                 href={`?${new URLSearchParams({ ...params, page: String(page + 1) }).toString()}`}
-                className="press px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+                className="press px-5 py-2.5 rounded-xl bg-[#9432F9] hover:bg-[#4E1A8C] text-white font-bold text-sm transition-all"
               >
                 Next →
               </Link>
@@ -217,14 +217,14 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
         )}
 
         {/* Register CTA */}
-        <Reveal as="div" className="mt-20 rounded-3xl bg-gradient-to-r from-[#0249E1] to-[#EE3D5A] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <Reveal as="div" className="mt-20 rounded-3xl bg-[#9432F9] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-white text-center sm:text-left">
             <h3 className="text-xl font-bold mb-1">Are you an event professional?</h3>
-            <p className="text-indigo-100 text-sm">Join thousands of professionals already on ASIKKO.</p>
+            <p className="text-[#FEFEFE] text-sm">Join thousands of professionals already on ASIKKO.</p>
           </div>
           <Link
             href="/professionals/register"
-            className="press flex-shrink-0 flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-lg shadow-amber-500/20 group"
+            className="press flex-shrink-0 flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#FF5C00] text-white font-bold text-sm transition-all shadow-lg shadow-[#FF5C00]/20 group"
           >
             Create Your Profile <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>

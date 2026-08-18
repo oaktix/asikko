@@ -40,7 +40,7 @@ export default async function AdminUsersPage() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2.5">
-          <Users className="w-8 h-8 text-indigo-500" /> Platform Role Manager
+          <Users className="w-8 h-8 text-[#9432F9]" /> Platform Role Manager
         </h1>
         <p className="text-zinc-550">Search for platform users, modify roles, or authorize new administrators.</p>
       </div>

@@ -69,13 +69,13 @@ export default async function AdminSystemPage() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2.5">
-          <Settings className="w-8 h-8 text-indigo-500" /> Platform Infrastructure & Settings
+          <Settings className="w-8 h-8 text-[#9432F9]" /> Platform Infrastructure & Settings
         </h1>
         <p className="text-[var(--color-muted)]">Configure global transaction fees, toggle operational feature flags, and publish announcements.</p>
       </div>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 font-semibold flex items-center gap-3">
-        <Key className="w-5 h-5 text-amber-600 shrink-0" />
+      <div className="bg-[#FF5C00]/10 border border-[#FF5C00]/20 rounded-xl p-4 text-xs text-[#FF5C00] font-semibold flex items-center gap-3">
+        <Key className="w-5 h-5 text-[#FF5C00] shrink-0" />
         <div>
           <span className="font-bold">Database Check:</span> If you haven&apos;t done so, create the <code>system_configurations</code> table in your Supabase SQL Editor to make these settings fully database-persistent. (The panel uses safe default values automatically if the table isn&apos;t created yet!).
         </div>

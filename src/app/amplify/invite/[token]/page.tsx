@@ -113,7 +113,7 @@ export default async function AmplifyInvitePage({
   if (!invitation) {
     return (
       <InviteShell user={user}>
-        <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-4" />
+        <AlertCircle className="w-12 h-12 text-[#FF5C00] mx-auto mb-4" />
         <h1 className="text-xl font-bold font-heading mb-2">Invitation not found</h1>
         <p className="text-zinc-500 text-sm mb-6">
           This invite link is invalid or has expired.
@@ -121,7 +121,7 @@ export default async function AmplifyInvitePage({
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white"
-          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
+          style={{ background: "#9432F9" }}
         >
           <Rocket className="w-4 h-4" /> Browse Amplify
         </Link>
@@ -155,8 +155,8 @@ export default async function AmplifyInvitePage({
   if (!user) {
     return (
       <InviteShell user={user}>
-        <Rocket className="w-12 h-12 text-[#0249E1] mx-auto mb-4" />
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#0249E1] mb-1">
+        <Rocket className="w-12 h-12 text-[#9432F9] mx-auto mb-4" />
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[#9432F9] mb-1">
           Amplify invitation
         </p>
         <h1 className="text-xl font-bold font-heading mb-2">
@@ -174,7 +174,7 @@ export default async function AmplifyInvitePage({
         <Link
           href={`/login?next=${encodeURIComponent(`/amplify/invite/${token}`)}`}
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white w-full"
-          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
+          style={{ background: "#9432F9" }}
         >
           <LogIn className="w-4 h-4" /> Log in to continue
         </Link>
@@ -186,7 +186,7 @@ export default async function AmplifyInvitePage({
   if (!campaign || campaign.status !== "active") {
     return (
       <InviteShell user={user}>
-        <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-4" />
+        <AlertCircle className="w-12 h-12 text-[#FF5C00] mx-auto mb-4" />
         <h1 className="text-xl font-bold font-heading mb-2">Campaign unavailable</h1>
         <p className="text-zinc-500 text-sm mb-6">
           This campaign is no longer active. Browse other events to promote.
@@ -194,7 +194,7 @@ export default async function AmplifyInvitePage({
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white"
-          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
+          style={{ background: "#9432F9" }}
         >
           <Rocket className="w-4 h-4" /> Browse Amplify
         </Link>
@@ -217,7 +217,7 @@ export default async function AmplifyInvitePage({
   if (!joined) {
     return (
       <InviteShell user={user}>
-        <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-4" />
+        <AlertCircle className="w-12 h-12 text-[#FF5C00] mx-auto mb-4" />
         <h1 className="text-xl font-bold font-heading mb-2">Couldn&apos;t join</h1>
         <p className="text-zinc-500 text-sm mb-6">
           Something went wrong joining this campaign. Please try again from the Amplify
@@ -226,7 +226,7 @@ export default async function AmplifyInvitePage({
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white"
-          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
+          style={{ background: "#9432F9" }}
         >
           <Rocket className="w-4 h-4" /> Browse Amplify
         </Link>
@@ -290,13 +290,13 @@ export default async function AmplifyInvitePage({
 
   return (
     <InviteShell user={user}>
-      <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-4" />
+      <CheckCircle2 className="w-12 h-12 text-[#8155AD] mx-auto mb-4" />
       <h1 className="text-xl font-bold font-heading mb-2">You&apos;re in!</h1>
       <p className="text-sm text-zinc-500 mb-1">
         You&apos;re now an affiliate for <span className="font-bold">{eventTitle}</span>.
       </p>
-      <div className="my-4 rounded-xl bg-[#FFFFFF] dark:bg-zinc-800 border border-[#80B0EC] dark:border-white/10 p-4">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#0249E1] mb-1">
+      <div className="my-4 rounded-xl bg-[#FFFFFF] dark:bg-zinc-800 border border-[#8155AD] dark:border-white/10 p-4">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[#9432F9] mb-1">
           Your promo code
         </p>
         <p className="text-2xl font-extrabold tracking-wide">{joined.promoCode}</p>
@@ -304,7 +304,7 @@ export default async function AmplifyInvitePage({
       <Link
         href="/dashboard/amplify"
         className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white w-full"
-        style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
+        style={{ background: "#9432F9" }}
       >
         <Rocket className="w-4 h-4" /> Go to my Amplify dashboard
       </Link>
@@ -321,10 +321,10 @@ function InviteShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#311251] text-zinc-900 dark:text-zinc-100">
       <Navbar user={user ? { id: user.id, email: user.email } : null} theme="light" />
       <main className="flex-1 flex items-center justify-center px-6 py-24">
-        <div className="w-full max-w-md rounded-3xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-8 text-center shadow-sm">
+        <div className="w-full max-w-md rounded-3xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 p-8 text-center shadow-sm">
           {children}
         </div>
       </main>
