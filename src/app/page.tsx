@@ -213,8 +213,113 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* 2.55 More ways to go — Group Orders + Ticket Transfers + FlexPay Chip-In */}
-          <div data-reveal className="w-full mb-16 relative z-10">
+          {/* 2.6 Asikko Pulse — personalized sections (logged-in only; each
+              returns null when empty, so logged-out / empty states are clean). */}
+          {user && (
+            <>
+              <ForYouSection userId={user.id} />
+              <FromOrganizersYouFollowSection userId={user.id} />
+              <RecentlyViewedSection userId={user.id} />
+              <SavedForLaterSection userId={user.id} />
+            </>
+          )}
+
+          {/* 3. Browse by Category */}
+          <div data-reveal className="w-full mb-24 relative z-10">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Browse by category</h2>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">Whatever moves you, it&apos;s here.</p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 stagger">
+              {homepageCategories.map((cat, i) => (
+                <Link 
+                  href={`/events?category=${cat.label}`} 
+                  key={i} 
+                  className="glass-card p-5 text-center hover:border-[#FF3D1F]/40 transition-all duration-300 hover:shadow-md hover:shadow-[#FF3D1F]/5 group press hover-lift"
+                >
+                  <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">{cat.emoji}</div>
+                  <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">{cat.label}</h4>
+                  <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mt-1">{cat.count}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* 4. Trending Now / Featured Events */}
+          <div data-reveal className="w-full mb-24 relative z-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+              <div>
+                <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Trending now</h2>
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">The events everyone&apos;s talking about right now.</p>
+              </div>
+              <Link href="/events" className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
+                View all events <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </div>
+
+            {carouselEvents.length > 0 ? (
+              <div className="flex flex-col items-center">
+                <div className="w-full mb-10">
+                  <LatestEventsCarousel events={carouselEvents} />
+                </div>
+                <Link 
+                  href="/events"
+                  className="px-8 py-4 rounded-2xl bg-[#FF3D1F] hover:bg-[#FF3D1F]/90 text-white font-bold text-sm transition-all shadow-lg shadow-[#FF3D1F]/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
+                >
+                  View More Events
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            ) : (
+              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 rounded-3xl shadow-sm">
+                <HiTicket className="w-12 h-12 text-[#FF3D1F]/30 mx-auto mb-3 animate-pulse" />
+                <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">Nothing on the calendar — yet.</h3>
+                <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">Check back soon, or become an organizer and be the first to light up the lineup.</p>
+              </div>
+            )}
+          </div>
+
+          {/* 4.5 Earn With Asikko — Amplify discovery (everyone; null if empty) */}
+          {amplifyCampaigns.length > 0 && (
+            <div data-reveal className="w-full mb-24 relative z-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
+                    <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
+                  </span>
+                  <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
+                    Earn With Asikko
+                  </h2>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
+                    Share the events you love and earn on every ticket you bring through the door.
+                  </p>
+                </div>
+                <Link
+                  href="/amplify"
+                  className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
+                >
+                  Browse all campaigns{" "}
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {amplifyCampaigns.map((card) => (
+                  <CampaignCard
+                    key={card.campaignId}
+                    card={card}
+                    loggedIn={!!user}
+                    joined={amplifyJoinedIds.includes(card.campaignId)}
+                    isOwnEvent={amplifyOwnIds.includes(card.campaignId)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 4.6 More ways to go — Group Orders + Ticket Transfers + FlexPay Chip-In */}
+          <div data-reveal className="w-full mb-24 relative z-10">
             <div className="text-center mb-10">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
                 <HiSparkles className="w-3.5 h-3.5" /> More ways to go
@@ -291,112 +396,7 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* 2.6 Asikko Pulse — personalized sections (logged-in only; each
-              returns null when empty, so logged-out / empty states are clean). */}
-          {user && (
-            <>
-              <ForYouSection userId={user.id} />
-              <FromOrganizersYouFollowSection userId={user.id} />
-              <RecentlyViewedSection userId={user.id} />
-              <SavedForLaterSection userId={user.id} />
-            </>
-          )}
-
-          {/* 3. Browse by Category */}
-          <div data-reveal className="w-full mb-24 relative z-10">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Browse by category</h2>
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">Whatever moves you, it&apos;s here.</p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 stagger">
-              {homepageCategories.map((cat, i) => (
-                <Link 
-                  href={`/events?category=${cat.label}`} 
-                  key={i} 
-                  className="glass-card p-5 text-center hover:border-[#FF3D1F]/40 transition-all duration-300 hover:shadow-md hover:shadow-[#FF3D1F]/5 group press hover-lift"
-                >
-                  <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">{cat.emoji}</div>
-                  <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">{cat.label}</h4>
-                  <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mt-1">{cat.count}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* 4. Trending Now / Featured Events */}
-          <div data-reveal className="w-full mb-24 relative z-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-              <div>
-                <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Trending now</h2>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">The events everyone&apos;s talking about right now.</p>
-              </div>
-              <Link href="/events" className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
-                View all events <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            </div>
-
-            {carouselEvents.length > 0 ? (
-              <div className="flex flex-col items-center">
-                <div className="w-full mb-10">
-                  <LatestEventsCarousel events={carouselEvents} />
-                </div>
-                <Link 
-                  href="/events"
-                  className="px-8 py-4 rounded-2xl bg-[#FF3D1F] hover:bg-[#FF3D1F]/90 text-white font-bold text-sm transition-all shadow-lg shadow-[#FF3D1F]/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
-                >
-                  View More Events
-                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            ) : (
-              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 rounded-3xl shadow-sm">
-                <HiTicket className="w-12 h-12 text-[#FF3D1F]/30 mx-auto mb-3 animate-pulse" />
-                <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">Nothing on the calendar — yet.</h3>
-                <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">Check back soon, or become an organizer and be the first to light up the lineup.</p>
-              </div>
-            )}
-          </div>
-
-          {/* 4.4 Earn With Asikko — Amplify discovery (everyone; null if empty) */}
-          {amplifyCampaigns.length > 0 && (
-            <div data-reveal className="w-full mb-24 relative z-10">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
-                    <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
-                  </span>
-                  <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
-                    Earn With Asikko
-                  </h2>
-                  <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
-                    Share the events you love and earn on every ticket you bring through the door.
-                  </p>
-                </div>
-                <Link
-                  href="/amplify"
-                  className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
-                >
-                  Browse all campaigns{" "}
-                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {amplifyCampaigns.map((card) => (
-                  <CampaignCard
-                    key={card.campaignId}
-                    card={card}
-                    loggedIn={!!user}
-                    joined={amplifyJoinedIds.includes(card.campaignId)}
-                    isOwnEvent={amplifyOwnIds.includes(card.campaignId)}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 4.5 For Event Professionals CTA Section */}
+          {/* 4.7 For Event Professionals CTA Section */}
           <div data-reveal className="w-full mb-12 relative z-10">
             <div className="rounded-3xl bg-[#FF3D1F]/10 dark:bg-[#FF3D1F]/5 border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
 
@@ -444,7 +444,7 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* 4.6 Discover Event Professionals Section */}
+          {/* 4.8 Discover Event Professionals Section */}
           <HomepageProfessionalsSection categoryGroups={professionalsCategoryGroups} />
 
           {/* 5. For Event Organisers Section */}
