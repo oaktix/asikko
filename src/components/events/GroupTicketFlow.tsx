@@ -139,7 +139,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
 
         {createdUrl ? (
           <div className="space-y-5 text-center pt-2 sm:pt-0">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#3D6B4A]/15 text-[#3D6B4A] dark:text-emerald-400">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#3D6B4A]/15 text-[#3D6B4A] dark:text-bamboo-400">
               <Users className="w-7 h-7" />
             </div>
             <div>
@@ -254,7 +254,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                         setMembers((prev) => prev.filter((_, idx) => idx !== i));
                         setQuantity((q) => Math.max(2, q - 1));
                       }}
-                      className="text-zinc-400 hover:text-rose-500 p-1"
+                      className="text-zinc-400 hover:text-flame-500 p-1"
                       aria-label="Remove member"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -268,13 +268,13 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                 </p>
               )}
               {splitMode === "custom" && (
-                <p className={`text-[11px] font-bold ${customOk ? "text-[#3D6B4A] dark:text-emerald-400" : "text-rose-500"}`}>
+                <p className={`text-[11px] font-bold ${customOk ? "text-[#3D6B4A] dark:text-bamboo-400" : "text-flame-500"}`}>
                   Total: {NGN(customSum)} of {NGN(total)}
                 </p>
               )}
             </div>
 
-            {error && <p className="text-rose-500 text-xs font-bold text-center">{error}</p>}
+            {error && <p className="text-flame-500 text-xs font-bold text-center">{error}</p>}
 
             <Button onClick={submit} loading={busy} disabled={!canCreate} className="w-full" size="lg" variant="flame">
               <Users className="w-5 h-5" /> Create group & send invites

@@ -36,14 +36,14 @@ interface OrdersRecord extends Record<string, unknown> {
 function statusBadgeClasses(status?: string): string {
   switch (status) {
     case "paid":
-      return "bg-DAFB71/10 text-green-600 dark:text-green-400 border-green-500/20";
+      return "bg-DAFB71/10 text-bamboo-600 dark:text-bamboo-400 border-bamboo-500/20";
     case "pending":
-      return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
+      return "bg-gold-500/10 text-gold-600 dark:text-gold-400 border-gold-500/20";
     case "refunded":
     case "partially_refunded":
-      return "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20";
+      return "bg-flame-500/10 text-flame-600 dark:text-flame-400 border-flame-500/20";
     case "failed":
-      return "bg-EE3D5A/10 text-red-600 dark:text-red-400 border-red-500/20";
+      return "bg-[#FF3D1F]/10 text-flame-600 dark:text-flame-400 border-flame-500/20";
     default:
       return "bg-zinc-500/10 text-zinc-500 border-zinc-500/20";
   }
@@ -145,7 +145,7 @@ export default function OfflineOrdersHydrator({
             <Link
               key={order.id}
               href={`/dashboard/orders/${order.order_number}`}
-              className="group glass-card flex items-center gap-4 p-4 hover:border-indigo-500/30 transition-colors"
+              className="group glass-card flex items-center gap-4 p-4 hover:border-flame-500/30 transition-colors"
             >
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-zinc-800">
                 {event?.featured_image ? (
@@ -176,7 +176,7 @@ export default function OfflineOrdersHydrator({
                     {statusLabel(order.status)}
                   </span>
                   {order.payment_plan_id && (
-                    <span className="inline-flex items-center rounded-full border border-orange-500/20 bg-orange-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange-500">
+                    <span className="inline-flex items-center rounded-full border border-flame-500/20 bg-flame-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-flame-500">
                       FlexPay
                     </span>
                   )}
@@ -195,7 +195,7 @@ export default function OfflineOrdersHydrator({
                 <p className="font-bold">
                   ₦{Number(order.total ?? 0).toLocaleString()}
                 </p>
-                <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-indigo-500 transition-colors" />
+                <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-flame-500 transition-colors" />
               </div>
             </Link>
           );

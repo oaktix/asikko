@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
       <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 shadow-sm">
         {success ? (
           <div className="flex flex-col items-center text-center py-4">
-            <div className="w-16 h-16 rounded-full bg-DAFB71 flex items-center justify-center mb-4 border border-green-200">
+            <div className="w-16 h-16 rounded-full bg-DAFB71 flex items-center justify-center mb-4 border border-bamboo-200">
               <ShieldCheck className="w-8 h-8 text-DAFB71" />
             </div>
             <h2 className="text-xl font-bold font-heading text-zinc-900 mb-2">Password Reset Successful!</h2>

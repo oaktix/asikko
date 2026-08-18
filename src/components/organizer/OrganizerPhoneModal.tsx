@@ -49,7 +49,7 @@ export default function OrganizerPhoneModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="w-full max-w-sm glass-card bg-white border border-[#80B0EC] shadow-2xl shadow-black/10 rounded-2xl p-6 relative">
+      <div className="w-full max-w-sm glass-card bg-white border border-[#E0DAD0] shadow-2xl shadow-black/10 rounded-2xl p-6 relative">
         {/* Dismiss */}
         <button
           onClick={() => setDismissed(true)}
@@ -61,13 +61,13 @@ export default function OrganizerPhoneModal() {
 
         {saved ? (
           <div className="flex flex-col items-center gap-3 py-4">
-            <CheckCircle className="w-10 h-10 text-emerald-500" />
+            <CheckCircle className="w-10 h-10 text-bamboo-500" />
             <p className="font-bold text-zinc-800">Phone number saved!</p>
           </div>
         ) : (
           <>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-flame-500/10 flex items-center justify-center text-flame-500 flex-shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
@@ -87,7 +87,7 @@ export default function OrganizerPhoneModal() {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+2348012345678"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] bg-white text-sm text-zinc-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] bg-white text-sm text-zinc-800 focus:outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500 transition-all placeholder:text-zinc-400"
                 />
                 {error && <p className="text-EE3D5A text-xs mt-1.5">{error}</p>}
               </div>
@@ -96,14 +96,14 @@ export default function OrganizerPhoneModal() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 disabled:opacity-60"
+                  className="flex-1 py-2.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 disabled:opacity-60"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Save Number"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setDismissed(true)}
-                  className="px-4 py-2.5 rounded-xl border border-[#80B0EC] text-zinc-500 hover:text-zinc-700 font-bold text-sm transition-all"
+                  className="px-4 py-2.5 rounded-xl border border-[#E0DAD0] text-zinc-500 hover:text-zinc-700 font-bold text-sm transition-all"
                 >
                   Later
                 </button>

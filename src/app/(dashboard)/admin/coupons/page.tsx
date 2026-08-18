@@ -141,7 +141,7 @@ export default function AdminCouponsPage() {
   const getCouponStatus = (coupon: Coupon) => {
     const now = new Date();
     if (coupon.valid_from && new Date(coupon.valid_from) > now) {
-      return { label: "Scheduled", color: "bg-blue-500/10 text-blue-400 border-blue-500/25" };
+      return { label: "Scheduled", color: "bg-flame-500/10 text-flame-400 border-flame-500/25" };
     }
     if (coupon.valid_until && new Date(coupon.valid_until) < now) {
       return { label: "Expired", color: "bg-[#FF3D1F]/10 text-[#FF3D1F] border-[#FF3D1F]/25" };

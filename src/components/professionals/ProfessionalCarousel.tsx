@@ -63,7 +63,7 @@ export default function ProfessionalCarousel({
         </div>
         <Link
           href={`/professionals/${category.slug}`}
-          className="flex items-center gap-1 text-indigo-500 hover:text-indigo-600 transition-colors text-sm font-bold group"
+          className="flex items-center gap-1 text-flame-500 hover:text-flame-600 transition-colors text-sm font-bold group"
         >
           View all <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </Link>
@@ -74,7 +74,7 @@ export default function ProfessionalCarousel({
         {showLeft && (
           <button
             onClick={() => scroll("left")}
-            className="absolute left-[-14px] top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-lg hover:bg-indigo-500 hover:text-white hover:border-indigo-500 transition-all"
+            className="absolute left-[-14px] top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-lg hover:bg-flame-500 hover:text-white hover:border-flame-500 transition-all"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -82,7 +82,7 @@ export default function ProfessionalCarousel({
         {showRight && (
           <button
             onClick={() => scroll("right")}
-            className="absolute right-[-14px] top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-lg hover:bg-indigo-500 hover:text-white hover:border-indigo-500 transition-all"
+            className="absolute right-[-14px] top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-lg hover:bg-flame-500 hover:text-white hover:border-flame-500 transition-all"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -117,7 +117,7 @@ export default function ProfessionalCarousel({
               className="flex-shrink-0 w-[240px] sm:w-[260px] snap-start group/card"
               draggable={false}
             >
-              <div className="bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/30 transition-all duration-300 h-full flex flex-col">
+              <div className="bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-flame-500/30 transition-all duration-300 h-full flex flex-col">
                 {/* Photo */}
                 <div className="relative h-36 bg-zinc-100 dark:bg-zinc-800 overflow-hidden flex-shrink-0">
                   {p.cover_image || p.profile_photo ? (
@@ -129,14 +129,14 @@ export default function ProfessionalCarousel({
                       draggable={false}
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500/10 to-amber-500/10">
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-flame-500/10 to-gold-500/10">
                       <span className="text-4xl opacity-30">{category.icon}</span>
                     </div>
                   )}
 
                   {p.featured && (
                     <div className="absolute top-2 right-2">
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-bold uppercase">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold-500 text-white text-[9px] font-bold uppercase">
                         <Flame className="w-2.5 h-2.5" /> Hot
                       </span>
                     </div>
@@ -154,11 +154,11 @@ export default function ProfessionalCarousel({
                 {/* Body */}
                 <div className={`p-3 flex-1 flex flex-col ${p.profile_photo && p.cover_image ? "pt-6" : ""}`}>
                   <div className="flex items-start justify-between gap-1">
-                    <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 group-hover/card:text-indigo-500 transition-colors line-clamp-1 leading-snug">
+                    <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 group-hover/card:text-flame-500 transition-colors line-clamp-1 leading-snug">
                       {p.business_name || p.professional_name}
                     </h4>
                     {p.verified && (
-                      <BadgeCheck className="w-3.5 h-3.5 text-indigo-500 flex-shrink-0 mt-0.5" />
+                      <BadgeCheck className="w-3.5 h-3.5 text-flame-500 flex-shrink-0 mt-0.5" />
                     )}
                   </div>
 
@@ -172,7 +172,7 @@ export default function ProfessionalCarousel({
                     <div className="flex items-center gap-1">
                       {p.total_reviews > 0 ? (
                         <>
-                          <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
+                          <Star className="w-3 h-3 text-gold-500 fill-gold-500" />
                           <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
                             {p.average_rating.toFixed(1)}
                           </span>
@@ -195,7 +195,7 @@ export default function ProfessionalCarousel({
 
                   {(p.city || p.state) && (
                     <div className="flex items-center gap-1 mt-1">
-                      <MapPin className="w-2.5 h-2.5 text-rose-400 flex-shrink-0" />
+                      <MapPin className="w-2.5 h-2.5 text-flame-400 flex-shrink-0" />
                       <span className="text-[10px] text-zinc-400 line-clamp-1">
                         {[p.city, p.state].filter(Boolean).join(", ")}
                       </span>

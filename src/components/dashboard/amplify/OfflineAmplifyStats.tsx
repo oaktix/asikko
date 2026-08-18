@@ -126,43 +126,43 @@ export default function OfflineAmplifyStats({
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
-          icon={<Wallet className="w-5 h-5 text-[#0249E1]" />}
+          icon={<Wallet className="w-5 h-5 text-[#FF3D1F]" />}
           label="Total Earnings"
           value={`₦${stats.totalEarnings.toLocaleString()}`}
           accent
         />
         <StatCard
-          icon={<Clock className="w-5 h-5 text-amber-500" />}
+          icon={<Clock className="w-5 h-5 text-gold-500" />}
           label="Pending Earnings"
           value={`₦${stats.pendingEarnings.toLocaleString()}`}
         />
         <StatCard
-          icon={<CheckCircle2 className="w-5 h-5 text-emerald-500" />}
+          icon={<CheckCircle2 className="w-5 h-5 text-bamboo-500" />}
           label="Withdrawable"
           value={`₦${stats.withdrawable.toLocaleString()}`}
         />
         <StatCard
-          icon={<MousePointerClick className="w-5 h-5 text-indigo-500" />}
+          icon={<MousePointerClick className="w-5 h-5 text-flame-500" />}
           label="Total Clicks"
           value={stats.clicks.toLocaleString()}
         />
         <StatCard
-          icon={<Ticket className="w-5 h-5 text-indigo-500" />}
+          icon={<Ticket className="w-5 h-5 text-flame-500" />}
           label="Ticket Sales"
           value={stats.ticketsSold.toLocaleString()}
         />
         <StatCard
-          icon={<TrendingUp className="w-5 h-5 text-indigo-500" />}
+          icon={<TrendingUp className="w-5 h-5 text-flame-500" />}
           label="Conversion Rate"
           value={`${stats.conversionRate}%`}
         />
         <StatCard
-          icon={<Layers className="w-5 h-5 text-indigo-500" />}
+          icon={<Layers className="w-5 h-5 text-flame-500" />}
           label="Campaigns Joined"
           value={stats.campaignsJoined.toLocaleString()}
         />
         <StatCard
-          icon={<Link2 className="w-5 h-5 text-indigo-500" />}
+          icon={<Link2 className="w-5 h-5 text-flame-500" />}
           label="Links / Promo Codes"
           value={`${stats.campaignsJoined.toLocaleString()}`}
           sub={
@@ -194,8 +194,8 @@ function StatCard({
     <div
       className={`rounded-2xl border p-4 ${
         accent
-          ? "border-[#0249E1]/30 bg-[#0249E1]/[0.04]"
-          : "border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900"
+          ? "border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04]"
+          : "border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900"
       }`}
     >
       <div className="flex items-center gap-2 mb-2">{icon}</div>

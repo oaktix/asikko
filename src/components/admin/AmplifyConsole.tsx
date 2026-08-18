@@ -108,9 +108,9 @@ export default function AmplifyConsole({
   return (
     <div className="space-y-8">
       {/* Flagged queue */}
-      <section className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm">
+      <section className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm">
         <h2 className="text-sm font-bold uppercase tracking-wide text-zinc-500 mb-4 flex items-center gap-1.5">
-          <Flag className="w-4 h-4 text-rose-500" /> Flagged Conversions ({flagged.length})
+          <Flag className="w-4 h-4 text-flame-500" /> Flagged Conversions ({flagged.length})
         </h2>
         {flagged.length === 0 ? (
           <p className="text-sm text-zinc-400">No flagged conversions awaiting review.</p>
@@ -119,7 +119,7 @@ export default function AmplifyConsole({
             {flagged.map((f) => (
               <div
                 key={f.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/50 p-3"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-flame-200 bg-flame-50/50 p-3"
               >
                 <div className="min-w-0 text-sm">
                   <p className="font-bold text-zinc-800 truncate">{f.eventTitle}</p>
@@ -129,7 +129,7 @@ export default function AmplifyConsole({
                     {f.commission.toLocaleString()} commission
                   </p>
                   {f.flagReason && (
-                    <p className="text-rose-600 text-xs mt-0.5 font-semibold">
+                    <p className="text-flame-600 text-xs mt-0.5 font-semibold">
                       Reason: {f.flagReason}
                     </p>
                   )}
@@ -138,7 +138,7 @@ export default function AmplifyConsole({
                   <button
                     onClick={() => review(f.id, "approve")}
                     disabled={busy === f.id + "approve"}
-                    className="inline-flex items-center gap-1 h-9 px-3 rounded-lg text-xs font-bold bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 disabled:opacity-60"
+                    className="inline-flex items-center gap-1 h-9 px-3 rounded-lg text-xs font-bold bg-bamboo-500/10 text-bamboo-700 hover:bg-bamboo-500/20 disabled:opacity-60"
                   >
                     {busy === f.id + "approve" ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -150,7 +150,7 @@ export default function AmplifyConsole({
                   <button
                     onClick={() => review(f.id, "reject")}
                     disabled={busy === f.id + "reject"}
-                    className="inline-flex items-center gap-1 h-9 px-3 rounded-lg text-xs font-bold bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 disabled:opacity-60"
+                    className="inline-flex items-center gap-1 h-9 px-3 rounded-lg text-xs font-bold bg-flame-500/10 text-flame-700 hover:bg-flame-500/20 disabled:opacity-60"
                   >
                     {busy === f.id + "reject" ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -167,7 +167,7 @@ export default function AmplifyConsole({
       </section>
 
       {/* Allocation table */}
-      <section className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm">
+      <section className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <h2 className="text-sm font-bold uppercase tracking-wide text-zinc-500">
             Event × Affiliate Allocations
@@ -179,12 +179,12 @@ export default function AmplifyConsole({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search event or affiliate"
-                className="h-9 pl-8 pr-3 rounded-lg border border-[#80B0EC] text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                className="h-9 pl-8 pr-3 rounded-lg border border-[#E0DAD0] text-sm outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500"
               />
             </div>
             <button
               onClick={exportCsv}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#80B0EC] text-zinc-700 hover:border-indigo-400 hover:text-indigo-600 transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#E0DAD0] text-zinc-700 hover:border-flame-400 hover:text-flame-600 transition-colors"
             >
               <Download className="w-3.5 h-3.5" /> Export
             </button>
@@ -197,7 +197,7 @@ export default function AmplifyConsole({
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm">
               <thead>
-                <tr className="text-[10px] uppercase tracking-wide text-zinc-400 border-b border-[#80B0EC]">
+                <tr className="text-[10px] uppercase tracking-wide text-zinc-400 border-b border-[#E0DAD0]">
                   <th className="text-left font-bold py-2 pr-3">Event</th>
                   <th className="text-left font-bold py-2 px-2">Affiliate</th>
                   <th className="text-left font-bold py-2 px-2">Status</th>
@@ -206,16 +206,16 @@ export default function AmplifyConsole({
                   <th className="text-right font-bold py-2 pl-2">Commission</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-zinc-100">
                 {filtered.map((a, i) => (
-                  <tr key={i} className="hover:bg-gray-50">
+                  <tr key={i} className="hover:bg-zinc-50">
                     <td className="py-2 pr-3 font-semibold text-zinc-800">{a.eventTitle}</td>
                     <td className="py-2 px-2 text-zinc-700">{a.affiliateName}</td>
                     <td className="py-2 px-2">
                       <span
                         className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                           a.status === "active"
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? "bg-bamboo-100 text-bamboo-700"
                             : "bg-zinc-100 text-zinc-500"
                         }`}
                       >
@@ -228,7 +228,7 @@ export default function AmplifyConsole({
                     <td className="py-2 px-2 text-right tabular-nums text-zinc-700 font-semibold">
                       ₦{a.revenue.toLocaleString()}
                     </td>
-                    <td className="py-2 pl-2 text-right tabular-nums text-[#0249E1] font-semibold">
+                    <td className="py-2 pl-2 text-right tabular-nums text-[#FF3D1F] font-semibold">
                       ₦{a.commission.toLocaleString()}
                     </td>
                   </tr>

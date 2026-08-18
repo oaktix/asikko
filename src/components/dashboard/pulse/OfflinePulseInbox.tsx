@@ -64,7 +64,7 @@ export default function OfflinePulseInbox({
 
       {items.length === 0 ? (
         <div className="glass-card p-6 flex items-center gap-3 text-sm text-zinc-500">
-          <Bell className="w-5 h-5 text-indigo-500 shrink-0" />
+          <Bell className="w-5 h-5 text-flame-500 shrink-0" />
           <span>No updates yet. Follow organizers to see their latest here.</span>
         </div>
       ) : (
@@ -76,11 +76,11 @@ export default function OfflinePulseInbox({
             const inner = (
               <div
                 className={`glass-card p-4 flex gap-3 transition-colors ${
-                  n.link ? "hover:border-indigo-500/30" : ""
+                  n.link ? "hover:border-flame-500/30" : ""
                 }`}
               >
-                <div className="w-9 h-9 rounded-lg bg-indigo-600/10 flex items-center justify-center shrink-0">
-                  <Bell className="w-4 h-4 text-indigo-500" />
+                <div className="w-9 h-9 rounded-lg bg-flame-600/10 flex items-center justify-center shrink-0">
+                  <Bell className="w-4 h-4 text-flame-500" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-bold text-sm line-clamp-1">{n.title}</p>
@@ -90,7 +90,7 @@ export default function OfflinePulseInbox({
                   {when && <p className="text-[11px] text-zinc-600 mt-1">{when}</p>}
                 </div>
                 {!n.read_at && (
-                  <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0 mt-1.5" aria-label="Unread" />
+                  <span className="w-2 h-2 rounded-full bg-flame-500 shrink-0 mt-1.5" aria-label="Unread" />
                 )}
               </div>
             );

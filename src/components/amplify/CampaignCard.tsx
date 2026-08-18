@@ -7,7 +7,7 @@ import type { CampaignCardData } from "@/lib/referrals/marketplace";
  * Asikko Amplify — public marketplace campaign card.
  *
  * Privacy-safe: only aggregate data (commission, event meta, affiliate count,
- * tickets remaining). The Amplify accent is purple (#FF3D1F).
+ * tickets remaining). The Amplify accent is flame (#FF3D1F).
  */
 export default function CampaignCard({
   card,

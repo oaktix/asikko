@@ -93,9 +93,9 @@ export default function AdminProfessionalEditClient({
 
   const statusBadge = (status: string) => {
     const cfg: Record<string, string> = {
-      pending: "bg-amber-500/10 text-amber-600 border border-amber-500/20",
-      approved: "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20",
-      rejected: "bg-EE3D5A/10 text-red-600 border border-red-500/20",
+      pending: "bg-gold-500/10 text-gold-600 border border-gold-500/20",
+      approved: "bg-bamboo-500/10 text-bamboo-600 border border-bamboo-500/20",
+      rejected: "bg-[#FF3D1F]/10 text-flame-600 border border-flame-500/20",
       suspended: "bg-zinc-500/10 text-zinc-500 border border-zinc-500/20",
     };
     return cfg[status] ?? "bg-zinc-100 text-zinc-600";
@@ -162,7 +162,7 @@ export default function AdminProfessionalEditClient({
     }
   };
 
-  const inputCls = "w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30";
+  const inputCls = "w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-flame-500/30";
 
   return (
     <>
@@ -185,8 +185,8 @@ export default function AdminProfessionalEditClient({
             <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-white truncate">
               {initial.business_name || initial.professional_name}
             </h1>
-            {initial.verified && <BadgeCheck className="w-5 h-5 text-indigo-500" />}
-            {initial.featured && <Flame className="w-5 h-5 text-amber-500" />}
+            {initial.verified && <BadgeCheck className="w-5 h-5 text-flame-500" />}
+            {initial.featured && <Flame className="w-5 h-5 text-gold-500" />}
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${statusBadge(initial.status)}`}>
               {initial.status}
             </span>
@@ -200,7 +200,7 @@ export default function AdminProfessionalEditClient({
             )}
             {initial.total_reviews > 0 && (
               <span className="flex items-center gap-0.5">
-                <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
+                <Star className="w-3 h-3 text-gold-500 fill-gold-500" />
                 {initial.average_rating?.toFixed(1)} ({initial.total_reviews} reviews)
               </span>
             )}
@@ -232,7 +232,7 @@ export default function AdminProfessionalEditClient({
             <button
               onClick={() => runAction("Approved", () => approveProfessional(initial.id))}
               disabled={!!actionLoading}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition-all disabled:opacity-60"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-bamboo-500 hover:bg-bamboo-600 text-white text-xs font-bold transition-all disabled:opacity-60"
             >
               {actionLoading === "Approved" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
               Approve
@@ -242,7 +242,7 @@ export default function AdminProfessionalEditClient({
             <button
               onClick={() => setRejectModal(true)}
               disabled={!!actionLoading}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-EE3D5A hover:bg-red-600 text-white text-xs font-bold transition-all disabled:opacity-60"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF3D1F] hover:bg-flame-600 text-white text-xs font-bold transition-all disabled:opacity-60"
             >
               <X className="w-3.5 h-3.5" /> Reject
             </button>
@@ -260,7 +260,7 @@ export default function AdminProfessionalEditClient({
           <button
             onClick={() => setShowDeleteConfirm(true)}
             disabled={!!actionLoading}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-EE3D5A/10 hover:bg-EE3D5A/20 text-red-600 text-xs font-bold transition-all disabled:opacity-60 ml-auto"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF3D1F]/10 hover:bg-[#FF3D1F]/20 text-flame-600 text-xs font-bold transition-all disabled:opacity-60 ml-auto"
           >
             <Trash2 className="w-3.5 h-3.5" /> Delete Professional
           </button>
@@ -269,12 +269,12 @@ export default function AdminProfessionalEditClient({
 
       {/* Feedback banners */}
       {success && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-600 text-sm">
           <CheckCircle className="w-4 h-4" /> {success}
         </div>
       )}
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-600 text-sm">
           <AlertCircle className="w-4 h-4" /> {error}
         </div>
       )}
@@ -286,7 +286,7 @@ export default function AdminProfessionalEditClient({
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all disabled:opacity-60"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all disabled:opacity-60"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save Changes
@@ -294,7 +294,7 @@ export default function AdminProfessionalEditClient({
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 overflow-x-auto pb-1 border-b border-[#80B0EC] dark:border-white/10 [scrollbar-width:none]">
+        <div className="flex gap-1 overflow-x-auto pb-1 border-b border-[#E0DAD0] dark:border-white/10 [scrollbar-width:none]">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -302,7 +302,7 @@ export default function AdminProfessionalEditClient({
               onClick={() => setTab(t.key)}
               className={`flex-shrink-0 px-4 py-2 text-xs font-bold transition-all rounded-t-lg ${
                 tab === t.key
-                  ? "text-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 border-b-2 border-indigo-500"
+                  ? "text-flame-600 bg-flame-50 dark:bg-flame-900/20 border-b-2 border-flame-500"
                   : "text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
               }`}
             >
@@ -321,7 +321,7 @@ export default function AdminProfessionalEditClient({
                 <p className="text-[11px] text-zinc-400 mt-1">Publicly displayed name</p>
               </div>
               <div>
-                <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Full Legal Name * <span className="text-indigo-500 normal-case tracking-normal font-normal">(KYC)</span></label>
+                <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Full Legal Name * <span className="text-flame-500 normal-case tracking-normal font-normal">(KYC)</span></label>
                 <input type="text" value={form.professional_name} onChange={f("professional_name")} className={inputCls} required />
                 <p className="text-[11px] text-zinc-400 mt-1">For verification only — not shown publicly</p>
               </div>
@@ -426,14 +426,14 @@ export default function AdminProfessionalEditClient({
           <div className="space-y-3">
             {(
               [
-                { key: "verified", label: "Verified", desc: "Shows blue badge on profile" },
+                { key: "verified", label: "Verified", desc: "Shows a verified badge on profile" },
                 { key: "featured", label: "Featured", desc: "Appears in featured section on homepage" },
                 { key: "top_rated", label: "Top Rated", desc: "Shows 'Top Rated' label on card" },
                 { key: "most_booked", label: "Most Booked", desc: "Shows 'Most Booked' label on card" },
                 { key: "fast_responder", label: "Fast Responder", desc: "Shows 'Fast Responder' label on card" },
               ] as { key: keyof typeof form; label: string; desc: string }[]
             ).map(({ key, label, desc }) => (
-              <label key={key} className="flex items-center justify-between gap-4 p-4 rounded-xl border border-[#80B0EC] dark:border-white/10 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+              <label key={key} className="flex items-center justify-between gap-4 p-4 rounded-xl border border-[#E0DAD0] dark:border-white/10 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
                 <div>
                   <p className="font-bold text-sm text-zinc-800 dark:text-zinc-200">{label}</p>
                   <p className="text-xs text-zinc-400">{desc}</p>
@@ -442,7 +442,7 @@ export default function AdminProfessionalEditClient({
                   type="checkbox"
                   checked={form[key] as boolean}
                   onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))}
-                  className="w-4 h-4 accent-indigo-500"
+                  className="w-4 h-4 accent-flame-500"
                 />
               </label>
             ))}
@@ -453,7 +453,7 @@ export default function AdminProfessionalEditClient({
       {/* Delete confirm modal */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#80B0EC] dark:border-white/10">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
             <h3 className="font-bold text-zinc-900 dark:text-white mb-2 flex items-center gap-2">
               <Trash2 className="w-5 h-5 text-EE3D5A" /> Delete Professional?
             </h3>
@@ -464,14 +464,14 @@ export default function AdminProfessionalEditClient({
               <button
                 onClick={handleDelete}
                 disabled={actionLoading === "delete"}
-                className="flex-1 py-2.5 rounded-xl bg-EE3D5A hover:bg-red-600 text-white font-bold text-sm transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-flame-600 text-white font-bold text-sm transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {actionLoading === "delete" ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 Yes, Delete Permanently
               </button>
               <button
                 onClick={() => setShowDeleteConfirm(false)}
-                className="px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 Cancel
               </button>
@@ -483,7 +483,7 @@ export default function AdminProfessionalEditClient({
       {/* Reject modal */}
       {rejectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#80B0EC] dark:border-white/10">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
             <h3 className="font-bold text-zinc-900 dark:text-white mb-1">Reject Application</h3>
             <p className="text-sm text-zinc-500 mb-4">
               Rejecting <strong>{initial.professional_name}</strong>. Please provide a reason.
@@ -493,7 +493,7 @@ export default function AdminProfessionalEditClient({
               onChange={(e) => setRejectReason(e.target.value)}
               rows={3}
               placeholder="Reason (shown to the professional)..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/20 resize-none"
             />
             <div className="flex gap-3 mt-4">
               <button
@@ -503,13 +503,13 @@ export default function AdminProfessionalEditClient({
                   setRejectReason("");
                 }}
                 disabled={!rejectReason.trim() || !!actionLoading}
-                className="flex-1 py-2.5 rounded-xl bg-EE3D5A hover:bg-red-600 text-white font-bold text-sm transition-all disabled:opacity-40"
+                className="flex-1 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-flame-600 text-white font-bold text-sm transition-all disabled:opacity-40"
               >
                 Confirm Rejection
               </button>
               <button
                 onClick={() => { setRejectModal(false); setRejectReason(""); }}
-                className="px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 Cancel
               </button>

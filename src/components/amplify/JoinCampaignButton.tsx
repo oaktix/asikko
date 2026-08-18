@@ -44,7 +44,7 @@ export default function JoinCampaignButton({
     return (
       <button
         onClick={() => router.push("/dashboard/amplify")}
-        className={`${baseClass} bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20`}
+        className={`${baseClass} bg-bamboo-500/12 text-bamboo-600 dark:text-bamboo-400 hover:bg-bamboo-500/20`}
       >
         <Check className="w-4 h-4" /> Joined · View
       </button>
@@ -86,7 +86,7 @@ export default function JoinCampaignButton({
       onClick={handleJoin}
       disabled={loading}
       className={`${baseClass} text-white shadow-sm disabled:opacity-60 disabled:pointer-events-none`}
-      style={{ background: "linear-gradient(135deg,#0249E1,#EE3D5A)" }}
+      style={{ background: "linear-gradient(135deg,#FF3D1F,#E02C10)" }}
     >
       {loading ? (
         <Loader2 className="w-4 h-4 animate-spin" />

@@ -49,7 +49,7 @@ const STATUS_STYLE: Record<PlanStatus, string> = {
   fully_paid: "bg-[#FF3D1F]/10 text-[#FF3D1F]",
   ticket_issued: "bg-[#FF3D1F]/10 text-[#FF3D1F]",
   cancelled_incomplete: "bg-zinc-200 text-zinc-600",
-  refunded: "bg-blue-100 text-blue-700",
+  refunded: "bg-flame-100 text-flame-700",
 };
 
 type Tab = "active" | "completed" | "cancelled";

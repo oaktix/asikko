@@ -8,8 +8,8 @@ interface Props {
 function StatusDot({ status }: { status?: StatItem["status"] }) {
   if (!status || status === "ok") return null;
   const colors = {
-    warning: "bg-amber-400",
-    alert: "bg-EE3D5A",
+    warning: "bg-gold-400",
+    alert: "bg-[#FF3D1F]",
   };
   return (
     <span className={`inline-block w-2 h-2 rounded-full ml-1.5 ${colors[status]} animate-pulse`} />
@@ -25,9 +25,9 @@ export default function AdminHealthCard({ section }: Props) {
       href={section.href}
       className={`glass-card p-5 border transition-all hover:shadow-md hover:-translate-y-0.5 group block ${
         hasAlert
-          ? "border-red-200 dark:border-red-900/40"
+          ? "border-flame-200 dark:border-flame-900/40"
           : hasWarning
-          ? "border-amber-200 dark:border-amber-900/40"
+          ? "border-gold-200 dark:border-gold-900/40"
           : "border-[var(--color-muted)]"
       }`}
     >
@@ -35,18 +35,18 @@ export default function AdminHealthCard({ section }: Props) {
       <div className="flex items-center justify-between mb-4">
         <span className="text-2xl">{section.icon}</span>
         {hasAlert && (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-EE3D5A dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FF3D1F] dark:bg-flame-900/30 text-flame-600 dark:text-flame-400 border border-flame-200 dark:border-flame-800">
             Action Needed
           </span>
         )}
         {hasWarning && !hasAlert && (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gold-100 dark:bg-gold-900/30 text-gold-600 dark:text-gold-400 border border-gold-200 dark:border-gold-800">
             Attention
           </span>
         )}
       </div>
 
-      <h3 className="font-bold text-sm text-zinc-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+      <h3 className="font-bold text-sm text-zinc-900 dark:text-white mb-3 group-hover:text-flame-600 dark:group-hover:text-flame-400 transition-colors">
         {section.title}
       </h3>
 
@@ -60,9 +60,9 @@ export default function AdminHealthCard({ section }: Props) {
                 stat.status === "alert"
                   ? "text-EE3D5A"
                   : stat.status === "warning"
-                  ? "text-amber-500"
+                  ? "text-gold-500"
                   : stat.status === "ok"
-                  ? "text-emerald-500"
+                  ? "text-bamboo-500"
                   : "text-zinc-800 dark:text-zinc-200"
               }`}
             >
@@ -75,7 +75,7 @@ export default function AdminHealthCard({ section }: Props) {
 
       {/* View section arrow */}
       <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-end">
-        <span className="text-[10px] text-zinc-400 group-hover:text-indigo-500 transition-colors font-bold uppercase tracking-wider">
+        <span className="text-[10px] text-zinc-400 group-hover:text-flame-500 transition-colors font-bold uppercase tracking-wider">
           View section →
         </span>
       </div>

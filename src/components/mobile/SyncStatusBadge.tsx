@@ -43,12 +43,12 @@ export default function SyncStatusBadge() {
   // Resolve the display config.
   let label: string;
   let Icon = Cloud;
-  let cls = "bg-emerald-500 text-white";
+  let cls = "bg-bamboo-500 text-white";
 
   if (syncing) {
     label = "Syncing…";
     Icon = RefreshCw;
-    cls = "bg-indigo-500 text-white";
+    cls = "bg-flame-500 text-white";
   } else if (offline) {
     label = "Offline Mode";
     Icon = CloudOff;
@@ -56,11 +56,11 @@ export default function SyncStatusBadge() {
   } else if (waiting || pendingCount > 0) {
     label = waiting ? "Waiting for Internet" : `${pendingCount} to sync`;
     Icon = CloudOff;
-    cls = "bg-amber-500 text-[#0D0D0D]";
+    cls = "bg-gold-500 text-[#0D0D0D]";
   } else {
     label = "Synced";
     Icon = CheckCircle2;
-    cls = "bg-emerald-500 text-white";
+    cls = "bg-bamboo-500 text-white";
   }
 
   // Re-show the full label on mount and whenever the status changes, then tuck

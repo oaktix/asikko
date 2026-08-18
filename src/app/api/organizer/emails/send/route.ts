@@ -66,7 +66,7 @@ export async function POST(req: Request) {
         recipient_count: recipientCount,
         subject,
         body_html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eaeaea; rounded: 8px;">
-          <h2 style="color: #4f46e5;">${event.title} - Update</h2>
+          <h2 style="color: #E02C10;">${event.title} - Update</h2>
           <p style="white-space: pre-wrap; font-size: 16px; line-height: 1.6; color: #333;">${message}</p>
           <hr style="border: 0; border-top: 1px solid #eaeaea; margin: 20px 0;" />
           <p style="font-size: 12px; color: #666; text-align: center;">You received this because you purchased tickets to ${event.title}.</p>
@@ -94,18 +94,18 @@ export async function POST(req: Request) {
                 to: recipient.email,
                 subject: `${event.title}: ${subject}`,
                 html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eaeaea; border-radius: 12px; background-color: #F5F0E8;">
-                  <div style="background: linear-gradient(135deg, #0249E1 0%, #EE3D5A 100%); padding: 24px; text-align: center; border-radius: 8px 8px 0 0; color: #F5F0E8;">
+                  <div style="background: linear-gradient(135deg, #FF3D1F 0%, #E02C10 100%); padding: 24px; text-align: center; border-radius: 8px 8px 0 0; color: #F5F0E8;">
                     <span style="font-size: 24px;">🎟️</span>
                     <h2 style="margin: 8px 0 0 0; font-size: 20px; color: #F5F0E8;">${event.title}</h2>
                   </div>
                   <div style="padding: 24px; color: #333333;">
                     <p style="font-size: 15px; font-weight: bold; margin-top: 0; color: #111111;">Hello ${recipient.full_name || "Valued Guest"},</p>
-                    <p style="white-space: pre-wrap; font-size: 14px; line-height: 1.6; color: #4A5568; margin-bottom: 0;">${message}</p>
+                    <p style="white-space: pre-wrap; font-size: 14px; line-height: 1.6; color: #525252; margin-bottom: 0;">${message}</p>
                   </div>
                   <hr style="border: 0; border-top: 1px solid #eaeaea; margin: 24px 0;" />
-                  <p style="font-size: 11px; color: #718096; text-align: center; margin: 0;">
+                  <p style="font-size: 11px; color: #737373; text-align: center; margin: 0;">
                     You received this broadcast update because you purchased tickets to <strong>${event.title}</strong>.<br/>
-                    Need support? Reply to <a href="mailto:hello@asikko.com" style="color: #0249E1; text-decoration: underline;">hello@asikko.com</a>
+                    Need support? Reply to <a href="mailto:hello@asikko.com" style="color: #FF3D1F; text-decoration: underline;">hello@asikko.com</a>
                   </p>
                 </div>`,
               });

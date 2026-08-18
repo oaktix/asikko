@@ -358,7 +358,7 @@ export default function ProfessionalSettingsPage() {
         }
         .dark .input {
           border-color: rgba(255,255,255,0.1);
-          background: #212f26;
+          background: #1A1A1A;
           color: #f4f4f5;
         }
         .input:focus {

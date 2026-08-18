@@ -46,15 +46,15 @@ export default async function SavedEventsPage() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-          <Heart className="w-8 h-8 text-rose-500 fill-rose-500/10" /> Saved Events
+          <Heart className="w-8 h-8 text-flame-500 fill-flame-500/10" /> Saved Events
         </h1>
         <p className="text-zinc-500">Events you are interested in and have bookmarked for later.</p>
       </div>
 
       {events.length === 0 ? (
         <div className="glass-card p-16 text-center bg-white border border-[#FF3D1F] shadow-sm max-w-xl mx-auto rounded-2xl">
-          <div className="w-16 h-16 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center mx-auto mb-6">
-            <Heart className="w-8 h-8 text-rose-500" />
+          <div className="w-16 h-16 rounded-full bg-flame-50 border border-flame-100 flex items-center justify-center mx-auto mb-6">
+            <Heart className="w-8 h-8 text-flame-500" />
           </div>
           <h2 className="text-xl font-bold font-heading text-zinc-900 mb-2">No saved events yet</h2>
           <p className="text-zinc-500 text-sm mb-8 max-w-sm mx-auto leading-relaxed">
@@ -86,7 +86,7 @@ export default async function SavedEventsPage() {
                   </div>
                 )}
                 <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-sm">
-                  <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
+                  <Heart className="w-4 h-4 text-flame-500 fill-flame-500" />
                 </div>
               </div>
 

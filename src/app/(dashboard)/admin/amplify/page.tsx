@@ -188,8 +188,8 @@ export default async function AdminAmplifyPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat icon={<Clock className="w-5 h-5 text-[#FF3D1F]" />} label="Pending Conversions" value={statusCounts.pending.toLocaleString()} />
         <Stat icon={<CheckCircle2 className="w-5 h-5 text-[#FF3D1F]" />} label="Approved Conversions" value={statusCounts.approved.toLocaleString()} />
-        <Stat icon={<XCircle className="w-5 h-5 text-rose-500" />} label="Cancelled Conversions" value={statusCounts.cancelled.toLocaleString()} />
-        <Stat icon={<Banknote className="w-5 h-5 text-rose-500" />} label="Cancelled Commission" value={`₦${cancelledTotal.toLocaleString()}`} />
+        <Stat icon={<XCircle className="w-5 h-5 text-flame-500" />} label="Cancelled Conversions" value={statusCounts.cancelled.toLocaleString()} />
+        <Stat icon={<Banknote className="w-5 h-5 text-flame-500" />} label="Cancelled Commission" value={`₦${cancelledTotal.toLocaleString()}`} />
       </div>
 
       <AmplifyConsole flagged={flagged} allocations={allocations} />
@@ -230,7 +230,7 @@ function Stat({
 function AccessDenied() {
   return (
     <div className="flex flex-col items-center justify-center py-24 text-center">
-      <ShieldAlert className="w-12 h-12 text-rose-500 mb-4" />
+      <ShieldAlert className="w-12 h-12 text-flame-500 mb-4" />
       <h1 className="text-xl font-bold font-heading">Access denied</h1>
       <p className="text-zinc-500 text-sm mt-1">You need admin privileges to view this page.</p>
     </div>

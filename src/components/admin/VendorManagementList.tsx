@@ -70,7 +70,7 @@ const pendingCount = 0;
     <div className="space-y-6">
       {/* Diagnostics / Error Alert */}
       {error && (
-        <div className="bg-EE3D5A/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm flex items-center gap-3">
+        <div className="bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-400 p-4 rounded-xl text-sm flex items-center gap-3">
           <ShieldAlert className="w-5 h-5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -83,7 +83,7 @@ const pendingCount = 0;
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Total Vendors</p>
             <p className="text-3xl font-bold font-heading text-white">{total}</p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+          <div className="w-12 h-12 rounded-xl bg-flame-500/10 border border-flame-500/20 flex items-center justify-center text-flame-400">
             <User className="w-6 h-6" />
           </div>
         </div>
@@ -91,9 +91,9 @@ const pendingCount = 0;
         <div className="glass-card p-6 bg-zinc-900/40 border border-zinc-800 rounded-2xl flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Verified Partners</p>
-            <p className="text-3xl font-bold font-heading text-emerald-400">{verifiedCount}</p>
+            <p className="text-3xl font-bold font-heading text-bamboo-400">{verifiedCount}</p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-12 h-12 rounded-xl bg-bamboo-500/10 border border-bamboo-500/20 flex items-center justify-center text-bamboo-400">
             <CheckCircle className="w-6 h-6" />
           </div>
         </div>
@@ -101,9 +101,9 @@ const pendingCount = 0;
         <div className="glass-card p-6 bg-zinc-900/40 border border-zinc-800 rounded-2xl flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Pending Verification</p>
-            <p className="text-3xl font-bold font-heading text-amber-500">{pendingCount}</p>
+            <p className="text-3xl font-bold font-heading text-gold-500">{pendingCount}</p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+          <div className="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-500">
             <Clock className="w-6 h-6" />
           </div>
         </div>
@@ -118,7 +118,7 @@ const pendingCount = 0;
             placeholder="Search vendors by name, email, or business..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-black/40 border border-zinc-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-550 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+            className="w-full bg-black/40 border border-zinc-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-550 focus:outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500 transition-all font-medium"
           />
         </div>
       </div>
@@ -153,7 +153,7 @@ const pendingCount = 0;
                       <div className="space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-zinc-100 text-base">{bizName}</span>
-                          <Award className="w-4.5 h-4.5 text-indigo-400" />
+                          <Award className="w-4.5 h-4.5 text-flame-400" />
                         </div>
                         <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed">{bio}</p>
                         <span className="inline-block text-[10px] font-mono text-zinc-500 uppercase tracking-widest bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
@@ -187,7 +187,7 @@ const pendingCount = 0;
                       </div>
                     </td>
                     <td className="px-6 py-5 text-center">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400">
                         <ShieldCheck className="w-3.5 h-3.5" /> Verified
                       </span>
                     </td>

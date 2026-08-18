@@ -6,11 +6,10 @@ import React, { forwardRef } from "react";
  * Shared input class string for the wizard kit.
  *
  * Kept visually identical to the existing signup `inputCls`:
- * dark-aware surface, [#80B0EC] border, rounded-xl, brand-flame focus ring
- * (the `indigo-*` token scale is remapped to ASIKKO Flame in globals.css).
+ * dark-aware surface, [#E0DAD0] border, rounded-xl, brand-flame focus ring.
  */
 export const inputClass =
-  "w-full bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400";
+  "w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-flame-500 focus:ring-2 focus:ring-flame-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400";
 
 /** Small uppercase label class, matching the pro-registration `.label-style`. */
 export const labelClass =
@@ -56,7 +55,7 @@ export function Field({
       {label != null && (
         <label htmlFor={htmlFor} className={labelClass}>
           {label}
-          {required && <span className="text-indigo-500"> *</span>}
+          {required && <span className="text-flame-500"> *</span>}
         </label>
       )}
       {children}
@@ -64,7 +63,7 @@ export function Field({
         <p className="mt-1 text-[11px] text-zinc-400">{hint}</p>
       )}
       {error && (
-        <p className="mt-1 text-[11px] font-semibold text-indigo-500" role="alert">
+        <p className="mt-1 text-[11px] font-semibold text-flame-500" role="alert">
           {error}
         </p>
       )}
@@ -85,7 +84,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
         ref={ref}
         className={cx(
           inputClass,
-          invalid && "border-indigo-500 ring-2 ring-indigo-500/15",
+          invalid && "border-flame-500 ring-2 ring-flame-500/15",
           className,
         )}
         aria-invalid={invalid || undefined}
@@ -108,7 +107,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
         className={cx(
           inputClass,
           "min-h-[90px] resize-none leading-relaxed",
-          invalid && "border-indigo-500 ring-2 ring-indigo-500/15",
+          invalid && "border-flame-500 ring-2 ring-flame-500/15",
           className,
         )}
         aria-invalid={invalid || undefined}
@@ -130,7 +129,7 @@ export const SelectInput = forwardRef<HTMLSelectElement, SelectInputProps>(
         ref={ref}
         className={cx(
           inputClass,
-          invalid && "border-indigo-500 ring-2 ring-indigo-500/15",
+          invalid && "border-flame-500 ring-2 ring-flame-500/15",
           className,
         )}
         aria-invalid={invalid || undefined}

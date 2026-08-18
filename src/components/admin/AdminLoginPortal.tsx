@@ -59,17 +59,18 @@ export default function AdminLoginPortal() {
   return (
     <div className="min-h-screen bg-zinc-950 text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
       {/* Dynamic ambient backdrop lights */}
-      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 right-1/3 w-[400px] h-[400px] bg-indigo-600/5 blur-[100px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-flame-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute bottom-1/4 right-1/3 w-[400px] h-[400px] bg-flame-600/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <div className="flex items-center gap-2 mb-8 relative z-10">
-        <div className="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 border border-indigo-500/20">
+        <div className="w-10 h-10 rounded-xl bg-flame-500/20 flex items-center justify-center text-flame-400 border border-flame-500/20">
           <Ticket className="w-5.5 h-5.5" />
         </div>
         <span className="text-2xl font-bold font-heading tracking-tight flex items-center">
-          <span className="text-indigo-400">Oak</span>
-          <span className="text-amber-400">Tix</span>
-          <span className="ml-2 text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/20 text-indigo-300">ADMIN</span>
+          <span className="text-[#F5F0E8]">ASI</span>
+          <span className="text-flame">KK</span>
+          <span className="text-[#F5F0E8]">O</span>
+          <span className="ml-2 text-xs font-mono px-2 py-0.5 rounded bg-flame-500/15 border border-flame-500/20 text-flame-300">ADMIN</span>
         </span>
       </div>
 
@@ -80,8 +81,8 @@ export default function AdminLoginPortal() {
         </div>
 
         {error && (
-          <div className="bg-EE3D5A/10 border border-red-500/20 rounded-xl p-4 text-xs text-red-400 font-semibold flex items-center gap-2.5">
-            <ShieldAlert className="w-5 h-5 text-red-400 shrink-0" />
+          <div className="bg-[#FF3D1F]/10 border border-flame-500/20 rounded-xl p-4 text-xs text-flame-400 font-semibold flex items-center gap-2.5">
+            <ShieldAlert className="w-5 h-5 text-flame-400 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -94,7 +95,7 @@ export default function AdminLoginPortal() {
               type="email"
               required
               placeholder="admin@asikko.com"
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm text-zinc-100 placeholder:text-zinc-650 font-medium"
+              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 focus:outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500 transition-all text-sm text-zinc-100 placeholder:text-zinc-650 font-medium"
             />
           </div>
 
@@ -106,7 +107,7 @@ export default function AdminLoginPortal() {
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="••••••••"
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm text-zinc-100 placeholder:text-zinc-650 font-medium"
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500 transition-all text-sm text-zinc-100 placeholder:text-zinc-650 font-medium"
               />
               <button
                 type="button"
@@ -122,7 +123,7 @@ export default function AdminLoginPortal() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25 mt-6 cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-flame-500/25 mt-6 cursor-pointer"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Authenticate Admin Session"}
           </button>

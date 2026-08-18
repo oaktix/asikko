@@ -85,7 +85,7 @@ export default function LiveCheckinDashboard({
           <span
             className={cn(
               "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold",
-              live ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : "bg-zinc-100 dark:bg-zinc-900 text-zinc-500",
+              live ? "bg-bamboo-100 dark:bg-bamboo-500/20 text-bamboo-700 dark:text-bamboo-300" : "bg-zinc-100 dark:bg-zinc-900 text-zinc-500",
             )}
           >
             <Radio className={cn("w-3.5 h-3.5", live && "animate-pulse")} />
@@ -99,7 +99,7 @@ export default function LiveCheckinDashboard({
         </div>
         <Link
           href={`/scan/${eventId}`}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-flame-600 text-white text-sm font-bold hover:bg-flame-700 transition-colors"
         >
           <ScanLine className="w-4 h-4" /> Open scanner
         </Link>
@@ -137,7 +137,7 @@ export default function LiveCheckinDashboard({
           <div
             className={cn(
               "p-5 rounded-2xl border bg-white dark:bg-zinc-950/60",
-              full ? "border-amber-300 dark:border-amber-500/40" : "border-zinc-200 dark:border-zinc-800",
+              full ? "border-gold-300 dark:border-gold-500/40" : "border-zinc-200 dark:border-zinc-800",
             )}
           >
             <div className="flex items-center gap-2 text-xs font-bold text-zinc-500 uppercase tracking-wider">
@@ -146,7 +146,7 @@ export default function LiveCheckinDashboard({
             <p className="mt-2 text-3xl font-bold font-heading text-zinc-900 dark:text-white">
               {stats?.rate ?? 0}%
             </p>
-            <p className={cn("text-xs", full ? "text-amber-600 font-bold" : "text-zinc-400")}>
+            <p className={cn("text-xs", full ? "text-gold-600 font-bold" : "text-zinc-400")}>
               {full ? "Event is at full capacity" : "tickets scanned vs sold"}
             </p>
           </div>
@@ -166,11 +166,11 @@ export default function LiveCheckinDashboard({
                 </span>
                 <span className="w-24 h-2 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-indigo-500"
+                    className="h-full rounded-full bg-flame-500"
                     style={{ width: `${t.sold > 0 ? Math.round((t.checked_in / t.sold) * 100) : 0}%` }}
                   />
                 </span>
-                <span className="w-10 text-right font-bold text-indigo-600 dark:text-indigo-400">{t.checked_in}</span>
+                <span className="w-10 text-right font-bold text-flame-600 dark:text-flame-400">{t.checked_in}</span>
               </div>
             </div>
           ))}
@@ -190,14 +190,14 @@ export default function LiveCheckinDashboard({
             stats!.recent.map((r, i) => (
               <div key={i} className="flex items-center justify-between gap-3 px-5 py-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold shrink-0">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-bamboo-100 dark:bg-bamboo-500/20 text-bamboo-600 dark:text-bamboo-400 text-xs font-bold shrink-0">
                     {r.name.slice(0, 1).toUpperCase()}
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-zinc-900 dark:text-white truncate">{r.name}</p>
                     <p className="text-xs text-zinc-400">
                       {r.ticket_type}
-                      {r.source === "offline" && <span className="ml-1 text-amber-500 font-bold">· offline</span>}
+                      {r.source === "offline" && <span className="ml-1 text-gold-500 font-bold">· offline</span>}
                     </p>
                   </div>
                 </div>

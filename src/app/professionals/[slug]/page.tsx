@@ -268,7 +268,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                 )}
                 {(professional.city || professional.state) && (
                   <span className="flex items-center gap-1 text-zinc-500">
-                    <MapPin className="w-3.5 h-3.5 text-rose-400" />
+                    <MapPin className="w-3.5 h-3.5 text-flame-400" />
                     {[professional.city, professional.state].filter(Boolean).join(", ")}
                   </span>
                 )}
@@ -426,7 +426,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                     </a>
                   )}
                   {professional.facebook && (
-                    <a href={professional.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
+                    <a href={professional.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-flame-600 text-white text-xs font-bold hover:opacity-90 transition-opacity press">
                       <Share2 className="w-3.5 h-3.5" /> Facebook
                     </a>
                   )}
@@ -479,7 +479,7 @@ export default async function ProfessionalSlugPage({ params, searchParams }: Pag
                   </div>
                 )}
                 {professional.fast_responder && (
-                  <div className="flex items-center gap-2 text-sm text-blue-600">
+                  <div className="flex items-center gap-2 text-sm text-flame-600">
                     <Clock className="w-4 h-4" />
                     <span className="font-medium">Fast Responder</span>
                   </div>

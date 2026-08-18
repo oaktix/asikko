@@ -55,7 +55,7 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
     <>
       <button
         onClick={() => setOpen(true)}
-        className="px-4 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-amber-50 dark:hover:bg-amber-500/10 border border-zinc-200 dark:border-white/10 hover:border-amber-200 dark:hover:border-amber-500/30 hover:text-amber-600 dark:hover:text-amber-400 transition-all text-sm font-bold text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
+        className="px-4 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-gold-50 dark:hover:bg-gold-500/10 border border-zinc-200 dark:border-white/10 hover:border-gold-200 dark:hover:border-gold-500/30 hover:text-gold-600 dark:hover:text-gold-400 transition-all text-sm font-bold text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
       >
         <Ticket className="w-4 h-4" /> Manage Tiers
       </button>
@@ -79,7 +79,7 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-50 dark:bg-EE3D5A/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold">
+              <div className="p-3 rounded-xl bg-flame-50 dark:bg-[#FF3D1F]/10 border border-flame-200 dark:border-flame-500/20 text-flame-600 dark:text-flame-400 text-xs font-semibold">
                 {error}
               </div>
             )}
@@ -94,7 +94,7 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
                     key={idx}
                     className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${
                       tier.is_closed
-                        ? "border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-EE3D5A/5"
+                        ? "border-flame-200 dark:border-flame-500/20 bg-flame-50 dark:bg-[#FF3D1F]/5"
                         : "border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5"
                     }`}
                   >
@@ -103,7 +103,7 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
                       <p className="text-xs text-zinc-600 dark:text-zinc-400">
                         {tier.price > 0 ? `₦${Number(tier.price).toLocaleString()}` : "Free"}{" "}
                         {tier.is_closed && (
-                          <span className="text-red-600 dark:text-red-400 font-bold ml-1">• CLOSED</span>
+                          <span className="text-flame-600 dark:text-flame-400 font-bold ml-1">• CLOSED</span>
                         )}
                       </p>
                     </div>
@@ -114,16 +114,16 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
                       title={tier.is_closed ? "Reopen this tier" : "Close this tier (mark as Sold Out)"}
                     >
                       {saving === idx ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-indigo-600 dark:text-indigo-400" />
+                        <Loader2 className="w-4 h-4 animate-spin text-flame-600 dark:text-flame-400" />
                       ) : tier.is_closed ? (
                         <>
-                          <ToggleLeft className="w-5 h-5 text-red-600 dark:text-red-400" />
-                          <span className="text-red-600 dark:text-red-400">Closed</span>
+                          <ToggleLeft className="w-5 h-5 text-flame-600 dark:text-flame-400" />
+                          <span className="text-flame-600 dark:text-flame-400">Closed</span>
                         </>
                       ) : (
                         <>
-                          <ToggleRight className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                          <span className="text-emerald-600 dark:text-emerald-400">Open</span>
+                          <ToggleRight className="w-5 h-5 text-bamboo-600 dark:text-bamboo-400" />
+                          <span className="text-bamboo-600 dark:text-bamboo-400">Open</span>
                         </>
                       )}
                     </button>

@@ -499,7 +499,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
           <ArrowLeft className="w-5 h-5" /> Back
         </button>
         <div className="text-center">
-          <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-widest">
+          <p className="text-[10px] text-flame-400 font-bold uppercase tracking-widest">
             Organizer Mode
           </p>
           <h2 className="text-sm font-bold truncate max-w-[180px]">{eventTitle}</h2>
@@ -510,8 +510,8 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             className={cn(
               "flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide",
               isOffline
-                ? "bg-amber-500/15 text-amber-400"
-                : "bg-emerald-500/15 text-emerald-400"
+                ? "bg-gold-500/15 text-gold-400"
+                : "bg-bamboo-500/15 text-bamboo-400"
             )}
           >
             {isOffline ? (
@@ -529,7 +529,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
         <div className="flex items-center gap-4">
           {hasOfflineData ? (
             <span className="text-zinc-300">
-              <span className="font-bold text-emerald-400">{checkedIn}</span>
+              <span className="font-bold text-bamboo-400">{checkedIn}</span>
               <span className="text-zinc-500"> / {totalTickets} checked in</span>
             </span>
           ) : (
@@ -544,7 +544,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             className={cn(
               "flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full border transition-colors",
               bulkMode
-                ? "bg-indigo-500/20 text-indigo-300 border-indigo-500/40"
+                ? "bg-flame-500/20 text-flame-300 border-flame-500/40"
                 : "bg-white/[0.03] text-zinc-500 border-white/10 hover:text-zinc-300"
             )}
           >
@@ -554,13 +554,13 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
           {pendingCount > 0 ? (
             <button
               onClick={handleForceSync}
-              className="flex items-center gap-1.5 text-amber-400 font-bold"
+              className="flex items-center gap-1.5 text-gold-400 font-bold"
             >
               <CloudUpload className="w-3.5 h-3.5" />
               {pendingCount} pending
             </button>
           ) : (
-            <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span className="flex items-center gap-1.5 text-bamboo-400 font-bold">
               <CheckCircle2 className="w-3.5 h-3.5" /> Synced
             </span>
           )}
@@ -568,7 +568,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             <button
               onClick={handleDownload}
               disabled={downloading || isOffline}
-              className="flex items-center gap-1.5 text-indigo-400 font-bold disabled:opacity-40"
+              className="flex items-center gap-1.5 text-flame-400 font-bold disabled:opacity-40"
             >
               {downloading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -600,27 +600,27 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             <div id="reader" className="w-full h-full object-cover" />
 
             {scannerActive && !verifying && !result && (
-              <div className="absolute inset-0 border-[3px] border-dashed border-indigo-500/30 pointer-events-none rounded-2xl animate-pulse">
-                <div className="absolute top-1/2 left-0 w-full h-[2px] bg-indigo-500/80 shadow-lg shadow-indigo-500 animate-bounce" />
+              <div className="absolute inset-0 border-[3px] border-dashed border-flame-500/30 pointer-events-none rounded-2xl animate-pulse">
+                <div className="absolute top-1/2 left-0 w-full h-[2px] bg-flame-500/80 shadow-lg shadow-flame-500 animate-bounce" />
               </div>
             )}
 
             {verifying && (
               <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-                <Loader2 className="w-12 h-12 text-indigo-500 animate-spin" />
+                <Loader2 className="w-12 h-12 text-flame-500 animate-spin" />
                 <p className="font-bold text-sm text-zinc-300">Validating…</p>
               </div>
             )}
 
             {/* SUCCESS — big check, large touch target */}
             {result?.ok && (
-              <div className="absolute inset-0 bg-emerald-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <CheckCircle2 className="w-24 h-24 text-emerald-400 animate-bounce" />
+              <div className="absolute inset-0 bg-bamboo-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
+                <CheckCircle2 className="w-24 h-24 text-bamboo-400 animate-bounce" />
                 <div>
-                  <p className="text-xs text-emerald-400 font-bold uppercase tracking-widest">
+                  <p className="text-xs text-bamboo-400 font-bold uppercase tracking-widest">
                     Access Granted
                     {result.source === "offline" && (
-                      <span className="ml-1 text-amber-400">· Offline</span>
+                      <span className="ml-1 text-gold-400">· Offline</span>
                     )}
                   </p>
                   <h3 className="text-3xl font-bold font-heading text-white mt-1">
@@ -644,22 +644,22 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
               </div>
             )}
 
-            {/* ALREADY USED — distinct amber state so staff read it instantly */}
+            {/* ALREADY USED — distinct gold state so staff read it instantly */}
             {result && !result.ok && result.alreadyUsed && (
-              <div className="absolute inset-0 bg-amber-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <AlertTriangle className="w-24 h-24 text-amber-400 animate-bounce" />
+              <div className="absolute inset-0 bg-gold-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
+                <AlertTriangle className="w-24 h-24 text-gold-400 animate-bounce" />
                 <div>
-                  <p className="text-xs text-amber-300 font-bold uppercase tracking-widest">
+                  <p className="text-xs text-gold-300 font-bold uppercase tracking-widest">
                     Already Used
                     {result.source === "offline" && (
-                      <span className="ml-1 text-amber-400">· Offline</span>
+                      <span className="ml-1 text-gold-400">· Offline</span>
                     )}
                   </p>
                   <h3 className="text-2xl font-bold text-white mt-2 leading-snug">
                     This ticket has already been used
                   </h3>
                   {result.usedAt && (
-                    <p className="text-amber-200/80 text-sm mt-2">
+                    <p className="text-gold-200/80 text-sm mt-2">
                       Checked in{" "}
                       {new Date(result.usedAt).toLocaleString("en-NG", {
                         dateStyle: "medium",
@@ -668,7 +668,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                     </p>
                   )}
                   {result.ref && (
-                    <p className="text-amber-200/60 text-xs mt-1">
+                    <p className="text-gold-200/60 text-xs mt-1">
                       Ref: <span className="font-mono">{result.ref}</span>
                     </p>
                   )}
@@ -684,20 +684,20 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
 
             {/* ERROR — big X, large touch target (not-found / wrong event / invalid) */}
             {result && !result.ok && !result.alreadyUsed && (
-              <div className="absolute inset-0 bg-red-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
+              <div className="absolute inset-0 bg-flame-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
                 <XCircle className="w-24 h-24 text-EE3D5A animate-bounce" />
                 <div>
-                  <p className="text-xs text-red-400 font-bold uppercase tracking-widest">
+                  <p className="text-xs text-flame-400 font-bold uppercase tracking-widest">
                     Access Denied
                     {result.source === "offline" && (
-                      <span className="ml-1 text-amber-400">· Offline</span>
+                      <span className="ml-1 text-gold-400">· Offline</span>
                     )}
                   </p>
                   <h3 className="text-xl font-bold text-white mt-2 leading-snug">
                     {result.error}
                   </h3>
                   {scanDebug && result.debug && (
-                    <p className="text-red-300/70 text-[10px] font-mono mt-3 break-all max-w-[280px] mx-auto">
+                    <p className="text-flame-300/70 text-[10px] font-mono mt-3 break-all max-w-[280px] mx-auto">
                       {result.debug}
                     </p>
                   )}
@@ -713,7 +713,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
           </div>
 
           {isOffline && !hasOfflineData && (
-            <p className="text-xs text-amber-400 text-center max-w-xs">
+            <p className="text-xs text-gold-400 text-center max-w-xs">
               You are offline and have no downloaded dataset. Reconnect and tap
               Download to enable offline scanning.
             </p>
@@ -723,7 +723,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
         {/* History */}
         <div className="w-full md:w-80 flex flex-col bg-white/5 border border-white/5 rounded-2xl p-6 h-[400px]">
           <h3 className="text-md font-bold font-heading mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-            <History className="w-4 h-4 text-indigo-400" />
+            <History className="w-4 h-4 text-flame-400" />
             Check-In History ({history.length})
           </h3>
           <div className="flex-1 overflow-y-auto space-y-3 custom-scrollbar pr-1">
@@ -738,8 +738,8 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                   className={cn(
                     "p-3 rounded-xl border text-xs flex justify-between items-center",
                     h.status === "success"
-                      ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400"
-                      : "bg-EE3D5A/5 border-red-500/10 text-red-400"
+                      ? "bg-bamboo-500/5 border-bamboo-500/10 text-bamboo-400"
+                      : "bg-[#FF3D1F]/5 border-flame-500/10 text-flame-400"
                   )}
                 >
                   <div className="space-y-0.5 truncate flex-1 mr-2">
@@ -756,7 +756,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                       className={cn(
                         "text-[9px] font-bold uppercase",
                         h.source === "offline"
-                          ? "text-amber-400"
+                          ? "text-gold-400"
                           : "text-zinc-600"
                       )}
                     >

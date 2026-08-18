@@ -560,11 +560,11 @@ export async function POST(req: Request) {
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8; padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:560px; background:#F5F0E8; border-radius:24px; border:1px solid #80B0EC; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
+        <table width="100%" style="max-width:560px; background:#F5F0E8; border-radius:24px; border:1px solid #7A7570; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
 
           <!-- Header -->
           <tr>
-            <td style="background:linear-gradient(135deg,#0249E1 0%,#EE3D5A 100%); padding:32px 40px; text-align:center;">
+            <td style="background:linear-gradient(135deg,#FF3D1F 0%,#E02C10 100%); padding:32px 40px; text-align:center;">
               <span style="font-size:28px;">💰</span>
               <div style="margin-top:8px;">
                 <span style="font-size:26px; font-weight:800; color:#F5F0E8; letter-spacing:-0.5px;">
@@ -579,36 +579,36 @@ export async function POST(req: Request) {
           <tr>
             <td style="padding:40px 40px 24px 40px;">
               <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">Congratulations, ${profile?.full_name || "Organizer"}! 🎉</h2>
-              <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 28px 0;">
+              <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
                 A new free ticket booking has been successfully confirmed for your event <strong>${eventTitle}</strong>. Here are the details of the registration:
               </p>
 
               <!-- Transaction details card -->
-              <div style="background:#F5F0E8; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:20px;">
+              <div style="background:#F5F0E8; border:1px solid #7A7570; border-radius:16px; padding:20px; margin-bottom:20px;">
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Buyer Name:</strong> ${buyerName}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Buyer Name:</strong> ${buyerName}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Buyer Email:</strong> ${buyerEmail}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Buyer Email:</strong> ${buyerEmail}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Ticket Type:</strong> ${ticket_type_name}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Ticket Type:</strong> ${ticket_type_name}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Quantity:</strong> ${quantity}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Quantity:</strong> ${quantity}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Total Paid:</strong> Free</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Total Paid:</strong> Free</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Reference:</strong> ${reference}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Reference:</strong> ${reference}</td>
                   </tr>
                 </table>
               </div>
 
               <p style="font-size:13px; color:#A89F8F; line-height:1.6; margin:24px 0 0; text-align:center;">
-                You can view attendee details and financial reports directly on your <a href="https://asikko.com/organizer" style="color:#0249E1; font-weight:bold; text-decoration:none;">Organizer Dashboard</a>.
+                You can view attendee details and financial reports directly on your <a href="https://asikko.com/organizer" style="color:#FF3D1F; font-weight:bold; text-decoration:none;">Organizer Dashboard</a>.
               </p>
 
             </td>
@@ -617,7 +617,7 @@ export async function POST(req: Request) {
           <!-- Divider -->
           <tr>
             <td style="padding:0 40px;">
-              <div style="height:1px; background:#80B0EC;"></div>
+              <div style="height:1px; background:#7A7570;"></div>
             </td>
           </tr>
 

@@ -226,7 +226,7 @@ export default function TeamAccessPage() {
       </div>
 
       {successMsg && (
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-sm text-green-700 font-semibold shadow-sm">
+        <div className="bg-bamboo-50 border border-bamboo-200 rounded-xl p-4 text-sm text-bamboo-700 font-semibold shadow-sm">
           {successMsg}
         </div>
       )}

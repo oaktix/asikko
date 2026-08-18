@@ -37,7 +37,7 @@ export default function PulseRail({
     <div data-reveal className="w-full mb-16 relative z-10">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold font-heading text-indigo-500 tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-bold font-heading text-flame-500 tracking-tight">
             {title}
           </h2>
           {subtitle && (
@@ -47,7 +47,7 @@ export default function PulseRail({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="flex items-center gap-1.5 text-indigo-500 hover:text-indigo-600 transition-colors font-bold text-sm mt-4 sm:mt-0 group"
+            className="flex items-center gap-1.5 text-flame-500 hover:text-flame-600 transition-colors font-bold text-sm mt-4 sm:mt-0 group"
           >
             View all <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>
@@ -63,7 +63,7 @@ export default function PulseRail({
               key={event.id}
               className="block group"
             >
-              <div className="glass-card overflow-hidden h-full flex flex-col border border-zinc-200/50 dark:border-white/5 hover:border-indigo-500/30 transition-colors hover:shadow-md hover:shadow-indigo-500/5">
+              <div className="glass-card overflow-hidden h-full flex flex-col border border-zinc-200/50 dark:border-white/5 hover:border-flame-500/30 transition-colors hover:shadow-md hover:shadow-flame-500/5">
                 <div className="relative h-40 w-full bg-zinc-800 overflow-hidden shrink-0">
                   {event.featured_image ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -91,7 +91,7 @@ export default function PulseRail({
                     {event.start_date ? format(new Date(event.start_date), "MMM d, yyyy") : "TBA"}
                   </p>
                   {reason && (
-                    <span className="mt-2 inline-flex w-fit items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+                    <span className="mt-2 inline-flex w-fit items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-flame-500/10 text-flame-600 dark:text-flame-300">
                       {reason}
                     </span>
                   )}

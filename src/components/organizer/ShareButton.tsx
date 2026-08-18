@@ -42,8 +42,8 @@ export default function ShareButton({ slug }: ShareButtonProps) {
       onClick={handleShare}
       className={`px-4 py-2.5 rounded-xl border transition-all text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer select-none w-full ${
         copied
-          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-          : "bg-white/5 border-white/10 hover:border-indigo-500/30 hover:bg-indigo-600/10 text-zinc-300 hover:text-indigo-400"
+          ? "bg-bamboo-500/10 border-bamboo-500/30 text-bamboo-400"
+          : "bg-white/5 border-white/10 hover:border-flame-500/30 hover:bg-flame-600/10 text-zinc-300 hover:text-flame-400"
       }`}
     >
       {copied ? (

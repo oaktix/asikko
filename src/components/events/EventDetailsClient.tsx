@@ -113,9 +113,9 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
         recommendations={recs}
       />
       {isSuccess && (
-        <div className="mb-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-start gap-4 shadow-lg shadow-emerald-500/5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 animate-bounce" />
+        <div className="mb-6 p-5 rounded-2xl bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400 flex items-start gap-4 shadow-lg shadow-bamboo-500/5">
+          <div className="w-10 h-10 rounded-xl bg-bamboo-500/20 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5 text-bamboo-400 animate-bounce" />
           </div>
           <div className="space-y-1">
             <h4 className="font-bold text-zinc-900 dark:text-white text-base">Booking Confirmed! 🎉</h4>
@@ -167,7 +167,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
             actionButtonText = "Event Ended";
           } else if (isClosed || isSoldOut) {
             statusBadge = (
-              <span className="ml-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-EE3D5A/15 border border-red-500/30 text-red-400">
+              <span className="ml-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#FF3D1F]/15 border border-flame-500/30 text-flame-400">
                 Sold Out
               </span>
             );
@@ -180,7 +180,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
             const remaining = Number(ticket.capacity) - (ticket.sold_count || 0);
             if (remaining <= 5) {
               capacityText = (
-                <span className="text-rose-500 text-xs font-bold block mt-1">
+                <span className="text-flame-500 text-xs font-bold block mt-1">
                   🔥 Only {remaining} left!
                 </span>
               );
@@ -211,7 +211,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
             }
             
             earlyBirdText = (
-              <span className="text-amber-400 text-xs font-bold block mt-1">
+              <span className="text-gold-400 text-xs font-bold block mt-1">
                 ⏳ Early bird {details.join(" • ")}
               </span>
             );
@@ -222,13 +222,13 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
               key={idx} 
               className={`glass-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors group ${
                 isUnavailable 
-                  ? "border-red-500/10 opacity-60" 
-                  : "border-indigo-500/10 hover:border-indigo-500/30"
+                  ? "border-flame-500/10 opacity-60" 
+                  : "border-flame-500/10 hover:border-flame-500/30"
               }`}
             >
               <div className="space-y-1">
                 <h3 className={`text-xl font-bold font-heading transition-colors flex items-center ${
-                  isUnavailable ? "text-zinc-400 dark:text-zinc-400" : "text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-500"
+                  isUnavailable ? "text-zinc-400 dark:text-zinc-400" : "text-zinc-900 dark:text-zinc-100 group-hover:text-flame-500"
                 }`}>
                   {ticket.name}
                   {statusBadge}
@@ -253,14 +253,14 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                   <p className="text-xs text-zinc-500 uppercase font-bold tracking-wider">Price</p>
                   {isEarlyBirdActive ? (
                     <>
-                      <p className="text-xs text-amber-600 font-bold mb-1">
+                      <p className="text-xs text-gold-600 font-bold mb-1">
                         Early‑bird! ✅
                       </p>
                       <div className="flex items-baseline gap-2">
                         {Number(ticket.price) !== 0 && (
-                          <span className="text-amber-500 line-through text-sm">₦{Number(ticket.price).toLocaleString()}</span>
+                          <span className="text-gold-500 line-through text-sm">₦{Number(ticket.price).toLocaleString()}</span>
                         )}
-                        <span className="text-xl font-bold text-amber-600">₦{Number(ticket.early_bird_price ?? ticket.price).toLocaleString()}</span>
+                        <span className="text-xl font-bold text-gold-600">₦{Number(ticket.early_bird_price ?? ticket.price).toLocaleString()}</span>
                       </div>
                     </>
                   ) : (
@@ -270,7 +270,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                   )}
                   {!isUnavailable && Number(ticket.price) > 0 && event.allow_flexpay !== false && ticket.flexpay_available !== false && (
                     <div className="mt-2 max-w-[190px] ml-auto text-right">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">🟠 FlexPay Available</span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-flame-700 bg-flame-100 px-2 py-0.5 rounded-full">🟠 FlexPay Available</span>
                       <p className="text-[11px] text-zinc-500 mt-1 leading-snug">Reserve your ticket today with just 30% upfront.</p>
                       <p className="text-[11px] text-zinc-400 mt-0.5 leading-snug">Complete payment anytime before the event starts.</p>
                     </div>
@@ -287,7 +287,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                   <div className="flex flex-col gap-2">
                     <button 
                       onClick={() => setSelectedTicket(ticket)}
-                      className="px-8 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors min-w-[120px]"
+                      className="px-8 py-3 rounded-xl bg-flame-600 text-white font-bold hover:bg-flame-700 transition-colors min-w-[120px]"
                     >
                       Select
                     </button>

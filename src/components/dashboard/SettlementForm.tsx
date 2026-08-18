@@ -64,29 +64,29 @@ export default function SettlementForm({ profile }: SettlementFormProps) {
 
   if (!isEditing && profile?.vendor_details?.payout_account_number) {
     return (
-      <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
-        <div className="flex items-center justify-between border-b border-[#80B0EC] pb-4">
+      <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
+        <div className="flex items-center justify-between border-b border-[#E0DAD0] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600 border border-green-100">
+            <div className="w-12 h-12 rounded-xl bg-bamboo-50 flex items-center justify-center text-bamboo-600 border border-bamboo-100">
               <Landmark className="w-6 h-6" />
             </div>
             <div>
               <p className="font-bold text-sm">Settlement Account</p>
-              <p className="text-xs text-green-600 flex items-center gap-1 font-semibold">
+              <p className="text-xs text-bamboo-600 flex items-center gap-1 font-semibold">
                 <Check className="w-3.5 h-3.5" /> Linked & Verified
               </p>
             </div>
           </div>
           <button
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 hover:border-indigo-500 hover:text-indigo-600 text-xs font-bold text-zinc-600 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 hover:border-flame-500 hover:text-flame-600 text-xs font-bold text-zinc-600 transition-all cursor-pointer"
           >
             <Edit2 className="w-3.5 h-3.5" /> Edit
           </button>
         </div>
 
         {success && (
-          <div className="p-3 rounded-lg bg-green-50 border border-green-200 text-green-700 text-xs font-semibold">
+          <div className="p-3 rounded-lg bg-bamboo-50 border border-bamboo-200 text-bamboo-700 text-xs font-semibold">
             {success}
           </div>
         )}
@@ -112,9 +112,9 @@ export default function SettlementForm({ profile }: SettlementFormProps) {
   }
 
   return (
-    <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
+    <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 border border-indigo-100">
+        <div className="w-12 h-12 rounded-xl bg-flame-50 flex items-center justify-center text-flame-500 border border-flame-100">
           <Landmark className="w-6 h-6" />
         </div>
         <div>
@@ -124,7 +124,7 @@ export default function SettlementForm({ profile }: SettlementFormProps) {
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-semibold">
+        <div className="p-3 rounded-lg bg-flame-50 border border-flame-200 text-flame-600 text-xs font-semibold">
           {error}
         </div>
       )}
@@ -202,7 +202,7 @@ export default function SettlementForm({ profile }: SettlementFormProps) {
           <button
             type="submit"
             disabled={loading}
-            className="flex-1 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/10"
+            className="flex-1 py-2.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-flame-500/10"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

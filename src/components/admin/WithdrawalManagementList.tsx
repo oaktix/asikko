@@ -20,42 +20,42 @@ interface Props {
 
 export default function WithdrawalManagementList({ withdrawals, onAction, loadingIds = new Set() }: Props) {
   return (
-    <div className="overflow-x-auto glass-card p-4 bg-white border border-[#80B0EC] shadow-sm">
-      <table className="min-w-full divide-y divide-gray-200">
-        <thead className="bg-gray-50">
+    <div className="overflow-x-auto glass-card p-4 bg-white border border-[#E0DAD0] shadow-sm">
+      <table className="min-w-full divide-y divide-zinc-200">
+        <thead className="bg-zinc-50">
           <tr>
-            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendor</th>
-            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount (₦)</th>
-            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Requested</th>
-            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-            <th className="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Vendor</th>
+            <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Type</th>
+            <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Amount (₦)</th>
+            <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Requested</th>
+            <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">Status</th>
+            <th className="px-4 py-2 text-center text-xs font-medium text-zinc-500 uppercase tracking-wider">Actions</th>
           </tr>
         </thead>
-        <tbody className="bg-white divide-y divide-gray-100">
+        <tbody className="bg-white divide-y divide-zinc-100">
           {withdrawals.map((w) => (
-            <tr key={w.id} className="hover:bg-gray-50 transition-colors">
-              <td className="px-4 py-2 text-sm text-gray-700">{w.vendor_id}</td>
+            <tr key={w.id} className="hover:bg-zinc-50 transition-colors">
+              <td className="px-4 py-2 text-sm text-zinc-700">{w.vendor_id}</td>
               <td className="px-4 py-2 text-sm">
                 {w.kind === "affiliate" ? (
-                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-[#0249E1]/10 text-[#0249E1]">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-[#FF3D1F]/10 text-[#FF3D1F]">
                     Affiliate
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-600">
+                  <span className="px-2 py-0.5 rounded text-xs font-medium bg-flame-50 text-flame-600">
                     Organizer
                   </span>
                 )}
               </td>
-              <td className="px-4 py-2 text-sm font-semibold text-indigo-600">{w.amount.toLocaleString()}</td>
-              <td className="px-4 py-2 text-sm text-gray-500">{new Date(w.requested_at).toLocaleDateString()}</td>
+              <td className="px-4 py-2 text-sm font-semibold text-flame-600">{w.amount.toLocaleString()}</td>
+              <td className="px-4 py-2 text-sm text-zinc-500">{new Date(w.requested_at).toLocaleDateString()}</td>
               <td className="px-4 py-2 text-sm">
                 <span className={`px-2 py-0.5 rounded text-xs font-medium ${
                   w.status === "pending"
-                    ? "bg-yellow-100 text-yellow-800"
+                    ? "bg-gold-100 text-gold-800"
                     : w.status === "approved"
-                    ? "bg-DAFB71 text-green-800"
-                    : "bg-rose-100 text-rose-800"
+                    ? "bg-DAFB71 text-bamboo-800"
+                    : "bg-flame-100 text-flame-800"
                 }`}>
                   {w.status}
                 </span>
@@ -66,7 +66,7 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
                     <button
                       disabled={loadingIds.has(w.id)}
                       onClick={() => onAction(w.id, "approve")}
-                      className="p-1 text-green-600 hover:bg-DAFB71 rounded-full transition-colors"
+                      className="p-1 text-bamboo-600 hover:bg-DAFB71 rounded-full transition-colors"
                       aria-label="Approve"
                     >
                       <CheckCircle className="w-5 h-5" />
@@ -74,14 +74,14 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
                     <button
                       disabled={loadingIds.has(w.id)}
                       onClick={() => onAction(w.id, "reject")}
-                      className="p-1 text-rose-600 hover:bg-rose-100 rounded-full transition-colors"
+                      className="p-1 text-flame-600 hover:bg-flame-100 rounded-full transition-colors"
                       aria-label="Reject"
                     >
                       <XCircle className="w-5 h-5" />
                     </button>
                   </div>
                 ) : (
-                  <Banknote className="w-5 h-5 text-gray-400" />
+                  <Banknote className="w-5 h-5 text-zinc-400" />
                 )}
               </td>
             </tr>

@@ -17,10 +17,10 @@ export const SOCIAL_HANDLE = "@asikkotickets";
  */
 export function socialLinksEmailHtml(): string {
   return `<p style="font-size:11px; color:#A89F8F; margin:8px 0 0;">
-                <a href="${SOCIAL_LINKS.instagram}" style="color:#0249E1; text-decoration:none; font-weight:600;">Instagram</a>
+                <a href="${SOCIAL_LINKS.instagram}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">Instagram</a>
                 &nbsp;·&nbsp;
-                <a href="${SOCIAL_LINKS.x}" style="color:#0249E1; text-decoration:none; font-weight:600;">X</a>
+                <a href="${SOCIAL_LINKS.x}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">X</a>
                 &nbsp;·&nbsp;
-                <a href="${SOCIAL_LINKS.tiktok}" style="color:#0249E1; text-decoration:none; font-weight:600;">TikTok</a>
+                <a href="${SOCIAL_LINKS.tiktok}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">TikTok</a>
               </p>`;
 }

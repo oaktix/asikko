@@ -26,7 +26,7 @@ function statusBadgeClasses(status?: string): string {
     case "paid":
     case "issued":
     case "valid":
-      return "bg-DAFB71/10 text-green-600 dark:text-green-400 border-green-500/20";
+      return "bg-DAFB71/10 text-bamboo-600 dark:text-bamboo-400 border-bamboo-500/20";
     case "pending":
       return "bg-[#FF3D1F]/10 text-[#FF3D1F] dark:text-[#FF3D1F] border-[#FF3D1F]/20";
     case "refunded":

@@ -77,7 +77,7 @@ export default async function VendorEventsPage() {
                         {startDate ? startDate.toLocaleDateString() : "TBA"}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-rose-500" />
+                        <MapPin className="w-4 h-4 text-flame-500" />
                         {event.venue_details?.name || "Virtual"}
                       </div>
                     </div>

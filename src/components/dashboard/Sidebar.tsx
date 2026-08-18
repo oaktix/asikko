@@ -132,7 +132,7 @@ export function Sidebar({ role }: SidebarProps) {
   const items = navItems[role] || navItems.user;
 
   return (
-    <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-[#F5F0E8] dark:bg-[#252236] border-r border-black/[0.06] dark:border-white/[0.08] relative">
+    <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-[#F5F0E8] dark:bg-[#1A1A1A] border-r border-black/[0.06] dark:border-white/[0.08] relative">
       <Link href="/" className="flex items-center mb-8 px-2" aria-label="Back to main website">
         <BrandLogo className="h-7 w-auto object-contain" />
       </Link>

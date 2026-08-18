@@ -90,8 +90,8 @@ export default function EventReviews({
         <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">Reviews</h2>
         {data?.summary.review_count ? (
           <div className="flex items-center gap-2 text-sm">
-            <span className="flex items-center gap-1 font-bold text-amber-500">
-              <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+            <span className="flex items-center gap-1 font-bold text-gold-500">
+              <Star className="w-4 h-4 fill-gold-500 text-gold-500" />
               {Number(data.summary.avg_rating ?? 0).toFixed(1)}
             </span>
             <span className="text-zinc-500">({data.summary.review_count})</span>
@@ -117,7 +117,7 @@ export default function EventReviews({
                 <Star
                   className={`w-7 h-7 transition-colors ${
                     (hover || rating) >= n
-                      ? "fill-amber-500 text-amber-500"
+                      ? "fill-gold-500 text-gold-500"
                       : "text-zinc-300 dark:text-zinc-700"
                   }`}
                 />
@@ -130,11 +130,11 @@ export default function EventReviews({
             placeholder="Tell others what the experience was like (optional)"
             maxLength={2000}
             rows={3}
-            className="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white outline-none focus:border-indigo-500 resize-none"
+            className="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white outline-none focus:border-flame-500 resize-none"
           />
-          {error && <p className="text-xs font-bold text-rose-500">{error}</p>}
+          {error && <p className="text-xs font-bold text-flame-500">{error}</p>}
           {success && (
-            <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Review submitted — thank you!</p>
+            <p className="text-xs font-bold text-bamboo-600 dark:text-bamboo-400">Review submitted — thank you!</p>
           )}
           <Button
             onClick={submit}
@@ -165,7 +165,7 @@ export default function EventReviews({
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-indigo-500/10 flex items-center justify-center text-sm font-bold text-indigo-500 overflow-hidden shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-flame-500/10 flex items-center justify-center text-sm font-bold text-flame-500 overflow-hidden shrink-0">
                     {r.profiles?.avatar_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={r.profiles.avatar_url} alt="" className="w-full h-full object-cover" />
@@ -191,7 +191,7 @@ export default function EventReviews({
                     <Star
                       key={n}
                       className={`w-3.5 h-3.5 ${
-                        n <= r.rating ? "fill-amber-500 text-amber-500" : "text-zinc-300 dark:text-zinc-700"
+                        n <= r.rating ? "fill-gold-500 text-gold-500" : "text-zinc-300 dark:text-zinc-700"
                       }`}
                     />
                   ))}

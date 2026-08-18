@@ -161,9 +161,9 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
   };
 
   return (
-    <div className="space-y-3 rounded-2xl border border-orange-200 bg-orange-50 p-4">
+    <div className="space-y-3 rounded-2xl border border-flame-200 bg-flame-50 p-4">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-flame-700">
           🟠 Asikko FlexPay
         </span>
         {countdown && <span className="text-xs font-semibold text-zinc-500">{countdown}</span>}
@@ -191,12 +191,12 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
             max={remaining}
             value={Number.isFinite(amount) ? amount : ""}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="w-full bg-white border border-zinc-200 rounded-xl pl-8 pr-4 py-3 focus:outline-none focus:border-orange-500 text-zinc-800 font-bold"
+            className="w-full bg-white border border-zinc-200 rounded-xl pl-8 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 font-bold"
           />
         </div>
         <div className="flex gap-2 pt-1">
-          <button type="button" onClick={() => setAmount(minNow)} className="text-[11px] font-bold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-full hover:bg-orange-200 transition">Min {NGN(minNow)}</button>
-          <button type="button" onClick={() => setAmount(remaining)} className="text-[11px] font-bold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-full hover:bg-orange-200 transition">Pay full {NGN(remaining)}</button>
+          <button type="button" onClick={() => setAmount(minNow)} className="text-[11px] font-bold text-flame-700 bg-flame-100 px-2.5 py-1 rounded-full hover:bg-flame-200 transition">Min {NGN(minNow)}</button>
+          <button type="button" onClick={() => setAmount(remaining)} className="text-[11px] font-bold text-flame-700 bg-flame-100 px-2.5 py-1 rounded-full hover:bg-flame-200 transition">Pay full {NGN(remaining)}</button>
         </div>
       </div>
 
@@ -204,7 +204,7 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
       <div className="space-y-1.5">
         <Progress value={previewPct} />
         <div className="flex justify-between text-[11px] font-semibold">
-          <span className="text-orange-700">{Math.round(previewPct)}% after this payment</span>
+          <span className="text-flame-700">{Math.round(previewPct)}% after this payment</span>
           <span className="text-zinc-500">Balance left: {NGN(newRemaining)}</span>
         </div>
         {alreadyPaid > 0 && <p className="text-[11px] text-zinc-400">Currently {Math.round(paidPct)}% paid</p>}
@@ -212,7 +212,7 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
 
       {/* Reservation notice — shown before the first (reservation) payment */}
       {termsRequired && (
-        <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 leading-relaxed">
+        <div className="rounded-xl bg-gold-50 border border-gold-200 p-3 text-xs text-gold-800 leading-relaxed">
           <p className="font-bold mb-1">🎟️ Reservation notice</p>
           Your first payment secures your ticket reservation and is <strong>non-refundable</strong>. If you later qualify
           for a refund, only eligible installments paid after this deposit may be refunded, less processing fees.
@@ -222,10 +222,10 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
       {/* Terms */}
       {termsRequired && (
         <label className="flex items-start gap-2 text-xs text-zinc-600 cursor-pointer">
-          <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 accent-orange-600" />
+          <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 accent-flame-600" />
           <span>
             I accept the{" "}
-            <Link href="/flexpay/terms" target="_blank" className="text-orange-700 font-bold underline">
+            <Link href="/flexpay/terms" target="_blank" className="text-flame-700 font-bold underline">
               FlexPay Terms &amp; Conditions
             </Link>
             , and I understand my reservation deposit is non-refundable. My ticket is reserved now and issued once fully
@@ -234,12 +234,12 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
         </label>
       )}
 
-      {error && <p className="text-rose-500 text-xs font-bold text-center">{error}</p>}
+      {error && <p className="text-flame-500 text-xs font-bold text-center">{error}</p>}
 
       <button
         onClick={handlePay}
         disabled={!canPay}
-        className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF3D1F] to-[#E02C10] text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-flame-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Initializing…</> : `Reserve & Pay ${NGN(amount || 0)}`}
       </button>

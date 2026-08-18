@@ -129,7 +129,7 @@ export default function PublicTabBar() {
                   onClick={() => handleHubSelect("/professionals")}
                   className="press flex flex-col items-start p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition-all text-left group"
                 >
-                  <Sparkles className="w-5 h-5 text-amber-400 mb-1.5 group-hover:scale-110 transition-transform" />
+                  <Sparkles className="w-5 h-5 text-gold-400 mb-1.5 group-hover:scale-110 transition-transform" />
                   <span className="text-xs font-bold block text-white">Hire Pros</span>
                   <span className="text-[10px] text-zinc-400 block">DJs, sound, caterers</span>
                 </button>

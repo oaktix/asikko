@@ -184,7 +184,7 @@ export default function Wizard({
           aria-valuetext={`Step ${current + 1} of ${total}`}
         >
           <motion.div
-            className="h-full rounded-full bg-indigo-500"
+            className="h-full rounded-full bg-flame-500"
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.4, ease: WIZARD_EASE }}
           />
@@ -195,7 +195,7 @@ export default function Wizard({
       </div>
 
       {step.encourage != null && (
-        <p className="mb-5 text-sm font-semibold text-indigo-500">{step.encourage}</p>
+        <p className="mb-5 text-sm font-semibold text-flame-500">{step.encourage}</p>
       )}
 
       {/* Animated step body */}
@@ -235,7 +235,7 @@ export default function Wizard({
       {/* Error region — always present so screen readers announce changes. */}
       <div aria-live="assertive" className="min-h-[1.25rem]">
         {error && (
-          <p className="mt-3 text-center text-xs font-bold text-indigo-500" role="alert">
+          <p className="mt-3 text-center text-xs font-bold text-flame-500" role="alert">
             {error}
           </p>
         )}
@@ -246,7 +246,7 @@ export default function Wizard({
         type="button"
         onClick={() => void next()}
         disabled={submitting}
-        className="press mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-3.5 font-bold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-600 disabled:opacity-60"
+        className="press mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-flame-500 py-3.5 font-bold text-white shadow-lg shadow-flame-500/20 transition-all hover:bg-flame-600 disabled:opacity-60"
       >
         {submitting ? (
           <Loader2 className="h-5 w-5 animate-spin" style={{ animationDuration: "0.6s" }} />

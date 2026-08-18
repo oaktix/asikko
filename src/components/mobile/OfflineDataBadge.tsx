@@ -57,7 +57,7 @@ export default function OfflineDataBadge({
         role="status"
         aria-live="polite"
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400",
+          "inline-flex items-center gap-1.5 rounded-full border border-flame-500/20 bg-flame-500/10 px-2.5 py-1 text-[11px] font-bold text-flame-600 dark:text-flame-400",
           className
         )}
       >

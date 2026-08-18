@@ -404,7 +404,7 @@ export default async function OrganizerAmplifyPage() {
                                       <td className="py-2 pr-3 font-semibold text-zinc-800 dark:text-zinc-100">
                                         {a.name}
                                         {a.status === "removed" && (
-                                          <span className="ml-1.5 text-[10px] text-rose-500 font-bold">
+                                          <span className="ml-1.5 text-[10px] text-flame-500 font-bold">
                                             (removed)
                                           </span>
                                         )}

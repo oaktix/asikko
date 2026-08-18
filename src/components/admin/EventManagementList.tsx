@@ -131,7 +131,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
   return (
     <div className="space-y-6">
       {error && (
-        <div className="bg-EE3D5A/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm flex items-center gap-3">
+        <div className="bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-400 p-4 rounded-xl text-sm flex items-center gap-3">
           <ShieldAlert className="w-5 h-5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -144,7 +144,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Total Events</p>
             <p className="text-3xl font-bold font-heading text-white">{total}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+          <div className="w-10 h-10 rounded-lg bg-flame-500/10 border border-flame-500/20 flex items-center justify-center text-flame-400">
             <Calendar className="w-5 h-5" />
           </div>
         </div>
@@ -152,9 +152,9 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
         <div className="glass-card p-5 bg-zinc-900/40 border border-zinc-800 rounded-2xl flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Live & Active</p>
-            <p className="text-3xl font-bold font-heading text-emerald-400">{publishedCount}</p>
+            <p className="text-3xl font-bold font-heading text-bamboo-400">{publishedCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-10 h-10 rounded-lg bg-bamboo-500/10 border border-bamboo-500/20 flex items-center justify-center text-bamboo-400">
             <CheckCircle2 className="w-5 h-5" />
           </div>
         </div>
@@ -172,9 +172,9 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
         <div className="glass-card p-5 bg-zinc-900/40 border border-zinc-800 rounded-2xl flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Ended / Cancelled</p>
-            <p className="text-3xl font-bold font-heading text-amber-500">{otherCount}</p>
+            <p className="text-3xl font-bold font-heading text-gold-500">{otherCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+          <div className="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-500">
             <ShieldAlert className="w-5 h-5" />
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
             placeholder="Search events by title or organizer..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-black/40 border border-zinc-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-550 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+            className="w-full bg-black/40 border border-zinc-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-550 focus:outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500 transition-all font-medium"
           />
         </div>
       </div>
@@ -229,14 +229,14 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={event.featured_image} alt={event.title} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-indigo-900 to-black flex items-center justify-center text-[10px] text-zinc-500 font-bold">
+                            <div className="w-full h-full bg-gradient-to-br from-flame-900 to-black flex items-center justify-center text-[10px] text-zinc-500 font-bold">
                               ASIKKO
                             </div>
                           )}
                         </div>
                         <div>
                           {event.slug ? (
-                            <Link href={`/events/${event.slug}`} target="_blank" className="font-bold text-zinc-100 text-sm hover:underline hover:text-indigo-400 flex items-center gap-1">
+                            <Link href={`/events/${event.slug}`} target="_blank" className="font-bold text-zinc-100 text-sm hover:underline hover:text-flame-400 flex items-center gap-1">
                               {event.title} <Eye className="w-3.5 h-3.5 inline text-zinc-500" />
                             </Link>
                           ) : (
@@ -264,11 +264,11 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                         </p>
                         <div className="text-[10px]">
                           {event.absorb_fees ? (
-                            <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold uppercase">
+                            <span className="px-2 py-0.5 rounded bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400 font-bold uppercase">
                               Absorbs platform fee
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-bold uppercase">
+                            <span className="px-2 py-0.5 rounded bg-flame-500/10 border border-flame-500/20 text-flame-400 font-bold uppercase">
                               Adds fee to ticket
                             </span>
                           )}
@@ -277,7 +277,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                     </td>
                     <td className="px-6 py-4 text-center">
                       {event.status === "published" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400">
                           Published
                         </span>
                       ) : event.status === "draft" ? (
@@ -285,7 +285,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                           Draft
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 border border-amber-500/20 text-amber-505">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500/10 border border-gold-500/20 text-gold-700">
                           {event.status}
                         </span>
                       )}
@@ -296,7 +296,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                           <button
                             onClick={() => handleUpdateStatus(event.id, "published")}
                             disabled={loadingId === event.id}
-                            className="p-2 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all flex items-center gap-1 disabled:opacity-50 cursor-pointer"
+                            className="p-2 rounded bg-flame-600 hover:bg-flame-700 text-white text-xs font-bold transition-all flex items-center gap-1 disabled:opacity-50 cursor-pointer"
                             title="Publish Event"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" /> Publish
@@ -315,7 +315,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                         {/* Edit — full CRUD for super-admin */}
                         <Link
                           href={`/admin/events/${event.id}/edit`}
-                          className="p-2 rounded bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-400 hover:text-amber-300 transition-all flex items-center gap-1 text-xs font-bold"
+                          className="p-2 rounded bg-gold-500/10 hover:bg-gold-500/20 border border-gold-500/20 text-gold-400 hover:text-gold-300 transition-all flex items-center gap-1 text-xs font-bold"
                           title="Edit Event"
                         >
                           <Pencil className="w-3.5 h-3.5" /> Edit
@@ -324,7 +324,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                         <button
                           onClick={() => handleDeleteEvent(event.id)}
                           disabled={loadingId === event.id}
-                          className="p-2 rounded bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 transition-all disabled:opacity-50 cursor-pointer"
+                          className="p-2 rounded bg-flame-500/10 hover:bg-flame-500/20 border border-flame-500/20 text-flame-400 transition-all disabled:opacity-50 cursor-pointer"
                           title="Delete Event"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

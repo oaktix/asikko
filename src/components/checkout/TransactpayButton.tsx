@@ -190,7 +190,7 @@ export default function TransactpayButton({
       <button
         onClick={handlePay}
         disabled={loading}
-        className="w-full py-4 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:bg-indigo-400"
+        className="w-full py-4 rounded-xl bg-flame-600 text-white font-bold hover:bg-flame-700 transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:bg-flame-400"
       >
         {loading ? (
           <>
@@ -202,7 +202,7 @@ export default function TransactpayButton({
         )}
       </button>
       {errorMsg && (
-        <p className="text-rose-500 text-xs font-bold text-center">{errorMsg}</p>
+        <p className="text-flame-500 text-xs font-bold text-center">{errorMsg}</p>
       )}
     </div>
   );

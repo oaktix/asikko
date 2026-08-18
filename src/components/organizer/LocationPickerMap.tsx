@@ -13,7 +13,7 @@ const LeafletMarker = Marker as any;
 
 // Custom marker icon using an elegant SVG to bypass standard Leaflet asset bundling issues
 const customIcon = typeof window !== "undefined" ? L.divIcon({
-  html: `<div class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 border-2 border-white shadow-xl text-white">
+  html: `<div class="flex items-center justify-center w-8 h-8 rounded-full bg-flame-600 border-2 border-white shadow-xl text-white">
            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
          </div>`,
   className: "custom-leaflet-pin",
@@ -75,10 +75,10 @@ export default function LocationPickerMap({ lat, lng, onChange }: LocationPicker
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs text-zinc-400 font-bold uppercase tracking-wider">
         <span className="flex items-center gap-1">
-          <MapPin className="w-3.5 h-3.5 text-indigo-500" /> Click on the map to pinpoint venue location
+          <MapPin className="w-3.5 h-3.5 text-flame-500" /> Click on the map to pinpoint venue location
         </span>
         {geocoding && (
-          <span className="flex items-center gap-1 text-indigo-400 animate-pulse">
+          <span className="flex items-center gap-1 text-flame-400 animate-pulse">
             <Loader2 className="w-3 h-3 animate-spin" /> Resolving address...
           </span>
         )}

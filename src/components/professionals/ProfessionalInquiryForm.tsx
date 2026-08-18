@@ -113,7 +113,7 @@ export default function ProfessionalInquiryForm({
               onChange={(e) => update("name", e.target.value)}
               placeholder="Full name"
               required
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30 transition-all"
             />
           </div>
           <div>
@@ -124,7 +124,7 @@ export default function ProfessionalInquiryForm({
               onChange={(e) => update("email", e.target.value)}
               placeholder="you@example.com"
               required
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30 transition-all"
             />
           </div>
           <div>
@@ -134,7 +134,7 @@ export default function ProfessionalInquiryForm({
               value={formData.phone}
               onChange={(e) => update("phone", e.target.value)}
               placeholder="+234..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30 transition-all"
             />
           </div>
           <div>
@@ -144,7 +144,7 @@ export default function ProfessionalInquiryForm({
               value={formData.whatsapp}
               onChange={(e) => update("whatsapp", e.target.value)}
               placeholder="+234..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30 transition-all"
             />
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function ProfessionalInquiryForm({
       render: () => (
         <div className="space-y-4">
           {/* Event Details */}
-          <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-[#80B0EC] dark:border-white/5 space-y-3">
+          <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-[#E0DAD0] dark:border-white/5 space-y-3">
             <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
               <CalendarDays className="w-3.5 h-3.5" /> Event Details (optional)
             </p>
@@ -174,7 +174,7 @@ export default function ProfessionalInquiryForm({
                 <select
                   value={formData.event_type}
                   onChange={(e) => update("event_type", e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30"
                 >
                   <option value="">Select type</option>
                   {EVENT_TYPES.map((t) => (
@@ -189,7 +189,7 @@ export default function ProfessionalInquiryForm({
                   value={formData.event_date}
                   onChange={(e) => update("event_date", e.target.value)}
                   min={new Date().toISOString().split("T")[0]}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30"
                 />
               </div>
               <div>
@@ -199,7 +199,7 @@ export default function ProfessionalInquiryForm({
                   value={formData.event_location}
                   onChange={(e) => update("event_location", e.target.value)}
                   placeholder="City, venue, or address"
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30"
                 />
               </div>
               <div>
@@ -212,7 +212,7 @@ export default function ProfessionalInquiryForm({
                   onChange={(e) => update("budget", e.target.value)}
                   placeholder="Your budget"
                   min={0}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30"
                 />
               </div>
             </div>
@@ -229,7 +229,7 @@ export default function ProfessionalInquiryForm({
               placeholder={`Tell ${professionalName} what you need and any specific requirements...`}
               required
               rows={4}
-              className="w-full px-3.5 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all resize-none leading-relaxed"
+              className="w-full px-3.5 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30 transition-all resize-none leading-relaxed"
             />
           </div>
 
@@ -244,8 +244,8 @@ export default function ProfessionalInquiryForm({
   if (submitted) {
     return (
       <div className="space-y-3">
-        <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-          <CheckCircle className="w-10 h-10 text-emerald-500 mx-auto mb-3" />
+        <div className="p-6 rounded-2xl bg-bamboo-500/10 border border-bamboo-500/20 text-center">
+          <CheckCircle className="w-10 h-10 text-bamboo-500 mx-auto mb-3" />
           <h3 className="font-bold text-zinc-900 dark:text-zinc-100 mb-1">Inquiry Sent!</h3>
           <p className="text-sm text-zinc-500">
             Your message has been sent to <strong>{professionalName}</strong>. They will get back to you soon.
@@ -258,7 +258,7 @@ export default function ProfessionalInquiryForm({
   return (
     <div className="space-y-4">
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-600 text-sm">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           {error}
         </div>

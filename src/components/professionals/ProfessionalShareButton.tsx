@@ -85,7 +85,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
 
             {/* Header */}
             <div className="mb-6">
-              <span className="text-[10px] uppercase font-bold text-indigo-400 tracking-wider">Share Profile</span>
+              <span className="text-[10px] uppercase font-bold text-flame-400 tracking-wider">Share Profile</span>
               <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-white mt-1 line-clamp-1">{name}</h2>
               <p className="text-zinc-500 text-xs mt-1">Scan the QR code or copy the profile link to share.</p>
             </div>
@@ -98,7 +98,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={qrCodeUrl} alt={`QR code for ${name}`} className="w-full h-full object-contain" />
                   </div>
-                  <button onClick={handleDownloadQR} className="inline-flex items-center gap-2 text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer">
+                  <button onClick={handleDownloadQR} className="inline-flex items-center gap-2 text-xs font-bold text-flame-400 hover:text-flame-300 transition-colors cursor-pointer">
                     <Download className="w-3.5 h-3.5" /> Download QR Code
                   </button>
                 </div>
@@ -114,7 +114,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
               <span className="text-xs text-zinc-500 select-none font-medium truncate flex-1 min-w-0 text-left">{shareUrl}</span>
               <button
                 onClick={handleCopyLink}
-                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer ${copied ? "bg-emerald-500/10 text-emerald-400" : "bg-indigo-600 hover:bg-indigo-700 text-white"}`}
+                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer ${copied ? "bg-bamboo-500/10 text-bamboo-400" : "bg-flame-600 hover:bg-flame-700 text-white"}`}
               >
                 {copied ? <><Check className="w-3.5 h-3.5" /> Copied!</> : <><Copy className="w-3.5 h-3.5" /> Copy Link</>}
               </button>
@@ -126,7 +126,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
                 <a
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${name} - ${shareUrl}`)}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-xl bg-DAFB71/10 border border-green-500/20 hover:bg-DAFB71/20 text-green-400 flex items-center justify-center transition-all"
+                  className="w-11 h-11 rounded-xl bg-DAFB71/10 border border-bamboo-500/20 hover:bg-DAFB71/20 text-bamboo-400 flex items-center justify-center transition-all"
                   aria-label="Share on WhatsApp"
                 >
                   <Send className="w-5 h-5 rotate-45 -translate-x-0.5" />
@@ -144,7 +144,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
                 <a
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20 text-blue-400 flex items-center justify-center transition-all"
+                  className="w-11 h-11 rounded-xl bg-flame-500/10 border border-flame-500/20 hover:bg-flame-500/20 text-flame-400 flex items-center justify-center transition-all"
                   aria-label="Share on Facebook"
                 >
                   <span className="font-bold text-lg leading-none -translate-y-0.5">f</span>
@@ -155,7 +155,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
                   onClick={handleNativeShare}
                   className="w-full py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-850 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-900 dark:text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
-                  <ExternalLink className="w-4 h-4 text-indigo-400" /> Share via Device...
+                  <ExternalLink className="w-4 h-4 text-flame-400" /> Share via Device...
                 </button>
               )}
             </div>

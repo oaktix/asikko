@@ -18,11 +18,11 @@ export default function HomepageProfessionalsSection({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-xs font-bold text-amber-600 uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/10 text-xs font-bold text-gold-600 uppercase tracking-wide">
               <Users className="w-3.5 h-3.5" /> Event Professionals
             </span>
           </div>
-          <h2 className="text-3xl font-bold font-heading text-indigo-500 tracking-tight">
+          <h2 className="text-3xl font-bold font-heading text-flame-500 tracking-tight">
             Discover Event Professionals
           </h2>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5 max-w-lg">
@@ -31,7 +31,7 @@ export default function HomepageProfessionalsSection({
         </div>
         <Link
           href="/professionals"
-          className="flex items-center gap-1.5 text-indigo-500 hover:text-indigo-600 transition-colors font-bold text-sm mt-4 sm:mt-0 group"
+          className="flex items-center gap-1.5 text-flame-500 hover:text-flame-600 transition-colors font-bold text-sm mt-4 sm:mt-0 group"
         >
           Browse all professionals <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </Link>
@@ -49,19 +49,19 @@ export default function HomepageProfessionalsSection({
       </div>
 
       {/* CTA Banner */}
-      <div className="mt-8 rounded-3xl bg-gradient-to-r from-indigo-500 to-indigo-600 p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="mt-8 rounded-3xl bg-gradient-to-r from-flame-500 to-flame-600 p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="text-center sm:text-left">
           <h3 className="text-xl font-bold text-white mb-1">
             Are you an event professional?
           </h3>
-          <p className="text-indigo-100 text-sm">
+          <p className="text-flame-100 text-sm">
             Create your free profile and start receiving bookings from thousands of event organisers.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
           <Link
             href="/professionals/register"
-            className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-md shadow-amber-500/20 text-center"
+            className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition-all shadow-md shadow-gold-500/20 text-center"
           >
             Join as a Professional
           </Link>

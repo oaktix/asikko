@@ -59,7 +59,7 @@ export default async function UserDashboard() {
           className="absolute top-0 right-0 w-64 h-64 -mr-20 -mt-20 rounded-full pointer-events-none"
           style={{
             background:
-              "rgba(148,50,249,0.08)",
+              "rgba(255,61,31,0.08)",
           }}
         />
       </div>
@@ -79,8 +79,8 @@ export default async function UserDashboard() {
           </div>
         </div>
         <div className="glass-card p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-rose-600/10 flex items-center justify-center">
-            <Heart className="w-6 h-6 text-rose-500" />
+          <div className="w-12 h-12 rounded-xl bg-flame-600/10 flex items-center justify-center">
+            <Heart className="w-6 h-6 text-flame-500" />
           </div>
           <div>
             <p className="text-sm text-zinc-500">Saved Events</p>

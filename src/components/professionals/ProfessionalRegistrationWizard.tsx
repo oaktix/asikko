@@ -214,8 +214,8 @@ export default function ProfessionalRegistrationWizard({
   if (submitted) {
     return (
       <div className="max-w-lg mx-auto text-center py-16 px-6">
-        <div className="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-6">
-          <CheckCircle className="w-10 h-10 text-emerald-500" />
+        <div className="w-20 h-20 rounded-full bg-bamboo-500/10 flex items-center justify-center mx-auto mb-6">
+          <CheckCircle className="w-10 h-10 text-bamboo-500" />
         </div>
         <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white mb-3">
           {additional ? "New Profile Submitted!" : "Profile Submitted!"}
@@ -228,13 +228,13 @@ export default function ProfessionalRegistrationWizard({
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={() => router.push("/professional")}
-            className="px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all"
+            className="px-6 py-3 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all"
           >
             Go to Your Profiles
           </button>
           <button
             onClick={() => router.push("/professionals")}
-            className="px-6 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+            className="px-6 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
           >
             Browse Professionals
           </button>
@@ -250,7 +250,7 @@ export default function ProfessionalRegistrationWizard({
         <div className="flex items-center gap-3">
           <div className="h-2 flex-1 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
             <motion.div
-              className="h-full rounded-full bg-indigo-500"
+              className="h-full rounded-full bg-flame-500"
               animate={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
               transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
             />
@@ -259,7 +259,7 @@ export default function ProfessionalRegistrationWizard({
             Step {step + 1} of {STEPS.length}
           </span>
         </div>
-        <p className="mt-3 text-sm font-semibold text-indigo-500">{ENCOURAGE[step]}</p>
+        <p className="mt-3 text-sm font-semibold text-flame-500">{ENCOURAGE[step]}</p>
       </div>
 
       {/* Step Content */}
@@ -282,7 +282,7 @@ export default function ProfessionalRegistrationWizard({
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 p-3 mb-5 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
+          <div className="flex items-center gap-2 p-3 mb-5 rounded-xl bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-600 text-sm">
             <AlertCircle className="w-4 h-4 flex-shrink-0" /> {error}
           </div>
         )}
@@ -427,8 +427,8 @@ export default function ProfessionalRegistrationWizard({
               </div>
             </div>
 
-            <div className="p-4 bg-indigo-500/5 border border-indigo-500/15 rounded-xl">
-              <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-2">💡 Pricing Tip</p>
+            <div className="p-4 bg-flame-500/5 border border-flame-500/15 rounded-xl">
+              <p className="text-xs font-bold text-flame-600 dark:text-flame-400 mb-2">💡 Pricing Tip</p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Setting a starting price helps clients quickly gauge if you fit their budget. You can always negotiate. Most professionals on ASIKKO see 2x more inquiries with a visible price range.
               </p>
@@ -439,7 +439,7 @@ export default function ProfessionalRegistrationWizard({
               <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-3">Contact Details *</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="label-style">Contact Email <span style={{ color: "#ef4444" }}>*</span></label>
+                  <label className="label-style">Contact Email <span style={{ color: "#FF3D1F" }}>*</span></label>
                   <input
                     type="email"
                     value={contactEmail}
@@ -451,7 +451,7 @@ export default function ProfessionalRegistrationWizard({
                   <p className="text-[11px] text-zinc-400 mt-1">Public contact email for client inquiries</p>
                 </div>
                 <div>
-                  <label className="label-style">Phone Number <span style={{ color: "#ef4444" }}>*</span></label>
+                  <label className="label-style">Phone Number <span style={{ color: "#FF3D1F" }}>*</span></label>
                   <input
                     type="tel"
                     value={contactPhone}
@@ -480,7 +480,7 @@ export default function ProfessionalRegistrationWizard({
         {/* STEP 2 — Portfolio & Social */}
         {step === 2 && (
           <div className="space-y-4">
-            <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 border border-[#80B0EC] dark:border-white/5 rounded-xl">
+            <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 border border-[#E0DAD0] dark:border-white/5 rounded-xl">
               <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                 <Upload className="w-3.5 h-3.5" /> Profile Images
               </p>
@@ -498,14 +498,14 @@ export default function ProfessionalRegistrationWizard({
                           className="w-24 h-24 rounded-full object-cover"
                         />
                         <button type="button" onClick={() => { setProfilePhotoFile(null); setProfilePhoto(""); }}
-                          className="absolute -top-1 -right-1 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                          className="absolute -top-1 -right-1 w-6 h-6 bg-[#FF3D1F] text-white rounded-full text-xs flex items-center justify-center">✕</button>
                       </div>
                     ) : (
                       <div className="w-24 h-24 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                         <Upload className="w-8 h-8 text-zinc-400" />
                       </div>
                     )}
-                    <label className="cursor-pointer px-4 py-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold hover:bg-indigo-500/20 transition-colors">
+                    <label className="cursor-pointer px-4 py-2 rounded-lg bg-flame-500/10 text-flame-600 dark:text-flame-400 text-sm font-bold hover:bg-flame-500/20 transition-colors">
                       {profilePhotoFile ? "Change Photo" : "Upload Photo"}
                       <input type="file" accept="image/*" className="sr-only"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) setProfilePhotoFile(f); }} />
@@ -527,14 +527,14 @@ export default function ProfessionalRegistrationWizard({
                           className="w-full h-24 object-cover rounded-xl"
                         />
                         <button type="button" onClick={() => { setCoverImageFile(null); setCoverImage(""); }}
-                          className="absolute top-1 right-1 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                          className="absolute top-1 right-1 w-6 h-6 bg-[#FF3D1F] text-white rounded-full text-xs flex items-center justify-center">✕</button>
                       </div>
                     ) : (
                       <div className="w-full h-24 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                         <Upload className="w-8 h-8 text-zinc-400" />
                       </div>
                     )}
-                    <label className="cursor-pointer px-4 py-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold hover:bg-indigo-500/20 transition-colors">
+                    <label className="cursor-pointer px-4 py-2 rounded-lg bg-flame-500/10 text-flame-600 dark:text-flame-400 text-sm font-bold hover:bg-flame-500/20 transition-colors">
                       {coverImageFile ? "Change Cover" : "Upload Cover"}
                       <input type="file" accept="image/*" className="sr-only"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) setCoverImageFile(f); }} />
@@ -570,8 +570,8 @@ export default function ProfessionalRegistrationWizard({
               </div>
             </div>
 
-            <div className="p-4 bg-amber-500/5 border border-amber-500/15 rounded-xl">
-              <p className="text-xs font-bold text-amber-600 mb-1">📸 Portfolio Upload</p>
+            <div className="p-4 bg-gold-500/5 border border-gold-500/15 rounded-xl">
+              <p className="text-xs font-bold text-gold-600 mb-1">📸 Portfolio Upload</p>
               <p className="text-xs text-zinc-500 leading-relaxed">
                 After your profile is approved, you can upload portfolio images and videos directly from your professional dashboard.
               </p>
@@ -582,11 +582,11 @@ export default function ProfessionalRegistrationWizard({
         </AnimatePresence>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#80B0EC] dark:border-white/8">
+        <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E0DAD0] dark:border-white/8">
           {step > 0 ? (
             <button
               onClick={prevStep}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
             >
               <ChevronLeft className="w-4 h-4" /> Back
             </button>
@@ -597,7 +597,7 @@ export default function ProfessionalRegistrationWizard({
           {step < STEPS.length - 1 ? (
             <button
               onClick={nextStep}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all shadow-md shadow-indigo-500/10"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all shadow-md shadow-flame-500/10"
             >
               Continue <ChevronRight className="w-4 h-4" />
             </button>
@@ -605,7 +605,7 @@ export default function ProfessionalRegistrationWizard({
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-md shadow-amber-500/10 disabled:opacity-60"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition-all shadow-md shadow-gold-500/10 disabled:opacity-60"
             >
               {uploadingPhoto ? "Uploading images..." : loading ? "Submitting..." : (
                 <><CheckCircle className="w-4 h-4" /> Submit Profile for Review</>
@@ -623,14 +623,14 @@ export default function ProfessionalRegistrationWizard({
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #80B0EC;
+          color: #7A7570;
           margin-bottom: 0.25rem;
         }
         .input-style {
           width: 100%;
           padding: 0.625rem 0.875rem;
           border-radius: 0.75rem;
-          border: 1px solid #80B0EC;
+          border: 1px solid #E0DAD0;
           background: white;
           font-size: 0.875rem;
           color: #1a1a1a;
@@ -639,7 +639,7 @@ export default function ProfessionalRegistrationWizard({
         }
         .dark .input-style {
           border-color: rgba(255,255,255,0.1);
-          background: #212f26;
+          background: #1A1A1A;
           color: #f4f4f5;
         }
         .input-style:focus {

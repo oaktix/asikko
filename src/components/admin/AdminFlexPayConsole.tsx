@@ -141,10 +141,10 @@ export default function AdminFlexPayConsole({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search by event, buyer email, or plan ID…"
-              className="w-full bg-white border border-zinc-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+              className="w-full bg-white border border-zinc-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-flame-500"
             />
           </div>
-          <button type="submit" className="px-4 py-2.5 rounded-xl bg-orange-500 text-white font-bold text-sm">Search</button>
+          <button type="submit" className="px-4 py-2.5 rounded-xl bg-flame-500 text-white font-bold text-sm">Search</button>
         </form>
         <div className="flex gap-2">
           <a
@@ -166,7 +166,7 @@ export default function AdminFlexPayConsole({
       <div className="space-y-3">
         <h2 className="font-bold font-heading text-lg">Pending refund requests ({pendingRefunds.length})</h2>
         {pendingRefunds.length === 0 ? (
-          <div className="glass-card p-8 text-center bg-white border border-[#80B0EC] text-sm text-zinc-500">No pending refund requests.</div>
+          <div className="glass-card p-8 text-center bg-white border border-[#E0DAD0] text-sm text-zinc-500">No pending refund requests.</div>
         ) : (
           <div className="space-y-3">
             {pendingRefunds.map((r) => {
@@ -175,7 +175,7 @@ export default function AdminFlexPayConsole({
                 setRefundForm((prev) => ({ ...prev, [r.id]: { ...form, ...patch } }));
               const b = computeRefundBreakdown(r.amountRequested, r.reservationDeposit ?? 0);
               return (
-                <div key={r.id} className="glass-card p-5 bg-white border border-[#80B0EC] space-y-3">
+                <div key={r.id} className="glass-card p-5 bg-white border border-[#E0DAD0] space-y-3">
                   <div className="flex flex-wrap justify-between gap-2 text-sm">
                     <div>
                       <p className="font-bold text-zinc-900">{r.eventTitle}</p>
@@ -184,13 +184,13 @@ export default function AdminFlexPayConsole({
                     <div className="text-right">
                       <p className="text-zinc-500">Paid: <span className="font-bold text-zinc-800">{NGN(r.amountRequested)}</span></p>
                       <p className="text-zinc-500">Deposit (non-refundable): {NGN(b.deposit)}</p>
-                      <p className="text-zinc-500">Fee: {NGN(b.processingFee)} · Default refund: <span className="font-bold text-orange-600">{NGN(b.refundable)}</span></p>
+                      <p className="text-zinc-500">Fee: {NGN(b.processingFee)} · Default refund: <span className="font-bold text-flame-600">{NGN(b.refundable)}</span></p>
                     </div>
                   </div>
 
                   {/* Payout destination provided by the attendee for manual bank transfer */}
-                  <div className="rounded-lg bg-orange-50 border border-orange-200 p-3 text-sm">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-orange-700 mb-1">Pay refund to</p>
+                  <div className="rounded-lg bg-flame-50 border border-flame-200 p-3 text-sm">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-flame-700 mb-1">Pay refund to</p>
                     {r.bankName || r.accountNumber || r.accountName ? (
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 text-zinc-700">
                         <p><span className="text-zinc-500">Bank:</span> <span className="font-semibold">{r.bankName || "—"}</span></p>
@@ -207,33 +207,33 @@ export default function AdminFlexPayConsole({
                       value={form.amount}
                       onChange={(e) => setForm({ amount: e.target.value })}
                       placeholder={`Amount (default ${b.refundable.toFixed(2)})`}
-                      className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500"
+                      className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-flame-500"
                     />
                     <input
                       value={form.reference}
                       onChange={(e) => setForm({ reference: e.target.value })}
                       placeholder="Refund reference"
-                      className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500"
+                      className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-flame-500"
                     />
                     <input
                       value={form.notes}
                       onChange={(e) => setForm({ notes: e.target.value })}
                       placeholder="Notes"
-                      className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500"
+                      className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-flame-500"
                     />
                   </div>
                   <div className="flex gap-2">
                     <button
                       disabled={busy === r.id}
                       onClick={() => processRefund(r.id, "approve")}
-                      className="px-4 py-2 rounded-lg bg-emerald-500 text-white font-bold text-sm disabled:opacity-50 inline-flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg bg-bamboo-500 text-white font-bold text-sm disabled:opacity-50 inline-flex items-center gap-2"
                     >
                       {busy === r.id ? <Loader2 className="w-4 h-4 animate-spin" /> : null} Approve
                     </button>
                     <button
                       disabled={busy === r.id}
                       onClick={() => processRefund(r.id, "reject")}
-                      className="px-4 py-2 rounded-lg bg-rose-500 text-white font-bold text-sm disabled:opacity-50"
+                      className="px-4 py-2 rounded-lg bg-flame-500 text-white font-bold text-sm disabled:opacity-50"
                     >
                       Reject
                     </button>
@@ -260,15 +260,15 @@ export default function AdminFlexPayConsole({
               value={allocQuery}
               onChange={(e) => setAllocQuery(e.target.value)}
               placeholder="Filter by event or ticket type…"
-              className="w-full bg-white border border-zinc-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+              className="w-full bg-white border border-zinc-200 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-flame-500"
             />
           </div>
         </div>
-        <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
+        <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
+                <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
                   <th className="p-3 font-bold text-zinc-600">Event</th>
                   <th className="p-3 font-bold text-zinc-600">Ticket type</th>
                   <th className="p-3 font-bold text-zinc-600 text-right">Allocation</th>
@@ -278,7 +278,7 @@ export default function AdminFlexPayConsole({
                   <th className="p-3 font-bold text-zinc-600 text-right">Cancelled</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#80B0EC]">
+              <tbody className="divide-y divide-[#E0DAD0]">
                 {filteredAllocation.length === 0 ? (
                   <tr><td colSpan={7} className="p-8 text-center text-zinc-500">No allocation activity.</td></tr>
                 ) : (
@@ -291,7 +291,7 @@ export default function AdminFlexPayConsole({
                       </td>
                       <td className="p-3 text-right font-semibold text-zinc-800">{r.used.toLocaleString()}</td>
                       <td className="p-3 text-right text-zinc-700">{r.active.toLocaleString()}</td>
-                      <td className="p-3 text-right text-emerald-600 font-semibold">{r.completed.toLocaleString()}</td>
+                      <td className="p-3 text-right text-bamboo-600 font-semibold">{r.completed.toLocaleString()}</td>
                       <td className="p-3 text-right text-zinc-500">{r.cancelled.toLocaleString()}</td>
                     </tr>
                   ))
@@ -307,11 +307,11 @@ export default function AdminFlexPayConsole({
         <h2 className="font-bold font-heading text-lg">
           Plans <span className="text-sm font-normal text-zinc-500">(showing {shown} of {totalPlans})</span>
         </h2>
-        <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
+        <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
+                <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
                   <th className="p-3 font-bold text-zinc-600">Event</th>
                   <th className="p-3 font-bold text-zinc-600">Buyer</th>
                   <th className="p-3 font-bold text-zinc-600">Status</th>
@@ -320,7 +320,7 @@ export default function AdminFlexPayConsole({
                   <th className="p-3 font-bold text-zinc-600 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#80B0EC]">
+              <tbody className="divide-y divide-[#E0DAD0]">
                 {plans.length === 0 ? (
                   <tr><td colSpan={6} className="p-8 text-center text-zinc-500">No plans match your search.</td></tr>
                 ) : (
@@ -330,13 +330,13 @@ export default function AdminFlexPayConsole({
                       <td className="p-3 text-zinc-600">{p.buyer}</td>
                       <td className="p-3 text-zinc-600">{PLAN_STATUS_LABEL[p.status]}</td>
                       <td className="p-3 text-right text-zinc-700">{NGN(p.paid)} / {NGN(p.total)}</td>
-                      <td className="p-3 text-right font-bold text-orange-600">{NGN(p.remaining)}</td>
+                      <td className="p-3 text-right font-bold text-flame-600">{NGN(p.remaining)}</td>
                       <td className="p-3 text-right">
                         {isInProgress(p.status) ? (
                           <button
                             disabled={busy === p.id}
                             onClick={() => cancelPlan(p.id)}
-                            className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 font-bold text-xs disabled:opacity-50"
+                            className="px-3 py-1.5 rounded-lg bg-flame-50 text-flame-600 border border-flame-200 font-bold text-xs disabled:opacity-50"
                           >
                             Cancel
                           </button>

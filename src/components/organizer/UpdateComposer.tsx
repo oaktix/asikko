@@ -68,9 +68,9 @@ export default function UpdateComposer({ events, followerCount }: UpdateComposer
   };
 
   return (
-    <div className="glass-card p-6 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-2xl">
+    <div className="glass-card p-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-2xl">
       <div className="flex items-center gap-2 mb-1">
-        <Megaphone className="w-5 h-5 text-[#0249E1]" />
+        <Megaphone className="w-5 h-5 text-[#FF3D1F]" />
         <h2 className="text-xl font-bold font-heading">Post an Update</h2>
       </div>
       <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-5">
@@ -98,7 +98,7 @@ export default function UpdateComposer({ events, followerCount }: UpdateComposer
             maxLength={TITLE_MAX}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="We just dropped early-bird tickets…"
-            className="w-full mt-1 bg-zinc-50 dark:bg-white/5 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0249E1] transition-colors text-sm placeholder:text-zinc-400"
+            className="w-full mt-1 bg-zinc-50 dark:bg-white/5 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#FF3D1F] transition-colors text-sm placeholder:text-zinc-400"
           />
           <div className="mt-1 text-right text-[10px] text-zinc-400">
             {title.length}/{TITLE_MAX}
@@ -115,7 +115,7 @@ export default function UpdateComposer({ events, followerCount }: UpdateComposer
             maxLength={BODY_MAX}
             onChange={(e) => setBody(e.target.value)}
             placeholder="Write what your followers should know…"
-            className="w-full mt-1 bg-zinc-50 dark:bg-white/5 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0249E1] transition-colors text-sm placeholder:text-zinc-400 min-h-[140px]"
+            className="w-full mt-1 bg-zinc-50 dark:bg-white/5 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#FF3D1F] transition-colors text-sm placeholder:text-zinc-400 min-h-[140px]"
           />
         </div>
 
@@ -130,7 +130,7 @@ export default function UpdateComposer({ events, followerCount }: UpdateComposer
               aria-label="Link an event"
               value={eventId}
               onChange={(e) => setEventId(e.target.value)}
-              className="w-full mt-1 bg-zinc-50 dark:bg-white/5 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0249E1] transition-colors text-sm text-zinc-700 dark:text-zinc-300"
+              className="w-full mt-1 bg-zinc-50 dark:bg-white/5 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#FF3D1F] transition-colors text-sm text-zinc-700 dark:text-zinc-300"
             >
               <option value="">No linked event</option>
               {events.map((ev) => (
@@ -145,7 +145,7 @@ export default function UpdateComposer({ events, followerCount }: UpdateComposer
         <button
           type="submit"
           disabled={!canSubmit}
-          className="w-full py-3.5 rounded-xl bg-[#0249E1] hover:bg-[#EE3D5A] text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#0249E1]/20 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FF3D1F]/20 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {sending ? (
             <>

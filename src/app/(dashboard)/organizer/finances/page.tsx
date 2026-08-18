@@ -101,7 +101,7 @@ export default async function OrganizerFinances() {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <div className="glass-card p-6 bg-white border border-[#FF3D1F] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Available Balance</p>
-          <p className="text-3xl font-bold font-heading text-green-600">₦{availableBalance.toLocaleString()}</p>
+          <p className="text-3xl font-bold font-heading text-bamboo-600">₦{availableBalance.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
             <CheckCircle2 className="w-4 h-4 text-DAFB71" /> Unwithdrawn earnings
           </div>
@@ -240,7 +240,7 @@ export default async function OrganizerFinances() {
                               w.status === "pending"
                                 ? "bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20"
                                 : w.status === "approved"
-                                ? "bg-green-50 text-green-700 border border-green-200"
+                                ? "bg-bamboo-50 text-bamboo-700 border border-bamboo-200"
                                 : "bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20"
                             }`}>
                               {w.status}

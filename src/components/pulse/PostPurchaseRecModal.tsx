@@ -37,7 +37,7 @@ export default function PostPurchaseRecModal({
       className="max-w-lg"
       title={
         <span className="inline-flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-amber-500" />
+          <Sparkles className="w-5 h-5 text-gold-500" />
           You might also love…
         </span>
       }
@@ -53,7 +53,7 @@ export default function PostPurchaseRecModal({
             key={rec.slug ? `${rec.slug}-${i}` : i}
             href={rec.slug ? `/events/${rec.slug}` : "#"}
             onClick={onClose}
-            className="block group rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 hover:border-indigo-500/40 transition-colors"
+            className="block group rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 hover:border-flame-500/40 transition-colors"
           >
             <div className="relative h-28 w-full bg-zinc-800 overflow-hidden">
               {rec.featured_image ? (

@@ -65,7 +65,7 @@ export default function ProfessionalReviews({
     <div className="space-y-8">
       {/* Summary */}
       {totalReviews > 0 && (
-        <div className="flex flex-col sm:flex-row gap-8 p-6 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl">
+        <div className="flex flex-col sm:flex-row gap-8 p-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl">
           {/* Overall score */}
           <div className="text-center flex-shrink-0">
             <div className="text-5xl font-extrabold text-zinc-900 dark:text-white">
@@ -77,7 +77,7 @@ export default function ProfessionalReviews({
                   key={s}
                   className={`w-4 h-4 ${
                     s <= Math.round(averageRating)
-                      ? "text-amber-500 fill-amber-500"
+                      ? "text-gold-500 fill-gold-500"
                       : "text-zinc-300"
                   }`}
                 />
@@ -91,10 +91,10 @@ export default function ProfessionalReviews({
             {breakdown.map((b) => (
               <div key={b.stars} className="flex items-center gap-3">
                 <span className="text-xs text-zinc-500 w-6 text-right">{b.stars}</span>
-                <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
+                <Star className="w-3 h-3 text-gold-500 fill-gold-500" />
                 <div className="flex-1 h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-amber-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gold-500 rounded-full transition-all duration-500"
                     style={{ width: `${b.pct}%` }}
                   />
                 </div>
@@ -110,25 +110,25 @@ export default function ProfessionalReviews({
         {!showForm ? (
           <button
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-indigo-500/20 text-indigo-500 hover:bg-indigo-500/5 font-bold text-sm transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-flame-500/20 text-flame-500 hover:bg-flame-500/5 font-bold text-sm transition-all"
           >
             <Star className="w-4 h-4" />
             Write a Review
           </button>
         ) : submitted ? (
-          <div className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3">
-            <CheckCircle className="w-6 h-6 text-emerald-500 flex-shrink-0" />
+          <div className="p-5 rounded-2xl bg-bamboo-500/10 border border-bamboo-500/20 flex items-center gap-3">
+            <CheckCircle className="w-6 h-6 text-bamboo-500 flex-shrink-0" />
             <div>
               <p className="font-bold text-zinc-900 dark:text-white text-sm">Review Submitted!</p>
               <p className="text-xs text-zinc-500">Thank you for reviewing {professionalName}.</p>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-5 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl space-y-4">
+          <form onSubmit={handleSubmit} className="p-5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl space-y-4">
             <h4 className="font-bold text-zinc-900 dark:text-white">Leave a Review</h4>
 
             {error && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 text-red-600 text-sm border border-red-500/20">
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-[#FF3D1F]/10 text-flame-600 text-sm border border-flame-500/20">
                 <AlertCircle className="w-4 h-4" /> {error}
               </div>
             )}
@@ -149,7 +149,7 @@ export default function ProfessionalReviews({
                     <Star
                       className={`w-7 h-7 transition-colors ${
                         s <= (hoverRating || rating)
-                          ? "text-amber-500 fill-amber-500"
+                          ? "text-gold-500 fill-gold-500"
                           : "text-zinc-300"
                       }`}
                     />
@@ -170,7 +170,7 @@ export default function ProfessionalReviews({
                   onChange={(e) => setReviewerName(e.target.value)}
                   required
                   placeholder="Full name"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30"
                 />
               </div>
               <div>
@@ -181,7 +181,7 @@ export default function ProfessionalReviews({
                   onChange={(e) => setReviewerEmail(e.target.value)}
                   required
                   placeholder="your@email.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function ProfessionalReviews({
                 onChange={(e) => setReviewText(e.target.value)}
                 rows={3}
                 placeholder={`Share your experience with ${professionalName}...`}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-flame-500/30 resize-none"
               />
             </div>
 
@@ -201,14 +201,14 @@ export default function ProfessionalReviews({
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all disabled:opacity-60"
+                className="flex-1 py-3 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all disabled:opacity-60"
               >
                 {loading ? "Submitting..." : "Submit Review"}
               </button>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="px-4 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-400 font-medium text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-400 font-medium text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 Cancel
               </button>
@@ -226,7 +226,7 @@ export default function ProfessionalReviews({
       ) : (
         <div className="space-y-4">
           {reviews.map((r) => (
-            <div key={r.id} className="p-4 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl">
+            <div key={r.id} className="p-4 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <div className="flex items-center gap-2">
@@ -234,7 +234,7 @@ export default function ProfessionalReviews({
                       {r.reviewer_name ?? "Anonymous"}
                     </span>
                     {r.is_verified && (
-                      <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                      <span className="flex items-center gap-1 text-[10px] font-bold text-bamboo-600 bg-bamboo-500/10 px-1.5 py-0.5 rounded">
                         <CheckCircle className="w-2.5 h-2.5" /> Verified Client
                       </span>
                     )}
@@ -251,7 +251,7 @@ export default function ProfessionalReviews({
                   {[1, 2, 3, 4, 5].map((s) => (
                     <Star
                       key={s}
-                      className={`w-3.5 h-3.5 ${s <= r.rating ? "text-amber-500 fill-amber-500" : "text-zinc-300"}`}
+                      className={`w-3.5 h-3.5 ${s <= r.rating ? "text-gold-500 fill-gold-500" : "text-zinc-300"}`}
                     />
                   ))}
                 </div>

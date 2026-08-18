@@ -88,7 +88,7 @@ export default function ProfessionalFilters({
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && applyFilters()}
             placeholder="Search professionals by name, location..."
-            className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all"
+            className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-flame-500/30 focus:border-flame-500/50 transition-all"
           />
         </div>
 
@@ -97,7 +97,7 @@ export default function ProfessionalFilters({
           <select
             value={sort}
             onChange={(e) => { setSort(e.target.value); }}
-            className="appearance-none pl-4 pr-8 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer"
+            className="appearance-none pl-4 pr-8 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-flame-500/30 cursor-pointer"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
@@ -111,14 +111,14 @@ export default function ProfessionalFilters({
           onClick={() => setShowFilters(!showFilters)}
           className={`flex items-center gap-2 px-4 py-3 rounded-xl border font-bold text-sm transition-all ${
             showFilters || hasActiveFilters
-              ? "bg-indigo-500 text-white border-indigo-500"
-              : "bg-white dark:bg-zinc-900 border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-indigo-500/30"
+              ? "bg-flame-500 text-white border-flame-500"
+              : "bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-flame-500/30"
           }`}
         >
           <SlidersHorizontal className="w-4 h-4" />
           Filters
           {hasActiveFilters && (
-            <span className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-gold-400 flex-shrink-0" />
           )}
         </button>
 
@@ -126,7 +126,7 @@ export default function ProfessionalFilters({
         <button
           onClick={applyFilters}
           disabled={isPending}
-          className="px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm transition-all disabled:opacity-60 shadow-md shadow-indigo-500/10"
+          className="px-6 py-3 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-sm transition-all disabled:opacity-60 shadow-md shadow-flame-500/10"
         >
           {isPending ? "..." : "Search"}
         </button>
@@ -134,7 +134,7 @@ export default function ProfessionalFilters({
 
       {/* Expanded Filters */}
       {showFilters && (
-        <div className="p-5 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Category */}
           <div>
             <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1.5">Category</label>
@@ -142,7 +142,7 @@ export default function ProfessionalFilters({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full appearance-none pl-3 pr-8 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                className="w-full appearance-none pl-3 pr-8 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-flame-500/20 cursor-pointer"
               >
                 <option value="">All Categories</option>
                 {categories.map((cat) => (
@@ -162,7 +162,7 @@ export default function ProfessionalFilters({
               <select
                 value={state}
                 onChange={(e) => setState(e.target.value)}
-                className="w-full appearance-none pl-3 pr-8 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                className="w-full appearance-none pl-3 pr-8 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-flame-500/20 cursor-pointer"
               >
                 <option value="">All States</option>
                 {NIGERIAN_STATES.map((s) => (
@@ -180,7 +180,7 @@ export default function ProfessionalFilters({
               <select
                 value={minRating}
                 onChange={(e) => setMinRating(e.target.value)}
-                className="w-full appearance-none pl-3 pr-8 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                className="w-full appearance-none pl-3 pr-8 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-flame-500/20 cursor-pointer"
               >
                 <option value="">Any Rating</option>
                 <option value="4.5">⭐ 4.5+</option>
@@ -200,18 +200,18 @@ export default function ProfessionalFilters({
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
               placeholder="e.g. 500000"
-              className="w-full pl-3 pr-3 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full pl-3 pr-3 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-flame-500/20"
             />
           </div>
 
           {/* Toggles */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-4 pt-2 border-t border-[#80B0EC] dark:border-white/5">
+          <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-4 pt-2 border-t border-[#E0DAD0] dark:border-white/5">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={verified}
                 onChange={(e) => setVerified(e.target.checked)}
-                className="w-4 h-4 rounded accent-indigo-500"
+                className="w-4 h-4 rounded accent-flame-500"
               />
               <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Verified Only</span>
             </label>
@@ -220,7 +220,7 @@ export default function ProfessionalFilters({
                 type="checkbox"
                 checked={featured}
                 onChange={(e) => setFeatured(e.target.checked)}
-                className="w-4 h-4 rounded accent-amber-500"
+                className="w-4 h-4 rounded accent-gold-500"
               />
               <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Featured Only</span>
             </label>
@@ -236,7 +236,7 @@ export default function ProfessionalFilters({
               )}
               <button
                 onClick={applyFilters}
-                className="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold rounded-lg transition-colors"
+                className="px-4 py-2 bg-flame-500 hover:bg-flame-600 text-white text-xs font-bold rounded-lg transition-colors"
               >
                 Apply Filters
               </button>
@@ -270,9 +270,9 @@ export default function ProfessionalFilters({
 
 function FilterPill({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-flame-500/10 text-flame-600 dark:text-flame-400 text-xs font-bold">
       {label}
-      <button onClick={onRemove} className="hover:text-indigo-800 transition-colors">
+      <button onClick={onRemove} className="hover:text-flame-800 transition-colors">
         <X className="w-3 h-3" />
       </button>
     </span>

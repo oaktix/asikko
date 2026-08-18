@@ -227,11 +227,11 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
           <ArrowLeft className="w-5 h-5" /> Back
         </button>
         <div className="text-center">
-          <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-widest">Scanner Console</p>
+          <p className="text-[10px] text-flame-400 font-bold uppercase tracking-widest">Scanner Console</p>
           <h2 className="text-sm font-bold truncate max-w-[200px]">{eventTitle}</h2>
         </div>
         <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-          <div className={`w-2.5 h-2.5 rounded-full ${scannerActive ? "bg-emerald-500 animate-pulse" : "bg-EE3D5A"}`} />
+          <div className={`w-2.5 h-2.5 rounded-full ${scannerActive ? "bg-bamboo-500 animate-pulse" : "bg-[#FF3D1F]"}`} />
         </div>
       </header>
 
@@ -244,26 +244,26 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
             
             {/* Scanner Overlay animations */}
             {scannerActive && !verifying && !scanResult && !scanError && (
-              <div className="absolute inset-0 border-[3px] border-dashed border-indigo-500/30 pointer-events-none rounded-2xl animate-pulse">
-                <div className="absolute top-1/2 left-0 w-full h-[2px] bg-indigo-500/80 shadow-lg shadow-indigo-500 animate-bounce" />
+              <div className="absolute inset-0 border-[3px] border-dashed border-flame-500/30 pointer-events-none rounded-2xl animate-pulse">
+                <div className="absolute top-1/2 left-0 w-full h-[2px] bg-flame-500/80 shadow-lg shadow-flame-500 animate-bounce" />
               </div>
             )}
 
             {/* Verifying Spinner */}
             {verifying && (
               <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-                <Loader2 className="w-12 h-12 text-indigo-500 animate-spin" />
+                <Loader2 className="w-12 h-12 text-flame-500 animate-spin" />
                 <p className="font-bold text-sm text-zinc-300">Verifying Pass...</p>
               </div>
             )}
 
             {/* SUCCESS STATE OVERLAY */}
             {scanResult && (
-              <div className="absolute inset-0 bg-emerald-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4 animate-in zoom-in-95 duration-200">
-                <CheckCircle2 className="w-20 h-20 text-emerald-400 animate-bounce" />
+              <div className="absolute inset-0 bg-bamboo-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4 animate-in zoom-in-95 duration-200">
+                <CheckCircle2 className="w-20 h-20 text-bamboo-400 animate-bounce" />
                 <div>
-                  <p className="text-xs text-emerald-400 font-bold uppercase tracking-widest">Access Granted</p>
-                  <p className="text-[10px] text-emerald-300/80 font-bold uppercase tracking-widest mt-2">Attendee</p>
+                  <p className="text-xs text-bamboo-400 font-bold uppercase tracking-widest">Access Granted</p>
+                  <p className="text-[10px] text-bamboo-300/80 font-bold uppercase tracking-widest mt-2">Attendee</p>
                   <h3 className="text-2xl font-bold font-heading text-white mt-0.5">
                     {scanResult.attendee?.name || scanResult.ticket?.profiles?.full_name || "Guest"}
                   </h3>
@@ -286,10 +286,10 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
 
             {/* ERROR STATE OVERLAY */}
             {scanError && (
-              <div className="absolute inset-0 bg-red-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4 animate-in zoom-in-95 duration-200">
+              <div className="absolute inset-0 bg-flame-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4 animate-in zoom-in-95 duration-200">
                 <XCircle className="w-20 h-20 text-EE3D5A animate-bounce" />
                 <div>
-                  <p className="text-xs text-red-400 font-bold uppercase tracking-widest">Access Denied</p>
+                  <p className="text-xs text-flame-400 font-bold uppercase tracking-widest">Access Denied</p>
                   <h3 className="text-xl font-bold text-white mt-2 leading-snug">{scanError}</h3>
                 </div>
                 <button 
@@ -310,7 +310,7 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
         {/* Scan History / Audit Log */}
         <div className="w-full md:w-80 flex flex-col bg-white/5 border border-white/5 rounded-2xl p-6 h-[400px]">
           <h3 className="text-md font-bold font-heading mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-            <History className="w-4 h-4 text-indigo-400" />
+            <History className="w-4 h-4 text-flame-400" />
             Check-In History ({history.length})
           </h3>
           <div className="flex-1 overflow-y-auto space-y-3 custom-scrollbar pr-1">
@@ -324,8 +324,8 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
                   key={i} 
                   className={`p-3 rounded-xl border text-xs flex justify-between items-center transition-all ${
                     h.status === "success" 
-                      ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400" 
-                      : "bg-EE3D5A/5 border-red-500/10 text-red-400"
+                      ? "bg-bamboo-500/5 border-bamboo-500/10 text-bamboo-400" 
+                      : "bg-[#FF3D1F]/5 border-flame-500/10 text-flame-400"
                   }`}
                 >
                   <div className="space-y-0.5 truncate flex-1 mr-2">

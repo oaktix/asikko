@@ -61,8 +61,8 @@ export default function EnableNotificationsPrompt() {
 
   return (
     <div className="fixed inset-x-0 bottom-[calc(9rem+var(--safe-bottom,0px))] z-40 flex justify-center px-4 sm:bottom-24">
-      <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#80B0EC] bg-[#F5F0E8] p-4 shadow-xl dark:border-white/10 dark:bg-zinc-950">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0249E1]/10 text-[#0249E1]">
+      <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#E0DAD0] bg-[#F5F0E8] p-4 shadow-xl dark:border-white/10 dark:bg-zinc-950">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF3D1F]/10 text-[#FF3D1F]">
           <BellRing className="h-5 w-5" aria-hidden />
         </div>
         <div className="min-w-0 flex-1">

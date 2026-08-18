@@ -43,7 +43,7 @@ export default function DeleteEventButton({ eventId }: DeleteEventButtonProps) {
     <button
       onClick={handleDelete}
       disabled={loading}
-      className="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition-all text-sm font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto disabled:opacity-50"
+      className="px-4 py-2.5 rounded-xl bg-flame-500/10 hover:bg-flame-500/20 text-flame-500 transition-all text-sm font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto disabled:opacity-50"
       title="Delete Event"
     >
       {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}

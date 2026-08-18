@@ -88,18 +88,18 @@ export default function EmailBroadcastForm({ events, initialLogs }: EmailBroadca
       <div className="lg:col-span-2 space-y-6">
         <div className="glass-card p-6">
           <h2 className="text-xl font-bold font-heading mb-4 flex items-center gap-2">
-            <Mail className="w-5 h-5 text-indigo-500" />
+            <Mail className="w-5 h-5 text-flame-500" />
             New Broadcast Update
           </h2>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-4 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-400 text-sm">
+              <div className="p-4 rounded-xl bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-400 text-sm">
                 {error}
               </div>
             )}
             {success && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center gap-2">
+              <div className="p-4 rounded-xl bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400 text-sm flex items-center gap-2">
                 <CheckCircle className="w-5 h-5" /> {success}
               </div>
             )}
@@ -111,7 +111,7 @@ export default function EmailBroadcastForm({ events, initialLogs }: EmailBroadca
                 aria-label="Target Event"
                 value={selectedEvent}
                 onChange={(e) => setSelectedEvent(e.target.value)}
-                className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-300"
+                className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-flame-500 transition-colors text-sm text-zinc-300"
               >
                 <option value="">Select Event</option>
                 {events.map((e) => (
@@ -127,7 +127,7 @@ export default function EmailBroadcastForm({ events, initialLogs }: EmailBroadca
                 placeholder="Important update about Lagos Tech Summit..."
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-500"
+                className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-flame-500 transition-colors text-sm placeholder:text-zinc-500"
               />
             </div>
 
@@ -138,14 +138,14 @@ export default function EmailBroadcastForm({ events, initialLogs }: EmailBroadca
                 rows={8}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-500 min-h-[180px]"
+                className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-flame-500 transition-colors text-sm placeholder:text-zinc-500 min-h-[180px]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-flame-600/20 disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -177,7 +177,7 @@ export default function EmailBroadcastForm({ events, initialLogs }: EmailBroadca
                   <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-bold truncate max-w-[120px]">
                     {log.events?.title || "General Event"}
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold uppercase">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-bamboo-500/10 text-bamboo-400 font-bold uppercase">
                     {log.status}
                   </span>
                 </div>

@@ -132,7 +132,7 @@ function ProfileCard({ professional }: { professional: Professional }) {
               {professional.business_name || professional.professional_name}
             </h2>
             {professional.verified && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 border border-blue-500/20 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-flame-500/10 text-flame-600 border border-flame-500/20 uppercase tracking-wider">
                 <BadgeCheck className="w-3 h-3" /> Verified
               </span>
             )}

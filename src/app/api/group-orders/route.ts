@@ -199,18 +199,18 @@ export async function POST(req: Request) {
     try {
       const body = `
         <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">You've been invited to go as a group 🎉</h2>
-        <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 24px 0;">
+        <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 24px 0;">
           ${initiator?.full_name ?? "A friend"} started a group purchase for <strong>${event.title}</strong> and you're part of it!
         </p>
         <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:20px;">
           <table width="100%" cellpadding="0" cellspacing="0">
-            <tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong>Event:</strong> ${event.title}</td></tr>
-            <tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong>Your share:</strong> ₦${m.share_amount.toLocaleString()}</td></tr>
-            <tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong>Group pays:</strong> ${quantity} × ${ticketType}</td></tr>
+            <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Event:</strong> ${event.title}</td></tr>
+            <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Your share:</strong> ₦${m.share_amount.toLocaleString()}</td></tr>
+            <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Group pays:</strong> ${quantity} × ${ticketType}</td></tr>
           </table>
         </div>
-        <a href="${statusUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#fff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">View group & pay your share</a>
-        <p style="font-size:12px; color:#80B0EC; margin:20px 0 0;">The group completes when everyone pays. Members have 24 hours.</p>`;
+        <a href="${statusUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E02C10); color:#fff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">View group & pay your share</a>
+        <p style="font-size:12px; color:#7A7570; margin:20px 0 0;">The group completes when everyone pays. Members have 24 hours.</p>`;
       await sendEmail(m.email, `You're in ${event.title} — go as a group 🎟️`, registrationShell({
         emoji: "👥",
         tagline: "Buy as a group",

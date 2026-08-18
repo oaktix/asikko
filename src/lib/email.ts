@@ -134,7 +134,7 @@ export async function sendProfessionalInquiryEmail(opts: {
               </table>
               <div style="margin-top:10px;">
                 <span style="font-size:28px;font-weight:800;letter-spacing:-0.5px;">
-                  <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+                  <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
               <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
@@ -150,7 +150,7 @@ export async function sendProfessionalInquiryEmail(opts: {
               </p>
 
               <!-- Details card -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:24px;margin-bottom:24px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;border-radius:14px;padding:24px;margin-bottom:24px;">
                 <tr><td style="padding-bottom:12px;">
                   <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">From</p>
                   <p style="margin:4px 0 0;font-size:15px;font-weight:700;color:#1A1A1A;">${clientName}</p>
@@ -174,14 +174,14 @@ export async function sendProfessionalInquiryEmail(opts: {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center">
-                    <a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+                    <a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
                       Open the inquiry →
                     </a>
                   </td>
                 </tr>
               </table>
 
-              <p style="font-size:13px;color:#80B0EC;line-height:1.6;margin:24px 0 0;text-align:center;">
+              <p style="font-size:13px;color:#7A7570;line-height:1.6;margin:24px 0 0;text-align:center;">
                 Reply promptly to improve your booking rate.
               </p>
             </td>
@@ -261,7 +261,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
               </table>
               <div style="margin-top:10px;">
                 <span style="font-size:28px;font-weight:800;letter-spacing:-0.5px;">
-                  <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+                  <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
               <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
@@ -277,7 +277,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
               </p>
 
               <!-- Details card -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:24px;margin-bottom:24px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;border-radius:14px;padding:24px;margin-bottom:24px;">
                 <tr><td style="padding-bottom:12px;">
                   <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Professional Name</p>
                   <p style="margin:4px 0 0;font-size:15px;font-weight:700;color:#1A1A1A;">${professionalName}</p>
@@ -300,14 +300,14 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center">
-                    <a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+                    <a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
                       Review profile →
                     </a>
                   </td>
                 </tr>
               </table>
 
-              <p style="font-size:13px;color:#80B0EC;line-height:1.6;margin:24px 0 0;text-align:center;">
+              <p style="font-size:13px;color:#7A7570;line-height:1.6;margin:24px 0 0;text-align:center;">
                 This is an automated alert from ASIKKO.
               </p>
             </td>
@@ -383,7 +383,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
               </table>
               <div style="margin-top:10px;">
                 <span style="font-size:28px;font-weight:800;letter-spacing:-0.5px;">
-                  <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+                  <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
               <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
@@ -399,15 +399,15 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
               </p>
 
               <!-- What happens next callout -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;border:2px dashed #B7D4C4;padding:24px;margin-bottom:24px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;border-radius:14px;border:2px dashed #B3D6BC;padding:24px;margin-bottom:24px;">
                 <tr><td>
-                  <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#0249E1;">⏳ What happens next?</p>
+                  <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#FF3D1F;">⏳ What happens next?</p>
                   <p style="margin:0;font-size:14px;color:#7A7570;line-height:1.6;">Sit tight. The right clients are coming.</p>
                 </td></tr>
               </table>
 
-              <p style="font-size:13px;color:#80B0EC;line-height:1.6;margin:0;text-align:center;">
-                Questions? Reply to this email or contact <a href="mailto:hello@asikko.com" style="color:#0249E1;text-decoration:none;font-weight:600;">hello@asikko.com</a>
+              <p style="font-size:13px;color:#7A7570;line-height:1.6;margin:0;text-align:center;">
+                Questions? Reply to this email or contact <a href="mailto:hello@asikko.com" style="color:#FF3D1F;text-decoration:none;font-weight:600;">hello@asikko.com</a>
               </p>
             </td>
           </tr>
@@ -483,7 +483,7 @@ export async function sendProfessionalApprovalEmail(opts: {
               </table>
               <div style="margin-top:10px;">
                 <span style="font-size:28px;font-weight:800;letter-spacing:-0.5px;">
-                  <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+                  <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
               <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
@@ -502,14 +502,14 @@ export async function sendProfessionalApprovalEmail(opts: {
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
                 <tr>
                   <td align="center">
-                    <a href="${profileUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+                    <a href="${profileUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
                       See your live profile →
                     </a>
                   </td>
                 </tr>
               </table>
 
-              <p style="font-size:13px;color:#80B0EC;line-height:1.6;margin:0;text-align:center;">
+              <p style="font-size:13px;color:#7A7570;line-height:1.6;margin:0;text-align:center;">
                 Share your profile link with clients to start getting bookings.
               </p>
             </td>
@@ -562,14 +562,14 @@ export async function sendWithdrawalRequestedEmail(
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">Your money's moving.</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Got your request for <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong>. Processing now — expect it in your bank within 24 hours. We'll ping you when it's out the door.</p>
-<div style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
-<p style="margin:0;font-size:13px;color:#0249E1;font-weight:700;">⏳ What happens next?</p>
+<div style="background:#F5F0E8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<p style="margin:0;font-size:13px;color:#FF3D1F;font-weight:700;">⏳ What happens next?</p>
 <p style="margin:8px 0 0;font-size:13px;color:#7A7570;line-height:1.6;">Once processed, funds will be transferred to your linked bank account. You'll receive another email when your withdrawal is approved.</p>
 </div>
 </td></tr>
@@ -591,14 +591,14 @@ export async function sendWithdrawalRequestedEmail(
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New withdrawal request.</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">An organizer requested a payout of <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong>. Review and process it in the admin dashboard.</p>
-<div style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
-<p style="margin:0;font-size:13px;color:#0249E1;font-weight:700;">👤 Organizer</p>
+<div style="background:#F5F0E8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<p style="margin:0;font-size:13px;color:#FF3D1F;font-weight:700;">👤 Organizer</p>
 <p style="margin:8px 0 0;font-size:13px;color:#7A7570;line-height:1.6;">${to}</p>
 </div>
 </td></tr>
@@ -632,7 +632,7 @@ export async function sendWithdrawalStatusEmail(
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
@@ -641,13 +641,13 @@ export async function sendWithdrawalStatusEmail(
   ? `Your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal is approved and moving. It hits your linked account in 1–2 business days.`
   : `We couldn't push your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal through this time. Reply to this email — we'll tell you exactly why and how to clear it.`}</p>
 ${isApproved
-  ? `<div style="background:#EEF5F0;border:1px solid #BBF7D0;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+  ? `<div style="background:#F5F0E8;border:1px solid #B3D6BC;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#335A3E;font-weight:700;">💰 Funds on the way</p>
-<p style="margin:8px 0 0;font-size:13px;color:#DAFB71;line-height:1.6;">Your funds should appear in your linked bank account within 1–2 business days.</p>
+<p style="margin:8px 0 0;font-size:13px;color:#3D6B4A;line-height:1.6;">Your funds should appear in your linked bank account within 1–2 business days.</p>
 </div>`
-  : `<div style="background:#FFF1F2;border:1px solid #FECDD3;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
-<p style="margin:0;font-size:13px;color:#BE123C;font-weight:700;">❌ Request Not Approved</p>
-<p style="margin:8px 0 0;font-size:13px;color:#BE123C;line-height:1.6;">Please contact support at hello@asikko.com for assistance or to resubmit your request.</p>
+  : `<div style="background:#FFF3F0;border:1px solid #FFC4B8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<p style="margin:0;font-size:13px;color:#E02C10;font-weight:700;">❌ Request Not Approved</p>
+<p style="margin:8px 0 0;font-size:13px;color:#E02C10;line-height:1.6;">Please contact support at hello@asikko.com for assistance or to resubmit your request.</p>
 </div>`}
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
@@ -702,15 +702,15 @@ export async function sendCampaignEmail(opts: {
        style="height:40px;width:auto;display:block;margin:0 auto;"
        onerror="this.style.display='none';document.getElementById('asikko-logo-text').style.display='block';" />
   <span id="asikko-logo-text" style="display:none;font-size:28px;font-weight:800;letter-spacing:-0.5px;">
-    <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+    <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
   </span>
 </a>
 <p style="color:rgba(255,255,255,0.70);font-size:12px;margin:10px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
 </td></tr>
 
 <!-- Subject banner -->
-<tr><td style="background:#F7F9F8;border-bottom:1px solid #E0DAD0;padding:16px 40px;">
-<p style="margin:0;font-size:11px;font-weight:700;color:#80B0EC;text-transform:uppercase;letter-spacing:1.5px;">From ASIKKO</p>
+<tr><td style="background:#F5F0E8;border-bottom:1px solid #E0DAD0;padding:16px 40px;">
+<p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;text-transform:uppercase;letter-spacing:1.5px;">From ASIKKO</p>
 <h1 style="margin:4px 0 0;font-size:18px;font-weight:700;color:#1A1A1A;">${subject}</h1>
 </td></tr>
 
@@ -724,12 +724,12 @@ ${inlineImagesHtml}
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;">
 <tr><td align="center">
 <a href="mailto:hello@asikko.com?subject=${replySubject}"
-   style="display:inline-block;padding:13px 30px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+   style="display:inline-block;padding:13px 30px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#F5F0E8;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
   💬 Write back
 </a>
 </td></tr>
 </table>
-<p style="font-size:12px;color:#80B0EC;text-align:center;margin:20px 0 0;">Hit the button — a real person reads every reply.</p>
+<p style="font-size:12px;color:#7A7570;text-align:center;margin:20px 0 0;">Hit the button — a real person reads every reply.</p>
 </td></tr>
 
 <!-- Divider -->
@@ -771,13 +771,13 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New ID to verify.</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">${organizerName} submitted a ${documentType}. Check it and clear them to withdraw.</p>
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:24px;margin-bottom:24px;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;border-radius:14px;padding:24px;margin-bottom:24px;">
 <tr><td style="padding-bottom:12px;">
 <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Organizer</p>
 <p style="margin:4px 0 0;font-size:15px;font-weight:700;color:#1A1A1A;">${organizerName}</p>
@@ -790,7 +790,7 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 </table>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Review KYC →</a>
+<a href="${adminUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Review KYC →</a>
 </td></tr>
 </table>
 </td></tr>
@@ -823,19 +823,19 @@ export async function sendKYCApprovedEmail(opts: {
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Verified. ✅</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ID checks out, ${organizerName}. Withdrawals are open — your earnings are yours to move whenever you want.</p>
-<div style="background:#EEF5F0;border:1px solid #BBF7D0;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<div style="background:#F5F0E8;border:1px solid #B3D6BC;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#335A3E;font-weight:700;">🎉 You're all set!</p>
-<p style="margin:8px 0 0;font-size:13px;color:#DAFB71;line-height:1.6;">Head to your finances dashboard to request your first withdrawal.</p>
+<p style="margin:8px 0 0;font-size:13px;color:#3D6B4A;line-height:1.6;">Head to your finances dashboard to request your first withdrawal.</p>
 </div>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Open your finances →</a>
+<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Open your finances →</a>
 </td></tr>
 </table>
 </td></tr>
@@ -869,29 +869,29 @@ export async function sendKYCPendingOrganizerEmail(opts: {
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">ID received. KKo's checking it.</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ${documentType} is in and under review. Most clear within 24–48 hours. We'll email you the moment you're verified — or if we need a sharper copy.</p>
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:24px;margin-bottom:24px;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;border-radius:14px;padding:24px;margin-bottom:24px;">
 <tr><td style="padding-bottom:12px;">
 <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Document Submitted</p>
 <p style="margin:4px 0 0;font-size:14px;color:#1A1A1A;">${documentType}</p>
 </td></tr>
 <tr><td style="border-top:1px solid #E0DAD0;padding-top:12px;">
 <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Status</p>
-<p style="margin:4px 0 0;font-size:14px;color:#D97706;font-weight:700;">⏳ Pending Review</p>
+<p style="margin:4px 0 0;font-size:14px;color:#D4A325;font-weight:700;">⏳ Pending Review</p>
 </td></tr>
 </table>
-<div style="background:#FFF9EB;border:1px solid #FDE68A;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
-<p style="margin:0;font-size:13px;color:#92400E;font-weight:700;">⏳ What happens next?</p>
-<p style="margin:8px 0 0;font-size:13px;color:#78350F;line-height:1.6;">Our team typically reviews documents within 24–48 hours. You will receive an email once your verification is approved or if we need you to resubmit.</p>
+<div style="background:#FDF8E8;border:1px solid #F7E098;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<p style="margin:0;font-size:13px;color:#7A5C14;font-weight:700;">⏳ What happens next?</p>
+<p style="margin:8px 0 0;font-size:13px;color:#4E3A0C;line-height:1.6;">Our team typically reviews documents within 24–48 hours. You will receive an email once your verification is approved or if we need you to resubmit.</p>
 </div>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">View dashboard →</a>
+<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">View dashboard →</a>
 </td></tr>
 </table>
 </td></tr>
@@ -925,21 +925,21 @@ export async function sendKYCRejectedEmail(opts: {
 <tr><td align="center">
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
-<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span></div>
+<div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
 <p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">We couldn't verify it — yet.</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ID didn't pass this round, ${organizerName}. It happens. Here's exactly why and how to clear it fast.</p>
 ${rejectionReason ? `
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1F2;border:1px solid #FECDD3;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF3F0;border:1px solid #FFC4B8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <tr><td>
-<p style="margin:0;font-size:11px;font-weight:700;color:#BE123C;letter-spacing:1.5px;text-transform:uppercase;">Why</p>
+<p style="margin:0;font-size:11px;font-weight:700;color:#E02C10;letter-spacing:1.5px;text-transform:uppercase;">Why</p>
 <p style="margin:8px 0 0;font-size:14px;color:#1A1A1A;line-height:1.6;">${rejectionReason}</p>
 </td></tr>
 </table>` : ''}
-<div style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
-<p style="margin:0;font-size:13px;color:#0249E1;font-weight:700;">🔄 How to fix this</p>
+<div style="background:#F5F0E8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<p style="margin:0;font-size:13px;color:#FF3D1F;font-weight:700;">🔄 How to fix this</p>
 <ul style="margin:10px 0 0;padding-left:18px;font-size:13px;color:#7A7570;line-height:1.8;">
 <li>Use a valid, unexpired ID</li>
 <li>Full frame, in focus — no glare, no cut corners</li>
@@ -948,10 +948,10 @@ ${rejectionReason ? `
 </div>
 <table width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
-<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Resubmit now →</a>
+<a href="${dashboardUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#fff;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;">Resubmit now →</a>
 </td></tr>
 </table>
-<p style="font-size:12px;color:#80B0EC;text-align:center;margin:20px 0 0;">Stuck? Reply here. We'll walk you through it.</p>
+<p style="font-size:12px;color:#7A7570;text-align:center;margin:20px 0 0;">Stuck? Reply here. We'll walk you through it.</p>
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
@@ -1019,7 +1019,7 @@ export async function sendAbandonedCheckoutEmail(opts: {
 <!-- Header -->
 <tr><td style="background:linear-gradient(135deg,#0D0D0D 0%,#1A1A1A 100%);padding:28px 40px 24px;text-align:center;">
 <div style="font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;">
-  <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+  <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
 </div>
 <p style="color:rgba(255,255,255,0.70);font-size:12px;margin:0;letter-spacing:0.5px;">The right time for every event.</p>
 </td></tr>
@@ -1037,7 +1037,7 @@ ${eventImageUrl ? `
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your spot at <strong style="color:#1A1A1A;">${eventTitle}</strong> isn't locked in yet. ${ticketTypeName} × ${quantity} — ${formattedAmount}. Finish before it sells out.</p>
 
 <!-- Event details card -->
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1EE;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0E8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
   <tr><td style="padding-bottom:10px;">
     <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Event</p>
     <p style="margin:4px 0 0;font-size:15px;font-weight:700;color:#1A1A1A;">${eventTitle}</p>
@@ -1056,27 +1056,27 @@ ${eventImageUrl ? `
   </td></tr>
   <tr><td style="border-top:1px solid #E0DAD0;padding-top:10px;">
     <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Total</p>
-    <p style="margin:4px 0 0;font-size:16px;font-weight:800;color:#0249E1;">${formattedAmount}</p>
+    <p style="margin:4px 0 0;font-size:16px;font-weight:800;color:#FF3D1F;">${formattedAmount}</p>
   </td></tr>
 </table>
 
 <!-- CTA -->
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
 <tr><td align="center">
-<a href="${checkoutUrl}" style="display:inline-block;padding:15px 36px;background:linear-gradient(135deg,#0249E1,#EE3D5A);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
+<a href="${checkoutUrl}" style="display:inline-block;padding:15px 36px;background:linear-gradient(135deg,#FF3D1F,#E02C10);color:#F5F0E8;font-size:15px;font-weight:700;text-decoration:none;border-radius:12px;letter-spacing:0.3px;">
   🎟️ Finish my order
 </a>
 </td></tr>
 </table>
 
-${is24h ? `<div style="background:#FFF9EB;border:1px solid #FDE68A;border-radius:12px;padding:14px 20px;text-align:center;margin-bottom:8px;">
-<p style="margin:0;font-size:13px;color:#92400E;font-weight:700;">⏰ Final Reminder — don't miss out!</p>
-<p style="margin:4px 0 0;font-size:12px;color:#78350F;">Last reminder we'll send. After this, the spot's open to everyone.</p>
+${is24h ? `<div style="background:#FDF8E8;border:1px solid #F7E098;border-radius:12px;padding:14px 20px;text-align:center;margin-bottom:8px;">
+<p style="margin:0;font-size:13px;color:#7A5C14;font-weight:700;">⏰ Final Reminder — don't miss out!</p>
+<p style="margin:4px 0 0;font-size:12px;color:#4E3A0C;">Last reminder we'll send. After this, the spot's open to everyone.</p>
 </div>` : ''}
 
-<p style="font-size:12px;color:#80B0EC;text-align:center;margin:16px 0 0;line-height:1.6;">
+<p style="font-size:12px;color:#7A7570;text-align:center;margin:16px 0 0;line-height:1.6;">
   Changed your mind? No stress — ignore this.<br/>
-  Questions? <a href="mailto:hello@asikko.com" style="color:#0249E1;text-decoration:none;font-weight:600;">hello@asikko.com</a>
+  Questions? <a href="mailto:hello@asikko.com" style="color:#FF3D1F;text-decoration:none;font-weight:600;">hello@asikko.com</a>
 </p>
 </td></tr>
 
@@ -1169,7 +1169,7 @@ export function registrationShell(opts: {
               <span style="font-size:28px;">${emoji}</span>
               <div style="margin-top:8px;">
                 <span style="font-size:26px; font-weight:800; color:#F5F0E8; letter-spacing:-0.5px;">
-                  <span style="color:#F5F0E8;">ASI</span><span style="color:#0249E1;">KK</span><span style="color:#F5F0E8;">O</span>
+                  <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
               <p style="color:rgba(255,255,255,0.7); font-size:12px; margin:4px 0 0; text-transform:uppercase; letter-spacing:1px;">${tagline}</p>
@@ -1197,15 +1197,15 @@ export function registrationShell(opts: {
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
                 Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
               </p>
-              <p style="font-size:11px; color:#80B0EC; margin:0 0 8px;">
+              <p style="font-size:11px; color:#7A7570; margin:0 0 8px;">
                 hello@asikko.com
               </p>
-              <p style="font-size:11px; color:#80B0EC; margin:0;">
-                <a href="${SOCIAL_LINKS.instagram}" style="color:#0249E1; text-decoration:none; font-weight:600;">Instagram</a>
+              <p style="font-size:11px; color:#7A7570; margin:0;">
+                <a href="${SOCIAL_LINKS.instagram}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">Instagram</a>
                 &nbsp;·&nbsp;
-                <a href="${SOCIAL_LINKS.x}" style="color:#0249E1; text-decoration:none; font-weight:600;">X</a>
+                <a href="${SOCIAL_LINKS.x}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">X</a>
                 &nbsp;·&nbsp;
-                <a href="${SOCIAL_LINKS.tiktok}" style="color:#0249E1; text-decoration:none; font-weight:600;">TikTok</a>
+                <a href="${SOCIAL_LINKS.tiktok}" style="color:#FF3D1F; text-decoration:none; font-weight:600;">TikTok</a>
               </p>
             </td>
           </tr>
@@ -1229,7 +1229,7 @@ function eventDetailsCard(opts: {
   return `
     <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:32px;">
       ${eventBannerUrl ? `<img src="${eventBannerUrl}" alt="Event Banner" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;" />` : ""}
-      <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:700; color:#0249E1;">${eventTitle}</h3>
+      <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:700; color:#FF3D1F;">${eventTitle}</h3>
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">
         <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Date:</strong> ${eventDate}</td></tr>
         <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Where:</strong> ${eventLocation}</td></tr>
@@ -1255,9 +1255,9 @@ export async function sendRegistrationPendingEmail(opts: {
       You're registered for ${eventTitle} — now the organizer just needs to wave you in. We'll send ${isVirtual ? "your join link" : "your ticket"} the second they do.
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: venueNote, eventBannerUrl })}
-    <div style="background:#FFF9EB; border:1px solid #FDE68A; border-radius:14px; padding:18px 22px;">
-      <p style="margin:0; font-size:13px; color:#92400E; font-weight:700;">⏳ What happens next?</p>
-      <p style="margin:8px 0 0; font-size:13px; color:#78350F; line-height:1.6;">Nothing to do right now. KKo's watching the gate.</p>
+    <div style="background:#FDF8E8; border:1px solid #F7E098; border-radius:14px; padding:18px 22px;">
+      <p style="margin:0; font-size:13px; color:#7A5C14; font-weight:700;">⏳ What happens next?</p>
+      <p style="margin:8px 0 0; font-size:13px; color:#4E3A0C; line-height:1.6;">Nothing to do right now. KKo's watching the gate.</p>
     </div>`;
   await sendRegistrationEmail(to, subject, registrationShell({
     emoji: "⏳", tagline: "Registration Pending", title: "Registration Pending", bodyHtml: body,
@@ -1286,7 +1286,7 @@ export async function sendRegistrationApprovedEmail(opts: {
   for (const t of tickets) {
     ticketsHtml += `
       <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
-        <p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:#0249E1; font-family:monospace;">${t.uniqueCode}</p>
+        <p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:#FF3D1F; font-family:monospace;">${t.uniqueCode}</p>
         <div style="margin:16px auto; width:200px; height:200px; text-align:center;">
           <img src="${t.qrCodeUrl}" alt="Ticket QR Code" style="width:200px; height:200px; border-radius:8px;" />
         </div>
@@ -1295,12 +1295,12 @@ export async function sendRegistrationApprovedEmail(opts: {
   }
 
   const meetingHtml = isVirtual && meetingLink ? `
-    <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:20px; margin-bottom:32px;">
+    <div style="background:#F5F0E8; border:1px solid #D9EADF; border-radius:16px; padding:20px; margin-bottom:32px;">
       <h4 style="margin:0 0 10px 0; font-size:14px; font-weight:700; color:#335A3E;">🔗 Join online</h4>
       <p style="margin:0 0 6px 0; font-size:13px; color:#284734; line-height:1.5;">
-        <strong>Meeting Link:</strong> <a href="${meetingLink}" style="color:#0249E1; font-weight:bold; text-decoration:underline; word-break:break-all;">${meetingLink}</a>
+        <strong>Meeting Link:</strong> <a href="${meetingLink}" style="color:#FF3D1F; font-weight:bold; text-decoration:underline; word-break:break-all;">${meetingLink}</a>
       </p>
-      ${meetingPassword ? `<p style="margin:0; font-size:13px; color:#284734;"><strong>Passcode:</strong> <span style="font-family:monospace; background:#F5F0E8; border:1px solid #D9E8DF; padding:2px 8px; border-radius:6px; font-weight:bold;">${meetingPassword}</span></p>` : ""}
+      ${meetingPassword ? `<p style="margin:0; font-size:13px; color:#284734;"><strong>Passcode:</strong> <span style="font-family:monospace; background:#F5F0E8; border:1px solid #D9EADF; padding:2px 8px; border-radius:6px; font-weight:bold;">${meetingPassword}</span></p>` : ""}
     </div>` : "";
 
   const body = `
@@ -1335,9 +1335,9 @@ export async function sendRegistrationWaitlistEmail(opts: {
       ${eventTitle} is full right now — but spots open up. You're on the list, and the second one frees we'll send ${isVirtual ? "your join link" : "your ticket"} automatically.
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: isVirtual ? "Virtual event" : eventLocation, eventBannerUrl })}
-    <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px; padding:18px 22px;">
-      <p style="margin:0; font-size:13px; color:#1E40AF; font-weight:700;">📋 What happens next?</p>
-      <p style="margin:8px 0 0; font-size:13px; color:#1E3A8A; line-height:1.6;">Nothing to refresh. We've got you.</p>
+    <div style="background:#FFF3F0; border:1px solid #FFC4B8; border-radius:14px; padding:18px 22px;">
+      <p style="margin:0; font-size:13px; color:#E02C10; font-weight:700;">📋 What happens next?</p>
+      <p style="margin:8px 0 0; font-size:13px; color:#B81F08; line-height:1.6;">Nothing to refresh. We've got you.</p>
     </div>`;
   await sendRegistrationEmail(to, subject, registrationShell({
     emoji: "📋", tagline: "Added to Waitlist", title: "You're on the Waitlist", bodyHtml: body,
@@ -1361,8 +1361,8 @@ export async function sendRegistrationRejectedEmail(opts: {
       The organizer couldn't approve your spot for ${eventTitle}. It happens — and it's not the end. Plenty more events are live right now.
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: isVirtual ? "Virtual event" : eventLocation, eventBannerUrl })}
-    <p style="font-size:13px; color:#80B0EC; line-height:1.6; margin:0; text-align:center;">
-      Think it's a mix-up? Reach the organizer or email <a href="mailto:hello@asikko.com" style="color:#0249E1; text-decoration:underline;">hello@asikko.com</a>.
+    <p style="font-size:13px; color:#7A7570; line-height:1.6; margin:0; text-align:center;">
+      Think it's a mix-up? Reach the organizer or email <a href="mailto:hello@asikko.com" style="color:#FF3D1F; text-decoration:underline;">hello@asikko.com</a>.
     </p>`;
   await sendRegistrationEmail(to, subject, registrationShell({
     emoji: "📨", tagline: "Registration Update", title: "Registration Update", bodyHtml: body,
@@ -1396,7 +1396,7 @@ export async function sendOrganizerPendingRequestEmail(opts: {
     </div>
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr><td align="center">
-        <a href="https://asikko.com/organizer/attendees" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Review the request →</a>
+        <a href="https://asikko.com/organizer/attendees" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E02C10); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Review the request →</a>
       </td></tr>
     </table>`;
   await sendRegistrationEmail(to, subject, registrationShell({
@@ -1415,16 +1415,16 @@ function flexPayProgressBar(percent: number): string {
   const p = Math.max(0, Math.min(100, Math.round(percent)));
   return `
     <div style="background:#EDE7DC; border-radius:999px; height:14px; width:100%; overflow:hidden; margin:4px 0 6px;">
-      <div style="background:linear-gradient(135deg,#FF8A00,#0249E1); height:14px; width:${p}%; border-radius:999px;"></div>
+      <div style="background:linear-gradient(135deg,#FF3D1F,#E02C10); height:14px; width:${p}%; border-radius:999px;"></div>
     </div>
-    <p style="margin:0 0 20px; font-size:12px; font-weight:700; color:#0249E1;">${p}% paid</p>`;
+    <p style="margin:0 0 20px; font-size:12px; font-weight:700; color:#FF3D1F;">${p}% paid</p>`;
 }
 
 function flexPayCta(href: string, label: string): string {
   return `
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr><td align="center">
-        <a href="${href}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">${label}</a>
+        <a href="${href}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E02C10); color:#F5F0E8; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">${label}</a>
       </td></tr>
     </table>`;
 }
@@ -1480,7 +1480,7 @@ export async function sendFlexPayInstallmentPaidEmail(opts: {
   const body = `
     <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Payment received — you're ${Math.round(percent)}% there.</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
-      Lovely${recipientName ? `, ${recipientName}` : ""}. Only <strong style="color:#0249E1;">₦${remaining.toLocaleString()}</strong> left on <strong style="color:#1A1A1A;">${eventTitle}</strong>. Your ticket is almost yours.
+      Lovely${recipientName ? `, ${recipientName}` : ""}. Only <strong style="color:#FF3D1F;">₦${remaining.toLocaleString()}</strong> left on <strong style="color:#1A1A1A;">${eventTitle}</strong>. Your ticket is almost yours.
     </p>
     ${flexPayProgressBar(percent)}
     <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
@@ -1528,7 +1528,7 @@ export async function sendFlexPayTicketIssuedEmail(opts: {
       ${recipientName ? `${recipientName}, your` : "Your"} reservation for <strong style="color:#1A1A1A;">${eventTitle}</strong> is complete and your QR ${ticketCount > 1 ? "tickets are" : "ticket is"} ready. Find ${ticketCount > 1 ? "them" : "it"} in your Tickets dashboard.
     </p>
     ${eventBanner ? `<img src="${eventBanner}" alt="${eventTitle}" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:20px;" />` : ""}
-    <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
+    <div style="background:#F5F0E8; border:1px solid #D9EADF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
       <table width="100%" cellpadding="0" cellspacing="0">
         <tr><td style="padding:4px 0; font-size:13px; color:#284734;"><strong>Total paid:</strong> ₦${totalPaid.toLocaleString()}</td></tr>
         <tr><td style="padding:4px 0; font-size:13px; color:#284734;"><strong>Tickets:</strong> ${ticketCount}</td></tr>
@@ -1561,8 +1561,8 @@ export async function sendFlexPayReminderEmail(opts: {
       : `Almost there — ${eventTitle}`;
   const lead =
     windowLabel === "24h"
-      ? `Just a heads-up${recipientName ? `, ${recipientName}` : ""} — ${eventTitle} starts soon. Finish the last <strong style="color:#0249E1;">₦${remaining.toLocaleString()}</strong> before ${deadlineText} and your ticket is yours.`
-      : `You're ${Math.round(percent)}% of the way to <strong style="color:#1A1A1A;">${eventTitle}</strong>${recipientName ? `, ${recipientName}` : ""}. Only <strong style="color:#0249E1;">₦${remaining.toLocaleString()}</strong> left — complete it anytime before ${deadlineText}.`;
+      ? `Just a heads-up${recipientName ? `, ${recipientName}` : ""} — ${eventTitle} starts soon. Finish the last <strong style="color:#FF3D1F;">₦${remaining.toLocaleString()}</strong> before ${deadlineText} and your ticket is yours.`
+      : `You're ${Math.round(percent)}% of the way to <strong style="color:#1A1A1A;">${eventTitle}</strong>${recipientName ? `, ${recipientName}` : ""}. Only <strong style="color:#FF3D1F;">₦${remaining.toLocaleString()}</strong> left — complete it anytime before ${deadlineText}.`;
   const body = `
     <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your ticket is almost yours.</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">${lead}</p>
@@ -1611,7 +1611,7 @@ export async function sendOrganizerFundsReleasedEmail(opts: {
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
       Hi${organizerName ? ` ${organizerName}` : ""}, ${why} We've moved <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> from FlexPay escrow into your available wallet balance — ready to withdraw.
     </p>
-    <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
+    <div style="background:#F5F0E8; border:1px solid #D9EADF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
       <p style="margin:0; font-size:13px; color:#284734;">FlexPay installments are held while a plan is in progress, then released to you once it's fully paid or the event begins. This keeps refunds clean and your earnings reliable.</p>
     </div>
     ${flexPayCta(`${FLEXPAY_SITE}/organizer/finances`, "View my wallet →")}`;
@@ -1652,7 +1652,7 @@ export async function sendFlexPayRefundApprovedEmail(opts: {
         ${refundReference ? row("Refund reference", refundReference) : ""}
       </table>
     </div>
-    <p style="font-size:12px; color:#80B0EC; line-height:1.6; margin:0;">
+    <p style="font-size:12px; color:#7A7570; line-height:1.6; margin:0;">
       Your reservation deposit secured your ticket and was committed to the organizer, so it isn't refundable — only installments paid after it qualify.
     </p>`;
   await sendEmail(to, subject, registrationShell({ emoji: "💸", tagline: "Reserve Now. Pay Your Way.", title: "Refund Approved", bodyHtml: body }));
@@ -1675,16 +1675,16 @@ export async function sendWaitlistTicketAvailableEmail(opts: {
 
   const body = `
     <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">Hi ${recipientName},</h2>
-    <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 28px 0;">
+    <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
       Great news — a ticket for <strong>${eventTitle}</strong> just opened up, and you're next in line.
     </p>
     <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:20px; text-align:center;">
-      <p style="font-size:13px; color:#80B0EC; margin:0 0 16px 0;">
+      <p style="font-size:13px; color:#7A7570; margin:0 0 16px 0;">
         You were <strong>#${position}</strong> in line. You have <strong>24 hours</strong> to claim it before it moves to the next person.
       </p>
-      <a href="${claimUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#fff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Claim your ticket</a>
+      <a href="${claimUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#FF3D1F,#E02C10); color:#fff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px;">Claim your ticket</a>
     </div>
-    <p style="font-size:12px; color:#80B0EC; text-align:center; margin:20px 0 0;">No longer interested? No worries — it just passes to the next person in line.</p>`;
+    <p style="font-size:12px; color:#7A7570; text-align:center; margin:20px 0 0;">No longer interested? No worries — it just passes to the next person in line.</p>`;
 
   const sent = await sendEmail(to, subject, registrationShell({
     emoji: "✨",

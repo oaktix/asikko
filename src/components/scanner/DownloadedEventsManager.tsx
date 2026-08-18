@@ -113,12 +113,12 @@ export default function DownloadedEventsManager({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <HardDrive className="w-5 h-5 text-indigo-500" />
+          <HardDrive className="w-5 h-5 text-flame-500" />
           <h2 className="text-lg font-bold font-heading">Offline Scanning</h2>
         </div>
         <button
           onClick={handleForceSync}
-          className="flex items-center gap-1.5 text-xs font-bold text-amber-500 hover:text-amber-400"
+          className="flex items-center gap-1.5 text-xs font-bold text-gold-500 hover:text-gold-400"
         >
           <CloudUpload className="w-4 h-4" /> Force Sync
         </button>
@@ -152,7 +152,7 @@ export default function DownloadedEventsManager({
                   {busy === d.eventId ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <RefreshCw className="w-4 h-4 text-indigo-400" />
+                    <RefreshCw className="w-4 h-4 text-flame-400" />
                   )}
                 </button>
                 <button
@@ -161,7 +161,7 @@ export default function DownloadedEventsManager({
                   title="Delete offline data"
                   className="p-2 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-40"
                 >
-                  <Trash2 className="w-4 h-4 text-red-400" />
+                  <Trash2 className="w-4 h-4 text-flame-400" />
                 </button>
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function DownloadedEventsManager({
               <button
                 onClick={() => handleDownload(e.id)}
                 disabled={busy === e.id || isOffline}
-                className="flex items-center gap-1.5 text-xs font-bold text-indigo-400 hover:text-indigo-300 disabled:opacity-40 shrink-0"
+                className="flex items-center gap-1.5 text-xs font-bold text-flame-400 hover:text-flame-300 disabled:opacity-40 shrink-0"
               >
                 {busy === e.id ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -199,7 +199,7 @@ export default function DownloadedEventsManager({
       )}
 
       {isOffline && (
-        <p className="text-xs text-amber-500">
+        <p className="text-xs text-gold-500">
           You are offline — downloads and refreshes require internet.
         </p>
       )}

@@ -418,7 +418,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
         </button>
  
         <div className="mb-6">
-          <p className="text-xs text-indigo-600 font-bold uppercase tracking-widest mb-1">{event.title}</p>
+          <p className="text-xs text-flame-600 font-bold uppercase tracking-widest mb-1">{event.title}</p>
           <h2 className="text-2xl font-bold font-heading text-zinc-900">Checkout</h2>
         </div>
 
@@ -429,10 +429,10 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
               <p className="font-bold text-zinc-900">{ticketType.name}</p>
               {isEarlyBirdActive ? (
                 <div className="mt-0.5 space-y-0.5">
-                  <p className="text-amber-600 text-xs font-bold">⚡ Early Bird Price</p>
+                  <p className="text-gold-600 text-xs font-bold">⚡ Early Bird Price</p>
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-zinc-400 text-xs line-through">₦{Number(ticketType.price).toLocaleString()}</span>
-                    <span className="text-amber-600 text-xs font-bold">₦{Number(effectivePrice).toLocaleString()} per ticket</span>
+                    <span className="text-gold-600 text-xs font-bold">₦{Number(effectivePrice).toLocaleString()} per ticket</span>
                   </div>
                 </div>
               ) : (
@@ -476,8 +476,8 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           <div className="space-y-3">
             {isEarlyBirdActive && (
               <div className="flex justify-between text-sm">
-                <span className="text-amber-600 font-bold">⚡ Early Bird Discount</span>
-                <span className="text-amber-600 font-bold">-₦{((ticketType.price - Number(effectivePrice)) * quantity).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <span className="text-gold-600 font-bold">⚡ Early Bird Discount</span>
+                <span className="text-gold-600 font-bold">-₦{((ticketType.price - Number(effectivePrice)) * quantity).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </div>
             )}
             {discountAmount > 0 && (
@@ -487,7 +487,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
               </div>
             )}
             {discountAmount > 0 && (
-              <div className="flex justify-between text-sm text-emerald-600 font-bold">
+              <div className="flex justify-between text-sm text-bamboo-600 font-bold">
                 <span>Discount ({appliedCoupon?.code})</span>
                 <span>-₦{discountAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </div>
@@ -499,7 +499,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
             <div className="flex justify-between text-sm text-zinc-500">
               <span>Service Fee</span>
               {isAbsorbed ? (
-                <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100 flex items-center">
+                <span className="text-bamboo-600 font-bold text-xs bg-bamboo-50 px-2.5 py-0.5 rounded-full border border-bamboo-100 flex items-center">
                   Absorbed by Organizer
                 </span>
               ) : (
@@ -508,7 +508,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
             </div>
             <div className="flex justify-between text-xl font-bold font-heading pt-3 border-t border-zinc-200/60">
               <span className="text-zinc-900">Total</span>
-              <span className="text-indigo-600">{totalAmount === 0 ? <span className="text-emerald-500">Free</span> : `₦${totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</span>
+              <span className="text-flame-600">{totalAmount === 0 ? <span className="text-bamboo-500">Free</span> : `₦${totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</span>
             </div>
           </div>
 
@@ -516,14 +516,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           <div className="pt-4 border-t border-zinc-200/60 space-y-2">
             <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider block">Have a Coupon?</label>
             {appliedCoupon ? (
-              <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-emerald-700">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-bamboo-50 border border-bamboo-100 text-sm text-bamboo-700">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold bg-emerald-650 text-white text-xs px-2 py-0.5 rounded-md">{appliedCoupon.code}</span>
+                  <span className="font-bold bg-bamboo-600 text-white text-xs px-2 py-0.5 rounded-md">{appliedCoupon.code}</span>
                   <span>Applied!</span>
                 </div>
                 <button 
                   onClick={handleRemoveCoupon} 
-                  className="text-emerald-750 hover:text-emerald-950 font-bold text-xs underline cursor-pointer"
+                  className="text-bamboo-700 hover:text-bamboo-900 font-bold text-xs underline cursor-pointer"
                 >
                   Remove
                 </button>
@@ -535,12 +535,12 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   placeholder="PROMO100"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
-                  className="flex-1 min-w-0 bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 text-sm font-bold uppercase"
+                  className="flex-1 min-w-0 bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 text-sm font-bold uppercase"
                 />
                 <button
                   onClick={handleApplyCoupon}
                   disabled={applyingCoupon || !couponCode.trim()}
-                  className="shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer"
+                  className="shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold text-sm transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {applyingCoupon ? "Applying..." : "Apply"}
                 </button>
@@ -577,14 +577,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                     <button
                       type="button"
                       onClick={() => updateAttendee(i, { assignToSelf: true })}
-                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${row.assignToSelf ? "border-[#0249E1] bg-[#0249E1]/5 text-[#0249E1]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
+                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${row.assignToSelf ? "border-[#FF3D1F] bg-[#FF3D1F]/5 text-[#FF3D1F]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
                     >
                       Assign to Me
                     </button>
                     <button
                       type="button"
                       onClick={() => updateAttendee(i, { assignToSelf: false })}
-                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${!row.assignToSelf ? "border-[#0249E1] bg-[#0249E1]/5 text-[#0249E1]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
+                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${!row.assignToSelf ? "border-[#FF3D1F] bg-[#FF3D1F]/5 text-[#FF3D1F]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
                     >
                       Someone Else
                     </button>
@@ -601,7 +601,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           placeholder="Attendee full name"
                           value={row.name}
                           onChange={(e) => updateAttendee(i, { name: e.target.value })}
-                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
                         />
                       </div>
                       <div className="relative">
@@ -612,7 +612,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           placeholder="attendee@example.com"
                           value={row.email}
                           onChange={(e) => updateAttendee(i, { email: e.target.value })}
-                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
                         />
                       </div>
                     </div>
@@ -627,14 +627,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           <div key={field.key} className="space-y-1">
                             <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
                               {field.label}
-                              {field.required && <span className="text-[#0249E1]"> *</span>}
+                              {field.required && <span className="text-[#FF3D1F]"> *</span>}
                             </label>
                             {field.type === "select" ? (
                               <select
                                 required={field.required}
                                 value={value}
                                 onChange={(e) => updateAttendeeRegistration(i, field.key, e.target.value)}
-                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 text-sm"
+                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 text-sm"
                               >
                                 <option value="">Select…</option>
                                 {(field.options ?? []).map((opt) => (
@@ -647,7 +647,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                                 required={field.required}
                                 value={value}
                                 onChange={(e) => updateAttendeeRegistration(i, field.key, e.target.value)}
-                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
                               />
                             )}
                           </div>
@@ -678,7 +678,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                     <p className="text-zinc-500 text-xs text-center mb-1">Log in or continue as a guest to claim your free ticket.</p>
                     <Link
                       href={`/login?redirect=/events/${event.slug}`}
-                      className="w-full block text-center py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-indigo-600/10"
+                      className="w-full block text-center py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-flame-600/10"
                     >
                       Log In / Create Account
                     </Link>
@@ -702,26 +702,26 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                         <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Full Name</label>
                         <div className="relative">
                           <UserIcon className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
-                          <input type="text" required placeholder="Your full name" value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
+                          <input type="text" required placeholder="Your full name" value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
                         </div>
                       </div>
                       <div className="space-y-1">
                         <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Email Address</label>
                         <div className="relative">
                           <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
-                          <input type="email" required placeholder="name@example.com" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
+                          <input type="email" required placeholder="name@example.com" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Phone Number <span className="text-red-400">*</span></label>
+                        <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Phone Number <span className="text-flame-400">*</span></label>
                         <div className="relative">
                           <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
-                          <input type="tel" required placeholder="+2348012345678" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
+                          <input type="tel" required placeholder="+2348012345678" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
                         </div>
                       </div>
                     </div>
                     {guestError && <p className="text-EE3D5A text-xs font-bold text-center mt-1">{guestError}</p>}
-                    <button type="submit" disabled={loadingGuest} className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-600/20">
+                    <button type="submit" disabled={loadingGuest} className="w-full py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-flame-600/20">
                       {loadingGuest ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "Continue"}
                     </button>
                   </form>
@@ -730,7 +730,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                 /* activeUser available — show Claim button */
                 <div className="space-y-4">
                   {guestUser && (
-                    <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-600 font-semibold">
+                    <div className="p-3.5 rounded-xl bg-flame-50 border border-flame-100 text-xs text-flame-600 font-semibold">
                       Claiming as guest: <span className="font-bold">{guestEmail}</span>
                     </div>
                   )}
@@ -738,7 +738,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   <button
                     onClick={handleClaimFree}
                     disabled={freeLoading || !attendeesValid}
-                    className="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full py-4 rounded-xl bg-bamboo-500 hover:bg-bamboo-600 text-white font-bold text-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-bamboo-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {freeLoading ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "🎟 Get Free Ticket"}
                   </button>
@@ -752,7 +752,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
               {activeUser ? (
                 <div className="space-y-4">
                   {guestUser && (
-                    <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-600 font-semibold">
+                    <div className="p-3.5 rounded-xl bg-flame-50 border border-flame-100 text-xs text-flame-600 font-semibold">
                       Checking out as guest: <span className="font-bold">{guestEmail}</span>
                     </div>
                   )}
@@ -762,7 +762,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                       <button
                         type="button"
                         onClick={() => setPayMethod("full")}
-                        className={`text-left p-3 rounded-xl border transition cursor-pointer ${payMethod === "full" ? "border-indigo-500 bg-indigo-50" : "border-zinc-200 bg-white hover:border-zinc-300"}`}
+                        className={`text-left p-3 rounded-xl border transition cursor-pointer ${payMethod === "full" ? "border-flame-500 bg-flame-50" : "border-zinc-200 bg-white hover:border-zinc-300"}`}
                       >
                         <p className="text-sm font-bold text-zinc-900">Pay in Full</p>
                         <p className="text-[11px] text-zinc-500 mt-0.5">Ticket issued immediately</p>
@@ -770,7 +770,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                       <button
                         type="button"
                         onClick={() => setPayMethod("flexpay")}
-                        className={`text-left p-3 rounded-xl border transition cursor-pointer ${payMethod === "flexpay" ? "border-orange-500 bg-orange-50" : "border-zinc-200 bg-white hover:border-zinc-300"}`}
+                        className={`text-left p-3 rounded-xl border transition cursor-pointer ${payMethod === "flexpay" ? "border-flame-500 bg-flame-50" : "border-zinc-200 bg-white hover:border-zinc-300"}`}
                       >
                         <p className="text-sm font-bold text-zinc-900">🟠 Asikko FlexPay</p>
                         <p className="text-[11px] text-zinc-500 mt-0.5">Reserve with 30% upfront</p>
@@ -842,7 +842,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   {!isGuestMode ? (
                     <div className="space-y-3">
                       <p className="text-zinc-500 text-xs text-center mb-1">Log in to track orders or proceed directly as a guest.</p>
-                      <Link href={`/login?redirect=/events/${event.slug}`} className="w-full block text-center py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-indigo-600/10">
+                      <Link href={`/login?redirect=/events/${event.slug}`} className="w-full block text-center py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-flame-600/10">
                         Log In / Create Account
                       </Link>
                       <button onClick={() => setIsGuestMode(true)} className="w-full text-center py-3.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-bold transition-all border border-zinc-200 cursor-pointer">
@@ -862,26 +862,26 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Full Name</label>
                           <div className="relative">
                             <UserIcon className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
-                            <input type="text" required placeholder="Your full name" value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
+                            <input type="text" required placeholder="Your full name" value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
                           </div>
                         </div>
                         <div className="space-y-1">
                           <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Email Address</label>
                           <div className="relative">
                             <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
-                            <input type="email" required placeholder="name@example.com" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
+                            <input type="email" required placeholder="name@example.com" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Phone Number <span className="text-red-400">*</span></label>
+                          <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Phone Number <span className="text-flame-400">*</span></label>
                           <div className="relative">
                             <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-400" />
-                            <input type="tel" required placeholder="+2348012345678" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
+                            <input type="tel" required placeholder="+2348012345678" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 placeholder:text-zinc-400 transition-colors text-sm" />
                           </div>
                         </div>
                       </div>
                       {guestError && <p className="text-EE3D5A text-xs font-bold text-center mt-1">{guestError}</p>}
-                      <button type="submit" disabled={loadingGuest} className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-600/20">
+                      <button type="submit" disabled={loadingGuest} className="w-full py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-flame-600/20">
                         {loadingGuest ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "Continue to Payment"}
                       </button>
                     </form>

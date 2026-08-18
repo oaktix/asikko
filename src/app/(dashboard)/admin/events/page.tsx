@@ -24,7 +24,7 @@ export default async function AdminEventsPage() {
   if (userRole !== "admin" && userRole !== "super_admin") {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#FF3D1F] rounded-2xl shadow-sm">
-        <ShieldAlert className="w-16 h-16 text-rose-500 mb-4" />
+        <ShieldAlert className="w-16 h-16 text-flame-500 mb-4" />
         <h1 className="text-2xl font-bold font-heading text-zinc-800">Unauthorized Access</h1>
         <p className="text-zinc-500 max-w-md mt-2 text-sm">
           Platform events moderation is strictly reserved for administrative accounts.

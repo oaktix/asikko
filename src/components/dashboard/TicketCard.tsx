@@ -342,7 +342,7 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                   </div>
 
                   {reviewError && (
-                    <p className="text-xs text-rose-400 font-semibold">{reviewError}</p>
+                    <p className="text-xs text-flame-400 font-semibold">{reviewError}</p>
                   )}
                 </form>
               )}

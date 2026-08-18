@@ -109,7 +109,7 @@ export default function SyncStatusSheet({
             Pending ({pendingCount})
           </h3>
           {pendingCount === 0 ? (
-            <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-4 text-sm text-emerald-700 dark:text-emerald-400">
+            <div className="flex items-center gap-2.5 rounded-2xl border border-bamboo-500/20 bg-bamboo-500/5 px-4 py-4 text-sm text-bamboo-700 dark:text-bamboo-400">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               All your offline actions have synced.
             </div>
@@ -120,14 +120,14 @@ export default function SyncStatusSheet({
                 return (
                   <li
                     key={it.id}
-                    className="flex items-center gap-3 rounded-2xl border border-[#80B0EC] bg-white/60 px-3.5 py-3 dark:border-white/10 dark:bg-white/5"
+                    className="flex items-center gap-3 rounded-2xl border border-[#E0DAD0] bg-white/60 px-3.5 py-3 dark:border-white/10 dark:bg-white/5"
                   >
                     <span
                       className={cn(
                         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
                         errored
-                          ? "bg-amber-500/15 text-amber-600"
-                          : "bg-indigo-500/15 text-indigo-600"
+                          ? "bg-gold-500/15 text-gold-600"
+                          : "bg-flame-500/15 text-flame-600"
                       )}
                     >
                       {errored ? (
@@ -163,9 +163,9 @@ export default function SyncStatusSheet({
               {conflicts.map((c) => (
                 <li
                   key={c.id}
-                  className="flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/5 px-3.5 py-3"
+                  className="flex items-start gap-3 rounded-2xl border border-gold-500/20 bg-gold-500/5 px-3.5 py-3"
                 >
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-600">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-500/15 text-gold-600">
                     <CloudOff className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">

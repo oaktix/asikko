@@ -102,7 +102,7 @@ export default function ProfilePhotoLightbox({ src, alt, fallbackIcon }: Profile
           )}
         </>
       ) : (
-        <div className="w-full h-full bg-indigo-500/20 flex items-center justify-center">
+        <div className="w-full h-full bg-flame-500/20 flex items-center justify-center">
           <span className="text-xl">{fallbackIcon ?? "🎯"}</span>
         </div>
       )}

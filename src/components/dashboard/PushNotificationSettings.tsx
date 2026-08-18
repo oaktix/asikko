@@ -160,16 +160,16 @@ export default function PushNotificationSettings({
 
   if (loading) {
     return (
-      <div className="mt-8 border-t border-[#80B0EC] pt-6 flex items-center gap-2 text-sm text-zinc-500">
+      <div className="mt-8 border-t border-[#E0DAD0] pt-6 flex items-center gap-2 text-sm text-zinc-500">
         <Loader2 className="w-4 h-4 animate-spin" /> Loading push settings…
       </div>
     );
   }
 
   return (
-    <div className="mt-8 border-t border-[#80B0EC] pt-6">
+    <div className="mt-8 border-t border-[#E0DAD0] pt-6">
       <h3 className="text-lg font-bold font-heading text-zinc-800 flex items-center gap-2">
-        <BellRing className="w-5 h-5 text-[#0249E1]" /> Push notifications
+        <BellRing className="w-5 h-5 text-[#FF3D1F]" /> Push notifications
       </h3>
       <p className="text-sm text-zinc-500 mt-1 mb-4">
         Get instant alerts on this device — even when Asikko isn&apos;t open.
@@ -218,7 +218,7 @@ export default function PushNotificationSettings({
                 type="button"
                 onClick={handleEnable}
                 disabled={busy || permission === "denied"}
-                className="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 text-white font-bold text-sm transition-all flex items-center gap-2"
+                className="px-4 py-2 rounded-xl bg-flame-500 hover:bg-flame-600 disabled:opacity-50 text-white font-bold text-sm transition-all flex items-center gap-2"
               >
                 {busy && <Loader2 className="w-4 h-4 animate-spin" />} Enable
               </button>
@@ -242,7 +242,7 @@ export default function PushNotificationSettings({
                       categories: { ...p.categories, [key]: e.target.checked },
                     }))
                   }
-                  className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500"
+                  className="mt-1 w-4 h-4 rounded text-flame-600 border-zinc-300 focus:ring-flame-500"
                 />
                 <div>
                   <p className="font-bold text-sm text-zinc-800">{label}</p>
@@ -255,7 +255,7 @@ export default function PushNotificationSettings({
           {/* Quiet hours */}
           <div className="mt-6 rounded-xl border border-zinc-200 p-4">
             <p className="font-bold text-sm text-zinc-800 flex items-center gap-2">
-              <Moon className="w-4 h-4 text-indigo-500" /> Quiet hours
+              <Moon className="w-4 h-4 text-flame-500" /> Quiet hours
             </p>
             <p className="text-xs text-zinc-500 mt-1 mb-3">
               We&apos;ll hold non-urgent push during these hours (your email stays on).
@@ -269,7 +269,7 @@ export default function PushNotificationSettings({
                   onChange={(e) =>
                     setPrefs((p) => ({ ...p, quiet_hours: { ...p.quiet_hours, start: e.target.value } }))
                   }
-                  className="block px-3 py-2 rounded-lg border border-zinc-200 text-sm font-medium outline-none focus:border-indigo-500"
+                  className="block px-3 py-2 rounded-lg border border-zinc-200 text-sm font-medium outline-none focus:border-flame-500"
                 />
               </div>
               <div className="space-y-1">
@@ -280,7 +280,7 @@ export default function PushNotificationSettings({
                   onChange={(e) =>
                     setPrefs((p) => ({ ...p, quiet_hours: { ...p.quiet_hours, end: e.target.value } }))
                   }
-                  className="block px-3 py-2 rounded-lg border border-zinc-200 text-sm font-medium outline-none focus:border-indigo-500"
+                  className="block px-3 py-2 rounded-lg border border-zinc-200 text-sm font-medium outline-none focus:border-flame-500"
                 />
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function PushNotificationSettings({
                 type="checkbox"
                 checked={prefs.critical_bypass}
                 onChange={(e) => setPrefs((p) => ({ ...p, critical_bypass: e.target.checked }))}
-                className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500"
+                className="mt-1 w-4 h-4 rounded text-flame-600 border-zinc-300 focus:ring-flame-500"
               />
               <div>
                 <p className="font-bold text-sm text-zinc-800">Allow urgent alerts during quiet hours</p>
@@ -302,7 +302,7 @@ export default function PushNotificationSettings({
 
           <div className="flex items-center justify-end gap-3 pt-6">
             {saved && (
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-600">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-bamboo-600">
                 <CheckCircle className="w-4 h-4" /> Saved
               </span>
             )}
@@ -310,7 +310,7 @@ export default function PushNotificationSettings({
               type="button"
               onClick={savePrefs}
               disabled={saving}
-              className="px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all shadow-lg shadow-indigo-500/10 flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all shadow-lg shadow-flame-500/10 flex items-center gap-2 cursor-pointer"
             >
               {saving && <Loader2 className="w-5 h-5 animate-spin" />}
               Save Push Preferences

@@ -104,7 +104,7 @@ export default function ProfessionalPortfolioGallery({
           <button
             key={item.id}
             onClick={() => openLightbox(index)}
-            className="relative aspect-square rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 group hover:ring-2 hover:ring-indigo-500 transition-all"
+            className="relative aspect-square rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 group hover:ring-2 hover:ring-flame-500 transition-all"
           >
             {item.media_type === "video" ? (
               <>
@@ -238,7 +238,7 @@ export default function ProfessionalPortfolioGallery({
                   onClick={(e) => { e.stopPropagation(); setLightboxIndex(i); }}
                   className={`w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden transition-all ${
                     i === lightboxIndex
-                      ? "ring-2 ring-indigo-400 opacity-100"
+                      ? "ring-2 ring-flame-400 opacity-100"
                       : "opacity-50 hover:opacity-80"
                   }`}
                 >
@@ -316,7 +316,7 @@ function VideoEmbed({ url }: { url: string }) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors"
+        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-bold text-sm transition-colors"
       >
         <ExternalLink className="w-4 h-4" />
         Watch on {label}

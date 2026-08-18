@@ -5,9 +5,9 @@ type PillVariant = "neutral" | "flame" | "gold" | "bamboo";
 
 const styles: Record<PillVariant, string> = {
   neutral: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
-  flame: "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400",
-  gold: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  bamboo: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+  flame: "bg-flame-500/12 text-flame-600 dark:text-flame-400",
+  gold: "bg-gold-500/15 text-gold-700 dark:text-gold-400",
+  bamboo: "bg-bamboo-500/12 text-bamboo-600 dark:text-bamboo-400",
 };
 
 export function Pill({

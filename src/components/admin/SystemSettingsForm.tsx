@@ -117,14 +117,14 @@ ON CONFLICT (key) DO NOTHING;`;
   return (
     <div className="space-y-8">
       {successMsg && (
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-green-700 font-semibold shadow-sm animate-in fade-in duration-200">
+        <div className="bg-bamboo-50 border border-bamboo-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-bamboo-700 font-semibold shadow-sm animate-in fade-in duration-200">
           <CheckCircle className="w-5 h-5 text-DAFB71" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-red-700 font-semibold shadow-sm animate-in fade-in duration-200">
+        <div className="bg-flame-50 border border-flame-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-flame-700 font-semibold shadow-sm animate-in fade-in duration-200">
           <AlertCircle className="w-5 h-5 text-EE3D5A shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -134,9 +134,9 @@ ON CONFLICT (key) DO NOTHING;`;
         {/* Left Column: Platforms markup fee settings */}
         <div className="lg:col-span-2 space-y-6">
           {/* Card 1: Platform Markup fee */}
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
-              <Percent className="w-5 h-5 text-indigo-500" /> Global Platform Markup Fee
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
+            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+              <Percent className="w-5 h-5 text-flame-500" /> Global Platform Markup Fee
             </h2>
 
             <div className="space-y-4">
@@ -154,7 +154,7 @@ ON CONFLICT (key) DO NOTHING;`;
                     max="100"
                     value={settings.platform_markup_fee}
                     onChange={(e) => setSettings({ ...settings, platform_markup_fee: Number(e.target.value) })}
-                    className="w-12 bg-transparent text-right outline-none font-bold text-zinc-800 focus:text-indigo-600 transition-colors"
+                    className="w-12 bg-transparent text-right outline-none font-bold text-zinc-800 focus:text-flame-600 transition-colors"
                   />
                   <span>%</span>
                 </div>
@@ -168,11 +168,11 @@ ON CONFLICT (key) DO NOTHING;`;
                 step="0.5"
                 value={settings.platform_markup_fee}
                 onChange={(e) => setSettings({ ...settings, platform_markup_fee: Number(e.target.value) })}
-                className="w-full h-1.5 bg-zinc-100 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                className="w-full h-1.5 bg-zinc-100 rounded-lg appearance-none cursor-pointer accent-flame-500"
                 aria-label="Platform Charge Percentage Slider"
               />
 
-              <div className="border-t border-indigo-50 pt-4 flex items-center justify-between">
+              <div className="border-t border-flame-50 pt-4 flex items-center justify-between">
                 <div>
                   <span className="font-bold text-sm text-zinc-700 block">Promotional Zero-Fee Mode</span>
                   <span className="text-xs text-zinc-400">Temporarily suspend all platform fees globally.</span>
@@ -184,7 +184,7 @@ ON CONFLICT (key) DO NOTHING;`;
                   aria-label="Toggle Promotional Zero-Fee Mode"
                 >
                   {settings.zero_fee_mode ? (
-                    <ToggleRight className="w-12 h-12 text-indigo-500 transition-transform active:scale-95" />
+                    <ToggleRight className="w-12 h-12 text-flame-500 transition-transform active:scale-95" />
                   ) : (
                     <ToggleLeft className="w-12 h-12 text-zinc-300 transition-transform active:scale-95" />
                   )}
@@ -194,9 +194,9 @@ ON CONFLICT (key) DO NOTHING;`;
           </div>
 
           {/* Card 2: Announcements */}
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
-              <Megaphone className="w-5 h-5 text-indigo-500" /> Platform-wide Global Banner
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
+            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+              <Megaphone className="w-5 h-5 text-flame-500" /> Platform-wide Global Banner
             </h2>
 
             <div className="space-y-4">
@@ -208,7 +208,7 @@ ON CONFLICT (key) DO NOTHING;`;
                   onChange={(e) => setSettings({ ...settings, global_announcement: e.target.value })}
                   placeholder="Enter message to display across the header of all platform pages..."
                   rows={3}
-                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-indigo-500 outline-none transition-all text-sm resize-none font-medium text-zinc-750"
+                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-flame-500 outline-none transition-all text-sm resize-none font-medium text-zinc-750"
                 />
               </div>
             </div>
@@ -217,14 +217,14 @@ ON CONFLICT (key) DO NOTHING;`;
 
         {/* Right Column: Feature Flags */}
         <div className="space-y-6">
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
+            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
               System Feature Flags
             </h2>
 
             <div className="space-y-4">
               {/* Flag 1 */}
-              <div className="flex items-center justify-between py-2 border-b border-[#80B0EC]">
+              <div className="flex items-center justify-between py-2 border-b border-[#E0DAD0]">
                 <div>
                   <span className="font-bold text-sm text-zinc-700 block">Guest Checkout</span>
                   <span className="text-xs text-zinc-400">Allow bookings without accounts.</span>
@@ -236,7 +236,7 @@ ON CONFLICT (key) DO NOTHING;`;
                   aria-label="Toggle Guest Checkout"
                 >
                   {settings.enable_guest_checkout ? (
-                    <ToggleRight className="w-10 h-10 text-indigo-500" />
+                    <ToggleRight className="w-10 h-10 text-flame-500" />
                   ) : (
                     <ToggleLeft className="w-10 h-10 text-zinc-300" />
                   )}
@@ -256,7 +256,7 @@ ON CONFLICT (key) DO NOTHING;`;
                   aria-label="Toggle Camera Scan Audio"
                 >
                   {settings.enable_qr_sound ? (
-                    <ToggleRight className="w-10 h-10 text-indigo-500" />
+                    <ToggleRight className="w-10 h-10 text-flame-500" />
                   ) : (
                     <ToggleLeft className="w-10 h-10 text-zinc-300" />
                   )}
@@ -268,7 +268,7 @@ ON CONFLICT (key) DO NOTHING;`;
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 cursor-pointer text-sm"
+            className="w-full py-4 rounded-2xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-flame-500/20 cursor-pointer text-sm"
           >
             {loading && <Loader2 className="w-5 h-5 animate-spin" />}
             Save & Publish System Configs
@@ -284,13 +284,13 @@ ON CONFLICT (key) DO NOTHING;`;
           className="w-full flex items-center justify-between p-6 hover:bg-zinc-850/50 transition-colors text-left focus:outline-none"
         >
           <div className="flex items-center gap-3">
-            <Database className="w-5 h-5 text-indigo-400" />
+            <Database className="w-5 h-5 text-flame-400" />
             <div>
               <span className="font-bold text-white block text-sm">Supabase Database SQL Creator</span>
               <span className="text-xs text-zinc-400">Show PostgreSQL script to initialize target configurations table.</span>
             </div>
           </div>
-          <span className="text-xs text-indigo-400 font-bold hover:text-indigo-300">
+          <span className="text-xs text-flame-400 font-bold hover:text-flame-300">
             {showSql ? "Hide Script" : "Show Script"}
           </span>
         </button>
@@ -304,7 +304,7 @@ ON CONFLICT (key) DO NOTHING;`;
                 onClick={handleCopySql}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:text-white font-bold text-zinc-400 transition-all cursor-pointer"
               >
-                {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-bamboo-400" /> : <Copy className="w-4 h-4" />}
                 {copied ? "Copied" : "Copy SQL Code"}
               </button>
             </div>

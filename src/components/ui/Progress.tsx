@@ -3,7 +3,7 @@ export default function Progress({
   value,
   className = "",
   trackClassName = "bg-zinc-200",
-  barClassName = "bg-gradient-to-r from-orange-500 to-[#0249E1]",
+  barClassName = "bg-gradient-to-r from-[#FF3D1F] to-[#F0C040]",
   height = "h-2.5",
 }: {
   value: number; // 0–100

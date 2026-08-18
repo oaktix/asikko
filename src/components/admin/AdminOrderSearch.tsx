@@ -78,7 +78,7 @@ export default function AdminOrderSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Order number, ticket ref, name, email, or reference..."
-            className="w-full bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 transition-colors placeholder:text-zinc-500 text-zinc-900 dark:text-white text-sm"
+            className="w-full bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-flame-600 dark:focus:border-flame-500 transition-colors placeholder:text-zinc-500 text-zinc-900 dark:text-white text-sm"
           />
         </div>
         <button
@@ -91,7 +91,7 @@ export default function AdminOrderSearch() {
       </form>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-EE3D5A/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-sm">
+        <div className="p-4 rounded-xl bg-flame-50 dark:bg-[#FF3D1F]/10 border border-flame-200 dark:border-flame-500/20 text-flame-600 dark:text-flame-400 text-sm">
           {error}
         </div>
       )}
@@ -101,7 +101,7 @@ export default function AdminOrderSearch() {
           {/* Orders */}
           <div className="glass-card overflow-hidden border-zinc-200 dark:border-transparent bg-white dark:bg-white/5">
             <div className="px-6 py-4 border-b border-zinc-200 dark:border-white/10 flex items-center gap-2">
-              <Package className="w-4 h-4 text-indigo-500" />
+              <Package className="w-4 h-4 text-flame-500" />
               <h2 className="font-bold text-zinc-900 dark:text-white">Orders ({orders.length})</h2>
             </div>
             <div className="overflow-x-auto">
@@ -132,7 +132,7 @@ export default function AdminOrderSearch() {
                         </td>
                         <td className="p-4">
                           {o.event_id ? (
-                            <Link href={`/admin/events/${o.event_id}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                            <Link href={`/admin/events/${o.event_id}`} className="text-flame-600 dark:text-flame-400 hover:underline">
                               {o.event_title || "Event"}
                             </Link>
                           ) : (
@@ -158,7 +158,7 @@ export default function AdminOrderSearch() {
           {/* Tickets */}
           <div className="glass-card overflow-hidden border-zinc-200 dark:border-transparent bg-white dark:bg-white/5">
             <div className="px-6 py-4 border-b border-zinc-200 dark:border-white/10 flex items-center gap-2">
-              <TicketIcon className="w-4 h-4 text-indigo-500" />
+              <TicketIcon className="w-4 h-4 text-flame-500" />
               <h2 className="font-bold text-zinc-900 dark:text-white">Tickets ({tickets.length})</h2>
             </div>
             <div className="overflow-x-auto">
@@ -186,7 +186,7 @@ export default function AdminOrderSearch() {
                         </td>
                         <td className="p-4">
                           {t.event_id ? (
-                            <Link href={`/admin/events/${t.event_id}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                            <Link href={`/admin/events/${t.event_id}`} className="text-flame-600 dark:text-flame-400 hover:underline">
                               {t.event_title || "Event"}
                             </Link>
                           ) : (
@@ -197,7 +197,7 @@ export default function AdminOrderSearch() {
                         <td className="p-4 capitalize">{t.status || "—"}</td>
                         <td className="p-4">
                           {t.scanned_at ? (
-                            <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" title={new Date(t.scanned_at).toLocaleString()}>
+                            <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-bamboo-100 dark:bg-bamboo-500/10 text-bamboo-700 dark:text-bamboo-400" title={new Date(t.scanned_at).toLocaleString()}>
                               Yes
                             </span>
                           ) : (

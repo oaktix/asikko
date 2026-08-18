@@ -153,7 +153,7 @@ export default async function OrganizerFlexPay() {
     { status: "active_installment", count: plans.filter((p) => p.status === "active_installment").length, color: "bg-[#FF3D1F]" },
     { status: "ticket_issued", count: issued.length, color: "bg-[#FF3D1F]" },
     { status: "cancelled_incomplete", count: cancelled.length, color: "bg-zinc-400" },
-    { status: "refunded", count: refunded.length, color: "bg-blue-400" },
+    { status: "refunded", count: refunded.length, color: "bg-flame-400" },
   ];
   const completionRate = plans.length > 0 ? Math.round((issued.length / plans.length) * 100) : 0;
 
@@ -178,7 +178,7 @@ export default async function OrganizerFlexPay() {
         {stat("Tickets under FlexPay", String(plans.length), <CreditCard className="w-4 h-4 text-[#FF3D1F]" />, "Total plans created")}
         {stat("Fully paid", String(issued.length), <CheckCircle2 className="w-4 h-4 text-[#FF3D1F]" />, "Tickets issued")}
         {stat("Outstanding balances", NGN(outstanding), <Clock className="w-4 h-4 text-[#FF3D1F]" />, `${inProgress.length} active plan(s)`)}
-        {stat("Revenue received", NGN(released), <Wallet className="w-4 h-4 text-green-600" />, "Released to your wallet")}
+        {stat("Revenue received", NGN(released), <Wallet className="w-4 h-4 text-bamboo-600" />, "Released to your wallet")}
         {stat("Pending (held)", NGN(held), <Clock className="w-4 h-4 text-[#FF3D1F]" />, "Releases when paid or event starts")}
         {stat("Expected remaining", NGN(expectedRemaining), <TrendingUp className="w-4 h-4 text-[#FF3D1F]" />, "Your share of unpaid balances")}
       </div>
@@ -229,7 +229,7 @@ export default async function OrganizerFlexPay() {
           {stat(
             "Restored allocation",
             restoredAllocation.toLocaleString(),
-            <RotateCcw className="w-4 h-4 text-blue-500" />,
+            <RotateCcw className="w-4 h-4 text-flame-500" />,
             "Freed by cancelled/refunded",
           )}
           {stat(

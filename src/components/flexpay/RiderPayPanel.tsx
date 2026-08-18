@@ -122,7 +122,7 @@ export default function RiderPayPanel({ token }: { token: string }) {
   if (done) {
     return (
       <div className="p-8 text-center space-y-3">
-        <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
+        <CheckCircle2 className="w-14 h-14 text-bamboo-500 mx-auto" />
         <p className="font-bold text-xl text-zinc-900">Payment received — thank you!</p>
         <p className="text-sm text-zinc-500">
           Your contribution has been added to {preview?.eventTitle}. The ticket holder can see who helped.
@@ -139,14 +139,14 @@ export default function RiderPayPanel({ token }: { token: string }) {
       )}
 
       <div className="space-y-1.5">
-        <p className="text-sm font-bold text-indigo-600">You&apos;re helping {preview?.holderName ?? "a friend"} pay for</p>
+        <p className="text-sm font-bold text-flame-600">You&apos;re helping {preview?.holderName ?? "a friend"} pay for</p>
         <h1 className="text-2xl font-bold font-heading text-zinc-900 leading-tight">{preview?.eventTitle}</h1>
       </div>
 
-      <div className="rounded-2xl border border-indigo-100 dark:border-indigo-500/30 bg-indigo-50/60 dark:bg-indigo-500/10 p-4 space-y-3">
+      <div className="rounded-2xl border border-flame-100 dark:border-flame-500/30 bg-flame-50/60 dark:bg-flame-500/10 p-4 space-y-3">
         <Progress value={preview?.percent ?? 0} />
         <div className="flex justify-between text-xs">
-          <span className="font-bold text-indigo-700 dark:text-indigo-300">{preview?.percent ?? 0}% paid</span>
+          <span className="font-bold text-flame-700 dark:text-flame-300">{preview?.percent ?? 0}% paid</span>
           <span className="text-zinc-500">{NGN(preview?.paid ?? 0)} of {NGN(preview?.total ?? 0)}</span>
         </div>
         <p className="text-xs text-zinc-500">Remaining balance: <span className="font-bold text-zinc-800 dark:text-zinc-100">{NGN(remaining)}</span></p>
@@ -159,7 +159,7 @@ export default function RiderPayPanel({ token }: { token: string }) {
             value={riderName}
             onChange={(e) => setRiderName(e.target.value)}
             placeholder="e.g. Aunty Ngozi"
-            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-flame-500 text-zinc-800 dark:text-zinc-100"
           />
         </div>
         <div className="space-y-1">
@@ -169,7 +169,7 @@ export default function RiderPayPanel({ token }: { token: string }) {
             onChange={(e) => setRiderEmail(e.target.value)}
             type="email"
             placeholder="you@example.com"
-            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-flame-500 text-zinc-800 dark:text-zinc-100"
           />
         </div>
         <div className="space-y-1">
@@ -183,17 +183,17 @@ export default function RiderPayPanel({ token }: { token: string }) {
               max={remaining || undefined}
               value={Number.isFinite(amount) ? amount : ""}
               onChange={(e) => setAmount(Number(e.target.value))}
-              className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl pl-8 pr-4 py-3 focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100 font-bold"
+              className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl pl-8 pr-4 py-3 focus:outline-none focus:border-flame-500 text-zinc-800 dark:text-zinc-100 font-bold"
             />
           </div>
           <div className="flex gap-2 pt-1">
-            <button type="button" onClick={() => setAmount(Math.min(1000, remaining))} className="text-[11px] font-bold text-indigo-700 bg-indigo-100 dark:bg-indigo-500/20 px-2.5 py-1 rounded-full hover:bg-indigo-200 transition">₦1,000</button>
-            <button type="button" onClick={() => setAmount(remaining)} className="text-[11px] font-bold text-indigo-700 bg-indigo-100 dark:bg-indigo-500/20 px-2.5 py-1 rounded-full hover:bg-indigo-200 transition">Full balance {NGN(remaining)}</button>
+            <button type="button" onClick={() => setAmount(Math.min(1000, remaining))} className="text-[11px] font-bold text-flame-700 bg-flame-100 dark:bg-flame-500/20 px-2.5 py-1 rounded-full hover:bg-flame-200 transition">₦1,000</button>
+            <button type="button" onClick={() => setAmount(remaining)} className="text-[11px] font-bold text-flame-700 bg-flame-100 dark:bg-flame-500/20 px-2.5 py-1 rounded-full hover:bg-flame-200 transition">Full balance {NGN(remaining)}</button>
           </div>
         </div>
       </div>
 
-      {error && <p className="text-rose-500 text-xs font-bold text-center">{error}</p>}
+      {error && <p className="text-flame-500 text-xs font-bold text-center">{error}</p>}
 
       <Button onClick={pay} loading={loading} disabled={!validAmount} className="w-full" size="lg">
         <HeartHandshake className="w-5 h-5" /> Contribute {NGN(amount || 0)}

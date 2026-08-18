@@ -13,13 +13,13 @@ export interface InquiryProfileSummary {
 }
 
 const statusColors: Record<string, string> = {
-  new: "bg-amber-500/10 text-amber-600 border-amber-500/20",
+  new: "bg-gold-500/10 text-gold-600 border-gold-500/20",
   read: "bg-zinc-100 text-zinc-600 border-zinc-200",
-  contacted: "bg-blue-500/10 text-blue-600 border-blue-500/20",
-  quoted: "bg-indigo-500/10 text-indigo-600 border-indigo-500/20",
-  booked: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+  contacted: "bg-flame-500/10 text-flame-600 border-flame-500/20",
+  quoted: "bg-flame-500/10 text-flame-600 border-flame-500/20",
+  booked: "bg-bamboo-500/10 text-bamboo-600 border-bamboo-500/20",
   closed: "bg-zinc-100 text-zinc-400 border-zinc-200",
-  spam: "bg-EE3D5A/10 text-EE3D5A border-red-500/20",
+  spam: "bg-[#FF3D1F]/10 text-EE3D5A border-flame-500/20",
 };
 
 export default function ProfessionalInquiriesView({
@@ -114,7 +114,7 @@ export default function ProfessionalInquiriesView({
                       </span>
                       {/* Always label which profile this inquiry belongs to */}
                       {profile && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 border border-indigo-500/20">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-flame-500/10 text-flame-600 border border-flame-500/20">
                           {profile.categoryName ?? profile.name}
                         </span>
                       )}
@@ -127,11 +127,11 @@ export default function ProfessionalInquiriesView({
 
                   <div className="flex gap-2">
                     {inq.phone && (
-                      <a href={`tel:${inq.phone}`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                      <a href={`tel:${inq.phone}`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
                         <Phone className="w-3 h-3" /> Call
                       </a>
                     )}
-                    <a href={`mailto:${inq.email}?subject=Re: Event Inquiry from ASIKKO`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold transition-all">
+                    <a href={`mailto:${inq.email}?subject=Re: Event Inquiry from ASIKKO`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-flame-500 hover:bg-flame-600 text-white text-xs font-bold transition-all">
                       <Mail className="w-3 h-3" /> Reply
                     </a>
                   </div>
@@ -175,7 +175,7 @@ export default function ProfessionalInquiriesView({
                 )}
 
                 {/* Contact info */}
-                <div className="flex flex-wrap gap-4 mt-3 pt-3 border-t border-[#80B0EC] dark:border-white/5 text-xs text-zinc-400">
+                <div className="flex flex-wrap gap-4 mt-3 pt-3 border-t border-[#E0DAD0] dark:border-white/5 text-xs text-zinc-400">
                   <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> {inq.email}</span>
                   {inq.phone && <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {inq.phone}</span>}
                 </div>

@@ -23,17 +23,17 @@ export default function NetworkBadge() {
     slow: {
       label: "Slow connection",
       icon: Gauge,
-      cls: "bg-amber-500 text-[#0D0D0D]",
+      cls: "bg-gold-500 text-[#0D0D0D]",
     },
     syncing: {
       label: "Syncing…",
       icon: RefreshCw,
-      cls: "bg-indigo-500 text-white",
+      cls: "bg-flame-500 text-white",
     },
     waiting: {
       label: "Waiting for internet",
       icon: CloudOff,
-      cls: "bg-indigo-500/90 text-white",
+      cls: "bg-flame-500/90 text-white",
     },
   } as const;
 

@@ -79,7 +79,7 @@ export default function TransferTicketModal({ ticketId, eventTitle, onClose }: P
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Their full name"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-orange-500 text-sm font-semibold text-white placeholder:text-zinc-600 transition-colors"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-flame-500 text-sm font-semibold text-white placeholder:text-zinc-600 transition-colors"
               required
             />
           </div>
@@ -93,7 +93,7 @@ export default function TransferTicketModal({ ticketId, eventTitle, onClose }: P
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="their@email.com"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-orange-500 text-sm font-semibold text-white placeholder:text-zinc-600 transition-colors"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-flame-500 text-sm font-semibold text-white placeholder:text-zinc-600 transition-colors"
               required
             />
           </div>
@@ -101,7 +101,7 @@ export default function TransferTicketModal({ ticketId, eventTitle, onClose }: P
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-bold text-sm transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-flame-500 hover:bg-flame-600 disabled:opacity-50 text-white font-bold text-sm transition-colors"
           >
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             Send transfer

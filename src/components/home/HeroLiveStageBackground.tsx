@@ -64,7 +64,7 @@ export default function HeroLiveStageBackground() {
       // Dark Stage Base Fill
       const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
       bgGrad.addColorStop(0, "#0D0D0D");
-      bgGrad.addColorStop(0.6, "#141018");
+      bgGrad.addColorStop(0.6, "#0D0D0D");
       bgGrad.addColorStop(1, "#0D0D0D");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);

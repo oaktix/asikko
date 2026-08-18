@@ -175,17 +175,17 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
         <button
           onClick={() => setActiveTab("profile")}
           className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-left transition-all ${
-            activeTab === "profile" ? "bg-indigo-500/10 text-indigo-600 font-bold" : "text-zinc-500 hover:text-indigo-500 hover:bg-indigo-50/50 font-medium"
+            activeTab === "profile" ? "bg-flame-500/10 text-flame-600 font-bold" : "text-zinc-500 hover:text-flame-500 hover:bg-flame-50/50 font-medium"
           }`}
         >
-          <User className="w-5 h-5 text-indigo-500" />
+          <User className="w-5 h-5 text-flame-500" />
           <span>My Profile</span>
         </button>
 
         <button
           onClick={() => setActiveTab("details")}
           className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-left transition-all ${
-            activeTab === "details" ? "bg-indigo-500/10 text-indigo-600 font-bold" : "text-zinc-500 hover:text-indigo-500 hover:bg-indigo-50/50 font-medium"
+            activeTab === "details" ? "bg-flame-500/10 text-flame-600 font-bold" : "text-zinc-500 hover:text-flame-500 hover:bg-flame-50/50 font-medium"
           }`}
         >
           <Trash2 className="w-5 h-5 text-zinc-500" />
@@ -195,7 +195,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
         <button
           onClick={() => setActiveTab("security")}
           className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-left transition-all ${
-            activeTab === "security" ? "bg-indigo-500/10 text-indigo-600 font-bold" : "text-zinc-500 hover:text-indigo-500 hover:bg-indigo-50/50 font-medium"
+            activeTab === "security" ? "bg-flame-500/10 text-flame-600 font-bold" : "text-zinc-500 hover:text-flame-500 hover:bg-flame-50/50 font-medium"
           }`}
         >
           <Shield className="w-5 h-5" />
@@ -205,7 +205,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
         <button
           onClick={() => setActiveTab("notifications")}
           className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-left transition-all ${
-            activeTab === "notifications" ? "bg-indigo-500/10 text-indigo-600 font-bold" : "text-zinc-500 hover:text-indigo-500 hover:bg-indigo-50/50 font-medium"
+            activeTab === "notifications" ? "bg-flame-500/10 text-flame-600 font-bold" : "text-zinc-500 hover:text-flame-500 hover:bg-flame-50/50 font-medium"
           }`}
         >
           <Bell className="w-5 h-5" />
@@ -216,23 +216,23 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
       {/* Settings Form panel */}
       <div className="lg:col-span-3 space-y-6">
         {successMessage && (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-green-700 font-semibold shadow-sm">
+          <div className="bg-bamboo-50 border border-bamboo-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-bamboo-700 font-semibold shadow-sm">
             <CheckCircle className="w-5 h-5 text-DAFB71" />
             <span>{successMessage}</span>
           </div>
         )}
 
         {errorMessage && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-600 font-semibold shadow-sm">
+          <div className="bg-flame-50 border border-flame-200 rounded-xl p-4 text-sm text-flame-600 font-semibold shadow-sm">
             {errorMessage}
           </div>
         )}
 
         {/* Tab 1: My Profile */}
         {activeTab === "profile" && (
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
-            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
-              <User className="w-5 h-5 text-indigo-500" /> Profile details
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+              <User className="w-5 h-5 text-flame-500" /> Profile details
             </h2>
 
             <form onSubmit={handleProfileSubmit} className="space-y-6">
@@ -245,7 +245,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                     type="text"
                     defaultValue={profile?.full_name || ""}
                     placeholder="e.g. Adewale Chiroma"
-                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-indigo-500 outline-none transition-all text-sm font-medium"
+                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-flame-500 outline-none transition-all text-sm font-medium"
                   />
                 </div>
                 <div className="space-y-2">
@@ -269,7 +269,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                     type="tel"
                     defaultValue={profile?.phone || ""}
                     placeholder="e.g. +234 80 1234 5678"
-                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-indigo-500 outline-none transition-all text-sm font-medium"
+                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-flame-500 outline-none transition-all text-sm font-medium"
                   />
                 </div>
                 <div className="space-y-2">
@@ -288,7 +288,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all shadow-lg shadow-indigo-500/10 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all shadow-lg shadow-flame-500/10 flex items-center gap-2 cursor-pointer"
                 >
                   {loading && <Loader2 className="w-5 h-5 animate-spin" />}
                   Save Profile Changes
@@ -300,10 +300,10 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
 
         {/* Tab 2: Account details & Delete Account */}
         {activeTab === "details" && (
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-8">
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-8">
             <div>
-              <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
-                <User className="w-5 h-5 text-indigo-500" /> Account details
+              <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+                <User className="w-5 h-5 text-flame-500" /> Account details
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -319,8 +319,8 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
 
             <InstallSettingsButton />
 
-            <div className="border-t border-red-100 pt-6">
-              <h3 className="text-lg font-bold text-red-600 mb-2 flex items-center gap-2">
+            <div className="border-t border-flame-100 pt-6">
+              <h3 className="text-lg font-bold text-flame-600 mb-2 flex items-center gap-2">
                 <Trash2 className="w-5 h-5" /> Danger Zone
               </h3>
               <p className="text-zinc-500 text-sm mb-4">
@@ -329,7 +329,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
-                className="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer flex items-center gap-2"
+                className="px-5 py-3 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer flex items-center gap-2"
               >
                 <Trash2 className="w-4 h-4" /> Delete ASIKKO Account
               </button>
@@ -339,9 +339,9 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
 
         {/* Tab 3: Security (Reset Password) */}
         {activeTab === "security" && (
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
-            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
-              <Shield className="w-5 h-5 text-indigo-500" /> Security Settings
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+              <Shield className="w-5 h-5 text-flame-500" /> Security Settings
             </h2>
 
             <form onSubmit={handlePasswordSubmit} className="space-y-4 max-w-md">
@@ -353,7 +353,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#80B0EC] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-flame-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -373,7 +373,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                     type={showConfirmPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#80B0EC] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-flame-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -388,7 +388,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
+                className="w-full py-3 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
               >
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Update Security Password
@@ -399,14 +399,14 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
 
         {/* Tab 4: Notifications */}
         {activeTab === "notifications" && (
-          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
-            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
-              <Bell className="w-5 h-5 text-indigo-500" /> Notifications Settings
+          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+              <Bell className="w-5 h-5 text-flame-500" /> Notifications Settings
             </h2>
 
             <div className="space-y-4">
               <label className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition-all cursor-pointer">
-                <input type="checkbox" defaultChecked className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500" />
+                <input type="checkbox" defaultChecked className="mt-1 w-4 h-4 rounded text-flame-600 border-zinc-300 focus:ring-flame-500" />
                 <div>
                   <p className="font-bold text-sm text-zinc-800">Email ticket purchase confirmations</p>
                   <p className="text-xs text-zinc-500">Receive an email immediately after buying tickets to an event.</p>
@@ -414,7 +414,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
               </label>
 
               <label className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition-all cursor-pointer">
-                <input type="checkbox" defaultChecked className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500" />
+                <input type="checkbox" defaultChecked className="mt-1 w-4 h-4 rounded text-flame-600 border-zinc-300 focus:ring-flame-500" />
                 <div>
                   <p className="font-bold text-sm text-zinc-800">Event updates & notices</p>
                   <p className="text-xs text-zinc-500">Get announcements from event organizers for tickets you hold.</p>
@@ -422,7 +422,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
               </label>
 
               <label className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition-all cursor-pointer">
-                <input type="checkbox" className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500" />
+                <input type="checkbox" className="mt-1 w-4 h-4 rounded text-flame-600 border-zinc-300 focus:ring-flame-500" />
                 <div>
                   <p className="font-bold text-sm text-zinc-800">General promotion bulletins</p>
                   <p className="text-xs text-zinc-500">Stay informed about new event discovery recommendations.</p>
@@ -431,9 +431,9 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
             </div>
 
             {/* Asikko Pulse — granular discovery preferences */}
-            <div className="mt-8 border-t border-[#80B0EC] pt-6">
+            <div className="mt-8 border-t border-[#E0DAD0] pt-6">
               <h3 className="text-lg font-bold font-heading text-zinc-800 flex items-center gap-2">
-                <span className="text-[#0249E1]">Asikko Pulse</span>
+                <span className="text-[#FF3D1F]">Asikko Pulse</span>
               </h3>
               <p className="text-sm text-zinc-500 mt-1 mb-4">
                 Choose exactly what lands in your inbox. We&apos;ll only reach out about the
@@ -452,7 +452,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                       onChange={(e) =>
                         setPulsePrefs((prev) => ({ ...prev, [key]: e.target.checked }))
                       }
-                      className="mt-1 w-4 h-4 rounded text-indigo-600 border-zinc-300 focus:ring-indigo-500"
+                      className="mt-1 w-4 h-4 rounded text-flame-600 border-zinc-300 focus:ring-flame-500"
                     />
                     <div>
                       <p className="font-bold text-sm text-zinc-800">{label}</p>
@@ -467,7 +467,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                   type="button"
                   onClick={handlePrefsSubmit}
                   disabled={savingPrefs}
-                  className="px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold transition-all shadow-lg shadow-indigo-500/10 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all shadow-lg shadow-flame-500/10 flex items-center gap-2 cursor-pointer"
                 >
                   {savingPrefs && <Loader2 className="w-5 h-5 animate-spin" />}
                   Save Notification Preferences
@@ -485,7 +485,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-zinc-200 shadow-2xl relative animate-in fade-in zoom-in duration-200">
-            <h3 className="text-xl font-bold text-red-600 mb-2">Delete ASIKKO Account?</h3>
+            <h3 className="text-xl font-bold text-flame-600 mb-2">Delete ASIKKO Account?</h3>
             <p className="text-zinc-600 text-sm mb-4">
               This action is permanent and irreversible. Please type your account email <strong className="text-zinc-800">{user.email || ""}</strong> below to confirm.
             </p>
@@ -494,7 +494,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
               value={deleteEmailInput}
               onChange={(e) => setDeleteEmailInput(e.target.value)}
               placeholder={user.email || ""}
-              className="w-full px-4 py-3 rounded-xl border border-zinc-200 outline-none focus:border-red-500 text-sm mb-6 font-semibold"
+              className="w-full px-4 py-3 rounded-xl border border-zinc-200 outline-none focus:border-flame-500 text-sm mb-6 font-semibold"
             />
             <div className="flex gap-4">
               <button
@@ -508,7 +508,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
                 type="button"
                 onClick={handleDeleteAccount}
                 disabled={loading || deleteEmailInput.toLowerCase() !== (user.email || "").toLowerCase()}
-                className="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5"
+                className="flex-1 py-3 rounded-xl bg-flame-600 hover:bg-flame-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5"
               >
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Confirm Delete

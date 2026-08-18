@@ -46,7 +46,7 @@ export function SegmentedTabs({
             <span
               className={cn(
                 "relative z-10 transition-colors duration-150",
-                active ? "text-indigo-500" : "text-zinc-500 dark:text-zinc-400"
+                active ? "text-flame-500" : "text-zinc-500 dark:text-zinc-400"
               )}
             >
               {tab.label}

@@ -89,7 +89,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Gross Sales (GMV)</p>
             <p className="text-2xl font-bold font-heading text-white">₦{gmv.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+          <div className="w-10 h-10 rounded-lg bg-flame-500/10 border border-flame-500/20 flex items-center justify-center text-flame-400">
             <TrendingUp className="w-5 h-5" />
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Platform Revenue</p>
             <p className="text-2xl font-bold font-heading text-[var(--color-primary)]">₦{platformRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-10 h-10 rounded-lg bg-bamboo-500/10 border border-bamboo-500/20 flex items-center justify-center text-bamboo-400">
             <DollarSign className="w-5 h-5" />
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
             <p className="text-xs text-zinc-400 uppercase font-bold tracking-wider">Vendor Share</p>
             <p className="text-2xl font-bold font-heading text-[var(--color-accent)]">₦{vendorPayouts.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+          <div className="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-500">
             <Wallet className="w-5 h-5" />
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
             placeholder="Search transactions by reference, email, or event..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-black/40 border border-zinc-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-550 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+            className="w-full bg-black/40 border border-zinc-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-550 focus:outline-none focus:border-flame-500 focus:ring-1 focus:ring-flame-500 transition-all font-medium"
           />
         </div>
       </div>
@@ -202,10 +202,10 @@ export default function TransactionManagementList({ initialTransactions }: Trans
                     <td className="px-6 py-4 text-right font-bold text-zinc-100">
                       ₦{Number(tx.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
-                    <td className="px-6 py-4 text-right text-emerald-400 font-semibold">
+                    <td className="px-6 py-4 text-right text-bamboo-400 font-semibold">
                       ₦{Number(tx.platform_fee || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
-                    <td className="px-6 py-4 text-right text-amber-500 font-semibold">
+                    <td className="px-6 py-4 text-right text-gold-500 font-semibold">
                       ₦{Number(tx.vendor_net || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
                     <td className="px-6 py-4 text-center">
@@ -218,7 +218,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
                           Pending
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-EE3D5A/10 border border-red-500/20 text-red-400">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-400">
                           {tx.status}
                         </span>
                       )}

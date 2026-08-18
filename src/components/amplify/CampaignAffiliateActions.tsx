@@ -90,7 +90,7 @@ export default function CampaignAffiliateActions({
 
   if (removed) {
     return (
-      <span className="text-[11px] font-bold text-rose-500 uppercase tracking-wide">
+      <span className="text-[11px] font-bold text-flame-500 uppercase tracking-wide">
         Removed
       </span>
     );
@@ -108,7 +108,7 @@ export default function CampaignAffiliateActions({
         <button
           onClick={remove}
           disabled={loading === "remove"}
-          className={`${btn} hover:!border-rose-300 hover:!text-rose-500`}
+          className={`${btn} hover:!border-flame-300 hover:!text-flame-500`}
         >
           {loading === "remove" ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />

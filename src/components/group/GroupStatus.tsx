@@ -207,13 +207,13 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
       </div>
 
       {complete && (
-        <div className="flex items-start gap-3 p-4 rounded-2xl border border-[#3D6B4A]/30 bg-[#3D6B4A]/10 text-[#3D6B4A] dark:text-emerald-300 text-sm font-medium">
+        <div className="flex items-start gap-3 p-4 rounded-2xl border border-[#3D6B4A]/30 bg-[#3D6B4A]/10 text-[#3D6B4A] dark:text-bamboo-300 text-sm font-medium">
           <PartyPopper className="w-5 h-5 shrink-0" />
           Everyone has paid! Tickets have been issued and sent to each member&apos;s email. See you at the event!
         </div>
       )}
       {expired && (
-        <div className="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-sm font-medium">
+        <div className="p-4 rounded-2xl border border-gold-500/30 bg-gold-500/10 text-gold-800 dark:text-gold-300 text-sm font-medium">
           This group order expired before everyone paid. You can start a new group purchase on the event page.
         </div>
       )}
@@ -233,7 +233,7 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
               <div className="flex items-center gap-3 min-w-0">
                 <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 transition-all ${
                   paid
-                    ? "bg-[#3D6B4A]/15 text-[#3D6B4A] dark:text-emerald-400 ring-2 ring-[#3D6B4A]/40 shadow-sm shadow-[#3D6B4A]/20"
+                    ? "bg-[#3D6B4A]/15 text-[#3D6B4A] dark:text-bamboo-400 ring-2 ring-[#3D6B4A]/40 shadow-sm shadow-[#3D6B4A]/20"
                     : "bg-white dark:bg-zinc-800 border border-[#E0DAD0] dark:border-white/10 text-zinc-500"
                 }`}>
                   {i + 1}
@@ -246,7 +246,7 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
                 </div>
               </div>
               {paid ? (
-                <span className="flex items-center gap-1 text-xs font-bold text-[#3D6B4A] dark:text-emerald-400 shrink-0">
+                <span className="flex items-center gap-1 text-xs font-bold text-[#3D6B4A] dark:text-bamboo-400 shrink-0">
                   <CheckCircle2 className="w-4 h-4" /> Paid
                 </span>
               ) : (
@@ -286,10 +286,10 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
             />
           </div>
           {isMember && myEmail.trim().toLowerCase() !== data.members[0]?.email && (
-            <p className="text-xs text-[#3D6B4A] dark:text-emerald-400 font-bold">✓ Email matched — you can pay below.</p>
+            <p className="text-xs text-[#3D6B4A] dark:text-bamboo-400 font-bold">✓ Email matched — you can pay below.</p>
           )}
           {payMsg && (
-            <p className={`text-xs font-bold ${payMsg.startsWith("Payment successful") ? "text-[#3D6B4A] dark:text-emerald-400" : "text-rose-500"}`}>
+            <p className={`text-xs font-bold ${payMsg.startsWith("Payment successful") ? "text-[#3D6B4A] dark:text-bamboo-400" : "text-flame-500"}`}>
               {payMsg}
             </p>
           )}

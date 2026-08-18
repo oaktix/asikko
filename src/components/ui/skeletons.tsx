@@ -7,7 +7,7 @@ export function CardGridSkeleton({ count = 8 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="overflow-hidden rounded-2xl border border-[#80B0EC] bg-white dark:border-white/10 dark:bg-zinc-950"
+          className="overflow-hidden rounded-2xl border border-[#E0DAD0] bg-white dark:border-white/10 dark:bg-zinc-950"
         >
           <Skeleton className="aspect-[16/10] w-full rounded-none" />
           <div className="space-y-3 p-4">
@@ -31,7 +31,7 @@ export function StatCardsSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl border border-[#80B0EC] bg-white p-5 dark:border-white/10 dark:bg-zinc-950"
+          className="rounded-2xl border border-[#E0DAD0] bg-white p-5 dark:border-white/10 dark:bg-zinc-950"
         >
           <Skeleton className="h-3 w-16" />
           <Skeleton className="mt-3 h-7 w-24" />
@@ -48,7 +48,7 @@ export function ListSkeleton({ rows = 6 }: { rows?: number }) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center gap-4 rounded-xl border border-[#80B0EC] bg-white p-4 dark:border-white/10 dark:bg-zinc-950"
+          className="flex items-center gap-4 rounded-xl border border-[#E0DAD0] bg-white p-4 dark:border-white/10 dark:bg-zinc-950"
         >
           <Skeleton className="h-12 w-12 rounded-xl" />
           <div className="flex-1 space-y-2">

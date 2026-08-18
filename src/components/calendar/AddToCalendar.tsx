@@ -93,7 +93,7 @@ export default function AddToCalendar({
   const isDark = variant === "dark";
   const triggerCls = isDark
     ? "border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10"
-    : "border-zinc-200 bg-white text-zinc-700 hover:border-indigo-300 hover:text-indigo-600";
+    : "border-zinc-200 bg-white text-zinc-700 hover:border-flame-300 hover:text-flame-600";
   const menuCls = isDark
     ? "border-white/10 bg-zinc-900 text-zinc-200"
     : "border-zinc-200 bg-white text-zinc-700";

@@ -72,7 +72,7 @@ export default function BottomTabBar({
 
   return (
     <nav
-      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#80B0EC] dark:border-white/10 bg-white/95 dark:bg-zinc-950/95"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#E0DAD0] dark:border-white/10 bg-white/95 dark:bg-zinc-950/95"
       aria-label="Primary"
     >
       <div className="flex items-stretch">
@@ -88,20 +88,20 @@ export default function BottomTabBar({
               {active && (
                 <motion.span
                   layoutId="bottomTabIndicator"
-                  className="absolute top-0 h-[3px] w-9 rounded-full bg-indigo-500"
+                  className="absolute top-0 h-[3px] w-9 rounded-full bg-flame-500"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                 />
               )}
               <Icon
                 className={cn(
                   "w-[22px] h-[22px] transition-colors duration-150",
-                  active ? "text-indigo-500" : "text-zinc-400 dark:text-zinc-500"
+                  active ? "text-flame-500" : "text-zinc-400 dark:text-zinc-500"
                 )}
               />
               <span
                 className={cn(
                   "text-[10px] font-bold tracking-tight transition-colors duration-150",
-                  active ? "text-indigo-500" : "text-zinc-500 dark:text-zinc-400"
+                  active ? "text-flame-500" : "text-zinc-500 dark:text-zinc-400"
                 )}
               >
                 {tab.name}

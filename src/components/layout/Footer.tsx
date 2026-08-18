@@ -24,7 +24,7 @@ export default function Footer({ theme = "light" }: FooterProps) {
           </p>
           <div className="text-xs font-semibold text-zinc-400 dark:text-zinc-500">
             Support:{" "}
-            <a href="mailto:hello@asikko.com" className="text-[#FE5B3A] hover:underline font-bold">
+            <a href="mailto:hello@asikko.com" className="text-[#FF3D1F] hover:underline font-bold">
               hello@asikko.com
             </a>
           </div>
@@ -36,22 +36,22 @@ export default function Footer({ theme = "light" }: FooterProps) {
           </h4>
           <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
             <li>
-              <Link href="/events" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/events" className="hover:text-[#FF3D1F] transition-colors">
                 Browse events
               </Link>
             </li>
             <li>
-              <Link href="/categories" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/categories" className="hover:text-[#FF3D1F] transition-colors">
                 Categories
               </Link>
             </li>
             <li>
-              <Link href="/vendors" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/vendors" className="hover:text-[#FF3D1F] transition-colors">
                 Organisers
               </Link>
             </li>
             <li>
-              <Link href="/events?featured=1" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/events?featured=1" className="hover:text-[#FF3D1F] transition-colors">
                 Featured
               </Link>
             </li>
@@ -64,22 +64,22 @@ export default function Footer({ theme = "light" }: FooterProps) {
           </h4>
           <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
             <li>
-              <Link href="/signup" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/signup" className="hover:text-[#FF3D1F] transition-colors">
                 List your event
               </Link>
             </li>
             <li>
-              <Link href="/login" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/login" className="hover:text-[#FF3D1F] transition-colors">
                 Organiser login
               </Link>
             </li>
             <li>
-              <Link href="/scan" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/scan" className="hover:text-[#FF3D1F] transition-colors">
                 Staff scanner
               </Link>
             </li>
             <li>
-              <Link href="/pricing" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/pricing" className="hover:text-[#FF3D1F] transition-colors">
                 Pricing
               </Link>
             </li>
@@ -92,22 +92,22 @@ export default function Footer({ theme = "light" }: FooterProps) {
           </h4>
           <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
             <li>
-              <Link href="/about" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/about" className="hover:text-[#FF3D1F] transition-colors">
                 About ASIKKO
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/contact" className="hover:text-[#FF3D1F] transition-colors">
                 Contact
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/terms" className="hover:text-[#FF3D1F] transition-colors">
                 Terms
               </Link>
             </li>
             <li>
-              <Link href="/privacy" className="hover:text-[#FE5B3A] transition-colors">
+              <Link href="/privacy" className="hover:text-[#FF3D1F] transition-colors">
                 Privacy
               </Link>
             </li>
@@ -118,9 +118,9 @@ export default function Footer({ theme = "light" }: FooterProps) {
       <div className="max-w-6xl mx-auto px-6 pt-10 mt-10 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold uppercase tracking-wider border-black/[0.06] dark:border-white/[0.08] text-zinc-400">
         <p>© 2026 ASIKKO. All rights reserved.</p>
         <div className="flex gap-5">
-          <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#FE5B3A] transition-colors">Instagram</a>
-          <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#FE5B3A] transition-colors">X</a>
-          <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-[#FE5B3A] transition-colors">TikTok</a>
+          <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF3D1F] transition-colors">Instagram</a>
+          <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF3D1F] transition-colors">X</a>
+          <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF3D1F] transition-colors">TikTok</a>
         </div>
       </div>
     </footer>

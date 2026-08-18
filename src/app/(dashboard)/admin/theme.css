@@ -1,12 +1,12 @@
-/* Asikko design tokens – purple major with orange accent */
+/* Asikko design tokens – flame accent */
 :root {
   --color-bg: #FEFEFE; /* near-white */
-  --color-primary: #FF3D1F; /* deep purple */
-  --color-accent: #FF3D1F; /* orange */
-  --color-card-bg: rgba(148,50,249,0.04);
-  --color-card-shadow: rgba(49,18,81,0.12);
-  --color-text: #252236; /* shade of black */
-  --color-muted: #FF3D1F; /* muted purple */
+  --color-primary: #FF3D1F; /* flame */
+  --color-accent: #FF3D1F; /* flame */
+  --color-card-bg: rgba(255,61,31,0.04);
+  --color-card-shadow: rgba(13,13,13,0.12);
+  --color-text: #1A1A1A; /* shade of black */
+  --color-muted: #FF3D1F; /* flame accent */
 }
 
 .glass-card {

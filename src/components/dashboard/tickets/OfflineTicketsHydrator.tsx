@@ -199,7 +199,7 @@ export default function OfflineTicketsHydrator({
             : "";
           const header = (
             <div className="flex items-center gap-2 text-sm">
-              <Receipt className="w-4 h-4 text-indigo-500 shrink-0" />
+              <Receipt className="w-4 h-4 text-flame-500 shrink-0" />
               <span className="font-mono text-xs text-zinc-400">
                 {order?.order_number ?? "Order"}
               </span>

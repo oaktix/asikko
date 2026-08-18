@@ -72,32 +72,32 @@ export default function AnalyticsCharts({
         <div className="glass-card p-6 flex items-center justify-between">
           <div>
             <p className="text-sm text-zinc-500 mb-1">Total Sales Value</p>
-            <p className="text-3xl font-bold font-heading text-indigo-400">₦{totalRevenue.toLocaleString()}</p>
+            <p className="text-3xl font-bold font-heading text-flame-400">₦{totalRevenue.toLocaleString()}</p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-600/10 flex items-center justify-center">
-            <DollarSign className="w-6 h-6 text-indigo-500" />
+          <div className="w-12 h-12 rounded-xl bg-flame-600/10 flex items-center justify-center">
+            <DollarSign className="w-6 h-6 text-flame-500" />
           </div>
         </div>
 
         <div className="glass-card p-6 flex items-center justify-between">
           <div>
             <p className="text-sm text-zinc-500 mb-1">Tickets Sold</p>
-            <p className="text-3xl font-bold font-heading text-emerald-400">{totalTickets}</p>
+            <p className="text-3xl font-bold font-heading text-bamboo-400">{totalTickets}</p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-600/10 flex items-center justify-center">
-            <Ticket className="w-6 h-6 text-emerald-500" />
+          <div className="w-12 h-12 rounded-xl bg-bamboo-600/10 flex items-center justify-center">
+            <Ticket className="w-6 h-6 text-bamboo-500" />
           </div>
         </div>
 
         <div className="glass-card p-6 flex items-center justify-between">
           <div>
             <p className="text-sm text-zinc-500 mb-1">Avg. Ticket Price</p>
-            <p className="text-3xl font-bold font-heading text-amber-400">
+            <p className="text-3xl font-bold font-heading text-gold-400">
               ₦{totalTickets > 0 ? Math.round(totalRevenue / totalTickets).toLocaleString() : 0}
             </p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-600/10 flex items-center justify-center">
-            <TrendingUp className="w-6 h-6 text-amber-500" />
+          <div className="w-12 h-12 rounded-xl bg-gold-600/10 flex items-center justify-center">
+            <TrendingUp className="w-6 h-6 text-gold-500" />
           </div>
         </div>
       </div>
@@ -117,12 +117,12 @@ export default function AnalyticsCharts({
               return (
                 <div key={i} className="flex-1 flex flex-col items-center group relative h-full justify-end">
                   {/* Tooltip */}
-                  <div className="absolute -top-6 bg-indigo-600 text-white font-bold text-xs px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                  <div className="absolute -top-6 bg-flame-600 text-white font-bold text-xs px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
                     {d.count} tickets
                   </div>
                   {/* Bar */}
                   <div 
-                    className={`w-full bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-t-lg group-hover:from-indigo-500 group-hover:to-indigo-300 transition-all duration-500 shadow-lg shadow-indigo-600/10 ${heightClass}`} 
+                    className={`w-full bg-gradient-to-t from-flame-600 to-flame-400 rounded-t-lg group-hover:from-flame-500 group-hover:to-flame-300 transition-all duration-500 shadow-lg shadow-flame-600/10 ${heightClass}`} 
                   />
                   {/* Label */}
                   <span className="text-xs text-zinc-500 mt-2 block font-medium">{d.day}</span>
@@ -157,9 +157,9 @@ export default function AnalyticsCharts({
                     <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden">
                       <div 
                         className={`h-full rounded-full bg-gradient-to-r ${widthClass} ${
-                          i % 3 === 0 ? "from-indigo-600 to-violet-500" : 
-                          i % 3 === 1 ? "from-emerald-600 to-teal-500" : 
-                          "from-amber-600 to-orange-500"
+                          i % 3 === 0 ? "from-flame-600 to-flame-500" : 
+                          i % 3 === 1 ? "from-bamboo-600 to-bamboo-500" : 
+                          "from-gold-600 to-flame-500"
                         }`}
                       />
                     </div>
@@ -203,12 +203,12 @@ export default function AnalyticsCharts({
                     <tr key={idx} className="border-b border-white/5 hover:bg-white/5 transition-colors text-sm">
                       <td className="p-4 font-bold">{e.title}</td>
                       <td className="p-4">{e.count}</td>
-                      <td className="p-4 font-bold text-indigo-400">₦{Number(e.revenue).toLocaleString()}</td>
+                      <td className="p-4 font-bold text-flame-400">₦{Number(e.revenue).toLocaleString()}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-3">
                           <span className="w-12 text-zinc-400">{share}%</span>
                           <div className="w-24 h-2.5 bg-white/5 rounded-full overflow-hidden shrink-0">
-                            <div className={`h-full bg-indigo-500 rounded-full ${widthClass}`} />
+                            <div className={`h-full bg-flame-500 rounded-full ${widthClass}`} />
                           </div>
                         </div>
                       </td>

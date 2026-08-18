@@ -66,9 +66,9 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
   };
 
   return (
-    <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
+    <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600 border border-green-100">
+        <div className="w-12 h-12 rounded-xl bg-bamboo-50 flex items-center justify-center text-bamboo-600 border border-bamboo-100">
           <Banknote className="w-6 h-6" />
         </div>
         <div>
@@ -78,21 +78,21 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
       </div>
 
       {success && (
-        <div className="p-3 rounded-lg bg-green-50 border border-green-200 text-green-700 text-xs font-semibold">
+        <div className="p-3 rounded-lg bg-bamboo-50 border border-bamboo-200 text-bamboo-700 text-xs font-semibold">
           {success}
         </div>
       )}
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-semibold">
+        <div className="p-3 rounded-lg bg-flame-50 border border-flame-200 text-flame-600 text-xs font-semibold">
           {error}
         </div>
       )}
 
       {!isBankLinked ? (
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs space-y-2">
+        <div className="p-4 rounded-xl bg-gold-50 border border-gold-200 text-gold-800 text-xs space-y-2">
           <p className="font-bold flex items-center gap-1.5">
-            <Info className="w-4 h-4 text-amber-600" /> Bank Account Required
+            <Info className="w-4 h-4 text-gold-600" /> Bank Account Required
           </p>
           <p>Please configure your <strong>Payout Bank Method</strong> first in the settlement section before requesting a withdrawal.</p>
         </div>
@@ -116,12 +116,12 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
               onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))}
               placeholder="e.g. 5000"
               disabled={loading}
-              className="w-full px-3 py-2.5 rounded-lg border border-zinc-200 text-sm outline-none font-medium transition-all focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              className="w-full px-3 py-2.5 rounded-lg border border-zinc-200 text-sm outline-none font-medium transition-all focus:border-flame-500 focus:ring-1 focus:ring-flame-500"
             />
           </div>
 
           {parsedAmount > 0 && (
-            <div className="bg-zinc-50 border border-[#80B0EC] rounded-xl p-3.5 space-y-2 text-xs text-zinc-600 font-medium">
+            <div className="bg-zinc-50 border border-[#E0DAD0] rounded-xl p-3.5 space-y-2 text-xs text-zinc-600 font-medium">
               <div className="flex justify-between">
                 <span>Requested Amount</span>
                 <span className="font-semibold text-zinc-800">₦{parsedAmount.toLocaleString()}</span>
@@ -130,9 +130,9 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
                 <span>Processing Fee</span>
                 <span className="font-semibold text-zinc-800">₦{withdrawalFee.toLocaleString()}</span>
               </div>
-              <div className="border-t border-dashed border-[#80B0EC] pt-2 flex justify-between font-bold text-zinc-800">
+              <div className="border-t border-dashed border-[#E0DAD0] pt-2 flex justify-between font-bold text-zinc-800">
                 <span>Total Debit</span>
-                <span className={exceedsBalance ? "text-red-600" : "text-green-600"}>
+                <span className={exceedsBalance ? "text-flame-600" : "text-bamboo-600"}>
                   ₦{totalDebit.toLocaleString()}
                 </span>
               </div>
@@ -146,7 +146,7 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
           <button
             type="submit"
             disabled={loading || parsedAmount <= 0 || exceedsBalance}
-            className="w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 disabled:bg-zinc-100 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/10"
+            className="w-full py-2.5 rounded-xl bg-flame-500 hover:bg-flame-600 disabled:bg-zinc-100 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-flame-500/10"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

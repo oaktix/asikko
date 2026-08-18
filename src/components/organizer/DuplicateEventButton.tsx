@@ -40,7 +40,7 @@ export default function DuplicateEventButton({
     <button
       onClick={duplicate}
       disabled={busy}
-      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-indigo-600/10 border border-white/10 hover:border-indigo-500/30 hover:text-indigo-400 transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto disabled:opacity-50"
+      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-flame-600/10 border border-white/10 hover:border-flame-500/30 hover:text-flame-400 transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto disabled:opacity-50"
     >
       {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
       Duplicate

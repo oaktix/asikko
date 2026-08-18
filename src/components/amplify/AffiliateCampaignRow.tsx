@@ -152,7 +152,7 @@ export default function AffiliateCampaignRow({
 
       {/* Leaderboard (server-rendered) */}
       {leaderboard && (
-        <div className="p-4 border-t border-[#80B0EC] dark:border-white/10">{leaderboard}</div>
+        <div className="p-4 border-t border-[#E0DAD0] dark:border-white/10">{leaderboard}</div>
       )}
     </div>
   );

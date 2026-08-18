@@ -140,7 +140,7 @@ export default function AffiliateWithdrawForm({
                       ? "bg-[#FF3D1F]/10 text-[#FF3D1F]"
                       : w.status === "approved"
                         ? "bg-[#FF3D1F]/10 text-[#FF3D1F]"
-                        : "bg-rose-100 text-rose-700"
+                        : "bg-flame-100 text-flame-700"
                   }`}
                 >
                   {w.status}

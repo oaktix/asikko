@@ -120,18 +120,18 @@ export default function WaitlistButton({
   return (
     <div className="space-y-3">
       {claimMsg && (
-        <div className="flex items-start gap-2 p-3 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+        <div className="flex items-start gap-2 p-3 rounded-xl border border-bamboo-200 dark:border-bamboo-500/30 bg-bamboo-50 dark:bg-bamboo-500/10 text-bamboo-700 dark:text-bamboo-300 text-xs font-bold">
           <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
           {claimMsg}
         </div>
       )}
 
       {joined ? (
-        <div className="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 text-center space-y-2">
-          <p className="text-sm font-bold text-indigo-700 dark:text-indigo-300">
+        <div className="p-4 rounded-2xl border border-flame-200 dark:border-flame-500/30 bg-flame-50 dark:bg-flame-500/10 text-center space-y-2">
+          <p className="text-sm font-bold text-flame-700 dark:text-flame-300">
             You&apos;re #{position} in line for {ticketType}
           </p>
-          <p className="text-xs text-indigo-600/70 dark:text-indigo-400/70">
+          <p className="text-xs text-flame-600/70 dark:text-flame-400/70">
             We&apos;ll email you the moment a ticket opens up.
           </p>
           <Button variant="ghost" size="sm" onClick={leave} loading={busy}>

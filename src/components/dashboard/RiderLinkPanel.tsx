@@ -65,10 +65,10 @@ export default function RiderLinkPanel({
   };
 
   return (
-    <div className="rounded-xl border border-dashed border-orange-300 dark:border-orange-500/40 bg-orange-50/60 dark:bg-orange-500/5 p-3 space-y-3">
+    <div className="rounded-xl border border-dashed border-flame-300 dark:border-flame-500/40 bg-flame-50/60 dark:bg-flame-500/5 p-3 space-y-3">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-start gap-2">
-          <Users className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />
+          <Users className="w-4 h-4 text-flame-500 mt-0.5 shrink-0" />
           <div>
             <p className="text-xs font-bold text-zinc-800 dark:text-zinc-100">Let someone help you pay</p>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -81,7 +81,7 @@ export default function RiderLinkPanel({
           disabled={busy}
           aria-pressed={enabled}
           className={`shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 ${
-            enabled ? "bg-orange-500" : "bg-zinc-300 dark:bg-zinc-700"
+            enabled ? "bg-flame-500" : "bg-zinc-300 dark:bg-zinc-700"
           }`}
         >
           <span
@@ -103,7 +103,7 @@ export default function RiderLinkPanel({
             />
             <button
               onClick={copy}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg bg-orange-500 text-white text-xs font-bold hover:bg-orange-600"
+              className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg bg-flame-500 text-white text-xs font-bold hover:bg-flame-600"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copied ? "Copied" : "Copy"}

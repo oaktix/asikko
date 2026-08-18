@@ -47,7 +47,7 @@ export default async function RecommendedCampaigns({
     return (
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-5">
-          <Sparkles className="w-5 h-5 text-[#0249E1]" />
+          <Sparkles className="w-5 h-5 text-[#FF3D1F]" />
           <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">
             Recommended for You
           </h2>
