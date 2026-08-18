@@ -58,13 +58,13 @@ export default function AffiliateCampaignRow({
   };
 
   const btn =
-    "inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#0249E1]/40 hover:text-[#0249E1] transition-colors active:scale-[0.97]";
+    "inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#8155AD] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#9432F9]/40 hover:text-[#9432F9] transition-colors active:scale-[0.97]";
 
   return (
-    <div className="rounded-2xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 overflow-hidden">
+    <div className="rounded-2xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 overflow-hidden">
       {/* Banner + title */}
       <div className="flex items-stretch gap-0">
-        <div className="w-28 sm:w-40 shrink-0 bg-gradient-to-br from-zinc-800 to-zinc-950 relative">
+        <div className="w-28 sm:w-40 shrink-0 bg-[#311251] relative">
           {perf.featuredImage ? (
             <img
               src={perf.featuredImage}
@@ -84,7 +84,7 @@ export default function AffiliateCampaignRow({
               <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm leading-snug line-clamp-2">
                 {perf.eventTitle}
               </h3>
-              <span className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0249E1]/10 text-[#0249E1] text-[11px] font-extrabold">
+              <span className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#9432F9]/10 text-[#9432F9] text-[11px] font-extrabold">
                 Earn {perf.commissionLabel}
               </span>
             </div>
@@ -117,7 +117,7 @@ export default function AffiliateCampaignRow({
       </div>
 
       {/* Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-[#80B0EC] dark:border-white/10 divide-x divide-[#80B0EC] dark:divide-white/10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-[#8155AD] dark:border-white/10 divide-x divide-[#8155AD] dark:divide-white/10">
         <Metric
           icon={<MousePointerClick className="w-3.5 h-3.5" />}
           label="Clicks"
@@ -139,12 +139,12 @@ export default function AffiliateCampaignRow({
           value={`₦${perf.revenue.toLocaleString()}`}
         />
         <Metric
-          icon={<Clock className="w-3.5 h-3.5 text-amber-500" />}
+          icon={<Clock className="w-3.5 h-3.5 text-[#FF5C00]" />}
           label="Pending"
           value={`₦${perf.pendingCommission.toLocaleString()}`}
         />
         <Metric
-          icon={<Banknote className="w-3.5 h-3.5 text-emerald-500" />}
+          icon={<Banknote className="w-3.5 h-3.5 text-[#8155AD]" />}
           label="Withdrawable"
           value={`₦${perf.withdrawableCommission.toLocaleString()}`}
         />

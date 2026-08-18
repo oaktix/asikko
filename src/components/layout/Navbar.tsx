@@ -64,7 +64,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
             isTransparent ? "text-zinc-200" : "text-zinc-600 dark:text-zinc-300"
           }`}
         >
-          <Link href="/events" className="hover:text-[#FE5B3A] transition-colors">
+          <Link href="/events" className="hover:text-[#FF3D1F] transition-colors">
             Browse Events
           </Link>
           <div
@@ -77,7 +77,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               aria-haspopup="true"
               aria-expanded={offersOpen}
               onClick={() => setOffersOpen((v) => !v)}
-              className="flex items-center gap-1 hover:text-[#FE5B3A] transition-colors cursor-pointer"
+              className="flex items-center gap-1 hover:text-[#FF3D1F] transition-colors cursor-pointer"
             >
               Do More
               <HiChevronDown
@@ -94,7 +94,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                       onClick={() => setOffersOpen(false)}
                       className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                     >
-                      <Icon className="w-5 h-5 text-[#FE5B3A] shrink-0 mt-0.5" />
+                      <Icon className="w-5 h-5 text-[#FF3D1F] shrink-0 mt-0.5" />
                       <span className="min-w-0">
                         <span className="block text-sm font-bold text-zinc-800 dark:text-zinc-100">
                           {label}
@@ -109,16 +109,16 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               </div>
             )}
           </div>
-          <Link href="/categories" className="hover:text-[#FE5B3A] transition-colors">
+          <Link href="/categories" className="hover:text-[#FF3D1F] transition-colors">
             Categories
           </Link>
-          <Link href="/vendors" className="hover:text-[#FE5B3A] transition-colors">
+          <Link href="/vendors" className="hover:text-[#FF3D1F] transition-colors">
             Organisers
           </Link>
-          <Link href="/about" className="hover:text-[#FE5B3A] transition-colors">
+          <Link href="/about" className="hover:text-[#FF3D1F] transition-colors">
             About
           </Link>
-          <Link href="/contact" className="hover:text-[#FE5B3A] transition-colors">
+          <Link href="/contact" className="hover:text-[#FF3D1F] transition-colors">
             Contact
           </Link>
         </div>
@@ -129,20 +129,20 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
             <>
               <Link
                 href="/professional"
-                className="text-sm font-semibold transition-colors text-zinc-600 dark:text-zinc-300 hover:text-[#FE5B3A]"
+                className="text-sm font-semibold transition-colors text-zinc-600 dark:text-zinc-300 hover:text-[#FF3D1F]"
               >
                 Pro Dashboard
               </Link>
               <Link
                 href="/organizer/events"
-                className="text-sm font-semibold flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-[#FE5B3A] transition-colors"
+                className="text-sm font-semibold flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-[#FF3D1F] transition-colors"
               >
-                <HiSquares2X2 className="w-4 h-4 text-[#976EFE]" />
+                <HiSquares2X2 className="w-4 h-4 text-[#FF3D1F]" />
                 Dashboard
               </Link>
               <button
                 onClick={handleSignOut}
-                className="text-sm font-semibold flex items-center gap-1.5 text-zinc-500 hover:text-[#FE5B3A] transition-colors cursor-pointer"
+                className="text-sm font-semibold flex items-center gap-1.5 text-zinc-500 hover:text-[#FF3D1F] transition-colors cursor-pointer"
               >
                 <HiArrowRightOnRectangle className="w-4 h-4" />
                 Sign Out
@@ -152,19 +152,19 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
             <>
               <Link
                 href="/professionals/register"
-                className="text-sm font-semibold transition-colors text-zinc-500 dark:text-zinc-400 hover:text-[#FE5B3A]"
+                className="text-sm font-semibold transition-colors text-zinc-500 dark:text-zinc-400 hover:text-[#FF3D1F]"
               >
                 Join as Pro
               </Link>
               <Link
                 href="/login"
-                className="text-sm font-semibold transition-colors text-zinc-700 dark:text-zinc-300 hover:text-[#FE5B3A]"
+                className="text-sm font-semibold transition-colors text-zinc-700 dark:text-zinc-300 hover:text-[#FF3D1F]"
               >
                 Sign in
               </Link>
               <Link
                 href="/signup"
-                className="px-5 py-2.5 rounded-full bg-[#FE5B3A] hover:bg-[#FE5B3A]/90 text-white text-sm font-semibold transition-all shadow-lg shadow-[#FE5B3A]/20 hover:scale-[1.02] active:scale-[0.98]"
+                className="press px-5 py-2.5 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white text-sm font-semibold transition-all shadow-lg shadow-[#FF3D1F]/20 active:scale-[0.97]"
               >
                 List your event
               </Link>
@@ -177,7 +177,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
           {!user && (
             <Link
               href="/signup"
-              className="px-4 py-2 rounded-full bg-[#FE5B3A] hover:bg-[#FE5B3A]/90 text-white text-xs font-semibold transition-all shadow-md shadow-[#FE5B3A]/20"
+              className="press px-4 py-2 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white text-xs font-semibold transition-all shadow-md shadow-[#FF3D1F]/20"
             >
               List Event
             </Link>
@@ -206,7 +206,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
         {/* Content Side Drawer */}
         <div
           className={`absolute right-0 top-0 h-full w-4/5 max-w-sm p-8 shadow-2xl transition-transform duration-300 flex flex-col justify-between ${
-            isTransparent ? "bg-[#0D0D0D] text-white" : "bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
+            isTransparent ? "bg-[#0D0D0D] text-white" : "bg-[#F5F0E8] dark:bg-[#0D0D0D] text-[#0D0D0D] dark:text-white"
           } ${isOpen ? "translate-x-0" : "translate-x-full"}`}
         >
           <div className="space-y-8 mt-12">
@@ -224,7 +224,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               <Link
                 href="/events"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-indigo-500 transition-colors"
+                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
               >
                 Browse Events <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
@@ -233,7 +233,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                   type="button"
                   onClick={() => setOffersMobileOpen((v) => !v)}
                   aria-expanded={offersMobileOpen}
-                  className="w-full flex items-center justify-between hover:text-indigo-500 transition-colors"
+                  className="w-full flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
                 >
                   Do More
                   <HiChevronDown
@@ -241,15 +241,15 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                   />
                 </button>
                 {offersMobileOpen && (
-                  <div className="mt-3 ml-1 flex flex-col gap-3 border-l border-[#80B0EC] dark:border-white/10 pl-4">
+                  <div className="mt-3 ml-1 flex flex-col gap-3 border-l border-[#FF3D1F]/30 dark:border-white/10 pl-4">
                     {offerLinks.map(({ href, label, Icon }) => (
                       <Link
                         key={href}
                         href={href}
                         onClick={() => setIsOpen(false)}
-                        className="flex items-center gap-2 text-sm font-bold hover:text-indigo-500 transition-colors"
+                        className="flex items-center gap-2 text-sm font-bold hover:text-[#FF3D1F] transition-colors"
                       >
-                        <Icon className="w-4 h-4 text-[#0249E1]" /> {label}
+                        <Icon className="w-4 h-4 text-[#FF3D1F]" /> {label}
                       </Link>
                     ))}
                   </div>
@@ -258,28 +258,28 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               <Link
                 href="/categories"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-indigo-500 transition-colors"
+                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
               >
                 Categories <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <Link
                 href="/vendors"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-indigo-500 transition-colors"
+                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
               >
                 Organisers <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <Link
                 href="/about"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-indigo-500 transition-colors"
+                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
               >
                 About <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-indigo-500 transition-colors"
+                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
               >
                 Contact <HiChevronRight className="w-4 h-4 text-zinc-400" />
               </Link>
@@ -287,20 +287,20 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
           </div>
 
           {/* Bottom actions inside drawer */}
-          <div className="space-y-4 pt-6 border-t border-zinc-200/50">
+          <div className="space-y-4 pt-6 border-t border-zinc-200/50 dark:border-white/10">
             {user ? (
               <>
                 <Link
                   href="/professional"
                   onClick={() => setIsOpen(false)}
-                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/5`}
+                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5`}
                 >
                   Pro Dashboard
                 </Link>
                 <Link
                   href="/organizer/events"
                   onClick={() => setIsOpen(false)}
-                  className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-750 text-white font-bold text-center block transition-all shadow-md shadow-indigo-600/20"
+                  className="press w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-center block transition-all shadow-md shadow-[#FF3D1F]/20"
                 >
                   Go to Dashboard
                 </Link>
@@ -319,7 +319,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                 <Link
                   href="/professionals/register"
                   onClick={() => setIsOpen(false)}
-                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/5`}
+                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5`}
                 >
                   Join as Professional
                 </Link>
@@ -333,7 +333,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                 <Link
                   href="/signup"
                   onClick={() => setIsOpen(false)}
-                  className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-750 text-white font-bold text-center block transition-all shadow-md shadow-indigo-600/20"
+                  className="press w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-center block transition-all shadow-md shadow-[#FF3D1F]/20"
                 >
                   Get Started
                 </Link>

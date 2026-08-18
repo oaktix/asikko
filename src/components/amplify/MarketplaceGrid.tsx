@@ -113,7 +113,7 @@ export default function MarketplaceGrid({
   return (
     <div>
       {/* Filter bar */}
-      <div className="sticky top-16 z-20 -mx-6 px-6 py-4 bg-[#FFFFFF]/85 dark:bg-[#0D0D0D]/85 backdrop-blur border-b border-[#80B0EC] dark:border-white/10 mb-8">
+      <div className="sticky top-16 z-20 -mx-6 px-6 py-4 bg-[#FFFFFF]/85 dark:bg-[#311251]/85 backdrop-blur border-b border-[#8155AD] dark:border-white/10 mb-8">
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[180px]">
@@ -122,7 +122,7 @@ export default function MarketplaceGrid({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search events or organizers"
-                className="w-full h-10 pl-9 pr-3 rounded-xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#0249E1]/30"
+                className="w-full h-10 pl-9 pr-3 rounded-xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30"
               />
             </div>
             <div className="relative inline-flex items-center">
@@ -130,7 +130,7 @@ export default function MarketplaceGrid({
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="h-10 pl-9 pr-8 rounded-xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0249E1]/30 appearance-none cursor-pointer"
+                className="h-10 pl-9 pr-8 rounded-xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30 appearance-none cursor-pointer"
               >
                 {SORTS.map((s) => (
                   <option key={s.key} value={s.key}>
@@ -143,7 +143,7 @@ export default function MarketplaceGrid({
               <select
                 value={city ?? ""}
                 onChange={(e) => setCity(e.target.value || null)}
-                className="h-10 px-3 pr-8 rounded-xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0249E1]/30 appearance-none cursor-pointer"
+                className="h-10 px-3 pr-8 rounded-xl bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#9432F9]/30 appearance-none cursor-pointer"
               >
                 <option value="">All Cities</option>
                 {cities.map((c) => (
@@ -161,8 +161,8 @@ export default function MarketplaceGrid({
               onClick={() => setCategory(null)}
               className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
                 category === null
-                  ? "bg-[#0249E1] text-white"
-                  : "bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-[#0249E1]/40"
+                  ? "bg-[#9432F9] text-white"
+                  : "bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-[#9432F9]/40"
               }`}
             >
               All
@@ -173,8 +173,8 @@ export default function MarketplaceGrid({
                 onClick={() => setCategory(category === cat ? null : cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
                   category === cat
-                    ? "bg-[#0249E1] text-white"
-                    : "bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-[#0249E1]/40"
+                    ? "bg-[#9432F9] text-white"
+                    : "bg-white dark:bg-zinc-900 border border-[#8155AD] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-[#9432F9]/40"
                 }`}
               >
                 {cat}

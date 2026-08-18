@@ -123,32 +123,39 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto relative z-10 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-6 sm:p-7 text-zinc-800 dark:text-zinc-100">
-        <button aria-label="Close" onClick={onClose} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
-          <X className="w-6 h-6" />
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center sm:items-center p-0 sm:p-6">
+      {/* Backdrop */}
+      <div className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity" onClick={onClose} />
+
+      {/* Apple-style Drawer / Dialog Sheet */}
+      <div className="w-full max-w-lg max-h-[88vh] sm:max-h-[90vh] overflow-y-auto relative z-10 bg-[#F5F0E8] dark:bg-[#1A1A1A] border-t sm:border border-[#E0DAD0] dark:border-white/10 rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 sm:p-7 text-[#0D0D0D] dark:text-[#F5F0E8] pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-7 transition-transform">
+        
+        {/* Mobile Drag Pill Handle */}
+        <div className="w-12 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto mb-4 sm:hidden" />
+
+        <button aria-label="Close" onClick={onClose} className="press absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200">
+          <X className="w-5 h-5" />
         </button>
 
         {createdUrl ? (
-          <div className="space-y-5 text-center">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+          <div className="space-y-5 text-center pt-2 sm:pt-0">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#3D6B4A]/15 text-[#3D6B4A] dark:text-emerald-400">
               <Users className="w-7 h-7" />
             </div>
             <div>
-              <h2 className="text-xl font-bold font-heading text-zinc-900 dark:text-white">Group created! 🎉</h2>
-              <p className="text-sm text-zinc-500 mt-1">
+              <h2 className="text-xl font-bold font-heading text-[#0D0D0D] dark:text-white">Group created! 🎉</h2>
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                 Invites sent to all {quantity} members. Share the link below to make sure nobody misses it.
               </p>
             </div>
-            <div className="flex items-center gap-2 bg-zinc-50 dark:bg-zinc-900 rounded-xl p-2.5">
+            <div className="flex items-center gap-2 bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 rounded-xl p-2.5">
               <input
                 readOnly
                 value={createdUrl}
                 onFocus={(e) => e.target.select()}
-                className="flex-1 min-w-0 bg-transparent text-[11px] text-zinc-600 dark:text-zinc-300 focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent text-[11px] text-zinc-700 dark:text-zinc-300 focus:outline-none"
               />
-              <button onClick={copy} className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">
+              <button onClick={copy} className="press shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg bg-[#FF3D1F] text-white text-xs font-bold hover:bg-[#E02C10]">
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -156,12 +163,14 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
             <Button onClick={onClose} variant="outline" className="w-full">Done</Button>
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-5 pt-1 sm:pt-0">
             <div>
-              <p className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-widest mb-1">Buy as a group</p>
-              <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">{event.title}</h2>
-              <p className="text-sm text-zinc-500 mt-1">
-                {quantity} × {ticketType.name} · {NGN(total)} total
+              <span className="inline-block text-[10px] text-[#FF3D1F] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#FF3D1F]/10 mb-1.5">
+                Buy as a group
+              </span>
+              <h2 className="text-2xl font-bold font-heading text-[#0D0D0D] dark:text-white leading-snug">{event.title}</h2>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                {quantity} × {ticketType.name} · <span className="font-bold text-[#FF3D1F]">{NGN(total)}</span> total
                 {!event.absorb_fees && " · fees included"}
               </p>
             </div>
@@ -174,15 +183,15 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                   <button
                     key={n}
                     onClick={() => setQuantity(n)}
-                    className={`w-10 h-10 rounded-xl text-sm font-bold transition ${
-                      quantity === n ? "bg-indigo-600 text-white" : "bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                    className={`press w-10 h-10 rounded-xl text-sm font-bold transition-all ${
+                      quantity === n ? "bg-[#FF3D1F] text-white shadow-md shadow-[#FF3D1F]/20" : "bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
                     }`}
                   >
                     {n}
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-zinc-400 mt-1">Each ticket is one group member. Max {orderMax} per group.</p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Each ticket is one group member. Max {orderMax} per group.</p>
             </div>
 
             {/* Split mode */}
@@ -193,10 +202,10 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                   <button
                     key={m}
                     onClick={() => setSplitMode(m)}
-                    className={`py-2.5 rounded-xl text-sm font-bold border transition ${
+                    className={`press py-2.5 rounded-xl text-sm font-bold border transition-all ${
                       splitMode === m
-                        ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
-                        : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-300"
+                        ? "border-[#FF3D1F] bg-[#FF3D1F]/10 text-[#FF3D1F]"
+                        : "border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-[#0D0D0D] text-zinc-600 dark:text-zinc-400 hover:border-zinc-300"
                     }`}
                   >
                     {m === "equal" ? "Split evenly" : "Custom amounts"}
@@ -210,7 +219,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
               <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Members (1 per ticket)</label>
               {members.map((m, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-[11px] font-bold flex items-center justify-center shrink-0">
                     {i + 1}
                   </span>
                   <input
@@ -218,13 +227,13 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                     onChange={(e) => setMember(i, { email: e.target.value })}
                     type="email"
                     placeholder="member@email.com"
-                    className="flex-1 min-w-0 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+                    className="flex-1 min-w-0 bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#FF3D1F] text-[#0D0D0D] dark:text-[#F5F0E8]"
                   />
                   <input
                     value={m.name}
                     onChange={(e) => setMember(i, { name: e.target.value })}
                     placeholder="Name (optional)"
-                    className="w-32 hidden sm:block bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+                    className="w-32 hidden sm:block bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#FF3D1F] text-[#0D0D0D] dark:text-[#F5F0E8]"
                   />
                   {splitMode === "custom" && (
                     <div className="relative shrink-0">
@@ -235,7 +244,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                         type="number"
                         inputMode="decimal"
                         placeholder="0"
-                        className="w-24 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg pl-6 pr-2 py-2 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+                        className="w-24 bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 rounded-xl pl-6 pr-2 py-2 text-sm focus:outline-none focus:border-[#FF3D1F] text-[#0D0D0D] dark:text-[#F5F0E8]"
                       />
                     </div>
                   )}
@@ -245,7 +254,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                         setMembers((prev) => prev.filter((_, idx) => idx !== i));
                         setQuantity((q) => Math.max(2, q - 1));
                       }}
-                      className="text-zinc-400 hover:text-rose-500"
+                      className="text-zinc-400 hover:text-rose-500 p-1"
                       aria-label="Remove member"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -254,12 +263,12 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
                 </div>
               ))}
               {splitMode === "equal" && (
-                <p className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                  <Link2 className="w-3 h-3" /> Each member pays {NGN(share)} (1 ticket each).
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                  <Link2 className="w-3 h-3 text-[#FF3D1F]" /> Each member pays <span className="font-bold text-[#FF3D1F]">{NGN(share)}</span> (1 ticket each).
                 </p>
               )}
               {splitMode === "custom" && (
-                <p className={`text-[11px] font-bold ${customOk ? "text-emerald-600 dark:text-emerald-400" : "text-rose-500"}`}>
+                <p className={`text-[11px] font-bold ${customOk ? "text-[#3D6B4A] dark:text-emerald-400" : "text-rose-500"}`}>
                   Total: {NGN(customSum)} of {NGN(total)}
                 </p>
               )}
@@ -267,10 +276,10 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
 
             {error && <p className="text-rose-500 text-xs font-bold text-center">{error}</p>}
 
-            <Button onClick={submit} loading={busy} disabled={!canCreate} className="w-full" size="lg">
+            <Button onClick={submit} loading={busy} disabled={!canCreate} className="w-full" size="lg" variant="flame">
               <Users className="w-5 h-5" /> Create group & send invites
             </Button>
-            <p className="text-[11px] text-zinc-400 text-center">
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center">
               Each member pays their own share via a secure link. The group completes when everyone pays.
             </p>
           </div>

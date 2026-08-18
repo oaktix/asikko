@@ -9,18 +9,18 @@ const base =
   "inline-flex items-center justify-center gap-2 font-bold rounded-xl select-none " +
   "transition-[transform,background-color,border-color,color,box-shadow] duration-[120ms] [transition-timing-function:var(--ease-out)] " +
   "active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#0D0D0D] [touch-action:manipulation]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3D1F]/50 focus-visible:ring-offset-2 " +
+  "focus-visible:ring-offset-[#F5F0E8] dark:focus-visible:ring-offset-[#0D0D0D] [touch-action:manipulation]";
 
 const variants: Record<Variant, string> = {
   flame:
-    "bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-600",
+    "bg-[#FF3D1F] text-white shadow-sm shadow-[#FF3D1F]/25 hover:bg-[#E02C10]",
   gold:
-    "bg-amber-500 text-[#0D0D0D] shadow-sm shadow-amber-500/20 hover:bg-amber-400",
+    "bg-[#F0C040] text-[#0D0D0D] shadow-sm shadow-[#F0C040]/25 hover:bg-[#E0B030]",
   bamboo:
-    "bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 hover:bg-emerald-600",
+    "bg-[#3D6B4A] text-white shadow-sm shadow-[#3D6B4A]/25 hover:bg-[#32583C]",
   outline:
-    "border border-[#80B0EC] dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]",
+    "border border-[#E0DAD0] dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]",
   ghost:
     "text-zinc-700 dark:text-zinc-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]",
   subtle:

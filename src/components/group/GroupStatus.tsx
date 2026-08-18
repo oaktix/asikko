@@ -170,81 +170,83 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
   const { group, members, event } = data;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-24 sm:pb-8">
       {/* Header */}
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold">
           <Users className="w-3.5 h-3.5" /> Group of {members.length}
         </div>
-        <h1 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white leading-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#0D0D0D] dark:text-white leading-tight">
           {complete ? "The whole group is in! 🎉" : expired ? "This group has closed" : "Group payment"}
         </h1>
-        <p className="text-sm text-zinc-500">{event?.title ?? "Event"}</p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{event?.title ?? "Event"}</p>
       </div>
 
       {/* Progress */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/60 p-5 space-y-3">
+      <div className="rounded-2xl border border-[#E0DAD0] dark:border-white/10 bg-white/80 dark:bg-[#1A1A1A]/80 backdrop-blur-xl p-5 space-y-3 shadow-sm">
         <div className="flex items-center justify-between text-sm">
-          <span className="font-bold text-zinc-900 dark:text-white">{payedCount} of {members.length} paid</span>
+          <span className="font-bold text-[#0D0D0D] dark:text-white">{payedCount} of {members.length} paid</span>
           {!complete && !expired && (
-            <span className="flex items-center gap-1.5 text-xs text-zinc-500">
-              <Clock className="w-3.5 h-3.5" />
+            <span className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <Clock className="w-3.5 h-3.5 text-[#FF3D1F]" />
               {Math.max(0, Math.round((new Date(group.expires_at).getTime() - Date.now()) / 3_600_000))}h left
             </span>
           )}
         </div>
-        <div className="h-2 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
+        <div className="h-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all ${complete ? "bg-emerald-500" : "bg-indigo-500"}`}
+            className={`h-full rounded-full transition-all duration-500 ${complete ? "bg-[#3D6B4A]" : "bg-[#FF3D1F]"}`}
             style={{ width: `${progressPct}%` }}
           />
         </div>
-        <p className="text-xs text-zinc-500">
-          Total: <span className="font-bold text-zinc-800 dark:text-zinc-100">{NGN(group.total_amount)}</span>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          Total: <span className="font-bold text-[#0D0D0D] dark:text-zinc-100">{NGN(group.total_amount)}</span>
           {" · "}
           {group.split_mode === "equal" ? "Split evenly per ticket" : "Custom split"} · {group.quantity} × {group.ticket_type}
         </p>
       </div>
 
       {complete && (
-        <div className="flex items-start gap-3 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-sm">
+        <div className="flex items-start gap-3 p-4 rounded-2xl border border-[#3D6B4A]/30 bg-[#3D6B4A]/10 text-[#3D6B4A] dark:text-emerald-300 text-sm font-medium">
           <PartyPopper className="w-5 h-5 shrink-0" />
           Everyone has paid! Tickets have been issued and sent to each member&apos;s email. See you at the event!
         </div>
       )}
       {expired && (
-        <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50 text-amber-800 text-sm">
+        <div className="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-sm font-medium">
           This group order expired before everyone paid. You can start a new group purchase on the event page.
         </div>
       )}
 
       {/* Members */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+      <div className="rounded-2xl border border-[#E0DAD0] dark:border-white/10 bg-white/80 dark:bg-[#1A1A1A]/80 backdrop-blur-xl overflow-hidden shadow-sm">
         {members.map((m, i) => {
           const paid = m.status === "paid";
           const mine = m.email === myEmail.trim().toLowerCase();
           return (
             <div
               key={m.id}
-              className={`flex items-center justify-between gap-3 px-4 py-3.5 border-b border-zinc-100 dark:border-zinc-800 last:border-b-0 ${
-                mine ? "bg-indigo-50/60 dark:bg-indigo-500/5" : ""
+              className={`flex items-center justify-between gap-3 px-4 py-3.5 border-b border-zinc-100 dark:border-white/5 last:border-b-0 ${
+                mine ? "bg-[#FF3D1F]/5 dark:bg-[#FF3D1F]/10" : ""
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                  paid ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20" : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800"
+                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 transition-all ${
+                  paid
+                    ? "bg-[#3D6B4A]/15 text-[#3D6B4A] dark:text-emerald-400 ring-2 ring-[#3D6B4A]/40 shadow-sm shadow-[#3D6B4A]/20"
+                    : "bg-white dark:bg-zinc-800 border border-[#E0DAD0] dark:border-white/10 text-zinc-500"
                 }`}>
                   {i + 1}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-zinc-900 dark:text-white truncate">
-                    {m.email} {mine && <span className="text-[10px] font-bold text-indigo-500">(you)</span>}
+                  <p className="text-sm font-bold text-[#0D0D0D] dark:text-white truncate">
+                    {m.email} {mine && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] ml-1">(you)</span>}
                   </p>
-                  <p className="text-xs text-zinc-500">{NGN(m.share_amount)} share</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{NGN(m.share_amount)} share</p>
                 </div>
               </div>
               {paid ? (
-                <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                <span className="flex items-center gap-1 text-xs font-bold text-[#3D6B4A] dark:text-emerald-400 shrink-0">
                   <CheckCircle2 className="w-4 h-4" /> Paid
                 </span>
               ) : (
@@ -266,32 +268,32 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
 
       {/* Payment identity — used to match the visitor's share & record their name */}
       {!complete && !expired && (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/60 p-5 space-y-3">
-          <p className="text-sm font-bold text-zinc-900 dark:text-white">Identify yourself to pay your share</p>
+        <div className="rounded-2xl border border-[#E0DAD0] dark:border-white/10 bg-white/80 dark:bg-[#1A1A1A]/80 backdrop-blur-xl p-5 space-y-3 shadow-sm">
+          <p className="text-sm font-bold text-[#0D0D0D] dark:text-white">Identify yourself to pay your share</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               value={myEmail}
               onChange={(e) => setMyEmail(e.target.value)}
               type="email"
               placeholder="Your email (must match the invite)"
-              className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+              className="w-full bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF3D1F] text-[#0D0D0D] dark:text-white"
             />
             <input
               value={myName}
               onChange={(e) => setMyName(e.target.value)}
               placeholder="Your name (optional, shows on the ticket)"
-              className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-100"
+              className="w-full bg-white dark:bg-[#0D0D0D] border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF3D1F] text-[#0D0D0D] dark:text-white"
             />
           </div>
           {isMember && myEmail.trim().toLowerCase() !== data.members[0]?.email && (
-            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">✓ Email matched — you can pay below.</p>
+            <p className="text-xs text-[#3D6B4A] dark:text-emerald-400 font-bold">✓ Email matched — you can pay below.</p>
           )}
           {payMsg && (
-            <p className={`text-xs font-bold ${payMsg.startsWith("Payment successful") ? "text-emerald-600 dark:text-emerald-400" : "text-rose-500"}`}>
+            <p className={`text-xs font-bold ${payMsg.startsWith("Payment successful") ? "text-[#3D6B4A] dark:text-emerald-400" : "text-rose-500"}`}>
               {payMsg}
             </p>
           )}
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
             Invited by email? Your share already shows above — just type that email to unlock the button.
           </p>
         </div>
@@ -300,7 +302,7 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
       {/* Initiator actions */}
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button variant="outline" size="sm" onClick={copyLink}>
-          <Copy className="w-4 h-4" /> {copied ? "Copied!" : "Copy invite link"}
+          <Copy className="w-4 h-4 text-[#FF3D1F]" /> {copied ? "Copied!" : "Copy invite link"}
         </Button>
         {event?.slug && (
           <Button variant="ghost" size="sm" onClick={() => router.push(`/events/${event.slug}`)}>

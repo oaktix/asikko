@@ -11,6 +11,7 @@ import SavedForLaterSection from "@/components/pulse/SavedForLaterSection";
 import { getMarketplaceCampaigns } from "@/lib/referrals/marketplace";
 import CampaignCard from "@/components/amplify/CampaignCard";
 import Link from "next/link";
+import HeroLiveStageBackground from "@/components/home/HeroLiveStageBackground";
 import { HiMagnifyingGlass, HiArrowRight, HiTicket, HiShieldCheck, HiBolt, HiSparkles, HiRocketLaunch } from "react-icons/hi2";
 import type { Metadata } from 'next';
 
@@ -124,35 +125,23 @@ export default async function Home() {
       {/* Main Body */}
       <main className="flex-1 flex flex-col pt-16">
         
-        {/* 2. Hero Section — Apple-style Abstract Mesh Glow Stage */}
-        <div className="relative w-full overflow-hidden bg-[#311251] pt-24 pb-24 md:pt-32 md:pb-36 px-6 md:px-12 flex flex-col items-center">
+        {/* 2. Hero Section — Abstract Live Event Stage Background */}
+        <div className="relative w-full overflow-hidden bg-[#0D0D0D] pt-24 pb-24 md:pt-32 md:pb-36 px-6 md:px-12 flex flex-col items-center">
           
-          {/* Abstract Ambient Glow Orbs */}
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] sm:w-[800px] sm:h-[450px] bg-[#9432F9]/10 blur-[100px] rounded-full pointer-events-none z-0" />
-          <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-[#5BCD90]/15 blur-[90px] rounded-full pointer-events-none z-0" />
-
-          {/* Background Stage Image with Dark Overlay */}
-          <div className="absolute inset-0 z-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1920&q=80" 
-              alt="Concert stage backdrop" 
-              className="w-full h-full object-cover opacity-20 filter contrast-125"
-            />
-            <div className="absolute inset-0 bg-[#311251]" />
-          </div>
+          {/* Abstract Live Event Stage Background Canvas & Spotlights */}
+          <HeroLiveStageBackground />
 
           <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center stagger">
-            {/* Apple Pill Badge */}
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 dark:bg-white/5 border border-white/15 text-xs font-semibold text-white mb-6 backdrop-blur-xl shadow-lg">
-              <HiSparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
+            {/* Asikko Crown Badge */}
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 dark:bg-white/5 border border-white/15 text-xs font-bold text-white mb-6 backdrop-blur-xl shadow-lg shadow-[#FF3D1F]/10">
+              <HiSparkles className="w-3.5 h-3.5 text-[#F0C040]" />
               <span>Africa&apos;s Next-Gen Event OS</span>
             </span>
 
-            {/* Apple High-Contrast Headline */}
+            {/* Apple High-Contrast Headline with Asikko Flame */}
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-heading tracking-tight leading-[1.08] mb-6 text-white max-w-3xl">
               Live events, <br className="hidden sm:inline" />
-              <span className="text-[#9432F9]">
+              <span className="text-[#FF3D1F]">
                 elevated.
               </span>
             </h1>
@@ -172,7 +161,7 @@ export default async function Home() {
                   className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/50 text-sm font-medium focus:ring-0"
                 />
               </div>
-              <button className="w-full md:w-auto px-8 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#FF5C00]/90 text-white font-semibold transition-all active:scale-[0.97] flex items-center justify-center gap-2 shadow-lg shadow-[#FF5C00]/25 cursor-pointer text-sm">
+              <button className="press w-full md:w-auto px-8 py-3.5 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-semibold transition-all active:scale-[0.97] flex items-center justify-center gap-2 shadow-lg shadow-[#FF3D1F]/25 cursor-pointer text-sm">
                 Search
               </button>
             </div>
@@ -180,9 +169,9 @@ export default async function Home() {
             {/* FlexPay supporting message */}
             <p className="mt-6 text-xs sm:text-sm text-white/80 font-medium flex items-center gap-1.5 justify-center">
               <span>🎟️ Love it now, pay your way — reserve with</span>
-              <span className="text-[#FF5C00] font-semibold">30% upfront</span>
+              <span className="text-[#F0C040] font-bold">30% upfront</span>
               <span>on Asikko FlexPay.</span>
-              <Link href="/flexpay" className="underline font-semibold hover:text-white transition-colors ml-1">Learn more</Link>
+              <Link href="/flexpay" className="underline font-semibold hover:text-[#FF3D1F] transition-colors ml-1">Learn more</Link>
             </p>
 
             {/* Micro Feature Indicators */}

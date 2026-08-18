@@ -69,10 +69,10 @@ export default function AffiliateWithdrawForm({
   };
 
   return (
-    <div className="rounded-2xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-5 space-y-4">
+    <div className="rounded-2xl border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 p-5 space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Wallet className="w-5 h-5 text-emerald-500" />
+          <Wallet className="w-5 h-5 text-[#8155AD]" />
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wide text-zinc-400">
               Withdrawable balance
@@ -96,14 +96,14 @@ export default function AffiliateWithdrawForm({
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             placeholder="0"
-            className="mt-1 w-full px-3 py-2 rounded-lg border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm outline-none focus:border-[#0249E1] focus:ring-1 focus:ring-[#0249E1] transition-all"
+            className="mt-1 w-full px-3 py-2 rounded-lg border border-[#8155AD] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm outline-none focus:border-[#9432F9] focus:ring-1 focus:ring-[#9432F9] transition-all"
           />
         </div>
         <button
           type="submit"
           disabled={loading || withdrawable <= FEE}
           className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl text-sm font-bold text-white shadow-sm transition-all active:scale-[0.97] disabled:opacity-60 shrink-0"
-          style={{ background: "linear-gradient(135deg,#0249E1,#EE3D5A)" }}
+          style={{ background: "#9432F9" }}
         >
           {loading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -118,7 +118,7 @@ export default function AffiliateWithdrawForm({
       </p>
 
       {withdrawals.length > 0 && (
-        <div className="pt-3 border-t border-[#80B0EC] dark:border-white/10">
+        <div className="pt-3 border-t border-[#8155AD] dark:border-white/10">
           <p className="text-[11px] font-bold uppercase tracking-wide text-zinc-400 mb-2">
             Recent payouts
           </p>
@@ -137,9 +137,9 @@ export default function AffiliateWithdrawForm({
                 <span
                   className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                     w.status === "pending"
-                      ? "bg-amber-100 text-amber-700"
+                      ? "bg-[#FF5C00]/10 text-[#FF5C00]"
                       : w.status === "approved"
-                        ? "bg-emerald-100 text-emerald-700"
+                        ? "bg-[#8155AD]/10 text-[#8155AD]"
                         : "bg-rose-100 text-rose-700"
                   }`}
                 >

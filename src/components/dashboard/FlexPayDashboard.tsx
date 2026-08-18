@@ -44,10 +44,10 @@ function countdown(deadline: string): string {
 }
 
 const STATUS_STYLE: Record<PlanStatus, string> = {
-  reserved: "bg-amber-100 text-amber-700",
-  active_installment: "bg-orange-100 text-orange-700",
-  fully_paid: "bg-emerald-100 text-emerald-700",
-  ticket_issued: "bg-emerald-100 text-emerald-700",
+  reserved: "bg-[#FF5C00]/10 text-[#FF5C00]",
+  active_installment: "bg-[#FF5C00]/10 text-[#FF5C00]",
+  fully_paid: "bg-[#8155AD]/10 text-[#8155AD]",
+  ticket_issued: "bg-[#8155AD]/10 text-[#8155AD]",
   cancelled_incomplete: "bg-zinc-200 text-zinc-600",
   refunded: "bg-blue-100 text-blue-700",
 };
@@ -137,7 +137,7 @@ export default function FlexPayDashboard({
       <Celebrate run={justCompleted} />
 
       {justCompleted && (
-        <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700">
+        <div className="p-5 rounded-2xl bg-[#8155AD]/10 border border-[#8155AD]/20 text-[#8155AD]">
           <p className="font-bold text-lg">🎉 Congratulations! Your ticket is ready.</p>
           <p className="text-sm mt-1">Your reservation is complete. Your QR ticket is now available in your{" "}
             <Link href="/dashboard/tickets" className="underline font-bold">Tickets dashboard</Link>.
@@ -146,13 +146,13 @@ export default function FlexPayDashboard({
       )}
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-[#80B0EC]">
+      <div className="flex gap-2 border-b border-[#8155AD]">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`px-4 py-2.5 text-sm font-bold border-b-2 -mb-px transition ${
-              tab === t.key ? "border-orange-500 text-orange-600" : "border-transparent text-zinc-500 hover:text-zinc-700"
+              tab === t.key ? "border-[#FF5C00] text-[#FF5C00]" : "border-transparent text-zinc-500 hover:text-zinc-700"
             }`}
           >
             {t.label}
@@ -161,7 +161,7 @@ export default function FlexPayDashboard({
       </div>
 
       {visible.length === 0 ? (
-        <div className="glass-card p-12 text-center bg-white border border-[#80B0EC]">
+        <div className="glass-card p-12 text-center bg-white border border-[#8155AD]">
           <p className="font-bold text-zinc-700">No {tab} plans yet</p>
           <p className="text-zinc-500 text-sm mt-1">
             {tab === "active"
@@ -170,14 +170,14 @@ export default function FlexPayDashboard({
               ? "Completed reservations will appear here."
               : "Cancelled plans are kept here for your records."}
           </p>
-          <Link href="/events" className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold">
+          <Link href="/events" className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-[#FF5C00] text-white font-bold">
             Explore events
           </Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {visible.map((p) => (
-            <div key={p.id} className="glass-card bg-white border border-[#80B0EC] overflow-hidden flex flex-col">
+            <div key={p.id} className="glass-card bg-white border border-[#8155AD] overflow-hidden flex flex-col">
               {p.eventBanner && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.eventBanner} alt={p.eventTitle} className="w-full h-32 object-cover" />
@@ -196,7 +196,7 @@ export default function FlexPayDashboard({
                 <div>
                   <Progress value={p.percent} />
                   <div className="flex justify-between text-xs mt-1.5">
-                    <span className="font-bold text-orange-600">{p.percent}% Paid</span>
+                    <span className="font-bold text-[#FF5C00]">{p.percent}% Paid</span>
                     <span className="text-zinc-500">{NGN(p.paid)} of {NGN(p.total)}</span>
                   </div>
                 </div>
@@ -219,12 +219,12 @@ export default function FlexPayDashboard({
                     <summary className="cursor-pointer text-zinc-500 font-semibold flex items-center gap-1.5">
                       <Receipt className="w-3.5 h-3.5" /> Payment history ({p.installments.length})
                     </summary>
-                    <ul className="mt-2 space-y-1.5 border-l-2 border-orange-100 pl-3">
+                    <ul className="mt-2 space-y-1.5 border-l-2 border-[#FF5C00]/20 pl-3">
                       {p.installments.map((i, idx) => (
                         <li key={idx} className="flex justify-between text-zinc-600">
                           <span>
                             {i.paidAt ? new Date(i.paidAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "—"}
-                            {i.paidByName && <span className="text-orange-600 ml-1.5">({i.paidByName})</span>}
+                            {i.paidByName && <span className="text-[#FF5C00] ml-1.5">({i.paidByName})</span>}
                           </span>
                           <span className="font-bold">{NGN(i.amount)}</span>
                         </li>
@@ -247,7 +247,7 @@ export default function FlexPayDashboard({
                     <div className="space-y-2">
                       <button
                         onClick={() => setContinuePlan(p)}
-                        className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold transition hover:opacity-95"
+                        className="w-full py-3 rounded-xl bg-[#FF5C00] text-white font-bold transition hover:opacity-95"
                       >
                         Continue Payment
                       </button>
@@ -264,7 +264,7 @@ export default function FlexPayDashboard({
                       )}
                     </div>
                   ) : p.status === "ticket_issued" ? (
-                    <Link href="/dashboard/tickets" className="block text-center w-full py-3 rounded-xl bg-emerald-500 text-white font-bold">
+                    <Link href="/dashboard/tickets" className="block text-center w-full py-3 rounded-xl bg-[#8155AD] text-white font-bold">
                       View ticket
                     </Link>
                   ) : (
@@ -286,7 +286,7 @@ export default function FlexPayDashboard({
               <X className="w-6 h-6" />
             </button>
             <div className="mb-5">
-              <p className="text-xs text-orange-600 font-bold uppercase tracking-widest mb-1">{continuePlan.eventTitle}</p>
+              <p className="text-xs text-[#FF5C00] font-bold uppercase tracking-widest mb-1">{continuePlan.eventTitle}</p>
               <h2 className="text-2xl font-bold font-heading text-zinc-900">Continue payment</h2>
             </div>
             <FlexPayPanel
@@ -319,7 +319,7 @@ export default function FlexPayDashboard({
               <X className="w-6 h-6" />
             </button>
             <div className="mb-4">
-              <p className="text-xs text-orange-600 font-bold uppercase tracking-widest mb-1">{refundPlan.eventTitle}</p>
+              <p className="text-xs text-[#FF5C00] font-bold uppercase tracking-widest mb-1">{refundPlan.eventTitle}</p>
               <h2 className="text-2xl font-bold font-heading text-zinc-900">Request a refund</h2>
             </div>
             {(() => {
@@ -327,7 +327,7 @@ export default function FlexPayDashboard({
               const b = computeRefundBreakdown(refundPlan.paid, deposit);
               return (
                 <>
-                  <div className="mb-4 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 leading-relaxed">
+                  <div className="mb-4 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 p-3 text-xs text-[#FF5C00] leading-relaxed">
                     <p className="font-bold mb-1">Heads up: your reservation deposit is non-refundable.</p>
                     Your first payment secured your ticket and was committed to the organizer, so it can&apos;t be refunded.
                     Only installments paid after it qualify, less processing fees. Refunds are sent manually by bank transfer.
@@ -338,7 +338,7 @@ export default function FlexPayDashboard({
                     <div className="flex justify-between gap-3"><span className="text-zinc-500">Processing fees</span><span className="font-semibold">– {NGN(b.processingFee)}</span></div>
                     <div className="flex justify-between gap-3 mt-1 pt-2 border-t border-zinc-200">
                       <span className="font-bold text-zinc-800">Estimated refund</span>
-                      <span className="font-bold text-orange-600">{NGN(b.refundable)}</span>
+                      <span className="font-bold text-[#FF5C00]">{NGN(b.refundable)}</span>
                     </div>
                   </div>
                 </>
@@ -351,7 +351,7 @@ export default function FlexPayDashboard({
                   value={refundForm.bankName}
                   onChange={(e) => setRefundForm((f) => ({ ...f, bankName: e.target.value }))}
                   placeholder="e.g. Access Bank"
-                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 text-zinc-800"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF5C00] text-zinc-800"
                 />
               </div>
               <div className="space-y-1">
@@ -361,7 +361,7 @@ export default function FlexPayDashboard({
                   inputMode="numeric"
                   onChange={(e) => setRefundForm((f) => ({ ...f, accountNumber: e.target.value.replace(/[^0-9]/g, "") }))}
                   placeholder="0123456789"
-                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 text-zinc-800"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF5C00] text-zinc-800"
                 />
               </div>
               <div className="space-y-1">
@@ -370,14 +370,14 @@ export default function FlexPayDashboard({
                   value={refundForm.accountName}
                   onChange={(e) => setRefundForm((f) => ({ ...f, accountName: e.target.value }))}
                   placeholder="Name on the account"
-                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 text-zinc-800"
+                  className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF5C00] text-zinc-800"
                 />
               </div>
             </div>
             <button
               onClick={submitRefund}
               disabled={refundBusy === refundPlan.id}
-              className="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold disabled:opacity-50"
+              className="mt-5 w-full py-3 rounded-xl bg-[#FF5C00] text-white font-bold disabled:opacity-50"
             >
               {refundBusy === refundPlan.id ? "Submitting…" : "Submit refund request"}
             </button>

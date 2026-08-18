@@ -40,14 +40,14 @@ export default async function FlexPayWidget({ userId }: { userId: string }) {
   const progress = getPlanProgress(plan);
 
   return (
-    <div className="glass-card p-6 bg-gradient-to-br from-orange-500/15 to-transparent border border-orange-300/40 relative overflow-hidden">
+    <div className="glass-card p-6 bg-[#FF5C00]/10 border border-[#FF5C00]/40 relative overflow-hidden">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="text-lg">🎟️</span>
           <h2 className="font-bold font-heading text-lg">FlexPay Progress</h2>
         </div>
         {plans.length > 1 && (
-          <span className="text-[11px] font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">
+          <span className="text-[11px] font-bold text-[#FF5C00] bg-[#FF5C00]/10 px-2 py-0.5 rounded-full">
             +{plans.length - 1} more
           </span>
         )}
@@ -59,13 +59,13 @@ export default async function FlexPayWidget({ userId }: { userId: string }) {
       <Progress value={progress.percent} />
 
       <div className="flex items-center justify-between mt-3 text-sm">
-        <span className="font-bold text-orange-600">Only {NGN(progress.remaining)} left.</span>
+        <span className="font-bold text-[#FF5C00]">Only {NGN(progress.remaining)} left.</span>
         <span className="text-zinc-500">{daysLeft(plan.deadline)}</span>
       </div>
 
       <Link
         href="/dashboard/flexpay"
-        className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold hover:opacity-95 transition"
+        className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#FF5C00] text-white font-bold hover:opacity-95 transition"
       >
         <Ticket className="w-4 h-4" /> Continue Payment
       </Link>
