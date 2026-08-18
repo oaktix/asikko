@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
-import { HiChevronDown, HiChevronRight, HiBars3, HiXMark, HiRocketLaunch, HiWallet, HiBriefcase, HiSquares2X2, HiArrowRightOnRectangle } from "react-icons/hi2";
+import { HiChevronDown, HiChevronRight, HiBars3, HiXMark, HiRocketLaunch, HiWallet, HiBriefcase, HiUserGroup, HiPaperAirplane, HiShare, HiSquares2X2, HiArrowRightOnRectangle } from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/mobile/security/wipe";
 
@@ -22,6 +22,9 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
   const offerLinks = [
     { href: "/amplify", label: "Amplify", desc: "Promote events. Earn rewards.", Icon: HiRocketLaunch },
     { href: "/flexpay", label: "FlexPay", desc: "Reserve now. Pay your way.", Icon: HiWallet },
+    { href: "/features/flexpay-chip-in", label: "FlexPay Chip-In", desc: "Let someone chip in toward your ticket.", Icon: HiShare },
+    { href: "/features/group-orders", label: "Group Orders", desc: "One order. Your whole crew.", Icon: HiUserGroup },
+    { href: "/features/ticket-transfers", label: "Ticket Transfers", desc: "Plans changed? Pass it on.", Icon: HiPaperAirplane },
     { href: "/professionals", label: "Professionals", desc: "Hire vetted event pros.", Icon: HiBriefcase },
   ];
 
@@ -85,7 +88,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               />
             </button>
             {offersOpen && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 z-50 animate-fade-up">
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-72 z-50 animate-fade-up">
                 <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F0E8]/95 dark:bg-[#141414]/95 backdrop-blur-2xl shadow-2xl shadow-black/10 p-2">
                   {offerLinks.map(({ href, label, desc, Icon }) => (
                     <Link

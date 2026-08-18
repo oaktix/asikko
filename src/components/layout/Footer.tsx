@@ -97,6 +97,11 @@ export default function Footer({ theme = "light" }: FooterProps) {
               </Link>
             </li>
             <li>
+              <Link href="/features/flexpay-chip-in" className="hover:text-[#FF3D1F] transition-colors">
+                FlexPay Chip-In
+              </Link>
+            </li>
+            <li>
               <Link href="/features/group-orders" className="hover:text-[#FF3D1F] transition-colors">
                 Group Orders
               </Link>

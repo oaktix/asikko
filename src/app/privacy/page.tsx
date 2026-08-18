@@ -63,6 +63,9 @@ export default async function PrivacyPage() {
               <li>
                 <strong>Ticket Transfer Data:</strong> When you transfer a ticket, we collect the recipient&apos;s name and email address, the transfer invitation details, and a record of the transfer (sender, recipient, and timestamps).
               </li>
+              <li>
+                <strong>FlexPay Chip-In Data:</strong> When you enable a chip-in link on your FlexPay plan, we generate a private link and record each contribution made through it. Contributors see the event and the plan holder&apos;s name; the plan holder sees the contributor&apos;s name and the amount contributed.
+              </li>
             </ul>
           </section>
 
@@ -78,16 +81,20 @@ export default async function PrivacyPage() {
               <li>To enable event organizers to manage their events and verify ticket validity at the entrance.</li>
               <li>To create and manage group orders, including sending each member their share details and issuing tickets to each member once the group completes.</li>
               <li>To send and process ticket transfer invitations, and to update ticket ownership when a recipient accepts a transfer.</li>
+              <li>To process FlexPay Chip-In contributions made through a shared link and apply them to the plan holder&apos;s balance.</li>
             </ul>
           </section>
 
           <section data-reveal className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">3. Group Orders and Ticket Transfers</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">3. Group Orders, Ticket Transfers, and FlexPay Chip-In</h2>
             <p>
               <strong>Group Orders.</strong> When you start a group order, you provide the names and email addresses of the people in your group so we can invite them, allocate their share of the cost, and deliver their ticket once the order is complete. Each member sees only their own share and their own ticket; pricing details are shared only as needed to complete the purchase. By adding a member, you confirm you are authorised to provide their details. Members may contact us to update or remove their information.
             </p>
             <p>
               <strong>Ticket Transfers.</strong> When you transfer a ticket, we collect the recipient&apos;s email address to send the transfer invitation and, on acceptance, we update the ticket so it belongs to the recipient. A record of the transfer — sender, recipient, and timestamps — is retained to keep ticket ownership clear and to prevent fraud or disputes. Transfer communications never include payment details. Recipients who do not yet have an ASIKKO account will have one created for them as part of accepting a transfer; this account is subject to this privacy policy.
+            </p>
+            <p>
+              <strong>FlexPay Chip-In.</strong> When you enable a chip-in link on your FlexPay plan, we generate a private link you can share with family or friends. Anyone who opens the link and contributes sees the event and your name (as the plan holder), and their contribution is recorded and applied to your plan balance. Contributors do not need an Asikko account to pay, and we do not require them to provide more information than is needed to process the payment. You are responsible for sharing your chip-in link only with people you trust.
             </p>
             <p>
               Group members and transfer recipients should be aware that their names and email addresses may be shared between the parties to the relevant order or transfer (for example, a transfer recipient&apos;s details are shared with the sender so the transfer can be completed).

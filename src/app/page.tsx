@@ -12,7 +12,7 @@ import { getMarketplaceCampaigns } from "@/lib/referrals/marketplace";
 import CampaignCard from "@/components/amplify/CampaignCard";
 import Link from "next/link";
 import HeroLiveStageBackground from "@/components/home/HeroLiveStageBackground";
-import { HiMagnifyingGlass, HiArrowRight, HiTicket, HiShieldCheck, HiBolt, HiSparkles, HiRocketLaunch, HiUserGroup, HiPaperAirplane } from "react-icons/hi2";
+import { HiMagnifyingGlass, HiArrowRight, HiTicket, HiShieldCheck, HiBolt, HiSparkles, HiRocketLaunch, HiUserGroup, HiPaperAirplane, HiShare } from "react-icons/hi2";
 import type { Metadata } from 'next';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
@@ -210,6 +210,84 @@ export default async function Home() {
               >
                 Learn More
               </Link>
+            </div>
+          </div>
+
+          {/* 2.55 More ways to go — Group Orders + Ticket Transfers + FlexPay Chip-In */}
+          <div data-reveal className="w-full mb-16 relative z-10">
+            <div className="text-center mb-10">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
+                <HiSparkles className="w-3.5 h-3.5" /> More ways to go
+              </span>
+              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
+                Go together. Or pass it on.
+              </h2>
+              <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
+                Three ways Asikko keeps you in the room.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {/* Group Orders */}
+              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
+                  <HiUserGroup className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
+                  Buy as a group. Everyone pays their share.
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
+                  One order for your whole crew. Split the cost evenly or set custom amounts, and each
+                  member pays their own share through a secure link — tickets land in every inbox when
+                  the group completes.
+                </p>
+                <Link
+                  href="/features/group-orders"
+                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
+                >
+                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Ticket Transfers */}
+              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
+                  <HiPaperAirplane className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
+                  Plans changed? Pass your ticket on.
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
+                  Hand your ticket to a friend in two taps. They accept through a secure invite link and
+                  the ticket — QR code and all — is theirs. Never let a ticket go to waste.
+                </p>
+                <Link
+                  href="/features/ticket-transfers"
+                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
+                >
+                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+
+              {/* FlexPay Chip-In */}
+              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
+                  <HiShare className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
+                  Let someone chip in toward your ticket.
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
+                  With FlexPay Chip-In, share a link and let family or friends contribute to your
+                  installment balance — any amount, no account needed for them.
+                </p>
+                <Link
+                  href="/features/flexpay-chip-in"
+                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
+                >
+                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -462,64 +540,6 @@ export default async function Home() {
                 ))}
               </div>
 
-            </div>
-          </div>
-
-          {/* 5.45 More ways to go — Group Orders + Ticket Transfers */}
-          <div data-reveal className="w-full mt-12 mb-8 relative z-10">
-            <div className="text-center mb-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
-                <HiSparkles className="w-3.5 h-3.5" /> More ways to go
-              </span>
-              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
-                Go together. Or pass it on.
-              </h2>
-              <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
-                Two ways Asikko keeps you in the room.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Group Orders */}
-              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
-                  <HiUserGroup className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
-                  Buy as a group. Everyone pays their share.
-                </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
-                  One order for your whole crew. Split the cost evenly or set custom amounts, and each
-                  member pays their own share through a secure link — tickets land in every inbox when
-                  the group completes.
-                </p>
-                <Link
-                  href="/features/group-orders"
-                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
-                >
-                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
-
-              {/* Ticket Transfers */}
-              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
-                  <HiPaperAirplane className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
-                  Plans changed? Pass your ticket on.
-                </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
-                  Hand your ticket to a friend in two taps. They accept through a secure invite link and
-                  the ticket — QR code and all — is theirs. Never let a ticket go to waste.
-                </p>
-                <Link
-                  href="/features/ticket-transfers"
-                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
-                >
-                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
             </div>
           </div>
 

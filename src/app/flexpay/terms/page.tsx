@@ -191,6 +191,31 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
       </ul>
     ),
   },
+  {
+    id: "chip-in",
+    heading: "12. FlexPay Chip-In (contributions by others)",
+    body: (
+      <>
+        <p>
+          <strong>FlexPay Chip-In</strong> lets you generate a private shareable link for your FlexPay
+          plan and invite other people (&ldquo;contributors&rdquo;) to contribute money toward your
+          balance. You may enable or disable your chip-in link at any time from your FlexPay dashboard.
+        </p>
+        <p>
+          Contributions made through a chip-in link are applied directly to your plan&apos;s balance and
+          are subject to the same rules as your own payments in these terms, including escrow, the
+          payment deadline, and automatic cancellation if the plan is not fully paid by the event start
+          time. Contributors do <strong>not</strong> receive a ticket, any ownership interest, or any
+          right to the ticket or event.
+        </p>
+        <p>
+          By sharing a chip-in link you confirm that you have informed contributors that their payment
+          is made toward your ticket and is non-refundable in line with these terms. You are responsible
+          for how and with whom you share your chip-in link.
+        </p>
+      </>
+    ),
+  },
 ];
 
 export default async function FlexPayTermsPage() {
