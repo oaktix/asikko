@@ -126,7 +126,7 @@ export default function OfflineAmplifyStats({
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
-          icon={<Wallet className="w-5 h-5 text-[#FF3D1F]" />}
+          icon={<Wallet className="w-5 h-5 text-[#0249E1]" />}
           label="Total Earnings"
           value={`₦${stats.totalEarnings.toLocaleString()}`}
           accent
@@ -194,8 +194,8 @@ function StatCard({
     <div
       className={`rounded-2xl border p-4 ${
         accent
-          ? "border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04]"
-          : "border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900"
+          ? "border-[#0249E1]/30 bg-[#0249E1]/[0.04]"
+          : "border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900"
       }`}
     >
       <div className="flex items-center gap-2 mb-2">{icon}</div>

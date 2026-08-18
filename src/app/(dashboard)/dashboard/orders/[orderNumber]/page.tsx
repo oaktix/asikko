@@ -26,7 +26,7 @@ function statusBadgeClasses(status?: string): string {
     case "paid":
     case "issued":
     case "valid":
-      return "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20";
+      return "bg-DAFB71/10 text-green-600 dark:text-green-400 border-green-500/20";
     case "pending":
       return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
     case "refunded":
@@ -34,7 +34,7 @@ function statusBadgeClasses(status?: string): string {
       return "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20";
     case "failed":
     case "cancelled":
-      return "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
+      return "bg-EE3D5A/10 text-red-600 dark:text-red-400 border-red-500/20";
     default:
       return "bg-zinc-500/10 text-zinc-500 border-zinc-500/20";
   }
@@ -268,12 +268,12 @@ export default async function OrderDetailPage({
                 <dt className="text-zinc-500">
                   Discount
                   {order.coupon_code ? (
-                    <span className="ml-1.5 rounded bg-green-500/10 px-1.5 py-0.5 font-mono text-[10px] text-green-500">
+                    <span className="ml-1.5 rounded bg-DAFB71/10 px-1.5 py-0.5 font-mono text-[10px] text-DAFB71">
                       {order.coupon_code}
                     </span>
                   ) : null}
                 </dt>
-                <dd className="text-green-500">
+                <dd className="text-DAFB71">
                   -₦{discount.toLocaleString()}
                 </dd>
               </div>

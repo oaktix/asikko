@@ -547,7 +547,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
               </div>
             )}
             {couponError && (
-              <p className="text-red-500 text-xs font-bold">{couponError}</p>
+              <p className="text-EE3D5A text-xs font-bold">{couponError}</p>
             )}
           </div>
 
@@ -577,14 +577,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                     <button
                       type="button"
                       onClick={() => updateAttendee(i, { assignToSelf: true })}
-                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${row.assignToSelf ? "border-[#FF3D1F] bg-[#FF3D1F]/5 text-[#FF3D1F]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
+                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${row.assignToSelf ? "border-[#0249E1] bg-[#0249E1]/5 text-[#0249E1]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
                     >
                       Assign to Me
                     </button>
                     <button
                       type="button"
                       onClick={() => updateAttendee(i, { assignToSelf: false })}
-                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${!row.assignToSelf ? "border-[#FF3D1F] bg-[#FF3D1F]/5 text-[#FF3D1F]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
+                      className={`text-center py-2 rounded-lg border text-xs font-bold transition cursor-pointer ${!row.assignToSelf ? "border-[#0249E1] bg-[#0249E1]/5 text-[#0249E1]" : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"}`}
                     >
                       Someone Else
                     </button>
@@ -601,7 +601,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           placeholder="Attendee full name"
                           value={row.name}
                           onChange={(e) => updateAttendee(i, { name: e.target.value })}
-                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 placeholder:text-zinc-400 text-sm"
                         />
                       </div>
                       <div className="relative">
@@ -612,7 +612,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           placeholder="attendee@example.com"
                           value={row.email}
                           onChange={(e) => updateAttendee(i, { email: e.target.value })}
-                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                          className="w-full bg-white border border-zinc-200 rounded-lg pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 placeholder:text-zinc-400 text-sm"
                         />
                       </div>
                     </div>
@@ -627,14 +627,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           <div key={field.key} className="space-y-1">
                             <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
                               {field.label}
-                              {field.required && <span className="text-[#FF3D1F]"> *</span>}
+                              {field.required && <span className="text-[#0249E1]"> *</span>}
                             </label>
                             {field.type === "select" ? (
                               <select
                                 required={field.required}
                                 value={value}
                                 onChange={(e) => updateAttendeeRegistration(i, field.key, e.target.value)}
-                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 text-sm"
+                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 text-sm"
                               >
                                 <option value="">Select…</option>
                                 {(field.options ?? []).map((opt) => (
@@ -647,7 +647,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                                 required={field.required}
                                 value={value}
                                 onChange={(e) => updateAttendeeRegistration(i, field.key, e.target.value)}
-                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#FF3D1F] text-zinc-800 placeholder:text-zinc-400 text-sm"
+                                className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#0249E1] text-zinc-800 placeholder:text-zinc-400 text-sm"
                               />
                             )}
                           </div>
@@ -720,7 +720,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                         </div>
                       </div>
                     </div>
-                    {guestError && <p className="text-red-500 text-xs font-bold text-center mt-1">{guestError}</p>}
+                    {guestError && <p className="text-EE3D5A text-xs font-bold text-center mt-1">{guestError}</p>}
                     <button type="submit" disabled={loadingGuest} className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-600/20">
                       {loadingGuest ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "Continue"}
                     </button>
@@ -734,7 +734,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                       Claiming as guest: <span className="font-bold">{guestEmail}</span>
                     </div>
                   )}
-                  {freeError && <p className="text-red-500 text-xs font-bold text-center">{freeError}</p>}
+                  {freeError && <p className="text-EE3D5A text-xs font-bold text-center">{freeError}</p>}
                   <button
                     onClick={handleClaimFree}
                     disabled={freeLoading || !attendeesValid}
@@ -880,7 +880,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                           </div>
                         </div>
                       </div>
-                      {guestError && <p className="text-red-500 text-xs font-bold text-center mt-1">{guestError}</p>}
+                      {guestError && <p className="text-EE3D5A text-xs font-bold text-center mt-1">{guestError}</p>}
                       <button type="submit" disabled={loadingGuest} className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-600/20">
                         {loadingGuest ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "Continue to Payment"}
                       </button>

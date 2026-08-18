@@ -34,15 +34,15 @@ export async function POST(req: Request) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Verify your ASIKKO account</title>
 </head>
-<body style="margin:0;padding:0;background-color:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8;padding:48px 16px;">
+<body style="margin:0;padding:0;background-color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
+        <table width="100%" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #80B0EC;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
 
           <!-- Header -->
           <tr>
-            <td style="background:linear-gradient(135deg,#FF3D1F 0%,#E62F12 100%);padding:32px 40px;text-align:center;">
+            <td style="background:linear-gradient(135deg,#0249E1 0%,#EE3D5A 100%);padding:32px 40px;text-align:center;">
               <table cellpadding="0" cellspacing="0" style="margin:0 auto 10px;">
                 <tr>
                   <td style="background:rgba(255,255,255,0.12);border-radius:12px;padding:10px 14px;">
@@ -62,8 +62,8 @@ export async function POST(req: Request) {
           <!-- Body -->
           <tr>
             <td style="padding:40px 40px 32px;">
-              <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Verify your email address</h1>
-              <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 28px;">
+              <h1 style="font-size:22px;font-weight:700;color:#111111;margin:0 0 8px;">Verify your email address</h1>
+              <p style="font-size:14px;color:#80B0EC;line-height:1.6;margin:0 0 28px;">
                 Welcome to ASIKKO! Enter the code below to confirm your email address and activate your account. This code expires in <strong>10 minutes</strong>.
               </p>
 
@@ -72,8 +72,8 @@ export async function POST(req: Request) {
                 <tr>
                   <td align="center">
                     <div style="background:#FFF1EE;border:2px dashed #FF6E50;border-radius:16px;padding:28px 24px;text-align:center;">
-                      <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:2px;text-transform:uppercase;">Your verification code</p>
-                      <div style="font-size:44px;font-weight:800;letter-spacing:12px;color:#FF3D1F;font-family:'Courier New',monospace;padding-left:12px;">${otp}</div>
+                      <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#80B0EC;letter-spacing:2px;text-transform:uppercase;">Your verification code</p>
+                      <div style="font-size:44px;font-weight:800;letter-spacing:12px;color:#0249E1;font-family:'Courier New',monospace;padding-left:12px;">${otp}</div>
                     </div>
                   </td>
                 </tr>
@@ -89,7 +89,7 @@ export async function POST(req: Request) {
           <!-- Divider -->
           <tr>
             <td style="padding:0 40px;">
-              <div style="height:1px;background:#E0DAD0;"></div>
+              <div style="height:1px;background:#80B0EC;"></div>
             </td>
           </tr>
 
@@ -97,9 +97,9 @@ export async function POST(req: Request) {
           <tr>
             <td style="padding:24px 40px;text-align:center;">
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Nigeria's Favourite Ticketing Platform
+                Sent by <strong style="color:#80B0EC;">ASIKKO</strong> · Nigeria's Favourite Ticketing Platform
               </p>
-              <p style="font-size:11px;color:#E0DAD0;margin:0;">hello@asikko.com</p>
+              <p style="font-size:11px;color:#80B0EC;margin:0;">hello@asikko.com</p>
             </td>
           </tr>
 

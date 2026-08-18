@@ -8,6 +8,7 @@ import { X, CalendarClock, Receipt } from "lucide-react";
 import Progress from "@/components/ui/Progress";
 import Celebrate from "@/components/ui/Celebrate";
 import FlexPayPanel from "@/components/checkout/FlexPayPanel";
+import RiderLinkPanel from "@/components/dashboard/RiderLinkPanel";
 import { PLAN_STATUS_LABEL, REFUND_MIN_HOURS_BEFORE, type PlanStatus } from "@/lib/flexpay/constants";
 import { computeRefundBreakdown } from "@/lib/flexpay/refund";
 
@@ -26,7 +27,8 @@ export interface PlanView {
   percent: number;
   deadline: string;
   completedAt: string | null;
-  installments: { amount: number; paidAt: string | null; reference: string | null; settlementStatus: string }[];
+  riderEnabled?: boolean;
+  installments: { amount: number; paidAt: string | null; reference: string | null; settlementStatus: string; paidByName?: string | null; paidByEmail?: string | null }[];
 }
 
 const NGN = (n: number) => `₦${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
@@ -144,7 +146,7 @@ export default function FlexPayDashboard({
       )}
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-[#E0DAD0]">
+      <div className="flex gap-2 border-b border-[#80B0EC]">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -159,7 +161,7 @@ export default function FlexPayDashboard({
       </div>
 
       {visible.length === 0 ? (
-        <div className="glass-card p-12 text-center bg-white border border-[#E0DAD0]">
+        <div className="glass-card p-12 text-center bg-white border border-[#80B0EC]">
           <p className="font-bold text-zinc-700">No {tab} plans yet</p>
           <p className="text-zinc-500 text-sm mt-1">
             {tab === "active"
@@ -168,14 +170,14 @@ export default function FlexPayDashboard({
               ? "Completed reservations will appear here."
               : "Cancelled plans are kept here for your records."}
           </p>
-          <Link href="/events" className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold">
+          <Link href="/events" className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold">
             Explore events
           </Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {visible.map((p) => (
-            <div key={p.id} className="glass-card bg-white border border-[#E0DAD0] overflow-hidden flex flex-col">
+            <div key={p.id} className="glass-card bg-white border border-[#80B0EC] overflow-hidden flex flex-col">
               {p.eventBanner && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.eventBanner} alt={p.eventTitle} className="w-full h-32 object-cover" />
@@ -220,7 +222,10 @@ export default function FlexPayDashboard({
                     <ul className="mt-2 space-y-1.5 border-l-2 border-orange-100 pl-3">
                       {p.installments.map((i, idx) => (
                         <li key={idx} className="flex justify-between text-zinc-600">
-                          <span>{i.paidAt ? new Date(i.paidAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "—"}</span>
+                          <span>
+                            {i.paidAt ? new Date(i.paidAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "—"}
+                            {i.paidByName && <span className="text-orange-600 ml-1.5">({i.paidByName})</span>}
+                          </span>
                           <span className="font-bold">{NGN(i.amount)}</span>
                         </li>
                       ))}
@@ -228,12 +233,21 @@ export default function FlexPayDashboard({
                   </details>
                 )}
 
+                {/* Rider — allow someone else to contribute */}
+                {(p.status === "reserved" || p.status === "active_installment") && (
+                  <RiderLinkPanel
+                    planId={p.id}
+                    initiallyEnabled={!!(p as PlanView & { riderEnabled?: boolean }).riderEnabled}
+                    eventTitle={p.eventTitle}
+                  />
+                )}
+
                 <div className="mt-auto pt-2">
                   {TAB_OF[p.status] === "active" && p.remaining > 0 ? (
                     <div className="space-y-2">
                       <button
                         onClick={() => setContinuePlan(p)}
-                        className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold transition hover:opacity-95"
+                        className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold transition hover:opacity-95"
                       >
                         Continue Payment
                       </button>
@@ -363,7 +377,7 @@ export default function FlexPayDashboard({
             <button
               onClick={submitRefund}
               disabled={refundBusy === refundPlan.id}
-              className="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold disabled:opacity-50"
+              className="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold disabled:opacity-50"
             >
               {refundBusy === refundPlan.id ? "Submitting…" : "Submit refund request"}
             </button>

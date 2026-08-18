@@ -239,7 +239,7 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
       <button
         onClick={handlePay}
         disabled={!canPay}
-        className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Initializing…</> : `Reserve & Pay ${NGN(amount || 0)}`}
       </button>

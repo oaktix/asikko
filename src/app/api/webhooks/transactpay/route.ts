@@ -252,6 +252,19 @@ export async function POST(req: Request) {
         .eq("reference", transactionDetails.orderReference)
         .maybeSingle();
 
+      // Rider / pocket payment — stamp WHO paid this installment so the holder
+      // can see contributions on their dashboard. Never affects the plan itself.
+      if (metadata.is_rider && metadata.rider_name && metadata.rider_email) {
+        await supabase
+          .from("payment_plan_installments")
+          .update({
+            paid_by_user_id: null,
+            paid_by_name: String(metadata.rider_name),
+            paid_by_email: String(metadata.rider_email),
+          })
+          .eq("reference", transactionDetails.orderReference);
+      }
+
       await supabase
         .from("transactions")
         .update({
@@ -315,6 +328,167 @@ export async function POST(req: Request) {
     } catch (err) {
       console.error("FlexPay webhook handling failed:", err);
       return NextResponse.json({ error: "FlexPay processing error" }, { status: 500 });
+    }
+  }
+
+  // ====================================================================
+  // Group order branch — a member paying their share of a group order.
+  // Marks the member paid; when ALL members have paid, creates the order +
+  // issues tickets for every member in one pass and completes the group.
+  // ====================================================================
+  if (metadata.is_group_payment) {
+    try {
+      const { data: memberRow } = await supabase
+        .from("group_order_members")
+        .select("*, group_orders(*)")
+        .eq("id", metadata.group_order_member_id)
+        .maybeSingle();
+      const member = memberRow as
+        | { id: string; group_order_id: string; email: string; group_orders: { id: string; event_id: string; ticket_type: string; quantity: number; organizer_id: string; total_amount: number } }
+        | null;
+
+      if (!member) {
+        console.error("Group payment: member not found", metadata.group_order_member_id);
+        return NextResponse.json({ error: "Group member not found" }, { status: 404 });
+      }
+      const group = member.group_orders;
+
+      // Mark the transaction + member paid.
+      await supabase.from("transactions").update({ status: "success", paid_at: new Date().toISOString() }).eq("id", dbTx.id);
+      await supabase
+        .from("group_order_members")
+        .update({ status: "paid", payment_reference: transactionDetails.orderReference, paid_at: new Date().toISOString() })
+        .eq("id", member.id);
+
+      // Update the group status to 'partial' (or complete below).
+      await supabase.from("group_orders").update({ status: "partial" }).eq("id", group.id);
+
+      // All paid? Then complete the group: one order + tickets per member.
+      const { data: allMembers } = await supabase
+        .from("group_order_members")
+        .select("*")
+        .eq("group_order_id", group.id);
+      const paidMembers = (allMembers ?? []).filter((m) => m.status === "paid");
+      if (paidMembers.length < (allMembers ?? []).length) {
+        return NextResponse.json({ success: true, group: true, waiting: true });
+      }
+
+      // -- Fetch event details for emails --
+      const { data: dbEvent } = await supabase
+        .from("events")
+        .select("*")
+        .eq("id", group.event_id)
+        .single();
+      const eventTitle = dbEvent?.title ?? "your event";
+      const eventDateText = dbEvent?.start_date
+        ? new Date(dbEvent.start_date).toLocaleString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })
+        : "Date is listed on your dashboard";
+      const eventVenue = dbEvent?.venue_details?.name || "Venue is listed on your dashboard";
+
+      // Resolve the initiator as purchaser.
+      const { data: initiatorProfile } = await supabase
+        .from("profiles")
+        .select("full_name, email")
+        .eq("id", group.organizer_id)
+        .maybeSingle();
+      const purchaser = { id: group.organizer_id, name: initiatorProfile?.full_name ?? null, email: initiatorProfile?.email ?? null };
+
+      const order = await createOrder(supabase, {
+        purchaserId: group.organizer_id,
+        eventId: group.event_id,
+        reference: dbTx.reference ?? transactionDetails.orderReference,
+        status: "paid",
+        settlementStatus: "immediate",
+        subtotal: Number(group.total_amount),
+        discountAmount: 0,
+        platformFee: 0,
+        total: Number(group.total_amount),
+        vendorNet: Number(group.total_amount),
+        quantity: Number(group.quantity),
+        paymentPlanId: null,
+        metadata: { ticket_type_name: group.ticket_type, group_order_id: group.id, assignments: paidMembers.map((m) => ({ holder_email: m.email })) },
+      });
+      if (order) {
+        await supabase.from("group_orders").update({ order_id: order.id, status: "complete" }).eq("id", group.id);
+      } else {
+        await supabase.from("group_orders").update({ status: "complete" }).eq("id", group.id);
+      }
+
+      // Issue one ticket per paid member.
+      const generatedTickets: Array<{ uniqueCode: string; qrCodeUrl: string; ticketRef: string; holderEmail: string | null }> = [];
+      for (const pm of paidMembers) {
+        const holder = await resolveHolder(supabase, { holder_email: pm.email }, purchaser);
+        const issued = await issueTicket(supabase, {
+          eventId: group.event_id,
+          row: {
+            event_id: group.event_id,
+            buyer_id: group.organizer_id,
+            ticket_type: { name: group.ticket_type, price: Number(pm.share_amount) },
+            price_paid: Number(pm.share_amount),
+            status: "active",
+            order_id: order?.id ?? null,
+            holder_id: holder.holder_id,
+            holder_name: holder.holder_name,
+            holder_email: holder.holder_email,
+          },
+        });
+        if (issued) {
+          generatedTickets.push({ uniqueCode: issued.uniqueCode, qrCodeUrl: issued.qrCodeUrl, ticketRef: issued.ticketRef, holderEmail: pm.email });
+          const { data: ticketRow } = await supabase
+            .from("tickets")
+            .select("id")
+            .eq("unique_code", issued.uniqueCode)
+            .maybeSingle();
+          if (ticketRow) {
+            await supabase.from("group_order_members").update({ ticket_id: ticketRow.id }).eq("id", pm.id);
+          }
+        }
+      }
+
+      // Emails — receipt to initiator + holder tickets to each paid member.
+      await sendPurchaserReceipt({
+        to: purchaser.email,
+        purchaserName: purchaser.name,
+        orderNumber: order?.order_number ?? null,
+        eventTitle,
+        eventDate: eventDateText,
+        lineItems: [{ name: group.ticket_type, quantity: Number(group.quantity), amount: Number(group.total_amount) }],
+        subtotal: Number(group.total_amount),
+        discount: 0,
+        platformFee: 0,
+        total: Number(group.total_amount),
+        ticketCount: Number(group.quantity),
+      });
+
+      const holderGroups = groupTicketsByHolder(
+        generatedTickets.map((t) => ({
+          holder_id: null,
+          holder_name: null,
+          holder_email: t.holderEmail,
+          ticket_ref: t.ticketRef,
+          unique_code: t.uniqueCode,
+          qr_code_url: t.qrCodeUrl,
+          ticket_type_name: group.ticket_type,
+        })),
+        purchaser,
+      );
+      for (const g of holderGroups) {
+        await sendHolderTickets({
+          to: g.to,
+          holderName: g.holderName,
+          eventTitle,
+          eventDate: eventDateText,
+          eventVenue,
+          orderNumber: order?.order_number ?? null,
+          tickets: g.tickets,
+          credentials: null,
+        });
+      }
+
+      return NextResponse.json({ success: true, group: true, completed: true });
+    } catch (err) {
+      console.error("Group payment handling failed:", err);
+      return NextResponse.json({ error: "Group payment processing error" }, { status: 500 });
     }
   }
 
@@ -467,6 +641,9 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("Error fetching event details in Transactpay webhook:", err);
   }
+
+  // Extract organizer custom message from event (if set)
+  const organizerCustomMessage = dbEvent?.custom_message;
 
   // 3. Update the Transaction record in the DB
   const { error: txError } = await supabase
@@ -735,15 +912,15 @@ export async function POST(req: Request) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Ticket Sold!</title>
 </head>
-<body style="margin:0; padding:0; background-color:#F5F0E8; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F0E8; padding:48px 16px;">
+<body style="margin:0; padding:0; background-color:#FFFFFF; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF; padding:48px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" style="max-width:560px; background:#ffffff; border-radius:24px; border:1px solid #E0DAD0; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
+        <table width="100%" style="max-width:560px; background:#ffffff; border-radius:24px; border:1px solid #80B0EC; box-shadow:0 8px 32px rgba(0,0,0,0.04); overflow:hidden;">
           
           <!-- Header -->
           <tr>
-            <td style="background:linear-gradient(135deg,#FF3D1F 0%,#E62F12 100%); padding:32px 40px; text-align:center;">
+            <td style="background:linear-gradient(135deg,#0249E1 0%,#EE3D5A 100%); padding:32px 40px; text-align:center;">
               <span style="font-size:28px;">💰</span>
               <div style="margin-top:8px;">
                 <span style="font-size:26px; font-weight:800; color:#ffffff; letter-spacing:-0.5px;">
@@ -757,37 +934,37 @@ export async function POST(req: Request) {
           <!-- Body -->
           <tr>
             <td style="padding:40px 40px 24px 40px;">
-              <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Congratulations, ${profile?.full_name || "Organizer"}! 🎉</h2>
-              <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
+              <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">Congratulations, ${profile?.full_name || "Organizer"}! 🎉</h2>
+              <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 28px 0;">
                 A new ticket booking has been successfully confirmed and paid for your event <strong>${eventTitle}</strong>. Here are the details of the transaction:
               </p>
 
               <!-- Transaction details card -->
-              <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:20px;">
+              <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:20px;">
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Buyer Name:</strong> ${buyerName}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Buyer Name:</strong> ${buyerName}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Buyer Email:</strong> ${buyerEmail}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Buyer Email:</strong> ${buyerEmail}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Ticket Type:</strong> ${ticket_type_name}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Ticket Type:</strong> ${ticket_type_name}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Quantity:</strong> ${quantity}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Quantity:</strong> ${quantity}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Total Paid:</strong> ₦${amount.toLocaleString()}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Total Paid:</strong> ₦${amount.toLocaleString()}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Reference:</strong> ${transactionDetails.orderReference}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#80B0EC;"><strong>Reference:</strong> ${transactionDetails.orderReference}</td>
                   </tr>
                 </table>
               </div>
 
               <p style="font-size:13px; color:#A89F8F; line-height:1.6; margin:24px 0 0; text-align:center;">
-                You can view attendee details and financial reports directly on your <a href="https://asikko.com/organizer" style="color:#FF3D1F; font-weight:bold; text-decoration:none;">Organizer Dashboard</a>.
+                You can view attendee details and financial reports directly on your <a href="https://asikko.com/organizer" style="color:#0249E1; font-weight:bold; text-decoration:none;">Organizer Dashboard</a>.
               </p>
 
             </td>
@@ -796,7 +973,7 @@ export async function POST(req: Request) {
           <!-- Divider -->
           <tr>
             <td style="padding:0 40px;">
-              <div style="height:1px; background:#E0DAD0;"></div>
+              <div style="height:1px; background:#80B0EC;"></div>
             </td>
           </tr>
 

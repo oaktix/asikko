@@ -89,14 +89,14 @@ function LoginForm() {
   // ── Unverified email notice (link-based verification) ───────────────────────
   if (step === "unverified") {
     return (
-      <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
 
         <Link href="/" className="press flex items-center mb-8 relative z-10">
           <BrandLogo className="h-10 w-auto object-contain" />
         </Link>
 
-        <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-xl shadow-black/[0.03] text-center">
+        <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-xl shadow-black/[0.03] text-center">
           <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-500/10 animate-scale-in">
             <MailCheck className="h-8 w-8 text-indigo-500" />
           </div>
@@ -126,7 +126,7 @@ function LoginForm() {
 
   // ── Login form ─────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <Link href="/" className="press absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-indigo-500 transition-colors">
@@ -137,7 +137,7 @@ function LoginForm() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-sm">
+      <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-sm">
         {isPro && (
           <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full bg-indigo-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-indigo-500">
             <Briefcase className="h-3.5 w-3.5" /> Professional workspace
@@ -166,7 +166,7 @@ function LoginForm() {
               type="email"
               required
               placeholder="name@example.com"
-              className="w-full bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+              className="w-full bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
             />
           </div>
 
@@ -183,7 +183,7 @@ function LoginForm() {
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="••••••••"
-                className="w-full bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
+                className="w-full bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400"
               />
               <button
                 type="button"
@@ -196,7 +196,7 @@ function LoginForm() {
             </div>
           </div>
 
-          {error && <p className="text-red-500 text-xs font-bold text-center mt-2">{error}</p>}
+          {error && <p className="text-EE3D5A text-xs font-bold text-center mt-2">{error}</p>}
 
           <button
             type="submit"
@@ -228,7 +228,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex items-center justify-center font-bold">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex items-center justify-center font-bold">Loading...</div>}>
       <LoginForm />
     </Suspense>
   );

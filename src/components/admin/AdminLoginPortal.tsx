@@ -80,7 +80,7 @@ export default function AdminLoginPortal() {
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-xs text-red-400 font-semibold flex items-center gap-2.5">
+          <div className="bg-EE3D5A/10 border border-red-500/20 rounded-xl p-4 text-xs text-red-400 font-semibold flex items-center gap-2.5">
             <ShieldAlert className="w-5 h-5 text-red-400 shrink-0" />
             <span>{error}</span>
           </div>

@@ -32,7 +32,7 @@ export default async function ArchivePage() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#111111] text-zinc-900 dark:text-zinc-100">
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 flex flex-col w-full max-w-6xl mx-auto px-6 md:px-12 py-32">
@@ -44,7 +44,7 @@ export default async function ArchivePage() {
         </div>
 
         {pastEvents.length === 0 ? (
-          <div data-reveal className="w-full text-center py-24 px-6 bg-white dark:bg-zinc-900/50 border border-[#E0DAD0] dark:border-white/10 rounded-3xl shadow-sm">
+          <div data-reveal className="w-full text-center py-24 px-6 bg-white dark:bg-zinc-900/50 border border-[#80B0EC] dark:border-white/10 rounded-3xl shadow-sm">
             <Ticket className="w-12 h-12 text-zinc-300 dark:text-zinc-700 mx-auto mb-4" />
             <h3 className="text-xl font-bold text-zinc-800 dark:text-zinc-200">No past events yet</h3>
             <p className="text-zinc-500 text-sm mt-2 max-w-sm mx-auto">Events will appear here once their scheduled dates have passed.</p>

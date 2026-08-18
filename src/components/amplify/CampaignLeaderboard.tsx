@@ -22,7 +22,7 @@ export default function CampaignLeaderboard({
 
   if (top.length === 0) {
     return (
-      <div className="rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
+      <div className="rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
         <div className="flex items-center gap-2 mb-1">
           <Trophy className="w-4 h-4 text-amber-500" />
           <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Leaderboard</h4>
@@ -35,7 +35,7 @@ export default function CampaignLeaderboard({
   }
 
   return (
-    <div className="rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
+    <div className="rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
       <div className="flex items-center gap-2 mb-3">
         <Trophy className="w-4 h-4 text-amber-500" />
         <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Top Promoters</h4>
@@ -47,7 +47,7 @@ export default function CampaignLeaderboard({
             key={`${row.name}-${i}`}
             className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs ${
               row.isYou
-                ? "bg-[#FF3D1F]/10 font-bold text-[#E62F12]"
+                ? "bg-[#0249E1]/10 font-bold text-[#EE3D5A]"
                 : "text-zinc-700 dark:text-zinc-300"
             }`}
           >
@@ -66,8 +66,8 @@ export default function CampaignLeaderboard({
 
       {/* Your position when you're not already on the visible board. */}
       {!youAreInTop && yourPosition && yourRow && (
-        <div className="mt-2 pt-2 border-t border-[#E0DAD0] dark:border-white/10">
-          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#FF3D1F]/10 px-2.5 py-1.5 text-xs font-bold text-[#E62F12]">
+        <div className="mt-2 pt-2 border-t border-[#80B0EC] dark:border-white/10">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#0249E1]/10 px-2.5 py-1.5 text-xs font-bold text-[#EE3D5A]">
             <span className="flex items-center gap-2 min-w-0">
               <Crown className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">You · #{yourPosition}</span>

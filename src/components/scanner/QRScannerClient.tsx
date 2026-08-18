@@ -231,7 +231,7 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
           <h2 className="text-sm font-bold truncate max-w-[200px]">{eventTitle}</h2>
         </div>
         <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-          <div className={`w-2.5 h-2.5 rounded-full ${scannerActive ? "bg-emerald-500 animate-pulse" : "bg-red-500"}`} />
+          <div className={`w-2.5 h-2.5 rounded-full ${scannerActive ? "bg-emerald-500 animate-pulse" : "bg-EE3D5A"}`} />
         </div>
       </header>
 
@@ -287,7 +287,7 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
             {/* ERROR STATE OVERLAY */}
             {scanError && (
               <div className="absolute inset-0 bg-red-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4 animate-in zoom-in-95 duration-200">
-                <XCircle className="w-20 h-20 text-red-500 animate-bounce" />
+                <XCircle className="w-20 h-20 text-EE3D5A animate-bounce" />
                 <div>
                   <p className="text-xs text-red-400 font-bold uppercase tracking-widest">Access Denied</p>
                   <h3 className="text-xl font-bold text-white mt-2 leading-snug">{scanError}</h3>
@@ -325,7 +325,7 @@ export default function QRScannerClient({ eventId, eventTitle }: QRScannerClient
                   className={`p-3 rounded-xl border text-xs flex justify-between items-center transition-all ${
                     h.status === "success" 
                       ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400" 
-                      : "bg-red-500/5 border-red-500/10 text-red-400"
+                      : "bg-EE3D5A/5 border-red-500/10 text-red-400"
                   }`}
                 >
                   <div className="space-y-0.5 truncate flex-1 mr-2">

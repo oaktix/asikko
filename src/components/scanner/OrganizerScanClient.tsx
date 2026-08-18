@@ -15,6 +15,7 @@ import {
   CloudUpload,
   Download,
   RefreshCw,
+  Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -84,6 +85,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
   const [result, setResult] = useState<ResultView | null>(null);
   const [verifying, setVerifying] = useState(false);
   const [scannerActive, setScannerActive] = useState(false);
+  const [bulkMode, setBulkMode] = useState(false);
   const [dataset, setDataset] = useState<ScanDataset | null>(null);
   const [hasOfflineData, setHasOfflineData] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -107,6 +109,18 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
   const html5QrcodeRef = useRef<Html5Qrcode | null>(null);
   const datasetRef = useRef<ScanDataset | null>(null);
   const deviceId = useRef<string>("");
+  const bulkModeRef = useRef(false);
+  const autoResumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resultRef = useRef<ResultView | null>(null);
+
+  // Keep bulk mode in a ref so the (memoized) scan handler sees the latest value.
+  useEffect(() => {
+    bulkModeRef.current = bulkMode;
+  }, [bulkMode]);
+
+  useEffect(() => {
+    resultRef.current = result;
+  }, [result]);
 
   const isOffline = net === "offline";
 
@@ -312,6 +326,11 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
     [eventId, markLocalUsed, playSound, saveToHistory, verifyOffline]
   );
 
+  const resumeScanning = useCallback(() => {
+    setResult(null);
+    if (html5QrcodeRef.current) html5QrcodeRef.current.resume();
+  }, []);
+
   const handleScan = useCallback(
     async (code: string) => {
       setVerifying(true);
@@ -337,8 +356,22 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
         await verifyOnline(code);
       }
       setVerifying(false);
+
+      // BULK MODE: auto-resume after a short cooldown so the operator can keep
+      // scanning without tapping "Scan Next" between every ticket.
+      if (bulkModeRef.current) {
+        autoResumeTimer.current = setTimeout(
+          () => {
+            autoResumeTimer.current = null;
+            if (html5QrcodeRef.current && !html5QrcodeRef.current.isScanning) {
+              resumeScanning();
+            }
+          },
+          resultRef.current?.ok ? 2200 : 4500,
+        );
+      }
     },
-    [playSound, verifyOffline, verifyOnline]
+    [playSound, resumeScanning, verifyOffline, verifyOnline]
   );
 
   const startScanner = useCallback(async () => {
@@ -383,16 +416,15 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
   }, [handleScan]);
 
   const stopScanner = useCallback(async () => {
+    if (autoResumeTimer.current) {
+      clearTimeout(autoResumeTimer.current);
+      autoResumeTimer.current = null;
+    }
     if (html5QrcodeRef.current && html5QrcodeRef.current.isScanning) {
       await html5QrcodeRef.current.stop();
       html5QrcodeRef.current = null;
       setScannerActive(false);
     }
-  }, []);
-
-  const resumeScanning = useCallback(() => {
-    setResult(null);
-    if (html5QrcodeRef.current) html5QrcodeRef.current.resume();
   }, []);
 
   // Mount: device id, purge expired datasets, load any existing dataset, start camera.
@@ -505,6 +537,20 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
           )}
         </div>
         <div className="flex items-center gap-3">
+          {/* BULK MODE toggle — auto-resumes scanning after each ticket */}
+          <button
+            onClick={() => setBulkMode((v) => !v)}
+            aria-pressed={bulkMode}
+            className={cn(
+              "flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full border transition-colors",
+              bulkMode
+                ? "bg-indigo-500/20 text-indigo-300 border-indigo-500/40"
+                : "bg-white/[0.03] text-zinc-500 border-white/10 hover:text-zinc-300"
+            )}
+          >
+            <Zap className={cn("w-3 h-3", bulkMode && "animate-pulse")} />
+            {bulkMode ? "Bulk ON" : "Bulk"}
+          </button>
           {pendingCount > 0 ? (
             <button
               onClick={handleForceSync}
@@ -639,7 +685,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             {/* ERROR — big X, large touch target (not-found / wrong event / invalid) */}
             {result && !result.ok && !result.alreadyUsed && (
               <div className="absolute inset-0 bg-red-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <XCircle className="w-24 h-24 text-red-500 animate-bounce" />
+                <XCircle className="w-24 h-24 text-EE3D5A animate-bounce" />
                 <div>
                   <p className="text-xs text-red-400 font-bold uppercase tracking-widest">
                     Access Denied
@@ -693,7 +739,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                     "p-3 rounded-xl border text-xs flex justify-between items-center",
                     h.status === "success"
                       ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400"
-                      : "bg-red-500/5 border-red-500/10 text-red-400"
+                      : "bg-EE3D5A/5 border-red-500/10 text-red-400"
                   )}
                 >
                   <div className="space-y-0.5 truncate flex-1 mr-2">

@@ -15,6 +15,8 @@ import type { CommissionType } from "@/lib/referrals/types";
 import { getTierFlexpayConfig, isFlexpayAvailableForTier } from "@/lib/flexpay/allocation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import EventReviews from "@/components/events/EventReviews";
+import WaitlistButton from "@/components/events/WaitlistButton";
 import type { Metadata } from 'next';
 
 export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
@@ -193,8 +195,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
     console.error("⚠ amplify: event CTA campaign lookup failed:", err);
   }
 
+  // ── Waitlist: sold-out state for the whole event ──────────────────────
+  const eventSoldOut = ticketTypes.every(
+    (t: any) => (t.is_closed || (Number(t.capacity) > 0 && t.sold_count >= Number(t.capacity))),
+  );
+
   return (
-    <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
 
       {/* Pulse: record a recently-viewed impression (skip the organizer's own view). */}
       {user?.id !== event.organizer_id && <RecordView eventId={event.id} />}
@@ -218,7 +225,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           ) : (
             <div className={`w-full h-full bg-gradient-to-br ${event.gradient || "from-indigo-950 to-zinc-950"}`} />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F5F0E8] dark:from-[#0D0D0D] via-[#F5F0E8]/80 dark:via-[#0D0D0D]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] dark:from-[#0D0D0D] via-[#FFFFFF]/80 dark:via-[#0D0D0D]/60 to-transparent" />
           
           <div data-reveal="scale" className="absolute bottom-0 left-0 w-full p-6 md:p-12 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -271,6 +278,18 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             {/* Ticket Tiers */}
             <section data-reveal className="space-y-6">
               <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">Select Tickets</h2>
+
+              {/* Sold out → waitlist CTA */}
+              {eventSoldOut && (
+                <WaitlistButton
+                  eventId={event.id}
+                  eventSlug={event.slug}
+                  enableWaitlist={!!event.enable_waitlist}
+                  soldOut={eventSoldOut}
+                  loggedIn={!!user}
+                />
+              )}
+
               {ticketTypes.length > 0 ? (
                 <EventDetailsClient 
                   event={{
@@ -336,13 +355,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             {amplifyCampaign && (
               <section
                 data-reveal
-                className="p-6 rounded-2xl border border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04] flex flex-col sm:flex-row sm:items-center gap-5"
+                className="p-6 rounded-2xl border border-[#0249E1]/30 bg-[#0249E1]/[0.04] flex flex-col sm:flex-row sm:items-center gap-5"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white"
-                      style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+                      style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
                     >
                       <Rocket className="w-3 h-3" /> ASIKKO AMPLIFY
                     </span>
@@ -352,7 +371,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     Share your link and earn{" "}
-                    <span className="font-bold text-[#FF3D1F]">
+                    <span className="font-bold text-[#0249E1]">
                       {amplifyCampaign.commissionLabel}
                     </span>{" "}
                     on every ticket you drive.
@@ -368,6 +387,9 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 </div>
               </section>
             )}
+
+            {/* Reviews & Ratings */}
+            <EventReviews eventId={event.id} currentUserId={user?.id} />
           </div>
 
           {/* Right Column: Side Card */}

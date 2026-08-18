@@ -165,10 +165,10 @@ export default function LatestEventsCarousel({ events }: LatestEventsCarouselPro
           return (
             <div
               key={event.id}
-              className="w-[300px] sm:w-[340px] flex-shrink-0 snap-start bg-white border border-[#E0DAD0] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-500/30 transition-all duration-300 flex flex-col group/card"
+              className="w-[300px] sm:w-[340px] flex-shrink-0 snap-start bg-white border border-[#80B0EC] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-500/30 transition-all duration-300 flex flex-col group/card"
             >
               {/* Event Cover Image */}
-              <div className="h-48 relative overflow-hidden bg-zinc-100 border-b border-[#E0DAD0]">
+              <div className="h-48 relative overflow-hidden bg-zinc-100 border-b border-[#80B0EC]">
                 {banner ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -209,7 +209,7 @@ export default function LatestEventsCarousel({ events }: LatestEventsCarouselPro
                 </div>
 
                 {/* Price and Action Button */}
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#E0DAD0]">
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#80B0EC]">
                   <div>
                     <span className="text-[10px] text-zinc-400 font-bold block uppercase tracking-wider">Tickets from</span>
                     <span className="text-base font-extrabold text-zinc-900">

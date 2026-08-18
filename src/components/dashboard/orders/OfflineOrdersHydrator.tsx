@@ -36,14 +36,14 @@ interface OrdersRecord extends Record<string, unknown> {
 function statusBadgeClasses(status?: string): string {
   switch (status) {
     case "paid":
-      return "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20";
+      return "bg-DAFB71/10 text-green-600 dark:text-green-400 border-green-500/20";
     case "pending":
       return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
     case "refunded":
     case "partially_refunded":
       return "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20";
     case "failed":
-      return "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
+      return "bg-EE3D5A/10 text-red-600 dark:text-red-400 border-red-500/20";
     default:
       return "bg-zinc-500/10 text-zinc-500 border-zinc-500/20";
   }

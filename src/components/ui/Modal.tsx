@@ -57,7 +57,7 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             className={cn(
-              "relative w-full max-w-md rounded-2xl border border-[#E0DAD0] bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-zinc-950",
+              "relative w-full max-w-md rounded-2xl border border-[#80B0EC] bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-zinc-950",
               className
             )}
             initial={{ opacity: 0, scale: 0.96 }}

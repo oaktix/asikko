@@ -47,7 +47,7 @@ export default function CampaignActions({
   };
 
   const btn =
-    "inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#FF3D1F]/40 hover:text-[#FF3D1F] transition-colors active:scale-[0.97]";
+    "inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#0249E1]/40 hover:text-[#0249E1] transition-colors active:scale-[0.97]";
 
   return (
     <div className="flex flex-wrap items-center gap-2">

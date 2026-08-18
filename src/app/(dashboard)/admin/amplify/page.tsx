@@ -171,7 +171,7 @@ export default async function AdminAmplifyPage() {
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="text-3xl font-bold font-heading flex items-center gap-2">
-          <Rocket className="w-8 h-8 text-[#FF3D1F]" /> Amplify Oversight
+          <Rocket className="w-8 h-8 text-[#0249E1]" /> Amplify Oversight
         </h1>
         <p className="text-zinc-500 mt-1">
           Review flagged conversions and monitor affiliate activity across the platform.
@@ -212,8 +212,8 @@ function Stat({
     <div
       className={`rounded-2xl border p-4 ${
         accent
-          ? "border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04]"
-          : "border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900"
+          ? "border-[#0249E1]/30 bg-[#0249E1]/[0.04]"
+          : "border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900"
       }`}
     >
       <div className="flex items-center gap-2 mb-2">{icon}</div>

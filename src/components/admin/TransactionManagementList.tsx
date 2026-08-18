@@ -218,7 +218,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
                           Pending
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-red-500/10 border border-red-500/20 text-red-400">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-EE3D5A/10 border border-red-500/20 text-red-400">
                           {tx.status}
                         </span>
                       )}

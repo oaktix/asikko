@@ -66,7 +66,7 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
   };
 
   return (
-    <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
+    <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600 border border-green-100">
           <Banknote className="w-6 h-6" />
@@ -121,7 +121,7 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
           </div>
 
           {parsedAmount > 0 && (
-            <div className="bg-zinc-50 border border-[#E0DAD0] rounded-xl p-3.5 space-y-2 text-xs text-zinc-600 font-medium">
+            <div className="bg-zinc-50 border border-[#80B0EC] rounded-xl p-3.5 space-y-2 text-xs text-zinc-600 font-medium">
               <div className="flex justify-between">
                 <span>Requested Amount</span>
                 <span className="font-semibold text-zinc-800">₦{parsedAmount.toLocaleString()}</span>
@@ -130,7 +130,7 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
                 <span>Processing Fee</span>
                 <span className="font-semibold text-zinc-800">₦{withdrawalFee.toLocaleString()}</span>
               </div>
-              <div className="border-t border-dashed border-[#E0DAD0] pt-2 flex justify-between font-bold text-zinc-800">
+              <div className="border-t border-dashed border-[#80B0EC] pt-2 flex justify-between font-bold text-zinc-800">
                 <span>Total Debit</span>
                 <span className={exceedsBalance ? "text-red-600" : "text-green-600"}>
                   ₦{totalDebit.toLocaleString()}

@@ -99,15 +99,15 @@ export default async function OrganizerFinances() {
 
       {/* Financial Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Available Balance</p>
           <p className="text-3xl font-bold font-heading text-green-600">₦{availableBalance.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
-            <CheckCircle2 className="w-4 h-4 text-green-500" /> Unwithdrawn earnings
+            <CheckCircle2 className="w-4 h-4 text-DAFB71" /> Unwithdrawn earnings
           </div>
         </div>
 
-        <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Total Withdrawn</p>
           <p className="text-3xl font-bold font-heading text-amber-600">₦{totalWithdrawnApproved.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
@@ -115,7 +115,7 @@ export default async function OrganizerFinances() {
           </div>
         </div>
 
-        <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1">Total Sales (Net)</p>
           <p className="text-3xl font-bold font-heading text-indigo-600">₦{totalSales.toLocaleString()}</p>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
@@ -123,7 +123,7 @@ export default async function OrganizerFinances() {
           </div>
         </div>
 
-        <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+        <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
           <p className="text-sm text-zinc-500 mb-1 flex items-center gap-1.5">
             Pending Installments
             <span className="px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase tracking-wide">Held</span>
@@ -154,24 +154,24 @@ export default async function OrganizerFinances() {
             <h2 className="text-xl font-bold font-heading">Recent Transactions History</h2>
 
             {recentTransactions.length === 0 ? (
-              <div className="glass-card p-12 text-center bg-white border border-[#E0DAD0] shadow-sm">
+              <div className="glass-card p-12 text-center bg-white border border-[#80B0EC] shadow-sm">
                 <Wallet className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
                 <p className="font-bold text-zinc-700">No payouts or earnings found</p>
                 <p className="text-zinc-500 text-sm mt-1">Funds will list here once ticket buyers order tickets.</p>
               </div>
             ) : (
-              <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0] shadow-sm">
+              <div className="glass-card overflow-hidden bg-white border border-[#80B0EC] shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
-                      <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                      <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                         <th className="p-4 font-bold text-zinc-600">Buyer</th>
                         <th className="p-4 font-bold text-zinc-600">Event</th>
                         <th className="p-4 font-bold text-zinc-600">Date</th>
                         <th className="p-4 font-bold text-zinc-600 text-right">Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E0DAD0]">
+                    <tbody className="divide-y divide-[#80B0EC]">
                       {recentTransactions.map((tx) => (
                         <tr key={tx.id} className="hover:bg-zinc-50/50 transition-colors">
                           <td className="p-4">
@@ -201,17 +201,17 @@ export default async function OrganizerFinances() {
             </h2>
 
             {(!withdrawals || withdrawals.length === 0) ? (
-              <div className="glass-card p-12 text-center bg-white border border-[#E0DAD0] shadow-sm">
+              <div className="glass-card p-12 text-center bg-white border border-[#80B0EC] shadow-sm">
                 <Wallet className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
                 <p className="font-bold text-zinc-700">No withdrawal requests found</p>
                 <p className="text-zinc-500 text-sm mt-1">Initiated payouts and withdrawals will list here.</p>
               </div>
             ) : (
-              <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0] shadow-sm">
+              <div className="glass-card overflow-hidden bg-white border border-[#80B0EC] shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
-                      <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                      <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                         <th className="p-4 font-bold text-zinc-600">Date Requested</th>
                         <th className="p-4 font-bold text-zinc-600">Amount</th>
                         <th className="p-4 font-bold text-zinc-600">Fee</th>
@@ -220,7 +220,7 @@ export default async function OrganizerFinances() {
                         <th className="p-4 font-bold text-zinc-600 text-right">Processed At</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E0DAD0]">
+                    <tbody className="divide-y divide-[#80B0EC]">
                       {withdrawals.map((w) => (
                         <tr key={w.id} className="hover:bg-zinc-50/50 transition-colors">
                           <td className="p-4 text-zinc-500 text-xs">

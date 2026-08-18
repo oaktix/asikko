@@ -15,7 +15,7 @@ export const metadata: Metadata = {
  */
 export default function OfflinePage() {
   return (
-    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#F5F0E8] px-6 py-16 text-center dark:bg-[#0D0D0D]">
+    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#FFFFFF] px-6 py-16 text-center dark:bg-[#0D0D0D]">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-500">
         <CloudOff className="h-8 w-8" aria-hidden />
       </div>
@@ -42,9 +42,9 @@ export default function OfflinePage() {
       </div>
 
       <p className="mt-12 font-heading text-sm font-extrabold tracking-tight">
-        <span className="text-zinc-900 dark:text-[#F5F0E8]">ASI</span>
-        <span className="text-[#FF3D1F]">KK</span>
-        <span className="text-zinc-900 dark:text-[#F5F0E8]">O</span>
+        <span className="text-zinc-900 dark:text-[#FFFFFF]">ASI</span>
+        <span className="text-[#0249E1]">KK</span>
+        <span className="text-zinc-900 dark:text-[#FFFFFF]">O</span>
       </p>
     </main>
   );

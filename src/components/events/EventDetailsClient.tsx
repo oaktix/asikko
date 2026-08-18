@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import TicketSelectionModal from "./TicketSelectionModal";
+import GroupTicketFlow from "./GroupTicketFlow";
 import Celebrate from "@/components/ui/Celebrate";
 import PostPurchaseRecModal, {
   type PostPurchaseRec,
@@ -55,6 +56,7 @@ interface EventDetailsClientProps {
 
 export default function EventDetailsClient({ event, user }: EventDetailsClientProps) {
   const [selectedTicket, setSelectedTicket] = useState<TicketType | null>(null);
+  const [groupTicket, setGroupTicket] = useState<TicketType | null>(null);
   const searchParams = useSearchParams();
 
   const isSuccess = searchParams.get("checkout") === "success";
@@ -165,7 +167,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
             actionButtonText = "Event Ended";
           } else if (isClosed || isSoldOut) {
             statusBadge = (
-              <span className="ml-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-500/15 border border-red-500/30 text-red-400">
+              <span className="ml-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-EE3D5A/15 border border-red-500/30 text-red-400">
                 Sold Out
               </span>
             );
@@ -282,12 +284,22 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                     {actionButtonText}
                   </button>
                 ) : (
-                  <button 
-                    onClick={() => setSelectedTicket(ticket)}
-                    className="px-8 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors min-w-[120px]"
-                  >
-                    Select
-                  </button>
+                  <div className="flex flex-col gap-2">
+                    <button 
+                      onClick={() => setSelectedTicket(ticket)}
+                      className="px-8 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors min-w-[120px]"
+                    >
+                      Select
+                    </button>
+                    {Number(ticket.price) > 0 && (
+                      <button
+                        onClick={() => setGroupTicket(ticket)}
+                        className="px-8 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-bold hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-xs"
+                      >
+                        Buy as a group
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
@@ -301,6 +313,14 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
           ticketType={selectedTicket}
           user={user}
           onClose={() => setSelectedTicket(null)}
+        />
+      )}
+
+      {groupTicket && (
+        <GroupTicketFlow
+          event={event}
+          ticketType={groupTicket}
+          onClose={() => setGroupTicket(null)}
         />
       )}
     </>

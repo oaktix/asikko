@@ -70,7 +70,7 @@ const pendingCount = 0;
     <div className="space-y-6">
       {/* Diagnostics / Error Alert */}
       {error && (
-        <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm flex items-center gap-3">
+        <div className="bg-EE3D5A/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm flex items-center gap-3">
           <ShieldAlert className="w-5 h-5 shrink-0" />
           <span>{error}</span>
         </div>

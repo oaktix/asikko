@@ -6,11 +6,11 @@ import React, { forwardRef } from "react";
  * Shared input class string for the wizard kit.
  *
  * Kept visually identical to the existing signup `inputCls`:
- * dark-aware surface, [#E0DAD0] border, rounded-xl, brand-flame focus ring
+ * dark-aware surface, [#80B0EC] border, rounded-xl, brand-flame focus ring
  * (the `indigo-*` token scale is remapped to ASIKKO Flame in globals.css).
  */
 export const inputClass =
-  "w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400";
+  "w-full bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400";
 
 /** Small uppercase label class, matching the pro-registration `.label-style`. */
 export const labelClass =

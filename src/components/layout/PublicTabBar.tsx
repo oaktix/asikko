@@ -47,7 +47,7 @@ export default function PublicTabBar() {
 
   return (
     <nav
-      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#E0DAD0] dark:border-white/10 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#80B0EC] dark:border-white/10 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl"
       aria-label="Primary"
     >
       <div className="flex items-stretch">

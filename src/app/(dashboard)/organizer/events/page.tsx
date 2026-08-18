@@ -1,11 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Calendar, Plus, MapPin, Eye } from "lucide-react";
+import { Calendar, Plus, MapPin, Eye, Radio } from "lucide-react";
 import Image from "next/image";
 import ShareButton from "@/components/organizer/ShareButton";
 import ManageTiersButton from "@/components/organizer/ManageTiersButton";
 import DeleteEventButton from "@/components/organizer/DeleteEventButton";
+import DuplicateEventButton from "@/components/organizer/DuplicateEventButton";
 
 export default async function VendorEventsPage() {
   const supabase = await createClient();
@@ -128,6 +129,13 @@ export default async function VendorEventsPage() {
                     >
                       Edit
                     </Link>
+                    <Link
+                      href={`/organizer/events/${event.id}/live`}
+                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-emerald-600/10 border border-white/10 hover:border-emerald-500/30 hover:text-emerald-400 transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                    >
+                      <Radio className="w-4 h-4" /> Live
+                    </Link>
+                    <DuplicateEventButton eventId={event.id} eventTitle={event.title} />
                     <DeleteEventButton eventId={event.id} />
                   </div>
                 </div>

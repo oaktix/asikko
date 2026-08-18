@@ -94,7 +94,7 @@ export default function EmailBroadcastForm({ events, initialLogs }: EmailBroadca
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+              <div className="p-4 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-400 text-sm">
                 {error}
               </div>
             )}

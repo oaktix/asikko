@@ -121,7 +121,7 @@ export default async function AmplifyInvitePage({
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white"
-          style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
         >
           <Rocket className="w-4 h-4" /> Browse Amplify
         </Link>
@@ -155,8 +155,8 @@ export default async function AmplifyInvitePage({
   if (!user) {
     return (
       <InviteShell user={user}>
-        <Rocket className="w-12 h-12 text-[#FF3D1F] mx-auto mb-4" />
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#FF3D1F] mb-1">
+        <Rocket className="w-12 h-12 text-[#0249E1] mx-auto mb-4" />
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[#0249E1] mb-1">
           Amplify invitation
         </p>
         <h1 className="text-xl font-bold font-heading mb-2">
@@ -174,7 +174,7 @@ export default async function AmplifyInvitePage({
         <Link
           href={`/login?next=${encodeURIComponent(`/amplify/invite/${token}`)}`}
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white w-full"
-          style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
         >
           <LogIn className="w-4 h-4" /> Log in to continue
         </Link>
@@ -194,7 +194,7 @@ export default async function AmplifyInvitePage({
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white"
-          style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
         >
           <Rocket className="w-4 h-4" /> Browse Amplify
         </Link>
@@ -226,7 +226,7 @@ export default async function AmplifyInvitePage({
         <Link
           href="/amplify"
           className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white"
-          style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+          style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
         >
           <Rocket className="w-4 h-4" /> Browse Amplify
         </Link>
@@ -295,8 +295,8 @@ export default async function AmplifyInvitePage({
       <p className="text-sm text-zinc-500 mb-1">
         You&apos;re now an affiliate for <span className="font-bold">{eventTitle}</span>.
       </p>
-      <div className="my-4 rounded-xl bg-[#F5F0E8] dark:bg-zinc-800 border border-[#E0DAD0] dark:border-white/10 p-4">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#FF3D1F] mb-1">
+      <div className="my-4 rounded-xl bg-[#FFFFFF] dark:bg-zinc-800 border border-[#80B0EC] dark:border-white/10 p-4">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[#0249E1] mb-1">
           Your promo code
         </p>
         <p className="text-2xl font-extrabold tracking-wide">{joined.promoCode}</p>
@@ -304,7 +304,7 @@ export default async function AmplifyInvitePage({
       <Link
         href="/dashboard/amplify"
         className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold text-white w-full"
-        style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+        style={{ background: "linear-gradient(135deg,#0249E1,#E62F12)" }}
       >
         <Rocket className="w-4 h-4" /> Go to my Amplify dashboard
       </Link>
@@ -321,10 +321,10 @@ function InviteShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
       <Navbar user={user ? { id: user.id, email: user.email } : null} theme="light" />
       <main className="flex-1 flex items-center justify-center px-6 py-24">
-        <div className="w-full max-w-md rounded-3xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 p-8 text-center shadow-sm">
+        <div className="w-full max-w-md rounded-3xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-8 text-center shadow-sm">
           {children}
         </div>
       </main>

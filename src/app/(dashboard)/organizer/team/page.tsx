@@ -240,7 +240,7 @@ export default function TeamAccessPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Side: Add Staff Form */}
         <div className="lg:col-span-1">
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 border border-indigo-100">
                 <PlusCircle className="w-6 h-6" />
@@ -329,7 +329,7 @@ export default function TeamAccessPage() {
               <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
             </div>
           ) : scanners.length === 0 ? (
-            <div className="glass-card p-12 text-center bg-white border border-[#E0DAD0] shadow-sm">
+            <div className="glass-card p-12 text-center bg-white border border-[#80B0EC] shadow-sm">
               <Users className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
               <p className="font-bold text-zinc-700">No scanner staff authorized yet</p>
               <p className="text-zinc-500 text-sm mt-1">
@@ -337,17 +337,17 @@ export default function TeamAccessPage() {
               </p>
             </div>
           ) : (
-            <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0] shadow-sm">
+            <div className="glass-card overflow-hidden bg-white border border-[#80B0EC] shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                    <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                       <th className="p-4 font-bold text-zinc-600">Staff Member</th>
                       <th className="p-4 font-bold text-zinc-600">Authorized Event</th>
                       <th className="p-4 font-bold text-zinc-600 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E0DAD0]">
+                  <tbody className="divide-y divide-[#80B0EC]">
                     {scanners.map((scanner) => (
                       <tr key={scanner.id} className="hover:bg-zinc-50/50 transition-colors">
                         <td className="p-4">

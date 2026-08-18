@@ -91,7 +91,7 @@ export default function AdminOrderSearch() {
       </form>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-sm">
+        <div className="p-4 rounded-xl bg-red-50 dark:bg-EE3D5A/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-sm">
           {error}
         </div>
       )}

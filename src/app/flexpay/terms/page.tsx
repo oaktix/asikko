@@ -200,28 +200,28 @@ export default async function FlexPayTermsPage() {
   } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100">
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 w-full">
         <div className="mx-auto w-full max-w-3xl px-6 pt-32 pb-24">
           <Link
             href="/flexpay"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF3D1F] transition-colors hover:text-[#E62F12]"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0249E1] transition-colors hover:text-[#EE3D5A]"
           >
             <ArrowLeft className="h-4 w-4" /> Back to FlexPay
           </Link>
 
           <div className="mt-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E0DAD0] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#A89F8F] dark:border-white/10 dark:bg-zinc-900">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#FF3D1F]" /> Legal
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#80B0EC] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#A89F8F] dark:border-white/10 dark:bg-zinc-900">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#0249E1]" /> Legal
             </span>
             <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
               Asikko FlexPay — Terms &amp; Conditions
             </h1>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#FF3D1F]/20 bg-[#FF3D1F]/[0.06] p-5">
+          <div className="mt-6 rounded-2xl border border-[#0249E1]/20 bg-[#0249E1]/[0.06] p-5">
             <p className="text-sm font-semibold leading-relaxed text-zinc-700 dark:text-zinc-200">
               By choosing Asikko FlexPay at checkout you agree to these Terms.
             </p>
@@ -240,10 +240,10 @@ export default async function FlexPayTermsPage() {
             ))}
           </div>
 
-          <div className="mt-14 border-t border-[#E0DAD0] pt-8 dark:border-white/10">
+          <div className="mt-14 border-t border-[#80B0EC] pt-8 dark:border-white/10">
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
               Questions about FlexPay?{" "}
-              <Link href="/flexpay" className="font-bold text-[#FF3D1F] hover:text-[#E62F12]">
+              <Link href="/flexpay" className="font-bold text-[#0249E1] hover:text-[#EE3D5A]">
                 Read the overview
               </Link>{" "}
               or reach out to our team.

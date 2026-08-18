@@ -20,9 +20,14 @@
  * for layout so they inherit the KKo mascot footer + graceful degradation when
  * RESEND_API_KEY is absent (sendEmail already swallows that case).
  */
-import { sendEmail, registrationShell } from "@/lib/email";
+import { sendEmail, registrationShell, TICKETS_EMAIL } from "@/lib/email";
 
-const ORANGE = "#FF3D1F";
+const PRIMARY = "#0249E1";
+const SECONDARY = "#80B0EC";
+const WHITE = "#FFFFFF";
+const TEXT = "#111111";
+const SUCCESS = "#DAFB71";
+const ALERT = "#EE3D5A";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asikko.com";
 
 /** ------------------------------------------------------------------ */
@@ -77,8 +82,8 @@ export async function sendPurchaserReceipt(opts: {
         const label = qty > 1 ? `${li.name} × ${qty}` : li.name;
         return `
         <tr>
-          <td style="padding:8px 0; font-size:13px; color:#1A1A1A;">${label}</td>
-          <td style="padding:8px 0; font-size:13px; color:#1A1A1A; text-align:right; font-weight:600;">${fmt(li.amount)}</td>
+          <td style="padding:8px 0; font-size:13px; color:#111111;">${label}</td>
+          <td style="padding:8px 0; font-size:13px; color:#111111; text-align:right; font-weight:600;">${fmt(li.amount)}</td>
         </tr>`;
       })
       .join("");
@@ -87,8 +92,8 @@ export async function sendPurchaserReceipt(opts: {
       subtotal !== null && subtotal !== undefined
         ? `
         <tr>
-          <td style="padding:6px 0; font-size:13px; color:#7A7570;">Subtotal</td>
-          <td style="padding:6px 0; font-size:13px; color:#7A7570; text-align:right;">${fmt(subtotal)}</td>
+          <td style="padding:6px 0; font-size:13px; color:#80B0EC;">Subtotal</td>
+          <td style="padding:6px 0; font-size:13px; color:#80B0EC; text-align:right;">${fmt(subtotal)}</td>
         </tr>`
         : "";
 
@@ -96,8 +101,8 @@ export async function sendPurchaserReceipt(opts: {
       discount && discount > 0
         ? `
         <tr>
-          <td style="padding:6px 0; font-size:13px; color:#16a34a;">Discount</td>
-          <td style="padding:6px 0; font-size:13px; color:#16a34a; text-align:right;">−${fmt(discount)}</td>
+          <td style="padding:6px 0; font-size:13px; color:#DAFB71;">Discount</td>
+          <td style="padding:6px 0; font-size:13px; color:#DAFB71; text-align:right;">−${fmt(discount)}</td>
         </tr>`
         : "";
 
@@ -105,50 +110,50 @@ export async function sendPurchaserReceipt(opts: {
       platformFee && platformFee > 0
         ? `
         <tr>
-          <td style="padding:6px 0; font-size:13px; color:#7A7570;">Service fee</td>
-          <td style="padding:6px 0; font-size:13px; color:#7A7570; text-align:right;">${fmt(platformFee)}</td>
+          <td style="padding:6px 0; font-size:13px; color:#80B0EC;">Service fee</td>
+          <td style="padding:6px 0; font-size:13px; color:#80B0EC; text-align:right;">${fmt(platformFee)}</td>
         </tr>`
         : "";
 
     const eventMetaRows = `
-        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Event:</strong> ${eventTitle}</td></tr>
-        ${eventDate ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Date:</strong> ${eventDate}</td></tr>` : ""}
-        ${orderNumber ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Order:</strong> <span style="font-family:monospace; color:${ORANGE}; font-weight:700;">${orderNumber}</span></td></tr>` : ""}`;
+        <tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Event:</strong> ${eventTitle}</td></tr>
+        ${eventDate ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Date:</strong> ${eventDate}</td></tr>` : ""}
+        ${orderNumber ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Order:</strong> <span style="font-family:monospace; color:#0249E1; font-weight:700;">${orderNumber}</span></td></tr>` : ""}`;
 
     const body = `
-      <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Thanks, ${greetingName}! 🎉</h2>
-      <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-        Your order is confirmed. Here's your receipt for ${ticketCount} ${ticketWord} to <strong style="color:#1A1A1A;">${eventTitle}</strong>.
+      <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">Thanks, ${greetingName}! 🎉</h2>
+      <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 28px 0;">
+        Your order is confirmed. Here's your receipt for ${ticketCount} ${ticketWord} to <strong style="color:#111111;">${eventTitle}</strong>.
         ${ticketCount > 1 ? "Each ticket holder gets their own QR ticket by email." : "Your QR ticket is on its way in a separate email."}
       </p>
 
       <!-- Order summary card -->
-      <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:24px;">
+      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:24px;">
         <table width="100%" cellpadding="0" cellspacing="0">
           ${eventMetaRows}
         </table>
       </div>
 
       <!-- Receipt card -->
-      <div style="background:#ffffff; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:8px;">
-        <p style="margin:0 0 12px 0; font-size:11px; font-weight:700; color:#A89F8F; letter-spacing:1px; text-transform:uppercase;">Receipt</p>
+      <div style="background:#ffffff; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:8px;">
+        <p style="margin:0 0 12px 0; font-size:11px; font-weight:700; color:#80B0EC; letter-spacing:1px; text-transform:uppercase;">Receipt</p>
         <table width="100%" cellpadding="0" cellspacing="0">
           ${lineRows}
-          ${lineRows ? `<tr><td colspan="2" style="padding:6px 0;"><div style="height:1px; background:#E0DAD0;"></div></td></tr>` : ""}
+          ${lineRows ? `<tr><td colspan="2" style="padding:6px 0;"><div style="height:1px; background:#80B0EC;"></div></td></tr>` : ""}
           ${subtotalRow}
           ${discountRow}
           ${feeRow}
-          <tr><td colspan="2" style="padding:6px 0;"><div style="height:1px; background:#E0DAD0;"></div></td></tr>
+          <tr><td colspan="2" style="padding:6px 0;"><div style="height:1px; background:#80B0EC;"></div></td></tr>
           <tr>
-            <td style="padding:8px 0 0; font-size:15px; color:#1A1A1A; font-weight:700;">Total paid</td>
-            <td style="padding:8px 0 0; font-size:15px; color:${ORANGE}; text-align:right; font-weight:800;">${fmt(total)}</td>
+            <td style="padding:8px 0 0; font-size:15px; color:#111111; font-weight:700;">Total paid</td>
+            <td style="padding:8px 0 0; font-size:15px; color:#0249E1; text-align:right; font-weight:800;">${fmt(total)}</td>
           </tr>
         </table>
       </div>
 
-      <p style="font-size:12px; color:#A89F8F; line-height:1.6; margin:20px 0 0; text-align:center;">
+      <p style="font-size:12px; color:#80B0EC; line-height:1.6; margin:20px 0 0; text-align:center;">
         Keep this email as your proof of purchase. Manage your orders anytime at
-        <a href="${SITE_URL}/dashboard" style="color:${ORANGE}; text-decoration:none; font-weight:600;">your dashboard</a>.
+        <a href="${SITE_URL}/dashboard" style="color:#0249E1; text-decoration:none; font-weight:600;">your dashboard</a>.
       </p>`;
 
     const subject = orderNumber
@@ -215,9 +220,9 @@ export async function sendHolderTickets(opts: {
       const typeName = t.ticket_type_name || "Ticket";
       const ref = t.ticket_ref || t.unique_code || "";
       ticketsHtml += `
-        <div style="background:#ffffff; border:1px solid #E0DAD0; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
-          <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#A89F8F; letter-spacing:1px; text-transform:uppercase;">${typeName}</p>
-          ${ref ? `<p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:${ORANGE}; font-family:monospace;">${ref}</p>` : ""}
+        <div style="background:#ffffff; border:1px solid #80B0EC; border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.02); text-align:center;">
+          <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#80B0EC; letter-spacing:1px; text-transform:uppercase;">${typeName}</p>
+          ${ref ? `<p style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:#0249E1; font-family:monospace;">${ref}</p>` : ""}
           ${
             t.qr_code_url
               ? `<div style="margin:16px auto; width:200px; height:200px; text-align:center;">
@@ -225,57 +230,57 @@ export async function sendHolderTickets(opts: {
                  </div>`
               : ""
           }
-          <p style="margin:12px 0 0 0; font-size:12px; color:#7A7570;">Scan this QR code at the entrance for verification.</p>
+          <p style="margin:12px 0 0 0; font-size:12px; color:#80B0EC;">Scan this QR code at the entrance for verification.</p>
         </div>`;
     }
 
     const credentialsBlock = credentials
       ? `
-      <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:16px; padding:20px; margin-bottom:32px;">
-        <h4 style="margin:0 0 6px 0; font-size:14px; font-weight:700; color:#335A3E;">Your ASIKKO Account Is Ready! 🔑</h4>
-        <p style="margin:0 0 12px 0; font-size:13px; color:#284734; line-height:1.5;">
+      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:32px;">
+        <h4 style="margin:0 0 6px 0; font-size:14px; font-weight:700; color:#DAFB71;">Your ASIKKO Account Is Ready! 🔑</h4>
+        <p style="margin:0 0 12px 0; font-size:13px; color:#80B0EC; line-height:1.5;">
           We have automatically set up a customer account for you to track this ticket and any future event bookings.
         </p>
-        <table width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; border:1px solid #E0DAD0; padding:12px; margin-top:8px;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; border:1px solid #80B0EC; padding:12px; margin-top:8px;">
           <tr>
-            <td style="font-size:12px; color:#7A7570; padding:4px 0;"><strong>Sign In URL:</strong> <a href="${SITE_URL}/login" style="color:${ORANGE}; font-weight:bold; text-decoration:underline;">asikko.com/login</a></td>
+            <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Sign In URL:</strong> <a href="${SITE_URL}/login" style="color:#0249E1; font-weight:bold; text-decoration:underline;">asikko.com/login</a></td>
           </tr>
           <tr>
-            <td style="font-size:12px; color:#7A7570; padding:4px 0;"><strong>Username:</strong> ${credentials.email}</td>
+            <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Username:</strong> ${credentials.email}</td>
           </tr>
           <tr>
-            <td style="font-size:12px; color:#7A7570; padding:4px 0;"><strong>Password:</strong> <span style="font-family:monospace; background:#F5F0E8; border:1px solid #E0DAD0; padding:2px 8px; border-radius:6px; font-weight:bold; color:${ORANGE}; font-size:13px;">${credentials.password}</span></td>
+            <td style="font-size:12px; color:#80B0EC; padding:4px 0;"><strong>Password:</strong> <span style="font-family:monospace; background:#FFFFFF; border:1px solid #80B0EC; padding:2px 8px; border-radius:6px; font-weight:bold; color:#0249E1; font-size:13px;">${credentials.password}</span></td>
           </tr>
         </table>
-        <p style="margin:12px 0 0 0; font-size:11px; color:#A89F8F; font-style:italic;">
+        <p style="margin:12px 0 0 0; font-size:11px; color:#80B0EC; font-style:italic;">
           We recommend logging in and changing your password in your settings profile as soon as possible.
         </p>
       </div>`
       : "";
 
     const eventMetaRows = `
-        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Event:</strong> ${eventTitle}</td></tr>
-        ${eventDate ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Date:</strong> ${eventDate}</td></tr>` : ""}
-        ${eventVenue ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Venue:</strong> ${eventVenue}</td></tr>` : ""}
-        ${orderNumber ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Order:</strong> <span style="font-family:monospace; color:${ORANGE}; font-weight:700;">${orderNumber}</span></td></tr>` : ""}`;
+        <tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Event:</strong> ${eventTitle}</td></tr>
+        ${eventDate ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Date:</strong> ${eventDate}</td></tr>` : ""}
+        ${eventVenue ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Venue:</strong> ${eventVenue}</td></tr>` : ""}
+        ${orderNumber ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Order:</strong> <span style="font-family:monospace; color:#0249E1; font-weight:700;">${orderNumber}</span></td></tr>` : ""}`;
 
     const body = `
-      <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">You're in, ${greetingName}! 🎟️</h2>
-      <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-        Here ${count === 1 ? "is your ticket" : `are your ${count} tickets`} for <strong style="color:#1A1A1A;">${eventTitle}</strong>.
+      <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">You're in, ${greetingName}! 🎟️</h2>
+      <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 28px 0;">
+        Here ${count === 1 ? "is your ticket" : `are your ${count} tickets`} for <strong style="color:#111111;">${eventTitle}</strong>.
         Keep this email safe and present the QR ${count === 1 ? "code" : "codes"} at the gate.
       </p>
 
       ${credentialsBlock}
 
       <!-- Event details card -->
-      <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:32px;">
+      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:32px;">
         <table width="100%" cellpadding="0" cellspacing="0">
           ${eventMetaRows}
         </table>
       </div>
 
-      <h4 style="font-size:14px; font-weight:700; color:#1A1A1A; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your ${ticketWord} (${count})</h4>
+      <h4 style="font-size:14px; font-weight:700; color:#111111; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your ${ticketWord} (${count})</h4>
 
       ${ticketsHtml}`;
 
@@ -293,6 +298,8 @@ export async function sendHolderTickets(opts: {
         title: "Your Tickets",
         bodyHtml: body,
       }),
+      undefined,
+      { from: TICKETS_EMAIL },
     );
   } catch (err) {
     console.error("sendHolderTickets failed (non-fatal):", err);

@@ -46,6 +46,9 @@ export interface PaymentPlanInstallment {
   released_at: string | null;
   paid_at: string | null;
   created_at: string;
+  paid_by_user_id: string | null;
+  paid_by_name: string | null;
+  paid_by_email: string | null;
 }
 
 export interface FlexPayRefundRequest {

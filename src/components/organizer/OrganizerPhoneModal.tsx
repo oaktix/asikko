@@ -49,7 +49,7 @@ export default function OrganizerPhoneModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="w-full max-w-sm glass-card bg-white border border-[#E0DAD0] shadow-2xl shadow-black/10 rounded-2xl p-6 relative">
+      <div className="w-full max-w-sm glass-card bg-white border border-[#80B0EC] shadow-2xl shadow-black/10 rounded-2xl p-6 relative">
         {/* Dismiss */}
         <button
           onClick={() => setDismissed(true)}
@@ -87,9 +87,9 @@ export default function OrganizerPhoneModal() {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+2348012345678"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] bg-white text-sm text-zinc-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] bg-white text-sm text-zinc-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-400"
                 />
-                {error && <p className="text-red-500 text-xs mt-1.5">{error}</p>}
+                {error && <p className="text-EE3D5A text-xs mt-1.5">{error}</p>}
               </div>
 
               <div className="flex gap-2">
@@ -103,7 +103,7 @@ export default function OrganizerPhoneModal() {
                 <button
                   type="button"
                   onClick={() => setDismissed(true)}
-                  className="px-4 py-2.5 rounded-xl border border-[#E0DAD0] text-zinc-500 hover:text-zinc-700 font-bold text-sm transition-all"
+                  className="px-4 py-2.5 rounded-xl border border-[#80B0EC] text-zinc-500 hover:text-zinc-700 font-bold text-sm transition-all"
                 >
                   Later
                 </button>

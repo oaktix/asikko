@@ -117,7 +117,7 @@ export default function ProfessionalCarousel({
               className="flex-shrink-0 w-[240px] sm:w-[260px] snap-start group/card"
               draggable={false}
             >
-              <div className="bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/30 transition-all duration-300 h-full flex flex-col">
+              <div className="bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/30 transition-all duration-300 h-full flex flex-col">
                 {/* Photo */}
                 <div className="relative h-36 bg-zinc-100 dark:bg-zinc-800 overflow-hidden flex-shrink-0">
                   {p.cover_image || p.profile_photo ? (

@@ -157,14 +157,14 @@ function getRoleBadge(role: string | null) {
       {/* Messages */}
       {successMsg && (
         <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-green-700 font-semibold shadow-sm animate-in fade-in duration-200">
-          <Check className="w-5 h-5 text-green-500" />
+          <Check className="w-5 h-5 text-DAFB71" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-red-700 font-semibold shadow-sm animate-in fade-in duration-200">
-          <AlertCircle className="w-5 h-5 text-red-500" />
+          <AlertCircle className="w-5 h-5 text-EE3D5A" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -179,7 +179,7 @@ function getRoleBadge(role: string | null) {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, phone, or current role..."
-            className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400 font-medium"
+            className="w-full bg-white border border-[#80B0EC] rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400 font-medium"
           />
         </div>
 
@@ -194,7 +194,7 @@ function getRoleBadge(role: string | null) {
       </div>
 
       {/* Users Database Table */}
-      <div className="glass-card bg-white border border-[#E0DAD0] shadow-sm rounded-2xl overflow-hidden">
+      <div className="glass-card bg-white border border-[#80B0EC] shadow-sm rounded-2xl overflow-hidden">
         {filteredUsers.length === 0 ? (
           <div className="p-16 text-center text-zinc-500 space-y-2">
             <User className="w-12 h-12 text-zinc-300 mx-auto" />
@@ -205,7 +205,7 @@ function getRoleBadge(role: string | null) {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                   <th className="p-4 font-bold text-zinc-650">User Profile Name</th>
                   <th className="p-4 font-bold text-zinc-650">Database Reference ID</th>
 <th className="p-4 font-bold text-zinc-650">Email</th>
@@ -214,7 +214,7 @@ function getRoleBadge(role: string | null) {
                   <th className="p-4 font-bold text-zinc-650 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E0DAD0]">
+              <tbody className="divide-y divide-[#80B0EC]">
                 {filteredUsers.map((profile) => (
                   <tr key={profile.id} className="hover:bg-zinc-50/50 transition-colors">
                     <td className="p-4 font-bold text-zinc-800">

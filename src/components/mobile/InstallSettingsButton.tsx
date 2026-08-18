@@ -35,7 +35,7 @@ export default function InstallSettingsButton() {
   };
 
   return (
-    <div className="border-t border-[#E0DAD0] pt-6">
+    <div className="border-t border-[#80B0EC] pt-6">
       <h3 className="text-lg font-bold font-heading text-zinc-800 mb-2 flex items-center gap-2">
         <Smartphone className="w-5 h-5 text-indigo-500" /> Install Asikko
       </h3>
@@ -46,7 +46,7 @@ export default function InstallSettingsButton() {
 
       {isStandalone ? (
         <span className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-green-50 border border-green-200 text-green-700 font-bold text-sm">
-          <CheckCircle className="w-4 h-4 text-green-500" /> Asikko Installed
+          <CheckCircle className="w-4 h-4 text-DAFB71" /> Asikko Installed
         </span>
       ) : (
         <button

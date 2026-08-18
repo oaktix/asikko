@@ -150,7 +150,7 @@ export default function VendorCouponsPage() {
       return { label: "Scheduled", color: "bg-blue-500/10 text-blue-400 border-blue-500/25" };
     }
     if (coupon.valid_until && new Date(coupon.valid_until) < now) {
-      return { label: "Expired", color: "bg-red-500/10 text-red-400 border-red-500/25" };
+      return { label: "Expired", color: "bg-EE3D5A/10 text-red-400 border-red-500/25" };
     }
     if (coupon.max_uses !== null && coupon.used_count >= coupon.max_uses) {
       return { label: "Limit Reached", color: "bg-amber-500/10 text-amber-400 border-amber-500/25" };
@@ -256,7 +256,7 @@ export default function VendorCouponsPage() {
                       <td className="p-4 sm:p-5 text-right">
                         <button
                           onClick={() => handleDeleteCoupon(coupon.id)}
-                          className="p-2 rounded-xl text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-all cursor-pointer"
+                          className="p-2 rounded-xl text-zinc-500 hover:text-red-400 hover:bg-EE3D5A/10 transition-all cursor-pointer"
                           title="Delete coupon"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -290,7 +290,7 @@ export default function VendorCouponsPage() {
             </div>
 
             {errorMessage && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold">
+              <div className="p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-400 text-xs font-semibold">
                 {errorMessage}
               </div>
             )}

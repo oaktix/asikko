@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
           <p className="text-[var(--color-muted)] text-sm">
             Live overview of all admin sections.{" "}
             {alertCount > 0 && (
-              <span className="text-red-500 font-bold">{alertCount} section{alertCount > 1 ? "s" : ""} need attention.</span>
+              <span className="text-EE3D5A font-bold">{alertCount} section{alertCount > 1 ? "s" : ""} need attention.</span>
             )}
             {alertCount === 0 && warningCount > 0 && (
               <span className="text-amber-500 font-bold">{warningCount} section{warningCount > 1 ? "s" : ""} with warnings.</span>

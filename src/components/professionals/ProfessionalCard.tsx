@@ -168,7 +168,7 @@ export default function ProfessionalCard({
             )}
           </div>
 
-          <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#E0DAD0] dark:border-white/5">
+          <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#80B0EC] dark:border-white/5">
             <RatingStars rating={p.average_rating} count={p.total_reviews} />
             <div className="text-right">
               {p.starting_price ? (

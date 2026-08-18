@@ -19,7 +19,7 @@ const statusColors: Record<string, string> = {
   quoted: "bg-indigo-500/10 text-indigo-600 border-indigo-500/20",
   booked: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
   closed: "bg-zinc-100 text-zinc-400 border-zinc-200",
-  spam: "bg-red-500/10 text-red-500 border-red-500/20",
+  spam: "bg-EE3D5A/10 text-EE3D5A border-red-500/20",
 };
 
 export default function ProfessionalInquiriesView({
@@ -127,7 +127,7 @@ export default function ProfessionalInquiriesView({
 
                   <div className="flex gap-2">
                     {inq.phone && (
-                      <a href={`tel:${inq.phone}`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                      <a href={`tel:${inq.phone}`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
                         <Phone className="w-3 h-3" /> Call
                       </a>
                     )}
@@ -175,7 +175,7 @@ export default function ProfessionalInquiriesView({
                 )}
 
                 {/* Contact info */}
-                <div className="flex flex-wrap gap-4 mt-3 pt-3 border-t border-[#E0DAD0] dark:border-white/5 text-xs text-zinc-400">
+                <div className="flex flex-wrap gap-4 mt-3 pt-3 border-t border-[#80B0EC] dark:border-white/5 text-xs text-zinc-400">
                   <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> {inq.email}</span>
                   {inq.phone && <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {inq.phone}</span>}
                 </div>

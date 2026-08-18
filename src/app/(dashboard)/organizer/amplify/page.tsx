@@ -206,7 +206,7 @@ export default async function OrganizerAmplifyPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-1 flex items-center gap-2">
-            <Rocket className="w-8 h-8 text-[#FF3D1F]" /> Amplify
+            <Rocket className="w-8 h-8 text-[#0249E1]" /> Amplify
           </h1>
           <p className="text-zinc-500">
             Promote Events. Earn Rewards. Turn fans into a sales force for your events.
@@ -214,7 +214,7 @@ export default async function OrganizerAmplifyPage() {
         </div>
         <a
           href="/api/organizer/amplify/export"
-          className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#FF3D1F]/40 hover:text-[#FF3D1F] transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl text-sm font-bold border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#0249E1]/40 hover:text-[#0249E1] transition-colors"
         >
           <Download className="w-4 h-4" /> Export report
         </a>
@@ -238,7 +238,7 @@ export default async function OrganizerAmplifyPage() {
           value={ticketsSold.toLocaleString()}
         />
         <StatCard
-          icon={<Banknote className="w-5 h-5 text-[#FF3D1F]" />}
+          icon={<Banknote className="w-5 h-5 text-[#0249E1]" />}
           label="Revenue Generated"
           value={`₦${revenue.toLocaleString()}`}
           accent
@@ -256,8 +256,8 @@ export default async function OrganizerAmplifyPage() {
       </div>
 
       {affiliatesJoined === 0 && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-4 py-3">
-          <Rocket className="w-4 h-4 text-[#FF3D1F] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-4 py-3">
+          <Rocket className="w-4 h-4 text-[#0249E1] shrink-0 mt-0.5" />
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
             <strong className="text-zinc-700 dark:text-zinc-200">No affiliate activity yet.</strong>{" "}
             {campaigns && campaigns.length > 0
@@ -269,7 +269,7 @@ export default async function OrganizerAmplifyPage() {
 
       {/* Top performers */}
       {topAffiliates.length > 0 && (
-        <section className="rounded-2xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 p-5">
+        <section className="rounded-2xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-5">
           <h2 className="text-sm font-bold uppercase tracking-wide text-zinc-400 mb-3 flex items-center gap-1.5">
             <Trophy className="w-4 h-4 text-amber-500" /> Top Performing Affiliates
           </h2>
@@ -309,7 +309,7 @@ export default async function OrganizerAmplifyPage() {
         </h2>
 
         {eventList.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#E0DAD0] dark:border-white/10 p-8 text-center text-zinc-500">
+          <div className="rounded-2xl border border-dashed border-[#80B0EC] dark:border-white/10 p-8 text-center text-zinc-500">
             Publish an event to enable Amplify and recruit affiliates.
           </div>
         ) : (
@@ -331,10 +331,10 @@ export default async function OrganizerAmplifyPage() {
               return (
                 <div
                   key={eventId}
-                  className="rounded-2xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 overflow-hidden"
+                  className="rounded-2xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 overflow-hidden"
                 >
                   {/* Event header */}
-                  <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E0DAD0] dark:border-white/10">
+                  <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#80B0EC] dark:border-white/10">
                     <div className="min-w-0">
                       <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm leading-snug line-clamp-1">
                         {event.title as string}
@@ -369,7 +369,7 @@ export default async function OrganizerAmplifyPage() {
 
                     {campaignId && (
                       <>
-                        <div className="pt-3 border-t border-[#E0DAD0] dark:border-white/10">
+                        <div className="pt-3 border-t border-[#80B0EC] dark:border-white/10">
                           <p className="text-[11px] font-bold uppercase tracking-wide text-zinc-400 mb-2">
                             Invite an affiliate
                           </p>
@@ -377,7 +377,7 @@ export default async function OrganizerAmplifyPage() {
                         </div>
 
                         {rows.length > 0 && (
-                          <div className="pt-3 border-t border-[#E0DAD0] dark:border-white/10">
+                          <div className="pt-3 border-t border-[#80B0EC] dark:border-white/10">
                             <p className="text-[11px] font-bold uppercase tracking-wide text-zinc-400 mb-2">
                               Affiliate performance
                             </p>
@@ -398,7 +398,7 @@ export default async function OrganizerAmplifyPage() {
                                     <th className="text-right font-bold py-1.5 pl-2">Actions</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#E0DAD0] dark:divide-white/10">
+                                <tbody className="divide-y divide-[#80B0EC] dark:divide-white/10">
                                   {rows.map((a) => (
                                     <tr key={a.membershipId}>
                                       <td className="py-2 pr-3 font-semibold text-zinc-800 dark:text-zinc-100">
@@ -421,7 +421,7 @@ export default async function OrganizerAmplifyPage() {
                                       <td className="py-2 px-2 text-right tabular-nums text-zinc-700 dark:text-zinc-200 font-semibold">
                                         ₦{a.revenue.toLocaleString()}
                                       </td>
-                                      <td className="py-2 px-2 text-right tabular-nums text-[#FF3D1F] font-semibold">
+                                      <td className="py-2 px-2 text-right tabular-nums text-[#0249E1] font-semibold">
                                         ₦{a.commissionEarned.toLocaleString()}
                                       </td>
                                       <td className="py-2 pl-2 text-right">
@@ -468,8 +468,8 @@ function StatCard({
     <div
       className={`rounded-2xl border p-4 ${
         accent
-          ? "border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04]"
-          : "border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900"
+          ? "border-[#0249E1]/30 bg-[#0249E1]/[0.04]"
+          : "border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900"
       }`}
     >
       <div className="flex items-center gap-2 mb-2">{icon}</div>

@@ -10,7 +10,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail, registrationShell } from "@/lib/email";
 
-const ORANGE = "#FF3D1F";
+const PRIMARY = "#0249E1";
+const SECONDARY = "#80B0EC";
+const WHITE = "#FFFFFF";
+const TEXT = "#111111";
+const SUCCESS = "#DAFB71";
+const ALERT = "#EE3D5A";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asikko.com";
 
 /** Build the recipient accept link for a transfer token. */
@@ -174,19 +179,19 @@ export async function sendTransferInviteEmail(opts: {
     const acceptUrl = transferAcceptUrl(token);
 
     const eventMetaRows = `
-        <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Event:</strong> ${eventTitle}</td></tr>
-        ${eventDate ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Date:</strong> ${eventDate}</td></tr>` : ""}
-        ${eventVenue ? `<tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong style="color:#1A1A1A;">Venue:</strong> ${eventVenue}</td></tr>` : ""}`;
+        <tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Event:</strong> ${eventTitle}</td></tr>
+        ${eventDate ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Date:</strong> ${eventDate}</td></tr>` : ""}
+        ${eventVenue ? `<tr><td style="padding:4px 0; font-size:13px; color:#80B0EC;"><strong style="color:#111111;">Venue:</strong> ${eventVenue}</td></tr>` : ""}`;
 
     const body = `
-      <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">A ticket's coming your way, ${greetingName}! 🎟️</h2>
-      <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 28px 0;">
-        <strong style="color:#1A1A1A;">${sender}</strong> wants to transfer their ticket for
-        <strong style="color:#1A1A1A;">${eventTitle}</strong> to you. Accept it below and it's yours —
+      <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">A ticket's coming your way, ${greetingName}! 🎟️</h2>
+      <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 28px 0;">
+        <strong style="color:#111111;">${sender}</strong> wants to transfer their ticket for
+        <strong style="color:#111111;">${eventTitle}</strong> to you. Accept it below and it's yours —
         QR code and all.
       </p>
 
-      <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:20px; margin-bottom:28px;">
+      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:16px; padding:20px; margin-bottom:28px;">
         <table width="100%" cellpadding="0" cellspacing="0">
           ${eventMetaRows}
         </table>
@@ -194,13 +199,13 @@ export async function sendTransferInviteEmail(opts: {
 
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
         <tr><td align="center">
-          <a href="${acceptUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,${ORANGE},#E62F12); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px; letter-spacing:0.3px;">
+          <a href="${acceptUrl}" style="display:inline-block; padding:14px 32px; background:linear-gradient(135deg,#0249E1,#EE3D5A); color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; border-radius:12px; letter-spacing:0.3px;">
             Review &amp; accept your ticket →
           </a>
         </td></tr>
       </table>
 
-      <p style="font-size:12px; color:#A89F8F; line-height:1.6; margin:20px 0 0; text-align:center;">
+      <p style="font-size:12px; color:#80B0EC; line-height:1.6; margin:20px 0 0; text-align:center;">
         Not expecting this? You can safely ignore this email — nothing changes until you accept.
       </p>`;
 
@@ -237,16 +242,16 @@ export async function sendTransferSenderConfirmationEmail(opts: {
     const recipientLabel = toName && toName.trim() ? `${toName.trim()} (${toEmail})` : toEmail;
 
     const body = `
-      <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px 0;">Transfer complete, ${greetingName}. ✅</h2>
-      <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 24px 0;">
-        Your ticket for <strong style="color:#1A1A1A;">${eventTitle}</strong> is now with
-        <strong style="color:#1A1A1A;">${recipientLabel}</strong>. They've got the QR code — you're all set.
+      <h2 style="font-size:22px; font-weight:700; color:#111111; margin:0 0 8px 0;">Transfer complete, ${greetingName}. ✅</h2>
+      <p style="font-size:14px; color:#80B0EC; line-height:1.6; margin:0 0 24px 0;">
+        Your ticket for <strong style="color:#111111;">${eventTitle}</strong> is now with
+        <strong style="color:#111111;">${recipientLabel}</strong>. They've got the QR code — you're all set.
       </p>
-      <div style="background:#EEF5F0; border:1px solid #D9E8DF; border-radius:14px; padding:18px 22px;">
-        <p style="margin:0; font-size:13px; color:#335A3E; font-weight:700;">🎟️ Ownership moved</p>
-        <p style="margin:8px 0 0; font-size:13px; color:#284734; line-height:1.6;">
+      <div style="background:#FFFFFF; border:1px solid #80B0EC; border-radius:14px; padding:18px 22px;">
+        <p style="margin:0; font-size:13px; color:#DAFB71; font-weight:700;">🎟️ Ownership moved</p>
+        <p style="margin:8px 0 0; font-size:13px; color:#80B0EC; line-height:1.6;">
           This ticket no longer appears under your account. If this wasn't you, contact
-          <a href="mailto:hello@asikko.com" style="color:${ORANGE}; text-decoration:none; font-weight:600;">hello@asikko.com</a> right away.
+          <a href="mailto:hello@asikko.com" style="color:#EE3D5A; text-decoration:none; font-weight:600;">hello@asikko.com</a> right away.
         </p>
       </div>`;
 

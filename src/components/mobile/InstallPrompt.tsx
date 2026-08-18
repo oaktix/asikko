@@ -50,7 +50,7 @@ export default function InstallPrompt() {
   return (
     <>
       <div className="fixed inset-x-0 bottom-[calc(4.5rem+var(--safe-bottom,0px))] z-40 flex justify-center px-4 sm:bottom-4">
-        <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#E0DAD0] bg-[#F5F0E8] p-4 shadow-xl dark:border-white/10 dark:bg-zinc-950">
+        <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#80B0EC] bg-[#FFFFFF] p-4 shadow-xl dark:border-white/10 dark:bg-zinc-950">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
             <Download className="h-5 w-5" aria-hidden />
           </div>

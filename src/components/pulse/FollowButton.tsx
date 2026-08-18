@@ -101,8 +101,8 @@ export default function FollowButton({
           "press inline-flex items-center justify-center gap-1.5 rounded-full font-bold transition-all active:scale-95 cursor-pointer disabled:opacity-70",
           isSm ? "px-3.5 py-1.5 text-xs" : "px-5 py-2.5 text-sm",
           following
-            ? "bg-[#FF3D1F] text-white border border-[#FF3D1F] hover:bg-[#E62F12]"
-            : "bg-transparent text-[#FF3D1F] border border-[#FF3D1F]/40 hover:border-[#FF3D1F] hover:bg-[#FF3D1F]/5",
+            ? "bg-[#0249E1] text-white border border-[#0249E1] hover:bg-[#EE3D5A]"
+            : "bg-transparent text-[#0249E1] border border-[#0249E1]/40 hover:border-[#0249E1] hover:bg-[#0249E1]/5",
           className,
         )}
       >

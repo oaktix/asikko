@@ -10,7 +10,7 @@ const base =
   "transition-[transform,background-color,border-color,color,box-shadow] duration-[120ms] [transition-timing-function:var(--ease-out)] " +
   "active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-[#F5F0E8] dark:focus-visible:ring-offset-[#0D0D0D] [touch-action:manipulation]";
+  "focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#0D0D0D] [touch-action:manipulation]";
 
 const variants: Record<Variant, string> = {
   flame:
@@ -20,7 +20,7 @@ const variants: Record<Variant, string> = {
   bamboo:
     "bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 hover:bg-emerald-600",
   outline:
-    "border border-[#E0DAD0] dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]",
+    "border border-[#80B0EC] dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]",
   ghost:
     "text-zinc-700 dark:text-zinc-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]",
   subtle:

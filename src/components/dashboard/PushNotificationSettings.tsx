@@ -160,16 +160,16 @@ export default function PushNotificationSettings({
 
   if (loading) {
     return (
-      <div className="mt-8 border-t border-[#E0DAD0] pt-6 flex items-center gap-2 text-sm text-zinc-500">
+      <div className="mt-8 border-t border-[#80B0EC] pt-6 flex items-center gap-2 text-sm text-zinc-500">
         <Loader2 className="w-4 h-4 animate-spin" /> Loading push settings…
       </div>
     );
   }
 
   return (
-    <div className="mt-8 border-t border-[#E0DAD0] pt-6">
+    <div className="mt-8 border-t border-[#80B0EC] pt-6">
       <h3 className="text-lg font-bold font-heading text-zinc-800 flex items-center gap-2">
-        <BellRing className="w-5 h-5 text-[#FF3D1F]" /> Push notifications
+        <BellRing className="w-5 h-5 text-[#0249E1]" /> Push notifications
       </h3>
       <p className="text-sm text-zinc-500 mt-1 mb-4">
         Get instant alerts on this device — even when Asikko isn&apos;t open.
@@ -187,7 +187,7 @@ export default function PushNotificationSettings({
           <div className="flex items-center justify-between rounded-xl border border-zinc-200 p-4">
             <div className="flex items-center gap-3">
               {subscribed ? (
-                <BellRing className="w-5 h-5 text-green-500" />
+                <BellRing className="w-5 h-5 text-DAFB71" />
               ) : (
                 <BellOff className="w-5 h-5 text-zinc-400" />
               )}

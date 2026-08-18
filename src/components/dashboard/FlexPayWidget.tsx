@@ -65,7 +65,7 @@ export default async function FlexPayWidget({ userId }: { userId: string }) {
 
       <Link
         href="/dashboard/flexpay"
-        className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold hover:opacity-95 transition"
+        className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold hover:opacity-95 transition"
       >
         <Ticket className="w-4 h-4" /> Continue Payment
       </Link>

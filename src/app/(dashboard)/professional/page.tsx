@@ -30,9 +30,9 @@ const STATUS_CONFIG: Record<
     message: "This profile is live and visible to all visitors.",
   },
   rejected: {
-    icon: <AlertCircle className="w-4 h-4 text-red-500" />,
+    icon: <AlertCircle className="w-4 h-4 text-EE3D5A" />,
     label: "Not Approved",
-    bg: "bg-red-500/10 border-red-500/20",
+    bg: "bg-EE3D5A/10 border-red-500/20",
     text: "text-red-600",
     message: "This profile was not approved. Please contact support.",
   },
@@ -154,7 +154,7 @@ function ProfileCard({ professional }: { professional: Professional }) {
             <Link
               href={`/professionals/${professional.slug}`}
               target="_blank"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
             >
               <ExternalLink className="w-3.5 h-3.5" /> View
             </Link>
@@ -239,14 +239,14 @@ function Stat({
     return (
       <Link
         href={href}
-        className="rounded-xl border border-[#E0DAD0] dark:border-white/10 p-4 hover:border-indigo-500/30 transition-all block"
+        className="rounded-xl border border-[#80B0EC] dark:border-white/10 p-4 hover:border-indigo-500/30 transition-all block"
       >
         {inner}
       </Link>
     );
   }
   return (
-    <div className="rounded-xl border border-[#E0DAD0] dark:border-white/10 p-4">{inner}</div>
+    <div className="rounded-xl border border-[#80B0EC] dark:border-white/10 p-4">{inner}</div>
   );
 }
 
@@ -264,7 +264,7 @@ function ProfileLink({
   return (
     <Link
       href={href}
-      className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-indigo-500 transition-all"
+      className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-indigo-500 transition-all"
     >
       <span>{emoji}</span> {label}
       {badge && (

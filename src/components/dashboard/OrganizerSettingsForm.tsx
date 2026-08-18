@@ -233,7 +233,7 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
       <div className="lg:col-span-3 space-y-6">
         {successMessage && (
           <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-green-700 font-semibold shadow-sm">
-            <CheckCircle className="w-5 h-5 text-green-500" />
+            <CheckCircle className="w-5 h-5 text-DAFB71" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -246,8 +246,8 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
 
         {/* Tab 1: Organizer Profile */}
         {activeTab === "profile" && (
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
-            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
+            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
               <Building2 className="w-5 h-5 text-indigo-500" /> Organizer profile details
             </h2>
 
@@ -329,9 +329,9 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
 
         {/* Tab 2: Account Details & Delete Account */}
         {activeTab === "details" && (
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-8">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-8">
             <div>
-              <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+              <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
                 <User className="w-5 h-5 text-indigo-500" /> Account details
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -366,8 +366,8 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
 
         {/* Tab 3: Security (Reset Password) */}
         {activeTab === "security" && (
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
-            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
+            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
               <Shield className="w-5 h-5 text-indigo-500" /> Security Settings
             </h2>
 
@@ -380,7 +380,7 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white border border-[#80B0EC] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -400,7 +400,7 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
                     type={showConfirmPassword ? "text" : "password"}
                     required
                     placeholder="••••••••"
-                    className="w-full bg-white border border-[#E0DAD0] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
+                    className="w-full bg-white border border-[#80B0EC] rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm text-zinc-800 placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -426,8 +426,8 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
 
         {/* Tab 4: Notifications */}
         {activeTab === "notifications" && (
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
-            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
+            <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
               <Bell className="w-5 h-5 text-indigo-500" /> Notifications Settings
             </h2>
 
@@ -458,9 +458,9 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
             </div>
 
             {/* Asikko Pulse — granular discovery preferences */}
-            <div className="mt-8 border-t border-[#E0DAD0] pt-6">
+            <div className="mt-8 border-t border-[#80B0EC] pt-6">
               <h3 className="text-lg font-bold font-heading text-zinc-800 flex items-center gap-2">
-                <span className="text-[#FF3D1F]">Asikko Pulse</span>
+                <span className="text-[#0249E1]">Asikko Pulse</span>
               </h3>
               <p className="text-sm text-zinc-500 mt-1 mb-4">
                 Choose exactly what lands in your inbox. We&apos;ll only reach out about the

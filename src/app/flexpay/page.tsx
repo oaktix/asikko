@@ -64,37 +64,37 @@ export default async function FlexPayPage() {
   } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 w-full">
         {/* 1. HERO */}
         <section className="relative overflow-hidden bg-[#0D0D0D] px-6 pt-36 pb-24">
-          <div className="absolute left-1/2 top-1/3 -z-0 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF3D1F]/15 blur-[120px]" />
+          <div className="absolute left-1/2 top-1/3 -z-0 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0249E1]/15 blur-[120px]" />
           <div className="relative z-10 mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
             <div className="stagger text-center md:text-left">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF3D1F]/30 bg-[#FF3D1F]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#FF3D1F]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0249E1]/30 bg-[#0249E1]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#0249E1]">
                 <Sparkles className="h-3.5 w-3.5" /> FlexPay Available
               </span>
-              <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#F5F0E8] md:text-6xl">
+              <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#FFFFFF] md:text-6xl">
                 Reserve Now.{" "}
-                <span className="bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-br from-[#0249E1] to-[#EE3D5A] bg-clip-text text-transparent">
                   Pay Your Way.
                 </span>
               </h1>
-              <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-[#F5F0E8]/70 md:mx-0 md:text-lg">
+              <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-[#FFFFFF]/70 md:mx-0 md:text-lg">
                 Attend the events you love without paying everything at once.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
                 <Link
                   href="/events"
-                  className="press inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#FF3D1F]/20 transition-transform hover:scale-[1.02]"
+                  className="press inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-[#0249E1] to-[#EE3D5A] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#0249E1]/20 transition-transform hover:scale-[1.02]"
                 >
                   Explore events <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#how-it-works"
-                  className="press inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-[#F5F0E8] transition-colors hover:bg-white/10"
+                  className="press inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-[#FFFFFF] transition-colors hover:bg-white/10"
                 >
                   How it works
                 </a>
@@ -108,7 +108,7 @@ export default async function FlexPayPage() {
                   alt="KKo the Asikko panda waving"
                   className="h-44 w-44 object-contain md:h-52 md:w-52"
                 />
-                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white shadow-lg">
+                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-br from-[#0249E1] to-[#EE3D5A] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white shadow-lg">
                   FlexPay Available
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default async function FlexPayPage() {
           {/* 2. HOW FLEXPAY WORKS */}
           <Reveal as="section" className="scroll-mt-28">
             <div id="how-it-works" className="mb-12 text-center">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF3D1F]">Step by step</h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#0249E1]">Step by step</h2>
               <h3 className="mt-2 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
                 How FlexPay works
               </h3>
@@ -131,10 +131,10 @@ export default async function FlexPayPage() {
                 const Icon = step.icon;
                 return (
                   <li key={step.title} className="flex flex-col items-center">
-                    <div className="flex w-full items-start gap-4 rounded-2xl border border-[#E0DAD0] bg-white p-5 dark:border-white/10 dark:bg-zinc-900">
-                      <div className="relative flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] text-white shadow-md shadow-[#FF3D1F]/20">
+                    <div className="flex w-full items-start gap-4 rounded-2xl border border-[#80B0EC] bg-white p-5 dark:border-white/10 dark:bg-zinc-900">
+                      <div className="relative flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-[#0249E1] to-[#EE3D5A] text-white shadow-md shadow-[#0249E1]/20">
                         <Icon className="h-5 w-5" />
-                        <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-[#0D0D0D] text-[11px] font-bold text-[#F5F0E8] ring-2 ring-[#F5F0E8] dark:ring-zinc-900">
+                        <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-[#0D0D0D] text-[11px] font-bold text-[#FFFFFF] ring-2 ring-[#FFFFFF] dark:ring-zinc-900">
                           {i + 1}
                         </span>
                       </div>
@@ -159,7 +159,7 @@ export default async function FlexPayPage() {
           {/* 3. BENEFITS */}
           <Reveal as="section">
             <div className="mb-10 text-center">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF3D1F]">Why you&apos;ll love it</h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#0249E1]">Why you&apos;ll love it</h2>
               <h3 className="mt-2 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
                 The perks of paying flexibly
               </h3>
@@ -170,9 +170,9 @@ export default async function FlexPayPage() {
                 return (
                   <div
                     key={b.title}
-                    className="press rounded-2xl border border-[#E0DAD0] bg-white p-6 dark:border-white/10 dark:bg-zinc-900"
+                    className="press rounded-2xl border border-[#80B0EC] bg-white p-6 dark:border-white/10 dark:bg-zinc-900"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF3D1F]/10 text-[#FF3D1F]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0249E1]/10 text-[#0249E1]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h4 className="mt-4 font-heading text-base font-extrabold leading-snug text-zinc-900 dark:text-zinc-100">
@@ -188,7 +188,7 @@ export default async function FlexPayPage() {
           {/* 4. FAQ */}
           <Reveal as="section">
             <div className="mb-10 text-center">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF3D1F]">Good to know</h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#0249E1]">Good to know</h2>
               <h3 className="mt-2 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
                 Frequently asked questions
               </h3>
@@ -200,23 +200,23 @@ export default async function FlexPayPage() {
         {/* 5. FINAL CTA BAND */}
         <section className="px-6 pb-24">
           <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-[#0D0D0D] p-8 text-center md:p-14">
-            <div className="absolute left-1/2 top-0 -z-0 h-72 w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF3D1F]/20 blur-[110px]" />
+            <div className="absolute left-1/2 top-0 -z-0 h-72 w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0249E1]/20 blur-[110px]" />
             <div className="relative z-10">
-              <Clock className="mx-auto mb-5 h-8 w-8 text-[#FF3D1F]" />
-              <p className="mx-auto max-w-2xl font-heading text-2xl font-extrabold leading-snug text-[#F5F0E8] md:text-3xl">
+              <Clock className="mx-auto mb-5 h-8 w-8 text-[#0249E1]" />
+              <p className="mx-auto max-w-2xl font-heading text-2xl font-extrabold leading-snug text-[#FFFFFF] md:text-3xl">
                 &laquo;Don&apos;t miss out because of one payment. Reserve your spot today and pay at your own
                 pace with Asikko FlexPay.&raquo;
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href="/events"
-                  className="press inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-[#FF3D1F] to-[#E62F12] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#FF3D1F]/20 transition-transform hover:scale-[1.02]"
+                  className="press inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-[#0249E1] to-[#EE3D5A] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#0249E1]/20 transition-transform hover:scale-[1.02]"
                 >
                   Explore events <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/flexpay/terms"
-                  className="press inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-[#F5F0E8] transition-colors hover:bg-white/10"
+                  className="press inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-[#FFFFFF] transition-colors hover:bg-white/10"
                 >
                   Read the FlexPay Terms
                 </Link>

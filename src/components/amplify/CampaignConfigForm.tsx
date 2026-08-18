@@ -79,7 +79,7 @@ export default function CampaignConfigForm({
   };
 
   const inputCls =
-    "w-full px-3 py-2 rounded-lg border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm outline-none focus:border-[#FF3D1F] focus:ring-1 focus:ring-[#FF3D1F] transition-all";
+    "w-full px-3 py-2 rounded-lg border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 text-sm outline-none focus:border-[#0249E1] focus:ring-1 focus:ring-[#0249E1] transition-all";
 
   return (
     <div className="space-y-3">
@@ -87,7 +87,7 @@ export default function CampaignConfigForm({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#FF3D1F]/40 hover:text-[#FF3D1F] transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-200 hover:border-[#0249E1]/40 hover:text-[#0249E1] transition-colors"
           >
             <Rocket className="w-3.5 h-3.5" />
             {enabled ? "Configure" : "Enable Amplify"}
@@ -105,7 +105,7 @@ export default function CampaignConfigForm({
       )}
 
       {open && (
-        <div className="space-y-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
+        <div className="space-y-3 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-900 p-4">
           <div>
             <label className="text-[11px] font-bold uppercase tracking-wide text-zinc-400">
               Commission type
@@ -116,8 +116,8 @@ export default function CampaignConfigForm({
                 onClick={() => setType("percentage")}
                 className={`inline-flex items-center justify-center gap-1.5 h-10 rounded-lg text-sm font-bold border transition-colors ${
                   type === "percentage"
-                    ? "border-[#FF3D1F] bg-[#FF3D1F]/10 text-[#FF3D1F]"
-                    : "border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300"
+                    ? "border-[#0249E1] bg-[#0249E1]/10 text-[#0249E1]"
+                    : "border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
                 <Percent className="w-4 h-4" /> Percentage
@@ -127,8 +127,8 @@ export default function CampaignConfigForm({
                 onClick={() => setType("fixed")}
                 className={`inline-flex items-center justify-center gap-1.5 h-10 rounded-lg text-sm font-bold border transition-colors ${
                   type === "fixed"
-                    ? "border-[#FF3D1F] bg-[#FF3D1F]/10 text-[#FF3D1F]"
-                    : "border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300"
+                    ? "border-[#0249E1] bg-[#0249E1]/10 text-[#0249E1]"
+                    : "border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
                 <Banknote className="w-4 h-4" /> Fixed / ticket
@@ -170,7 +170,7 @@ export default function CampaignConfigForm({
               onClick={() => save({ enabled: true })}
               disabled={loading}
               className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl text-sm font-bold text-white shadow-sm transition-all active:scale-[0.97] disabled:opacity-60"
-              style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+              style={{ background: "linear-gradient(135deg,#0249E1,#EE3D5A)" }}
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -184,7 +184,7 @@ export default function CampaignConfigForm({
               <button
                 onClick={() => save({ enabled: false })}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl text-sm font-bold border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-amber-300 hover:text-amber-600 transition-colors disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl text-sm font-bold border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-amber-300 hover:text-amber-600 transition-colors disabled:opacity-60"
               >
                 <Pause className="w-4 h-4" /> Pause
               </button>

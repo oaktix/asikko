@@ -166,7 +166,7 @@ export default function AdminFlexPayConsole({
       <div className="space-y-3">
         <h2 className="font-bold font-heading text-lg">Pending refund requests ({pendingRefunds.length})</h2>
         {pendingRefunds.length === 0 ? (
-          <div className="glass-card p-8 text-center bg-white border border-[#E0DAD0] text-sm text-zinc-500">No pending refund requests.</div>
+          <div className="glass-card p-8 text-center bg-white border border-[#80B0EC] text-sm text-zinc-500">No pending refund requests.</div>
         ) : (
           <div className="space-y-3">
             {pendingRefunds.map((r) => {
@@ -175,7 +175,7 @@ export default function AdminFlexPayConsole({
                 setRefundForm((prev) => ({ ...prev, [r.id]: { ...form, ...patch } }));
               const b = computeRefundBreakdown(r.amountRequested, r.reservationDeposit ?? 0);
               return (
-                <div key={r.id} className="glass-card p-5 bg-white border border-[#E0DAD0] space-y-3">
+                <div key={r.id} className="glass-card p-5 bg-white border border-[#80B0EC] space-y-3">
                   <div className="flex flex-wrap justify-between gap-2 text-sm">
                     <div>
                       <p className="font-bold text-zinc-900">{r.eventTitle}</p>
@@ -264,11 +264,11 @@ export default function AdminFlexPayConsole({
             />
           </div>
         </div>
-        <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
+        <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                   <th className="p-3 font-bold text-zinc-600">Event</th>
                   <th className="p-3 font-bold text-zinc-600">Ticket type</th>
                   <th className="p-3 font-bold text-zinc-600 text-right">Allocation</th>
@@ -278,7 +278,7 @@ export default function AdminFlexPayConsole({
                   <th className="p-3 font-bold text-zinc-600 text-right">Cancelled</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E0DAD0]">
+              <tbody className="divide-y divide-[#80B0EC]">
                 {filteredAllocation.length === 0 ? (
                   <tr><td colSpan={7} className="p-8 text-center text-zinc-500">No allocation activity.</td></tr>
                 ) : (
@@ -307,11 +307,11 @@ export default function AdminFlexPayConsole({
         <h2 className="font-bold font-heading text-lg">
           Plans <span className="text-sm font-normal text-zinc-500">(showing {shown} of {totalPlans})</span>
         </h2>
-        <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
+        <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                   <th className="p-3 font-bold text-zinc-600">Event</th>
                   <th className="p-3 font-bold text-zinc-600">Buyer</th>
                   <th className="p-3 font-bold text-zinc-600">Status</th>
@@ -320,7 +320,7 @@ export default function AdminFlexPayConsole({
                   <th className="p-3 font-bold text-zinc-600 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E0DAD0]">
+              <tbody className="divide-y divide-[#80B0EC]">
                 {plans.length === 0 ? (
                   <tr><td colSpan={6} className="p-8 text-center text-zinc-500">No plans match your search.</td></tr>
                 ) : (

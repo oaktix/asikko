@@ -130,7 +130,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] h-[400px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
 
       <Link href="/" className="press absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-indigo-500 transition-colors">
@@ -141,7 +141,7 @@ export default function SignupPage() {
         <BrandLogo className="h-10 w-auto object-contain" />
       </Link>
 
-      <div className="animate-fade-up w-full max-w-md p-7 sm:p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 shadow-xl shadow-black/[0.04] overflow-hidden">
+      <div className="animate-fade-up w-full max-w-md p-7 sm:p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 shadow-xl shadow-black/[0.04] overflow-hidden">
         {sent ? (
           <div className="text-center">
             <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-500/10 animate-scale-in">
@@ -193,7 +193,7 @@ export default function SignupPage() {
                             key={r.key}
                             onClick={() => { setRole(r.key); setDirection(1); setTimeout(() => setStepIndex(1), 120); }}
                             className={`press w-full flex items-center gap-4 rounded-2xl border p-4 text-left transition-all ${
-                              active ? "border-indigo-500 bg-indigo-500/10" : "border-[#E0DAD0] dark:border-white/10 hover:border-indigo-500/40"
+                              active ? "border-indigo-500 bg-indigo-500/10" : "border-[#80B0EC] dark:border-white/10 hover:border-indigo-500/40"
                             }`}
                           >
                             <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? "bg-indigo-500 text-white" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500"}`}>
@@ -245,7 +245,7 @@ export default function SignupPage() {
               </motion.div>
             </AnimatePresence>
 
-            {error && <p className="mt-3 text-center text-xs font-bold text-red-500">{error}</p>}
+            {error && <p className="mt-3 text-center text-xs font-bold text-EE3D5A">{error}</p>}
 
             {current !== "role" && (
               <button
@@ -270,7 +270,7 @@ export default function SignupPage() {
 }
 
 const inputCls =
-  "w-full bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400";
+  "w-full bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400";
 
 function StepForm({ title, subtitle, children, onSubmit }: { title: string; subtitle: string; children: React.ReactNode; onSubmit: (e: React.FormEvent) => void }) {
   return (

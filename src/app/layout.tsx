@@ -113,7 +113,7 @@ export default function RootLayout({
             toastOptions={{
               style: {
                 borderRadius: "14px",
-                border: "1px solid var(--color-zinc-200, #E0DAD0)",
+                border: "1px solid var(--color-zinc-200, #80B0EC)",
                 fontFamily: "var(--font-sans), sans-serif",
               },
               className: "asikko-toast",

@@ -206,7 +206,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
         {/* Content Side Drawer */}
         <div
           className={`absolute right-0 top-0 h-full w-4/5 max-w-sm p-8 shadow-2xl transition-transform duration-300 flex flex-col justify-between ${
-            isTransparent ? "bg-[#0D0D0D] text-white" : "bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
+            isTransparent ? "bg-[#0D0D0D] text-white" : "bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
           } ${isOpen ? "translate-x-0" : "translate-x-full"}`}
         >
           <div className="space-y-8 mt-12">
@@ -241,7 +241,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                   />
                 </button>
                 {offersMobileOpen && (
-                  <div className="mt-3 ml-1 flex flex-col gap-3 border-l border-[#E0DAD0] dark:border-white/10 pl-4">
+                  <div className="mt-3 ml-1 flex flex-col gap-3 border-l border-[#80B0EC] dark:border-white/10 pl-4">
                     {offerLinks.map(({ href, label, Icon }) => (
                       <Link
                         key={href}
@@ -249,7 +249,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                         onClick={() => setIsOpen(false)}
                         className="flex items-center gap-2 text-sm font-bold hover:text-indigo-500 transition-colors"
                       >
-                        <Icon className="w-4 h-4 text-[#FF3D1F]" /> {label}
+                        <Icon className="w-4 h-4 text-[#0249E1]" /> {label}
                       </Link>
                     ))}
                   </div>

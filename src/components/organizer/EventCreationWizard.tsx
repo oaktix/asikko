@@ -84,6 +84,7 @@ interface EventData {
   order_min?: number | null;
   order_max?: number | null;
   registration_fields?: RegistrationField[] | null;
+  custom_message?: string | null;
 }
 
 interface EventCreationWizardProps {
@@ -158,6 +159,7 @@ export default function EventCreationWizard({
     ] as TicketType[],
     imageFile: null as File | null,
     imagePreview: event?.featured_image || null as string | null,
+    custom_message: event?.custom_message || "",
   });
 
   const updateForm = <K extends keyof typeof formData>(key: K, value: (typeof formData)[K]) => {
@@ -417,6 +419,7 @@ export default function EventCreationWizard({
       order_min: orderMin,
       order_max: orderMax,
       registration_fields: normalizedFields,
+      custom_message: formData.custom_message || null,
     };
 
     if (isAdminMode) {
@@ -842,7 +845,7 @@ export default function EventCreationWizard({
                 {/* ── FlexPay configuration (per tier) ───────────────────── */}
                 <div className="pt-4 mt-1 border-t border-zinc-200 dark:border-white/10">
                   <div className="flex items-center gap-2 mb-3">
-                    <CreditCard className="w-4 h-4" style={{ color: "#FF3D1F" }} />
+                    <CreditCard className="w-4 h-4" style={{ color: "#0249E1" }} />
                     <span className="text-xs font-bold uppercase tracking-wide text-zinc-700 dark:text-zinc-300">
                       FlexPay
                     </span>
@@ -923,41 +926,36 @@ export default function EventCreationWizard({
             </p>
           </div>
 
-          <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
-            <label className="flex items-start gap-3 text-sm font-bold text-zinc-800 dark:text-zinc-300 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={formData.absorb_fees}
-                onChange={(e) => updateForm("absorb_fees", e.target.checked)}
-                className="w-4 h-4 mt-0.5 rounded border-zinc-300 dark:border-white/10 bg-white dark:bg-white/5 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-600 dark:focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
+<div className="pt-4 border-t border-zinc-200 dark:border-white/10">
+              <label className="flex items-start gap-3 text-sm font-bold text-zinc-800 dark:text-zinc-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.show_ticket_volume}
+                  onChange={(e) => updateForm("show_ticket_volume", e.target.checked)}
+                  className="w-4 h-4 mt-0.5 rounded border-zinc-300 dark:border-white/10 bg-white dark:bg-white/5 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-600 dark:focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
+                />
+                <div>
+                  <span className="block">Show Ticket Volume Publicly</span>
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 font-normal block mt-0.5">
+                    If checked, the remaining number of tickets for limited tiers will be displayed to buyers (e.g. "Only 5 left").
+                  </span>
+                </div>
+              </label>
+            </div>
+            <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
+              <label className="font-bold text-zinc-900 dark:text-white mb-3">Organizer Message in Ticket Emails</label>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
+                Optional custom message that will appear in ticket delivery emails instead of the default ASikko messaging. Leave blank to use default.
+              </p>
+              <textarea
+                value={formData.custom_message || ""}
+                onChange={(e) => updateForm("custom_message", e.target.value)}
+                placeholder="Enter your custom message here (optional)..."
+                className="w-full mt-1 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded-xl px-4 py-3 focus:border-indigo-600 dark:focus:border-indigo-500 text-zinc-900 dark:text-white outline-none min-h[120px]"
               />
-              <div>
-                <span className="block">Absorb Platform Fees</span>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-normal block mt-0.5">
-                  If checked, platform fees will be deducted from your ticket payout (buyer pays only the ticket price). Otherwise, platform fees are added to the ticket price paid by the buyer.
-                </span>
-              </div>
-            </label>
-          </div>
-
-          <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
-            <label className="flex items-start gap-3 text-sm font-bold text-zinc-800 dark:text-zinc-300 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={!formData.allow_flexpay}
-                onChange={(e) => updateForm("allow_flexpay", !e.target.checked)}
-                className="w-4 h-4 mt-0.5 rounded border-zinc-300 dark:border-white/10 bg-white dark:bg-white/5 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-600 dark:focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
-              />
-              <div>
-                <span className="block">Disable Asikko FlexPay for this event</span>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-normal block mt-0.5">
-                  FlexPay lets buyers reserve a ticket with 30% upfront and pay the rest before the event starts. It&apos;s on by default — check this to require full payment upfront for this event only.
-                </span>
-              </div>
-            </label>
-          </div>
+</div>
         </div>
-      ),
+    ),
     },
     // Step 6: Registration & Order Limits — configure per-order ticket bounds
     // and the custom registration questions collected per ticket at checkout.
@@ -1183,7 +1181,7 @@ export default function EventCreationWizard({
     <div className="max-w-3xl mx-auto mt-8">
       <div className="glass-card p-8 min-h-[400px]">
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-sm">
+          <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-EE3D5A/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-sm">
             {error}
           </div>
         )}

@@ -26,7 +26,7 @@ export default async function AdminBroadcastPage() {
 
   if (userRole !== "admin" && userRole !== "super_admin") {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#E0DAD0] rounded-2xl shadow-sm">
+      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white border border-[#80B0EC] rounded-2xl shadow-sm">
         <ShieldAlert className="w-16 h-16 text-rose-500 mb-4" />
         <h1 className="text-2xl font-bold font-heading text-zinc-800">
           Unauthorized Access

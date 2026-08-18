@@ -67,11 +67,11 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
     : null;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D]">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D]">
       <Navbar user={user} theme="light" />
 
       {/* Hero */}
-      <div className="relative w-full overflow-hidden bg-[#FF3D1F] pt-28 pb-16 px-6 md:px-12">
+      <div className="relative w-full overflow-hidden bg-[#0249E1] pt-28 pb-16 px-6 md:px-12">
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -79,7 +79,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             alt="Event professionals"
             className="w-full h-full object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FF3D1F]/90 to-[#FF3D1F]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0249E1]/90 to-[#0249E1]" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto text-center animate-fade-up">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/20 text-xs font-bold text-amber-300 mb-5 uppercase tracking-wider">
@@ -104,7 +104,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
       </div>
 
       {/* Category Quick Filters */}
-      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#E0DAD0] dark:border-white/5 overflow-x-auto">
+      <div data-reveal className="bg-white dark:bg-zinc-900 border-b border-[#80B0EC] dark:border-white/5 overflow-x-auto">
         <div className="max-w-6xl mx-auto px-6 py-4 flex gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             href="/professionals"
@@ -166,7 +166,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
 
         {/* Results Grid/List */}
         {professionals.length === 0 ? (
-          <div data-reveal className="text-center py-20 px-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/5 rounded-3xl">
+          <div data-reveal className="text-center py-20 px-6 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/5 rounded-3xl">
             <Users className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
             <h3 className="font-bold text-zinc-900 dark:text-white mb-2 text-lg">No professionals found</h3>
             <p className="text-zinc-400 text-sm mb-6 max-w-sm mx-auto">
@@ -199,7 +199,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
             {page > 1 && (
               <Link
                 href={`?${new URLSearchParams({ ...params, page: String(page - 1) }).toString()}`}
-                className="press px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="press px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 ← Previous
               </Link>
@@ -217,7 +217,7 @@ export default async function ProfessionalsPage({ searchParams }: PageProps) {
         )}
 
         {/* Register CTA */}
-        <Reveal as="div" className="mt-20 rounded-3xl bg-gradient-to-r from-[#FF3D1F] to-[#E62F12] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <Reveal as="div" className="mt-20 rounded-3xl bg-gradient-to-r from-[#0249E1] to-[#EE3D5A] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-white text-center sm:text-left">
             <h3 className="text-xl font-bold mb-1">Are you an event professional?</h3>
             <p className="text-indigo-100 text-sm">Join thousands of professionals already on ASIKKO.</p>

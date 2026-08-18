@@ -118,14 +118,14 @@ ON CONFLICT (key) DO NOTHING;`;
     <div className="space-y-8">
       {successMsg && (
         <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-green-700 font-semibold shadow-sm animate-in fade-in duration-200">
-          <CheckCircle className="w-5 h-5 text-green-500" />
+          <CheckCircle className="w-5 h-5 text-DAFB71" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-2.5 text-sm text-red-700 font-semibold shadow-sm animate-in fade-in duration-200">
-          <AlertCircle className="w-5 h-5 text-red-500 shrink-0" />
+          <AlertCircle className="w-5 h-5 text-EE3D5A shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -134,8 +134,8 @@ ON CONFLICT (key) DO NOTHING;`;
         {/* Left Column: Platforms markup fee settings */}
         <div className="lg:col-span-2 space-y-6">
           {/* Card 1: Platform Markup fee */}
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-6">
+            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
               <Percent className="w-5 h-5 text-indigo-500" /> Global Platform Markup Fee
             </h2>
 
@@ -194,8 +194,8 @@ ON CONFLICT (key) DO NOTHING;`;
           </div>
 
           {/* Card 2: Announcements */}
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-6">
+            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
               <Megaphone className="w-5 h-5 text-indigo-500" /> Platform-wide Global Banner
             </h2>
 
@@ -217,14 +217,14 @@ ON CONFLICT (key) DO NOTHING;`;
 
         {/* Right Column: Feature Flags */}
         <div className="space-y-6">
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-6">
+            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#80B0EC] pb-4">
               System Feature Flags
             </h2>
 
             <div className="space-y-4">
               {/* Flag 1 */}
-              <div className="flex items-center justify-between py-2 border-b border-[#E0DAD0]">
+              <div className="flex items-center justify-between py-2 border-b border-[#80B0EC]">
                 <div>
                   <span className="font-bold text-sm text-zinc-700 block">Guest Checkout</span>
                   <span className="text-xs text-zinc-400">Allow bookings without accounts.</span>

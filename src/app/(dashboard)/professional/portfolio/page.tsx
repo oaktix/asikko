@@ -72,7 +72,7 @@ function VideoPreview({ url }: { url: string }) {
   if (!url) return null;
   if (!meta)
     return (
-      <p className="text-xs text-red-500 flex items-center gap-1">
+      <p className="text-xs text-EE3D5A flex items-center gap-1">
         ⚠ Unsupported link. Please use YouTube, Instagram Reel, or TikTok.
       </p>
     );
@@ -477,7 +477,7 @@ export default function ProfessionalPortfolioPage() {
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 text-sm">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
               <AlertCircle className="w-4 h-4" /> {error}
             </div>
           )}
@@ -489,7 +489,7 @@ export default function ProfessionalPortfolioPage() {
                 type="text"
                 value={editForm.title}
                 onChange={(e) => setEditForm((p) => ({ ...p, title: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
               />
             </div>
 
@@ -523,7 +523,7 @@ export default function ProfessionalPortfolioPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={URL.createObjectURL(editFile)} alt="New" className="w-full h-40 object-cover rounded-xl border border-zinc-200" />
                     <button type="button" onClick={() => setEditFile(null)}
-                      className="absolute top-2 right-2 w-6 h-6 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                      className="absolute top-2 right-2 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
                   </div>
                 )}
                 <label className="flex items-center gap-2 cursor-pointer text-sm text-indigo-600 dark:text-indigo-400 font-bold">
@@ -541,7 +541,7 @@ export default function ProfessionalPortfolioPage() {
                 value={editForm.description}
                 onChange={(e) => setEditForm((p) => ({ ...p, description: e.target.value }))}
                 rows={2}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
               />
             </div>
           </div>
@@ -552,7 +552,7 @@ export default function ProfessionalPortfolioPage() {
               {editSaving ? "Saving..." : "Save Changes"}
             </button>
             <button type="button" onClick={() => { setEditingItem(null); setError(null); }}
-              className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+              className="px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
               Cancel
             </button>
           </div>
@@ -564,7 +564,7 @@ export default function ProfessionalPortfolioPage() {
         <form onSubmit={handleAdd} className="glass-card p-6 space-y-4">
           <h3 className="font-bold text-zinc-900 dark:text-white">Add Portfolio Item</h3>
           {error && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 text-sm">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
               <AlertCircle className="w-4 h-4" /> {error}
             </div>
           )}
@@ -579,7 +579,7 @@ export default function ProfessionalPortfolioPage() {
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
                     form.media_type === mt.value
                       ? "bg-indigo-500 text-white"
-                      : "border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                      : "border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   }`}
                 >
                   <mt.icon className="w-4 h-4" />
@@ -595,7 +595,7 @@ export default function ProfessionalPortfolioPage() {
               <input type="text" value={form.title}
                 onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g. DJ Set at Lagos Carnival 2024"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
               />
             </div>
 
@@ -608,7 +608,7 @@ export default function ProfessionalPortfolioPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={URL.createObjectURL(mediaFile)} alt="Preview" className="w-full h-40 object-cover rounded-lg" />
                       <button type="button" onClick={() => setMediaFile(null)}
-                        className="absolute top-2 right-2 w-6 h-6 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                        className="absolute top-2 right-2 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
                     </div>
                   ) : (
                     <label className="flex flex-col items-center gap-2 cursor-pointer py-4">
@@ -639,7 +639,7 @@ export default function ProfessionalPortfolioPage() {
               <textarea value={form.description}
                 onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                 rows={2} placeholder="Brief description of this work..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
               />
             </div>
           </div>
@@ -650,7 +650,7 @@ export default function ProfessionalPortfolioPage() {
               {saving ? "Adding..." : "Add to Portfolio"}
             </button>
             <button type="button" onClick={() => { setShowForm(false); setError(null); setMediaFile(null); }}
-              className="px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+              className="px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
               Cancel
             </button>
           </div>
@@ -681,7 +681,7 @@ export default function ProfessionalPortfolioPage() {
                 className={`rounded-2xl overflow-hidden border transition-all ${
                   isEditing
                     ? "border-indigo-500 ring-2 ring-indigo-500/20"
-                    : "border-[#E0DAD0] dark:border-white/10"
+                    : "border-[#80B0EC] dark:border-white/10"
                 } bg-white dark:bg-zinc-900`}
               >
                 {/* Thumbnail */}
@@ -708,7 +708,7 @@ export default function ProfessionalPortfolioPage() {
                 </div>
 
                 {/* Always-visible action bar */}
-                <div className="flex items-center gap-1 px-2 py-2 border-t border-[#E0DAD0] dark:border-white/10">
+                <div className="flex items-center gap-1 px-2 py-2 border-t border-[#80B0EC] dark:border-white/10">
                   <p className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300 truncate flex-1 min-w-0">
                     {item.title}
                   </p>
@@ -732,7 +732,7 @@ export default function ProfessionalPortfolioPage() {
                   </button>
                   {/* Delete */}
                   <button onClick={() => handleDelete(item.id)} disabled={deletingId === item.id}
-                    className="flex-shrink-0 p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all disabled:opacity-40"
+                    className="flex-shrink-0 p-1.5 rounded-lg text-zinc-400 hover:text-EE3D5A hover:bg-red-50 dark:hover:bg-red-900/20 transition-all disabled:opacity-40"
                     title="Delete">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

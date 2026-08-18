@@ -234,7 +234,7 @@ export default function ProfessionalRegistrationWizard({
           </button>
           <button
             onClick={() => router.push("/professionals")}
-            className="px-6 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+            className="px-6 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-700 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
           >
             Browse Professionals
           </button>
@@ -282,7 +282,7 @@ export default function ProfessionalRegistrationWizard({
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 p-3 mb-5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 text-sm">
+          <div className="flex items-center gap-2 p-3 mb-5 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
             <AlertCircle className="w-4 h-4 flex-shrink-0" /> {error}
           </div>
         )}
@@ -480,7 +480,7 @@ export default function ProfessionalRegistrationWizard({
         {/* STEP 2 — Portfolio & Social */}
         {step === 2 && (
           <div className="space-y-4">
-            <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 border border-[#E0DAD0] dark:border-white/5 rounded-xl">
+            <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 border border-[#80B0EC] dark:border-white/5 rounded-xl">
               <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                 <Upload className="w-3.5 h-3.5" /> Profile Images
               </p>
@@ -498,7 +498,7 @@ export default function ProfessionalRegistrationWizard({
                           className="w-24 h-24 rounded-full object-cover"
                         />
                         <button type="button" onClick={() => { setProfilePhotoFile(null); setProfilePhoto(""); }}
-                          className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                          className="absolute -top-1 -right-1 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
                       </div>
                     ) : (
                       <div className="w-24 h-24 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
@@ -527,7 +527,7 @@ export default function ProfessionalRegistrationWizard({
                           className="w-full h-24 object-cover rounded-xl"
                         />
                         <button type="button" onClick={() => { setCoverImageFile(null); setCoverImage(""); }}
-                          className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                          className="absolute top-1 right-1 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
                       </div>
                     ) : (
                       <div className="w-full h-24 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
@@ -582,11 +582,11 @@ export default function ProfessionalRegistrationWizard({
         </AnimatePresence>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E0DAD0] dark:border-white/8">
+        <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#80B0EC] dark:border-white/8">
           {step > 0 ? (
             <button
               onClick={prevStep}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
             >
               <ChevronLeft className="w-4 h-4" /> Back
             </button>
@@ -623,14 +623,14 @@ export default function ProfessionalRegistrationWizard({
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #7A7570;
+          color: #80B0EC;
           margin-bottom: 0.25rem;
         }
         .input-style {
           width: 100%;
           padding: 0.625rem 0.875rem;
           border-radius: 0.75rem;
-          border: 1px solid #E0DAD0;
+          border: 1px solid #80B0EC;
           background: white;
           font-size: 0.875rem;
           color: #1a1a1a;

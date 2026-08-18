@@ -37,7 +37,7 @@ export default async function AdminProfessionalsPage({ searchParams }: PageProps
         </div>
         <Link
           href="/admin/professionals/categories"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-300 font-bold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
         >
           Manage Categories
         </Link>
@@ -49,7 +49,7 @@ export default async function AdminProfessionalsPage({ searchParams }: PageProps
           { key: "all", label: "All", count: counts.all, icon: <Users className="w-3.5 h-3.5" /> },
           { key: "pending", label: "Pending", count: counts.pending, icon: <Clock className="w-3.5 h-3.5 text-amber-500" /> },
           { key: "approved", label: "Approved", count: counts.approved, icon: <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> },
-          { key: "rejected", label: "Rejected", count: counts.rejected, icon: <XCircle className="w-3.5 h-3.5 text-red-500" /> },
+          { key: "rejected", label: "Rejected", count: counts.rejected, icon: <XCircle className="w-3.5 h-3.5 text-EE3D5A" /> },
           { key: "suspended", label: "Suspended", count: counts.suspended, icon: <Ban className="w-3.5 h-3.5 text-zinc-400" /> },
         ].map((tab) => (
           <Link
@@ -58,7 +58,7 @@ export default async function AdminProfessionalsPage({ searchParams }: PageProps
             className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
               (sp.status ?? "all") === tab.key
                 ? "bg-indigo-500 text-white border-indigo-500"
-                : "bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-indigo-500/30"
+                : "bg-white dark:bg-zinc-900 border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-indigo-500/30"
             }`}
           >
             {tab.icon}

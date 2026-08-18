@@ -272,8 +272,8 @@ export default function EmailsDashboardClient() {
                 <p className="text-xs text-zinc-500 font-medium">Fetching Resend mail indexes...</p>
               </div>
             ) : errorMsg ? (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-center">
-                <AlertCircle className="w-8 h-8 text-red-500 mx-auto mb-2" />
+              <div className="p-4 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-center">
+                <AlertCircle className="w-8 h-8 text-EE3D5A mx-auto mb-2" />
                 <p className="text-sm font-bold text-red-400">Failed to load mail logs</p>
                 <p className="text-xs text-zinc-500 mt-1 max-w-xs mx-auto">{errorMsg}</p>
                 <button

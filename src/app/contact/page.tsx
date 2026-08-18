@@ -30,7 +30,7 @@ export default async function ContactPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       {/* Header */}
       <Navbar user={user} theme="light" />
 
@@ -78,7 +78,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#E0DAD0] dark:border-white/10 space-y-3">
+            <div className="pt-6 border-t border-[#80B0EC] dark:border-white/10 space-y-3">
               <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Official Channels</h4>
               <div className="flex flex-wrap gap-4 text-xs font-bold text-zinc-500">
                 <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">Instagram (@asikkotickets)</a>
@@ -89,14 +89,14 @@ export default async function ContactPage() {
           </div>
 
           {/* Form */}
-          <div data-reveal className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#E0DAD0] dark:border-white/10">
+          <div data-reveal className="md:col-span-3 glass-card p-8 bg-white dark:bg-zinc-900 border-[#80B0EC] dark:border-white/10">
             <form className="space-y-5">
               <div>
                 <label className="text-xs font-bold text-zinc-400 uppercase tracking-wide">Full name</label>
                 <input 
                   type="text" 
                   placeholder="Enter your name" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -105,7 +105,7 @@ export default async function ContactPage() {
                 <input 
                   type="email" 
                   placeholder="you@example.com" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -114,7 +114,7 @@ export default async function ContactPage() {
                 <input 
                   type="text" 
                   placeholder="How can we help?" 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 
@@ -123,7 +123,7 @@ export default async function ContactPage() {
                 <textarea 
                   rows={5} 
                   placeholder="Write your message details..." 
-                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#E0DAD0] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  className="w-full mt-1.5 bg-white dark:bg-zinc-950 border border-[#80B0EC] dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition-colors text-sm placeholder:text-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
 

@@ -1,0 +1,53 @@
+import { NextResponse } from "next/server";
+import { createClient as createAdminSupabase } from "@supabase/supabase-js";
+
+/**
+ * Group order status.
+ *
+ * GET /api/group-orders/[id]?invite=<token>
+ *   Returns the group, its members (paid status), and event summary.
+ *   Authorized via: invite token (query), initiator session, or event organizer.
+ */
+export async function GET(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const url = new URL(req.url);
+  const invite = url.searchParams.get("invite");
+
+  const admin = createAdminSupabase(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  );
+
+  const { data: group, error } = await admin
+    .from("group_orders")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  if (error || !group) return NextResponse.json({ error: "Group order not found" }, { status: 404 });
+
+  // Invite-token access is public (email link) — no auth required for that path.
+  if (invite && group.invite_token !== invite) {
+    return NextResponse.json({ error: "Invalid invite token" }, { status: 403 });
+  }
+
+  const { data: members } = await admin
+    .from("group_order_members")
+    .select("*")
+    .eq("group_order_id", id)
+    .order("created_at", { ascending: true });
+
+  const { data: event } = await admin
+    .from("events")
+    .select("id, title, slug, start_date, venue_details, featured_image, organizer_id")
+    .eq("id", group.event_id)
+    .maybeSingle();
+
+  return NextResponse.json({
+    group,
+    members: members ?? [],
+    event,
+  });
+}

@@ -79,7 +79,7 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold">
+              <div className="p-3 rounded-xl bg-red-50 dark:bg-EE3D5A/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold">
                 {error}
               </div>
             )}
@@ -94,7 +94,7 @@ export default function ManageTiersButton({ eventId, eventTitle, ticketTypes: in
                     key={idx}
                     className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${
                       tier.is_closed
-                        ? "border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/5"
+                        ? "border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-EE3D5A/5"
                         : "border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5"
                     }`}
                   >

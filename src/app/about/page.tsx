@@ -39,7 +39,7 @@ const VOICE = [
   { word: "Electric", color: "text-indigo-500", note: "High energy, charged" },
   { word: "Warm", color: "text-amber-500", note: "Community, belonging" },
   { word: "Sharp", color: "text-emerald-500", note: "Precise, no filler" },
-  { word: "Grounded", color: "text-[#F5F0E8]", note: "African roots, global vision" },
+  { word: "Grounded", color: "text-[#FFFFFF]", note: "African roots, global vision" },
 ];
 
 export default async function AboutPage() {
@@ -47,7 +47,7 @@ export default async function AboutPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FFFFFF] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
       <Navbar user={user} theme="light" />
 
       <main className="flex-1 w-full">
@@ -58,11 +58,11 @@ export default async function AboutPage() {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-400">
               Africa&apos;s Event Operating System
             </span>
-            <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#F5F0E8] md:text-6xl">
+            <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#FFFFFF] md:text-6xl">
               The right time for <span className="text-indigo-500">every event.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#F5F0E8]/70 md:text-lg">
-              From Yoruba, <em className="not-italic font-semibold text-[#F5F0E8]">asiko</em> means{" "}
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#FFFFFF]/70 md:text-lg">
+              From Yoruba, <em className="not-italic font-semibold text-[#FFFFFF]">asiko</em> means{" "}
               <em className="not-italic font-semibold text-indigo-400">&quot;the right time.&quot;</em> We doubled the K
               because we double the moment.
             </p>
@@ -92,7 +92,7 @@ export default async function AboutPage() {
               {PILLARS.map((p) => (
                 <div
                   key={p.name}
-                  className="press rounded-2xl border border-[#E0DAD0] bg-white p-6 dark:border-white/10 dark:bg-zinc-900"
+                  className="press rounded-2xl border border-[#80B0EC] bg-white p-6 dark:border-white/10 dark:bg-zinc-900"
                 >
                   <div className="text-3xl">{p.emoji}</div>
                   <h4 className="mt-4 font-heading text-lg font-extrabold text-zinc-900 dark:text-zinc-100">{p.name}</h4>
@@ -104,7 +104,7 @@ export default async function AboutPage() {
 
           {/* Meet KKo */}
           <Reveal as="section">
-            <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-[#E0DAD0] bg-white p-8 dark:border-white/10 dark:bg-zinc-900 md:grid-cols-5 md:p-12">
+            <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-[#80B0EC] bg-white p-8 dark:border-white/10 dark:bg-zinc-900 md:grid-cols-5 md:p-12">
               <div className="flex justify-center md:col-span-2">
                 <div className="grid h-40 w-40 place-items-center rounded-3xl bg-[#0D0D0D] shadow-xl">
                   <img src="/favicon.svg" alt="KKo, the ASIKKO panda" className="h-32 w-32" />
@@ -125,12 +125,12 @@ export default async function AboutPage() {
           {/* Voice */}
           <Reveal as="section" className="rounded-3xl bg-[#0D0D0D] p-8 md:p-12">
             <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-500">Our voice</h3>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#F5F0E8]">In four words.</h2>
+            <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#FFFFFF]">In four words.</h2>
             <div className="mt-8 grid grid-cols-2 gap-4 stagger lg:grid-cols-4">
               {VOICE.map((v) => (
                 <div key={v.word} className="rounded-2xl bg-white/[0.04] p-5 text-center min-w-0">
                   <div className={`font-heading text-base sm:text-lg lg:text-xl font-extrabold whitespace-nowrap ${v.color}`}>{v.word}</div>
-                  <div className="mt-1 text-[11px] text-[#F5F0E8]/40">{v.note}</div>
+                  <div className="mt-1 text-[11px] text-[#FFFFFF]/40">{v.note}</div>
                 </div>
               ))}
             </div>

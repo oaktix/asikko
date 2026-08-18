@@ -65,7 +65,7 @@ export default function ProfessionalReviews({
     <div className="space-y-8">
       {/* Summary */}
       {totalReviews > 0 && (
-        <div className="flex flex-col sm:flex-row gap-8 p-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl">
+        <div className="flex flex-col sm:flex-row gap-8 p-6 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl">
           {/* Overall score */}
           <div className="text-center flex-shrink-0">
             <div className="text-5xl font-extrabold text-zinc-900 dark:text-white">
@@ -124,11 +124,11 @@ export default function ProfessionalReviews({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-5 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl space-y-4">
+          <form onSubmit={handleSubmit} className="p-5 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl space-y-4">
             <h4 className="font-bold text-zinc-900 dark:text-white">Leave a Review</h4>
 
             {error && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 text-red-600 text-sm border border-red-500/20">
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 text-red-600 text-sm border border-red-500/20">
                 <AlertCircle className="w-4 h-4" /> {error}
               </div>
             )}
@@ -170,7 +170,7 @@ export default function ProfessionalReviews({
                   onChange={(e) => setReviewerName(e.target.value)}
                   required
                   placeholder="Full name"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
                 />
               </div>
               <div>
@@ -181,7 +181,7 @@ export default function ProfessionalReviews({
                   onChange={(e) => setReviewerEmail(e.target.value)}
                   required
                   placeholder="your@email.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function ProfessionalReviews({
                 onChange={(e) => setReviewText(e.target.value)}
                 rows={3}
                 placeholder={`Share your experience with ${professionalName}...`}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] dark:border-white/10 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
               />
             </div>
 
@@ -208,7 +208,7 @@ export default function ProfessionalReviews({
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="px-4 py-3 rounded-xl border border-[#E0DAD0] dark:border-white/10 text-zinc-600 dark:text-zinc-400 font-medium text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+                className="px-4 py-3 rounded-xl border border-[#80B0EC] dark:border-white/10 text-zinc-600 dark:text-zinc-400 font-medium text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
               >
                 Cancel
               </button>
@@ -226,7 +226,7 @@ export default function ProfessionalReviews({
       ) : (
         <div className="space-y-4">
           {reviews.map((r) => (
-            <div key={r.id} className="p-4 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/8 rounded-2xl">
+            <div key={r.id} className="p-4 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/8 rounded-2xl">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <div className="flex items-center gap-2">

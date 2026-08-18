@@ -244,7 +244,7 @@ export default function EmailCampaignsPage() {
           <p className="text-zinc-500 mt-1">Send branded ASIKKO emails and track open rates.</p>
         </div>
         {/* Tab switcher */}
-        <div className="flex rounded-xl border border-[#E0DAD0] overflow-hidden bg-white shadow-sm">
+        <div className="flex rounded-xl border border-[#80B0EC] overflow-hidden bg-white shadow-sm">
           {(["compose", "analytics"] as Tab[]).map((tab) => (
             <button
               key={tab}
@@ -267,7 +267,7 @@ export default function EmailCampaignsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Composer — 3 cols */}
           <div className="lg:col-span-3 space-y-6">
-            <form onSubmit={handleSend} className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-5">
+            <form onSubmit={handleSend} className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-5">
 
               {/* Audience selector */}
               <div className="space-y-2">
@@ -278,7 +278,7 @@ export default function EmailCampaignsPage() {
                   {GROUP_OPTIONS.map((opt) => (
                     <button key={opt.value} type="button"
                       onClick={() => { setTarget(opt.value); if (opt.value !== "individual") { setSelectedUsers([]); setSearchQuery(""); setSearchResults([]); } }}
-                      className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-all ${target === opt.value ? "border-indigo-500 bg-indigo-50 text-indigo-700" : "border-[#E0DAD0] bg-white text-zinc-600 hover:border-zinc-300"}`}>
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-all ${target === opt.value ? "border-indigo-500 bg-indigo-50 text-indigo-700" : "border-[#80B0EC] bg-white text-zinc-600 hover:border-zinc-300"}`}>
                       <span className="text-base">{opt.icon}</span>
                       <div>
                         <p className="text-xs font-bold leading-none">{opt.label}</p>
@@ -299,15 +299,15 @@ export default function EmailCampaignsPage() {
                     <Search className="absolute left-3.5 top-3 w-4 h-4 text-zinc-400" />
                     <input type="text" value={searchQuery} onChange={(e) => handleSearch(e.target.value)}
                       placeholder="Search by name or email..."
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E0DAD0] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all" />
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#80B0EC] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all" />
                     {searchLoading && <Loader2 className="absolute right-3.5 top-3 w-4 h-4 text-zinc-400 animate-spin" />}
                   </div>
 
                   {filteredResults.length > 0 && (
-                    <div className="border border-[#E0DAD0] rounded-xl overflow-hidden shadow-sm">
+                    <div className="border border-[#80B0EC] rounded-xl overflow-hidden shadow-sm">
                       {filteredResults.map((u) => (
                         <button key={u.id} type="button" onClick={() => addUser(u)}
-                          className="flex items-center gap-3 w-full px-4 py-2.5 hover:bg-indigo-50 transition-colors border-b border-[#E0DAD0] last:border-0 text-left">
+                          className="flex items-center gap-3 w-full px-4 py-2.5 hover:bg-indigo-50 transition-colors border-b border-[#80B0EC] last:border-0 text-left">
                           <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xs flex-shrink-0">
                             {(u.full_name || u.email).charAt(0).toUpperCase()}
                           </div>
@@ -332,7 +332,7 @@ export default function EmailCampaignsPage() {
                           <span key={u.id} className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-semibold text-indigo-700 shadow-sm">
                             <span className="w-4 h-4 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-[9px] flex-shrink-0">{(u.full_name || u.email).charAt(0).toUpperCase()}</span>
                             <span className="max-w-[120px] truncate">{u.full_name || u.email.split("@")[0]}</span>
-                            <button type="button" onClick={() => removeUser(u.id)} className="w-4 h-4 rounded-full bg-indigo-100 hover:bg-red-100 flex items-center justify-center text-indigo-400 hover:text-red-500 transition-colors flex-shrink-0"><X className="w-2.5 h-2.5" /></button>
+                            <button type="button" onClick={() => removeUser(u.id)} className="w-4 h-4 rounded-full bg-indigo-100 hover:bg-EE3D5A flex items-center justify-center text-indigo-400 hover:text-EE3D5A transition-colors flex-shrink-0"><X className="w-2.5 h-2.5" /></button>
                           </span>
                         ))}
                         {selectedUsers.length > 1 && (
@@ -349,7 +349,7 @@ export default function EmailCampaignsPage() {
                 <label className="text-xs font-bold text-zinc-500 uppercase tracking-wide">Subject *</label>
                 <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} required
                   placeholder="e.g. Exciting events coming to your city!"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all" />
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all" />
               </div>
 
               {/* Body */}
@@ -363,12 +363,12 @@ export default function EmailCampaignsPage() {
                   </button>
                 </div>
                 {showPreview ? (
-                  <div className="min-h-[160px] p-4 rounded-xl border border-[#E0DAD0] bg-zinc-50 text-sm text-zinc-700 leading-relaxed"
+                  <div className="min-h-[160px] p-4 rounded-xl border border-[#80B0EC] bg-zinc-50 text-sm text-zinc-700 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: previewHtml || "<span class='text-zinc-400'>No content yet...</span>" }} />
                 ) : (
                   <textarea value={body} onChange={(e) => setBody(e.target.value)} required rows={7}
                     placeholder="Write your message here. Recipients get a branded ASIKKO email with a reply button."
-                    className="w-full px-3.5 py-3 rounded-xl border border-[#E0DAD0] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all resize-none leading-relaxed" />
+                    className="w-full px-3.5 py-3 rounded-xl border border-[#80B0EC] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all resize-none leading-relaxed" />
                 )}
               </div>
 
@@ -392,7 +392,7 @@ export default function EmailCampaignsPage() {
                 {attachedFiles.length > 0 ? (
                   <div className="space-y-2">
                     {attachedFiles.map((file) => (
-                      <div key={file.id} className="flex items-center gap-3 p-2.5 rounded-xl border border-[#E0DAD0] bg-zinc-50/50">
+                      <div key={file.id} className="flex items-center gap-3 p-2.5 rounded-xl border border-[#80B0EC] bg-zinc-50/50">
                         {file.previewUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={file.previewUrl} alt={file.filename}
@@ -418,7 +418,7 @@ export default function EmailCampaignsPage() {
                           </button>
                         )}
                         <button type="button" onClick={() => removeFile(file.id)}
-                          className="w-7 h-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-red-500 hover:bg-red-50 transition-colors flex-shrink-0">
+                          className="w-7 h-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-EE3D5A hover:bg-red-50 transition-colors flex-shrink-0">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -426,7 +426,7 @@ export default function EmailCampaignsPage() {
                   </div>
                 ) : (
                   <button type="button" onClick={() => fileInputRef.current?.click()}
-                    className="w-full p-4 rounded-xl border-2 border-dashed border-[#E0DAD0] text-xs text-zinc-400 hover:border-indigo-300 hover:text-indigo-500 transition-colors text-center">
+                    className="w-full p-4 rounded-xl border-2 border-dashed border-[#80B0EC] text-xs text-zinc-400 hover:border-indigo-300 hover:text-indigo-500 transition-colors text-center">
                     Click to add images or documents · Max 10 MB each
                   </button>
                 )}
@@ -458,10 +458,10 @@ export default function EmailCampaignsPage() {
 
           {/* Sidebar — 2 cols */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-3">
+            <div className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-3">
               <h3 className="font-bold text-zinc-900 text-sm flex items-center gap-2"><Eye className="w-4 h-4 text-indigo-500" /> Email Preview</h3>
-              <div className="rounded-xl border border-[#E0DAD0] overflow-hidden bg-[#F5F0E8] p-3 text-center">
-                <div className="bg-gradient-to-br from-[#0D0D0D] to-[#1A1A1A] rounded-lg p-4 mb-2 text-center">
+              <div className="rounded-xl border border-[#80B0EC] overflow-hidden bg-[#FFFFFF] p-3 text-center">
+                <div className="bg-gradient-to-br from-[#0D0D0D] to-[#111111] rounded-lg p-4 mb-2 text-center">
                   <BrandLogo variant="light" className="h-8 w-auto mx-auto object-contain" />
                   <p className="text-[10px] text-white/60 mt-1.5">The right time for every event.</p>
                 </div>
@@ -483,7 +483,7 @@ export default function EmailCampaignsPage() {
                     </p>
                   )}
                   <div className="pt-1">
-                    <span className="inline-block px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#FF3D1F] to-[#E62F12] text-white text-[11px] font-bold">💬 Reply to ASIKKO</span>
+                    <span className="inline-block px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#0249E1] to-[#EE3D5A] text-white text-[11px] font-bold">💬 Reply to ASIKKO</span>
                   </div>
                 </div>
               </div>
@@ -508,7 +508,7 @@ export default function EmailCampaignsPage() {
           <div className="flex items-center justify-between">
             <p className="text-sm text-zinc-500">Campaign history with open tracking.</p>
             <button onClick={loadAnalytics} disabled={analyticsLoading}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E0DAD0] bg-white text-xs font-bold text-zinc-500 hover:text-indigo-500 hover:border-indigo-300 transition-all">
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#80B0EC] bg-white text-xs font-bold text-zinc-500 hover:text-indigo-500 hover:border-indigo-300 transition-all">
               <RefreshCw className={`w-3.5 h-3.5 ${analyticsLoading ? "animate-spin" : ""}`} />
               Refresh
             </button>
@@ -548,7 +548,7 @@ export default function EmailCampaignsPage() {
                     icon: "📈",
                   },
                 ].map((stat) => (
-                  <div key={stat.label} className="glass-card p-4 bg-white border border-[#E0DAD0] rounded-2xl shadow-sm">
+                  <div key={stat.label} className="glass-card p-4 bg-white border border-[#80B0EC] rounded-2xl shadow-sm">
                     <p className="text-xl mb-0.5">{stat.icon}</p>
                     <p className="text-xl font-bold text-zinc-900">{stat.value}</p>
                     <p className="text-xs text-zinc-500">{stat.label}</p>
@@ -557,11 +557,11 @@ export default function EmailCampaignsPage() {
               </div>
 
               {/* Campaigns table */}
-              <div className="glass-card bg-white border border-[#E0DAD0] rounded-2xl shadow-sm overflow-hidden">
+              <div className="glass-card bg-white border border-[#80B0EC] rounded-2xl shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-[#E0DAD0] bg-zinc-50/60">
+                      <tr className="border-b border-[#80B0EC] bg-zinc-50/60">
                         <th className="text-left px-5 py-3 text-xs font-bold text-zinc-500 uppercase tracking-wide">Subject</th>
                         <th className="text-left px-4 py-3 text-xs font-bold text-zinc-500 uppercase tracking-wide">Audience</th>
                         <th className="text-right px-4 py-3 text-xs font-bold text-zinc-500 uppercase tracking-wide">Sent</th>
@@ -572,7 +572,7 @@ export default function EmailCampaignsPage() {
                     </thead>
                     <tbody>
                       {campaigns.map((c) => (
-                        <tr key={c.id} className="border-b border-[#E0DAD0] last:border-0 hover:bg-zinc-50/50 transition-colors">
+                        <tr key={c.id} className="border-b border-[#80B0EC] last:border-0 hover:bg-zinc-50/50 transition-colors">
                           <td className="px-5 py-3 font-medium text-zinc-800 max-w-[200px] truncate">{c.subject}</td>
                           <td className="px-4 py-3">
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">

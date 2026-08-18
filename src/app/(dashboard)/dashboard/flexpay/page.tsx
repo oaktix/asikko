@@ -69,6 +69,7 @@ export default async function FlexPayDashboardPage({
       percent: progress.percent,
       deadline: p.deadline,
       completedAt: p.completed_at,
+      riderEnabled: Boolean((p as { rider_enabled?: boolean }).rider_enabled),
       installments: installments
         .filter((i) => i.plan_id === p.id)
         .map((i) => ({
@@ -76,6 +77,8 @@ export default async function FlexPayDashboardPage({
           paidAt: i.paid_at,
           reference: i.reference,
           settlementStatus: i.settlement_status,
+          paidByName: i.paid_by_name,
+          paidByEmail: i.paid_by_email,
         })),
     };
   });

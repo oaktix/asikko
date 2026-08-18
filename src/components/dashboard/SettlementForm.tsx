@@ -64,8 +64,8 @@ export default function SettlementForm({ profile }: SettlementFormProps) {
 
   if (!isEditing && profile?.vendor_details?.payout_account_number) {
     return (
-      <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
-        <div className="flex items-center justify-between border-b border-[#E0DAD0] pb-4">
+      <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
+        <div className="flex items-center justify-between border-b border-[#80B0EC] pb-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600 border border-green-100">
               <Landmark className="w-6 h-6" />
@@ -112,7 +112,7 @@ export default function SettlementForm({ profile }: SettlementFormProps) {
   }
 
   return (
-    <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-6">
+    <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 border border-indigo-100">
           <Landmark className="w-6 h-6" />

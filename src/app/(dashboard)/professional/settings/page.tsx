@@ -194,7 +194,7 @@ export default function ProfessionalSettingsPage() {
         </div>
       )}
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-EE3D5A/10 border border-red-500/20 text-red-600 text-sm">
           <AlertCircle className="w-4 h-4" /> {error}
         </div>
       )}
@@ -257,7 +257,7 @@ export default function ProfessionalSettingsPage() {
                   className="w-24 h-24 rounded-full object-cover"
                 />
                 <button type="button" onClick={() => { setProfilePhotoFile(null); update("profile_photo", ""); }}
-                  className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                  className="absolute -top-1 -right-1 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
               </div>
             ) : (
               <div className="w-24 h-24 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
@@ -285,7 +285,7 @@ export default function ProfessionalSettingsPage() {
                   className="w-full h-24 object-cover rounded-xl"
                 />
                 <button type="button" onClick={() => { setCoverImageFile(null); update("cover_image", ""); }}
-                  className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">✕</button>
+                  className="absolute top-1 right-1 w-6 h-6 bg-EE3D5A text-white rounded-full text-xs flex items-center justify-center">✕</button>
               </div>
             ) : (
               <div className="w-full h-24 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
@@ -349,7 +349,7 @@ export default function ProfessionalSettingsPage() {
           width: 100%;
           padding: 0.625rem 0.875rem;
           border-radius: 0.75rem;
-          border: 1px solid #E0DAD0;
+          border: 1px solid #80B0EC;
           background: white;
           font-size: 0.875rem;
           color: #1a1a1a;
@@ -373,7 +373,7 @@ export default function ProfessionalSettingsPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="glass-card p-6">
-      <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-5 pb-3 border-b border-[#E0DAD0] dark:border-white/5">
+      <h3 className="font-bold text-zinc-900 dark:text-white text-sm mb-5 pb-3 border-b border-[#80B0EC] dark:border-white/5">
         {title}
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{children}</div>

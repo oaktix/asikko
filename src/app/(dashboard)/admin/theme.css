@@ -1,12 +1,12 @@
-/* Admin dashboard design tokens – dark base with emerald & amber accents */
+/* Asikko design tokens – clean base with sky & accent */
 :root {
-  --color-bg: #0E151B; /* dark base */
-  --color-primary: #10b981; /* emerald */
-  --color-accent: #f97316;   /* amber */
-  --color-card-bg: rgba(255,255,255,0.09);
-  --color-card-shadow: rgba(0,0,0,0.12);
-  --color-text: #e5e7eb; /* zinc-200 */
-  --color-muted: #9ca3af; /* zinc-400 */
+  --color-bg: #FFFFFF; /* white */
+  --color-primary: #0249E1; /* primary brand */
+  --color-accent: #80B0EC; /* subtle sky */
+  --color-card-bg: rgba(0,0,0,0.03);
+  --color-card-shadow: rgba(0,0,0,0.08);
+  --color-text: #111111; /* near-black */
+  --color-muted: #80B0EC; /* sky muted */
 }
 
 .glass-card {

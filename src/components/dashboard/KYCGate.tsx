@@ -38,7 +38,7 @@ export default function KYCGate({ kycData, children }: KYCGateProps) {
   // If KYC is pending, show waiting screen
   if (status === "pending") {
     return (
-      <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-4">
+      <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center">
             <Clock className="w-6 h-6 text-amber-500" />
@@ -64,7 +64,7 @@ export default function KYCGate({ kycData, children }: KYCGateProps) {
         <div className="glass-card p-6 bg-white border border-red-200 shadow-sm space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center">
-              <AlertCircle className="w-6 h-6 text-red-500" />
+              <AlertCircle className="w-6 h-6 text-EE3D5A" />
             </div>
             <div>
               <p className="font-bold text-sm text-zinc-900">Verification Not Approved</p>
@@ -135,7 +135,7 @@ function KYCSubmissionForm({ resubmit = false }: { resubmit?: boolean }) {
 
   if (submitted) {
     return (
-      <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+      <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
         <div className="flex flex-col items-center text-center py-4 gap-3">
           <CheckCircle2 className="w-12 h-12 text-emerald-500" />
           <p className="font-bold text-zinc-900">KYC Submitted!</p>
@@ -148,7 +148,7 @@ function KYCSubmissionForm({ resubmit = false }: { resubmit?: boolean }) {
   }
 
   return (
-    <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm space-y-5">
+    <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm space-y-5">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
           <ShieldCheck className="w-6 h-6 text-indigo-500" />
@@ -177,7 +177,7 @@ function KYCSubmissionForm({ resubmit = false }: { resubmit?: boolean }) {
                 className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                   docType === dt.value
                     ? "border-indigo-500 bg-indigo-50 text-indigo-700"
-                    : "border-[#E0DAD0] bg-white text-zinc-600 hover:border-zinc-300"
+                    : "border-[#80B0EC] bg-white text-zinc-600 hover:border-zinc-300"
                 }`}
               >
                 <input
@@ -204,7 +204,7 @@ function KYCSubmissionForm({ resubmit = false }: { resubmit?: boolean }) {
               onChange={(e) => setNinValue(e.target.value)}
               placeholder="e.g. 12345678901"
               maxLength={11}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
             />
           </div>
         ) : (
@@ -216,7 +216,7 @@ function KYCSubmissionForm({ resubmit = false }: { resubmit?: boolean }) {
             <div
               onClick={() => fileRef.current?.click()}
               className={`flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed cursor-pointer transition-all ${
-                file ? "border-indigo-400 bg-indigo-50" : "border-[#E0DAD0] hover:border-zinc-300"
+                file ? "border-indigo-400 bg-indigo-50" : "border-[#80B0EC] hover:border-zinc-300"
               }`}
             >
               <input
@@ -244,7 +244,7 @@ function KYCSubmissionForm({ resubmit = false }: { resubmit?: boolean }) {
         )}
 
         {error && (
-          <p className="text-red-500 text-xs font-semibold">{error}</p>
+          <p className="text-EE3D5A text-xs font-semibold">{error}</p>
         )}
 
         <button

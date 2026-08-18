@@ -75,7 +75,7 @@ const regBadgeClasses: Record<string, string> = {
   approved: "bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
   pending: "bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400",
   waitlist: "bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400",
-  rejected: "bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400",
+  rejected: "bg-EE3D5A dark:bg-EE3D5A/10 text-red-700 dark:text-red-400",
 };
 
 /**
@@ -480,7 +480,7 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
                       </td>
                       <td className="p-4">
                         <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
-                          t.status === 'active' ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400'
+                          t.status === 'active' ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-EE3D5A dark:bg-EE3D5A/10 text-red-700 dark:text-red-400'
                         }`}>
                           {t.status || 'active'}
                         </span>
@@ -503,7 +503,7 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
                             <button
                               onClick={() => runAction("reject", [t.id])}
                               disabled={busy}
-                              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400 text-xs font-bold hover:bg-red-200 dark:hover:bg-red-500/20 transition-colors disabled:opacity-50"
+                              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-EE3D5A dark:bg-EE3D5A/10 text-red-700 dark:text-red-400 text-xs font-bold hover:bg-red-200 dark:hover:bg-EE3D5A/20 transition-colors disabled:opacity-50"
                             >
                               {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <X className="w-3 h-3" />} Reject
                             </button>

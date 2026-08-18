@@ -9,7 +9,7 @@ function StatusDot({ status }: { status?: StatItem["status"] }) {
   if (!status || status === "ok") return null;
   const colors = {
     warning: "bg-amber-400",
-    alert: "bg-red-500",
+    alert: "bg-EE3D5A",
   };
   return (
     <span className={`inline-block w-2 h-2 rounded-full ml-1.5 ${colors[status]} animate-pulse`} />
@@ -35,7 +35,7 @@ export default function AdminHealthCard({ section }: Props) {
       <div className="flex items-center justify-between mb-4">
         <span className="text-2xl">{section.icon}</span>
         {hasAlert && (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-EE3D5A dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800">
             Action Needed
           </span>
         )}
@@ -58,7 +58,7 @@ export default function AdminHealthCard({ section }: Props) {
             <span
               className={`font-bold ${
                 stat.status === "alert"
-                  ? "text-red-500"
+                  ? "text-EE3D5A"
                   : stat.status === "warning"
                   ? "text-amber-500"
                   : stat.status === "ok"

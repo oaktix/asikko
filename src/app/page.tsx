@@ -217,7 +217,7 @@ export default async function Home() {
               </div>
               <Link
                 href="/flexpay"
-                className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#FF3D1F] text-white font-bold text-sm hover:opacity-95 transition shadow-md shadow-orange-500/20"
+                className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#0249E1] text-white font-bold text-sm hover:opacity-95 transition shadow-md shadow-orange-500/20"
               >
                 Learn More
               </Link>
@@ -283,7 +283,7 @@ export default async function Home() {
                 </Link>
               </div>
             ) : (
-              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#E0DAD0] dark:border-white/10 rounded-3xl shadow-sm">
+              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#80B0EC] dark:border-white/10 rounded-3xl shadow-sm">
                 <HiTicket className="w-12 h-12 text-[#FE5B3A]/30 mx-auto mb-3 animate-pulse" />
                 <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">Nothing on the calendar — yet.</h3>
                 <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">Check back soon, or become an organizer and be the first to light up the lineup.</p>
@@ -430,13 +430,13 @@ export default async function Home() {
 
           {/* 5.4 Asikko Amplify — always-on promo (earn by promoting events) */}
           <div data-reveal className="w-full mt-12 mb-8 relative z-10">
-            <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+            <div className="rounded-3xl bg-[#0249E1]/[0.06] dark:bg-[#0249E1]/[0.05] border border-[#0249E1]/20 dark:border-[#0249E1]/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
 
               <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0249E1]/10 text-xs font-bold text-[#0249E1] uppercase tracking-wide">
                   <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
                 </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#0249E1] tracking-tight leading-tight">
                   Promote events. Earn rewards.
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
@@ -446,13 +446,13 @@ export default async function Home() {
                 <div className="flex flex-wrap gap-4 pt-2">
                   <Link
                     href="/amplify"
-                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF3D1F] to-[#E62F12] hover:opacity-90 text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
+                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0249E1] to-[#EE3D5A] hover:opacity-90 text-white font-bold text-sm transition-all shadow-md shadow-[#0249E1]/10"
                   >
                     Start earning
                   </Link>
                   <Link
                     href="/amplify"
-                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
+                    className="px-6 py-3 rounded-xl border border-[#0249E1]/30 text-[#0249E1] hover:bg-[#0249E1]/5 font-bold text-sm transition-all"
                   >
                     Browse campaigns
                   </Link>
@@ -466,8 +466,8 @@ export default async function Home() {
                   { title: "30-day", desc: "Link tracking" },
                   { title: "Instant", desc: "Link + promo" },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/10 dark:border-[#FF3D1F]/15 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
+                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#0249E1]/10 dark:border-[#0249E1]/15 text-center min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#0249E1] mb-1 break-words">{stat.title}</div>
                     <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
                   </div>
                 ))}

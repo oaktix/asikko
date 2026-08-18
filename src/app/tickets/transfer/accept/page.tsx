@@ -17,9 +17,9 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <span className="text-2xl font-extrabold tracking-tight">
-            <span className="text-[#F5F0E8]">ASI</span>
-            <span className="text-[#FF3D1F]">KK</span>
-            <span className="text-[#F5F0E8]">O</span>
+            <span className="text-[#FFFFFF]">ASI</span>
+            <span className="text-[#0249E1]">KK</span>
+            <span className="text-[#FFFFFF]">O</span>
           </span>
         </div>
         <div className="glass-card p-6 sm:p-8">{children}</div>

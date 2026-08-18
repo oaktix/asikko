@@ -120,7 +120,7 @@ export default function SyncStatusSheet({
                 return (
                   <li
                     key={it.id}
-                    className="flex items-center gap-3 rounded-2xl border border-[#E0DAD0] bg-white/60 px-3.5 py-3 dark:border-white/10 dark:bg-white/5"
+                    className="flex items-center gap-3 rounded-2xl border border-[#80B0EC] bg-white/60 px-3.5 py-3 dark:border-white/10 dark:bg-white/5"
                   >
                     <span
                       className={cn(

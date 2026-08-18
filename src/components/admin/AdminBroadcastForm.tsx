@@ -245,7 +245,7 @@ export default function AdminBroadcastForm({
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
       {/* ── Composer ── */}
       <div className="lg:col-span-3">
-        <div className="bg-white border border-[#E0DAD0] shadow-sm rounded-2xl p-6 space-y-5">
+        <div className="bg-white border border-[#80B0EC] shadow-sm rounded-2xl p-6 space-y-5">
           {/* Title */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-zinc-500 uppercase tracking-wide">
@@ -257,7 +257,7 @@ export default function AdminBroadcastForm({
               maxLength={TITLE_MAX}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. New events just dropped in Lagos"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
             />
             <p className="text-[10px] text-zinc-400 text-right">
               {title.length}/{TITLE_MAX}
@@ -275,7 +275,7 @@ export default function AdminBroadcastForm({
               rows={4}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Keep it short — this is the push + in-app body."
-              className="w-full px-3.5 py-3 rounded-xl border border-[#E0DAD0] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all resize-none leading-relaxed"
+              className="w-full px-3.5 py-3 rounded-xl border border-[#80B0EC] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all resize-none leading-relaxed"
             />
             <p className="text-[10px] text-zinc-400 text-right">
               {body.length}/{BODY_MAX}
@@ -292,7 +292,7 @@ export default function AdminBroadcastForm({
               value={link}
               onChange={(e) => setLink(e.target.value)}
               placeholder="/events  or  https://asikko.com/events"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#80B0EC] text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
             />
           </div>
 
@@ -313,7 +313,7 @@ export default function AdminBroadcastForm({
                       "flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-bold transition-all",
                       active
                         ? "border-indigo-500 bg-indigo-50 text-indigo-700"
-                        : "border-[#E0DAD0] bg-white text-zinc-500 hover:border-zinc-300"
+                        : "border-[#80B0EC] bg-white text-zinc-500 hover:border-zinc-300"
                     )}
                   >
                     <c.icon className="w-4 h-4" />
@@ -341,7 +341,7 @@ export default function AdminBroadcastForm({
                       "flex items-start gap-2 px-3 py-2.5 rounded-xl border text-left transition-all",
                       active
                         ? "border-indigo-500 bg-indigo-50 text-indigo-700"
-                        : "border-[#E0DAD0] bg-white text-zinc-600 hover:border-zinc-300"
+                        : "border-[#80B0EC] bg-white text-zinc-600 hover:border-zinc-300"
                     )}
                   >
                     <a.icon className="w-4 h-4 mt-0.5 flex-shrink-0" />
@@ -362,7 +362,7 @@ export default function AdminBroadcastForm({
               <select
                 value={eventId}
                 onChange={(e) => setEventId(e.target.value)}
-                className="w-full mt-2 px-3.5 py-2.5 rounded-xl border border-[#E0DAD0] text-sm bg-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                className="w-full mt-2 px-3.5 py-2.5 rounded-xl border border-[#80B0EC] text-sm bg-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
               >
                 <option value="">Select an event…</option>
                 {events.map((e) => (
@@ -444,11 +444,11 @@ export default function AdminBroadcastForm({
 
       {/* ── Preview card ── */}
       <div className="lg:col-span-2">
-        <div className="bg-white border border-[#E0DAD0] shadow-sm rounded-2xl p-5 space-y-3">
+        <div className="bg-white border border-[#80B0EC] shadow-sm rounded-2xl p-5 space-y-3">
           <h3 className="font-bold text-zinc-900 text-sm flex items-center gap-2">
             <Bell className="w-4 h-4 text-indigo-500" /> Notification preview
           </h3>
-          <div className="rounded-xl border border-[#E0DAD0] bg-zinc-50 p-4">
+          <div className="rounded-xl border border-[#80B0EC] bg-zinc-50 p-4">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-indigo-500 flex items-center justify-center flex-shrink-0">
                 <Megaphone className="w-4.5 h-4.5 text-white" />
@@ -482,7 +482,7 @@ export default function AdminBroadcastForm({
         title="Send this broadcast?"
       >
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#E0DAD0] bg-zinc-50 p-3 space-y-1.5 text-sm">
+          <div className="rounded-xl border border-[#80B0EC] bg-zinc-50 p-3 space-y-1.5 text-sm">
             <p className="font-bold text-zinc-800">{title.trim()}</p>
             <p className="text-zinc-500 text-xs">{body.trim()}</p>
           </div>

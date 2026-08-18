@@ -86,7 +86,7 @@ export default function JoinCampaignButton({
       onClick={handleJoin}
       disabled={loading}
       className={`${baseClass} text-white shadow-sm disabled:opacity-60 disabled:pointer-events-none`}
-      style={{ background: "linear-gradient(135deg,#FF3D1F,#E62F12)" }}
+      style={{ background: "linear-gradient(135deg,#0249E1,#EE3D5A)" }}
     >
       {loading ? (
         <Loader2 className="w-4 h-4 animate-spin" />

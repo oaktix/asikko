@@ -108,7 +108,7 @@ export default function AmplifyConsole({
   return (
     <div className="space-y-8">
       {/* Flagged queue */}
-      <section className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm">
+      <section className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm">
         <h2 className="text-sm font-bold uppercase tracking-wide text-zinc-500 mb-4 flex items-center gap-1.5">
           <Flag className="w-4 h-4 text-rose-500" /> Flagged Conversions ({flagged.length})
         </h2>
@@ -167,7 +167,7 @@ export default function AmplifyConsole({
       </section>
 
       {/* Allocation table */}
-      <section className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm">
+      <section className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <h2 className="text-sm font-bold uppercase tracking-wide text-zinc-500">
             Event × Affiliate Allocations
@@ -179,12 +179,12 @@ export default function AmplifyConsole({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search event or affiliate"
-                className="h-9 pl-8 pr-3 rounded-lg border border-[#E0DAD0] text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                className="h-9 pl-8 pr-3 rounded-lg border border-[#80B0EC] text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
               />
             </div>
             <button
               onClick={exportCsv}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#E0DAD0] text-zinc-700 hover:border-indigo-400 hover:text-indigo-600 transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-bold border border-[#80B0EC] text-zinc-700 hover:border-indigo-400 hover:text-indigo-600 transition-colors"
             >
               <Download className="w-3.5 h-3.5" /> Export
             </button>
@@ -197,7 +197,7 @@ export default function AmplifyConsole({
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm">
               <thead>
-                <tr className="text-[10px] uppercase tracking-wide text-zinc-400 border-b border-[#E0DAD0]">
+                <tr className="text-[10px] uppercase tracking-wide text-zinc-400 border-b border-[#80B0EC]">
                   <th className="text-left font-bold py-2 pr-3">Event</th>
                   <th className="text-left font-bold py-2 px-2">Affiliate</th>
                   <th className="text-left font-bold py-2 px-2">Status</th>
@@ -228,7 +228,7 @@ export default function AmplifyConsole({
                     <td className="py-2 px-2 text-right tabular-nums text-zinc-700 font-semibold">
                       ₦{a.revenue.toLocaleString()}
                     </td>
-                    <td className="py-2 pl-2 text-right tabular-nums text-[#FF3D1F] font-semibold">
+                    <td className="py-2 pl-2 text-right tabular-nums text-[#0249E1] font-semibold">
                       ₦{a.commission.toLocaleString()}
                     </td>
                   </tr>

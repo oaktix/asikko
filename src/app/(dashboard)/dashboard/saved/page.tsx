@@ -52,7 +52,7 @@ export default async function SavedEventsPage() {
       </div>
 
       {events.length === 0 ? (
-        <div className="glass-card p-16 text-center bg-white border border-[#E0DAD0] shadow-sm max-w-xl mx-auto rounded-2xl">
+        <div className="glass-card p-16 text-center bg-white border border-[#80B0EC] shadow-sm max-w-xl mx-auto rounded-2xl">
           <div className="w-16 h-16 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center mx-auto mb-6">
             <Heart className="w-8 h-8 text-rose-500" />
           </div>
@@ -70,7 +70,7 @@ export default async function SavedEventsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {events.map((event) => (
-            <div key={event.id} className="glass-card overflow-hidden bg-white border border-[#E0DAD0] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col h-full rounded-2xl">
+            <div key={event.id} className="glass-card overflow-hidden bg-white border border-[#80B0EC] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col h-full rounded-2xl">
               {/* Event Image */}
               <div className="h-48 w-full bg-zinc-100 relative overflow-hidden">
                 {event.image_url ? (
@@ -101,7 +101,7 @@ export default async function SavedEventsPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E0DAD0] mt-4 flex items-center justify-between text-xs text-zinc-500">
+                <div className="pt-4 border-t border-[#80B0EC] mt-4 flex items-center justify-between text-xs text-zinc-500">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-zinc-400" />
                     <span>{new Date(event.start_date).toLocaleDateString("en-NG", { dateStyle: "medium" })}</span>

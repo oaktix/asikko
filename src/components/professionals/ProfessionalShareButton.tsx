@@ -126,7 +126,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
                 <a
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${name} - ${shareUrl}`)}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-xl bg-green-500/10 border border-green-500/20 hover:bg-green-500/20 text-green-400 flex items-center justify-center transition-all"
+                  className="w-11 h-11 rounded-xl bg-DAFB71/10 border border-green-500/20 hover:bg-DAFB71/20 text-green-400 flex items-center justify-center transition-all"
                   aria-label="Share on WhatsApp"
                 >
                   <Send className="w-5 h-5 rotate-45 -translate-x-0.5" />

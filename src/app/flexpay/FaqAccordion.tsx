@@ -48,7 +48,7 @@ export default function FaqAccordion() {
         return (
           <div
             key={item.q}
-            className="overflow-hidden rounded-2xl border border-[#E0DAD0] bg-white dark:border-white/10 dark:bg-zinc-900"
+            className="overflow-hidden rounded-2xl border border-[#80B0EC] bg-white dark:border-white/10 dark:bg-zinc-900"
           >
             <button
               type="button"
@@ -60,7 +60,7 @@ export default function FaqAccordion() {
                 {item.q}
               </span>
               <ChevronDown
-                className={`h-5 w-5 flex-none text-[#FF3D1F] transition-transform duration-300 ${
+                className={`h-5 w-5 flex-none text-[#0249E1] transition-transform duration-300 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-const COLORS = ["#FF3D1F", "#F0C040", "#3D6B4A", "#F5F0E8"];
+const COLORS = ["#0249E1", "#F0C040", "#3D6B4A", "#FFFFFF"];
 
 /**
  * Rare-moment celebration: KKo panda pop + brand confetti burst.

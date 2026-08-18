@@ -158,7 +158,7 @@ export default async function OrganizerFlexPay() {
   const completionRate = plans.length > 0 ? Math.round((issued.length / plans.length) * 100) : 0;
 
   const stat = (label: string, value: string, icon: React.ReactNode, sub: string) => (
-    <div className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm">
+    <div className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm">
       <p className="text-sm text-zinc-500 mb-1">{label}</p>
       <p className="text-2xl font-bold font-heading text-zinc-900">{value}</p>
       <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">{icon} {sub}</div>
@@ -184,7 +184,7 @@ export default async function OrganizerFlexPay() {
       </div>
 
       {/* Completion trend */}
-      <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm">
+      <div className="glass-card p-6 bg-white border border-[#80B0EC] shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold font-heading text-lg">Plan status breakdown</h2>
           <span className="text-sm font-bold text-emerald-600">{completionRate}% completion rate</span>
@@ -247,11 +247,11 @@ export default async function OrganizerFlexPay() {
           <h2 className="font-bold font-heading text-lg flex items-center gap-2">
             <Layers className="w-5 h-5 text-orange-500" /> Allocation by ticket type
           </h2>
-          <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
+          <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                  <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                     <th className="p-4 font-bold text-zinc-600">Event</th>
                     <th className="p-4 font-bold text-zinc-600">Ticket type</th>
                     <th className="p-4 font-bold text-zinc-600 text-right">Total tickets</th>
@@ -264,7 +264,7 @@ export default async function OrganizerFlexPay() {
                     <th className="p-4 font-bold text-zinc-600 text-right">Cancelled</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E0DAD0]">
+                <tbody className="divide-y divide-[#80B0EC]">
                   {allocationRows.map((r) => {
                     const remaining = allocationRemaining(r.allocation, r.used);
                     const pct =
@@ -293,7 +293,7 @@ export default async function OrganizerFlexPay() {
                               <div className="flex-1 bg-zinc-100 rounded-full h-2.5 overflow-hidden">
                                 <div
                                   className="h-2.5 rounded-full"
-                                  style={{ width: `${pct}%`, backgroundColor: "#FF3D1F" }}
+                                  style={{ width: `${pct}%`, backgroundColor: "#0249E1" }}
                                 />
                               </div>
                               <span className="w-9 text-right text-xs font-bold text-zinc-600">{pct}%</span>
@@ -317,16 +317,16 @@ export default async function OrganizerFlexPay() {
       <div className="space-y-3">
         <h2 className="font-bold font-heading text-lg flex items-center gap-2"><XCircle className="w-5 h-5 text-orange-500" /> All FlexPay plans</h2>
         {plans.length === 0 ? (
-          <div className="glass-card p-12 text-center bg-white border border-[#E0DAD0]">
+          <div className="glass-card p-12 text-center bg-white border border-[#80B0EC]">
             <p className="font-bold text-zinc-700">No FlexPay activity yet</p>
             <p className="text-zinc-500 text-sm mt-1">Plans appear here once buyers reserve your events with FlexPay.</p>
           </div>
         ) : (
-          <div className="glass-card overflow-hidden bg-white border border-[#E0DAD0]">
+          <div className="glass-card overflow-hidden bg-white border border-[#80B0EC]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E0DAD0] bg-zinc-50/50">
+                  <tr className="border-b border-[#80B0EC] bg-zinc-50/50">
                     <th className="p-4 font-bold text-zinc-600">Event</th>
                     <th className="p-4 font-bold text-zinc-600">Status</th>
                     <th className="p-4 font-bold text-zinc-600 text-right">Paid</th>
@@ -334,7 +334,7 @@ export default async function OrganizerFlexPay() {
                     <th className="p-4 font-bold text-zinc-600 text-right">Remaining</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E0DAD0]">
+                <tbody className="divide-y divide-[#80B0EC]">
                   {plans.map((p) => {
                     const pr = getPlanProgress(p);
                     return (

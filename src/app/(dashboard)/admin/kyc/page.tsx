@@ -82,7 +82,7 @@ export default function AdminKYCPage() {
             </h2>
 
             {pending.length === 0 ? (
-              <div className="glass-card p-8 bg-white border border-[#E0DAD0] text-center rounded-2xl">
+              <div className="glass-card p-8 bg-white border border-[#80B0EC] text-center rounded-2xl">
                 <ShieldCheck className="w-10 h-10 text-zinc-300 mx-auto mb-2" />
                 <p className="text-zinc-500 font-medium">No pending KYC submissions.</p>
               </div>
@@ -154,7 +154,7 @@ function KYCCard({
   const isLoading = processingId === id;
 
   return (
-    <div className="glass-card p-5 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-4">
+    <div className="glass-card p-5 bg-white border border-[#80B0EC] shadow-sm rounded-2xl space-y-4">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <p className="font-bold text-zinc-900">{full_name || "Unknown Organizer"}</p>
@@ -166,7 +166,7 @@ function KYCCard({
         <StatusBadge status={kyc.status} />
       </div>
 
-      <div className="flex items-center gap-2 p-3 bg-zinc-50 border border-[#E0DAD0] rounded-xl text-sm text-zinc-600">
+      <div className="flex items-center gap-2 p-3 bg-zinc-50 border border-[#80B0EC] rounded-xl text-sm text-zinc-600">
         <FileText className="w-4 h-4 text-indigo-400 flex-shrink-0" />
         <span className="font-medium">{DOC_LABELS[kyc.type] ?? kyc.type}</span>
         {kyc.nin && <span className="ml-2 font-mono text-xs bg-zinc-200 px-2 py-0.5 rounded">{kyc.nin}</span>}
@@ -203,7 +203,7 @@ function KYCCard({
               <button
                 onClick={() => onAction(id, "reject", rejectReason)}
                 disabled={isLoading}
-                className="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-bold transition-all disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-EE3D5A hover:bg-red-600 text-white text-sm font-bold transition-all disabled:opacity-50"
               >
                 Confirm
               </button>
@@ -218,7 +218,7 @@ function KYCCard({
             <button
               onClick={() => setRejectingId(id)}
               disabled={isLoading}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 text-sm font-bold transition-all disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-red-200 bg-red-50 text-red-600 hover:bg-EE3D5A text-sm font-bold transition-all disabled:opacity-50"
             >
               <XCircle className="w-4 h-4" /> Reject
             </button>
