@@ -34,7 +34,7 @@ export default async function TermsPage() {
       <main className="flex-1 max-w-3xl mx-auto w-full pt-32 pb-24 px-6 relative space-y-8">
         <div data-reveal className="text-center mb-10">
           <h1 className="text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight">Terms of Service</h1>
-          <p className="text-zinc-500 text-sm mt-2">Last Updated: May 2026</p>
+          <p className="text-zinc-500 text-sm mt-2">Last Updated: August 2026</p>
         </div>
 
         <div className="space-y-8 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed animate-fade-up">
@@ -67,7 +67,33 @@ export default async function TermsPage() {
           </section>
 
           <section data-reveal className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">4. Vendor Payouts and Withdrawals</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">4. Multi-Ticket (Group) Orders</h2>
+            <p>
+              For eligible events, you may purchase multiple tickets in a single order ("Group Order"). When you create a Group Order, you may assign each ticket to a group member by providing their name and email address. By providing another person&apos;s details, you confirm that you are authorised to do so and that they have consented to receive the applicable communications and tickets from ASIKKO.
+            </p>
+            <p>
+              In a Group Order, each member pays their own share of the total through a secure payment link. The order completes when all members have paid their shares, at which point each member receives their own ticket. Group Orders expire twenty-four (24) hours after creation; if a Group Order is not fully paid within that window, no tickets are issued and any amounts already paid are handled in line with the event organizer&apos;s refund policy (or the FlexPay terms, where applicable).
+            </p>
+            <p>
+              The purchaser owns the financial order and is responsible for its completion. Each ticket holder owns their individual ticket and is responsible for attending with it. You agree not to create Group Orders for members without their knowledge or consent.
+            </p>
+          </section>
+
+          <section data-reveal className="space-y-3">
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">5. Ticket Transfers</h2>
+            <p>
+              Only the ticket holder — the person to whom the ticket is assigned — may transfer a ticket. To transfer, the holder provides the recipient&apos;s name and email address, and the recipient is sent a secure invitation link to review and accept the ticket.
+            </p>
+            <p>
+              Ownership of a ticket changes only when the recipient accepts the transfer. Until acceptance, the ticket remains with the sender and nothing changes. Upon acceptance, the sender&apos;s existing ticket and QR code are cancelled and a new ticket and QR code are issued to the recipient. Recipients who do not already have an ASIKKO account may be required to create or verify an account (including a guest account) in order to accept a transfer.
+            </p>
+            <p>
+              Transfers are recorded, including the sender, recipient, and timestamps, and are final once accepted. Transfer communications never include payment or pricing information. Tickets are only available for transfer where the ticket has been issued and the holder is eligible to transfer it; for example, FlexPay tickets are transferable only once the plan has been fully paid and the ticket issued. ASIKKO does not guarantee that every ticket is transferable, and transferred tickets remain subject to the event organizer&apos;s refund and admission policies.
+            </p>
+          </section>
+
+          <section data-reveal className="space-y-3">
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">6. Vendor Payouts and Withdrawals</h2>
             <p>
               Event organizers and vendors can request payouts of their cleared ticket sales earnings directly to their linked Nigerian bank accounts through the financial overview panel.
             </p>
@@ -77,28 +103,28 @@ export default async function TermsPage() {
           </section>
 
           <section data-reveal className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">5. Cancellations, Postponements, and Refunds</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">7. Cancellations, Postponements, and Refunds</h2>
             <p>
               Refund policies are set and managed entirely by the individual event organizers. ASIKKO does not establish refund timelines, nor do we issue automatic refunds. In the event of a cancellation or postponement, buyers must contact the event organizer directly to initiate refund procedures.
             </p>
           </section>
 
           <section data-reveal className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">6. User Conduct and Responsibilities</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">8. User Conduct and Responsibilities</h2>
             <p>
               You agree not to use the platform for any illegal purpose or in any way that violates these terms. Event organizers must ensure that all event details, descriptions, locations, and ticket availability limits are accurate and do not mislead customers.
             </p>
           </section>
 
           <section data-reveal className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">7. Limitation of Liability</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">9. Limitation of Liability</h2>
             <p>
               ASIKKO is a venue hosting and ticketing software. We are not responsible for the actual hosting, execution, quality, safety, or legality of any event promoted on the platform. Any issues arising from the event itself are solely between the ticket buyer and the event organizer.
             </p>
           </section>
 
           <section data-reveal className="space-y-3">
-            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">8. Contact Information</h2>
+            <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">10. Contact Information</h2>
             <p>
               If you have any questions or feedback regarding these terms, please contact us at:
             </p>

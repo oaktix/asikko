@@ -13,7 +13,7 @@ export default function Footer({ theme = "light" }: FooterProps) {
     <footer
       className="border-t py-16 transition-all duration-300 border-black/[0.06] dark:border-white/[0.08] bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
     >
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-10">
+      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-6 gap-10">
         <div className="md:col-span-2 space-y-6">
           <Link href="/" className="flex items-center gap-2 group">
             <BrandLogo className="h-10 w-auto object-contain" />
@@ -81,6 +81,34 @@ export default function Footer({ theme = "light" }: FooterProps) {
             <li>
               <Link href="/pricing" className="hover:text-[#FF3D1F] transition-colors">
                 Pricing
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-[11px] font-bold uppercase tracking-widest mb-4 text-zinc-800 dark:text-zinc-300">
+            Features
+          </h4>
+          <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+            <li>
+              <Link href="/flexpay" className="hover:text-[#FF3D1F] transition-colors">
+                FlexPay
+              </Link>
+            </li>
+            <li>
+              <Link href="/features/group-orders" className="hover:text-[#FF3D1F] transition-colors">
+                Group Orders
+              </Link>
+            </li>
+            <li>
+              <Link href="/features/ticket-transfers" className="hover:text-[#FF3D1F] transition-colors">
+                Ticket Transfers
+              </Link>
+            </li>
+            <li>
+              <Link href="/amplify" className="hover:text-[#FF3D1F] transition-colors">
+                Amplify
               </Link>
             </li>
           </ul>
