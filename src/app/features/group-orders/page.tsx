@@ -17,7 +17,7 @@ import { createClient } from "@/lib/supabase/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
-import Faq from "./Faq";
+import Faq from "../Faq";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

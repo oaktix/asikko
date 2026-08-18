@@ -12,6 +12,7 @@ import {
   CircleDollarSign,
   Sparkles,
   ToggleRight,
+  Share2,
 } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -185,7 +186,34 @@ export default async function FlexPayPage() {
             </div>
           </Reveal>
 
-          {/* 4. FAQ */}
+          {/* 4. FLEXPAY CHIP-IN */}
+          <Reveal as="section">
+            <div className="grid items-center gap-8 rounded-3xl border border-[#FF3D1F] bg-white p-8 md:grid-cols-[auto_1fr_auto] md:p-10 dark:border-white/10 dark:bg-zinc-900">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F]">
+                <Share2 className="h-7 w-7" />
+              </div>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#FF3D1F]">
+                  FlexPay Chip-In
+                </span>
+                <h3 className="mt-2 font-heading text-2xl font-extrabold tracking-tight text-zinc-900 md:text-3xl dark:text-zinc-100">
+                  Get a little help from your people.
+                </h3>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  Share a link and let family or friends chip in toward your ticket — any amount, any
+                  time, and they don&apos;t even need an Asikko account.
+                </p>
+              </div>
+              <Link
+                href="/features/flexpay-chip-in"
+                className="press inline-flex items-center gap-1.5 rounded-xl bg-[#FF3D1F] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#FF3D1F]/20 transition-transform hover:scale-[1.02]"
+              >
+                Learn about Chip-In <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* 5. FAQ */}
           <Reveal as="section">
             <div className="mb-10 text-center">
               <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF3D1F]">Good to know</h2>
