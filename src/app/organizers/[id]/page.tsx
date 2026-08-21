@@ -5,8 +5,8 @@ import { Calendar, MapPin, Users, ArrowLeft, Clock, CalendarCheck, UserCheck } f
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FollowButton from "@/components/pulse/FollowButton";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import { adminSupabase } from "@/lib/supabase/admin";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -14,10 +14,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const admin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-key'
-  );
+  const admin = adminSupabase();
   const { data: profile } = await admin
     .from("profiles")
     .select("full_name, vendor_details")
@@ -39,10 +36,7 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
   const { data: { user } } = await supabase.auth.getUser();
 
   // Use admin client to fetch organizer profile (bypasses RLS for profile lookup)
-  const admin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const admin = adminSupabase();
 
   const { data: profile } = await admin
     .from("profiles")

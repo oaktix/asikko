@@ -1,8 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { redirect, notFound } from "next/navigation";
 import { ShieldAlert, Calendar } from "lucide-react";
 import EventCreationWizard from "@/components/organizer/EventCreationWizard";
+import { adminSupabase } from "@/lib/supabase/admin";
 
 interface AdminEditEventPageProps {
   params: Promise<{ id: string }>;
@@ -44,10 +44,7 @@ export default async function AdminEditEventPage({
   }
 
   // ── Fetch event via service-role client (bypasses RLS) ──────────────────────
-  const supabaseAdmin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const supabaseAdmin = adminSupabase();
 
   const { data: event } = await supabaseAdmin
     .from("events")

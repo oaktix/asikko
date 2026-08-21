@@ -1,6 +1,6 @@
 import { HiUsers, HiCalendarDays } from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
+import { adminSupabase } from "@/lib/supabase/admin";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import type { Metadata } from 'next';
@@ -29,10 +29,7 @@ export default async function VendorsPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   // Use admin client to fetch organizers + their event counts
-  const admin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const admin = adminSupabase();
 
   const { data: dbVendors } = await admin
     .from("profiles")

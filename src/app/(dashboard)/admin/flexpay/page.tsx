@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { ShieldAlert, CreditCard } from "lucide-react";
 import { getPlanProgress } from "@/lib/flexpay/engine";
@@ -10,6 +9,7 @@ import AdminFlexPayConsole, {
   type AdminRefundRow,
   type AdminAllocationRow,
 } from "@/components/admin/AdminFlexPayConsole";
+import { adminSupabase } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -51,10 +51,7 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
     );
   }
 
-  const svc = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  );
+  const svc = adminSupabase();
 
   const { data: plansData } = await svc
     .from("payment_plans")

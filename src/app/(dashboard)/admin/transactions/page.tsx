@@ -1,8 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { ShieldAlert, Wallet } from "lucide-react";
 import TransactionManagementList from "@/components/admin/TransactionManagementList";
+import { adminSupabase } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -33,10 +33,7 @@ export default async function AdminTransactionsPage() {
   }
 
   // Bypass RLS using service role to query transaction entries
-  const supabaseAdmin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const supabaseAdmin = adminSupabase();
 
   const { data: transactions, error } = await supabaseAdmin
     .from("transactions")
