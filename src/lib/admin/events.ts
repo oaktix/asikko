@@ -1,5 +1,4 @@
 import { adminSupabase } from "@/lib/supabase/admin";
-import type { Database } from "@/types/database";
 
 export interface EventWithOrganizer {
   id: string;
@@ -73,7 +72,7 @@ function buildEmailMap(): Promise<Map<string, string>> {
   });
 }
 
-export async function getEventsWithOrganizers(): Promise<EventWithOrganizer[]> {
+export async function getEventsWithOrganizers(): Promise<EventItem[]> {
   const admin = adminSupabase();
 
   const { data: events, error } = await admin
@@ -96,16 +95,30 @@ export async function getEventsWithOrganizers(): Promise<EventWithOrganizer[]> {
 
   const emailMap = await buildEmailMap();
 
-  return (events ?? []).map((e) => ({
-    ...e,
-    capacity_sold: e.tickets?.[0]?.count ?? 0,
-    organizer: {
-      id: e.organizer?.id ?? e.organizer_id,
-      full_name: e.organizer?.full_name,
-      email: e.organizer?.id ? emailMap.get(e.organizer.id) : null,
-      vendor_details: e.organizer?.vendor_details,
-    },
-  })) as EventWithOrganizer[];
+return (events ?? []).map((e) => ({
+  id: e.id,
+  title: e.title,
+  slug: e.slug,
+  status: e.status as EventItem['status'],
+  start_date: e.start_date,
+  end_date: e.end_date,
+  max_attendees: e.max_attendees,
+  featured_image: e.featured_image,
+  ticket_types: [],
+  absorb_fees: e.absorb_fees,
+  allow_flexpay: e.allow_flexpay,
+  commission_percent: e.commission_percent,
+  capacity_sold: e.capacity_sold ?? 0,
+  organizer: e.organizer
+    ? {
+        id: e.organizer.id,
+        full_name: e.organizer.full_name,
+        email: e.organizer.email,
+        vendor_details: e.organizer.vendor_details,
+      }
+    : null,
+  created_at: e.created_at,
+}))
 }
 
 export async function getVendorProfilesWithEmails(): Promise<{

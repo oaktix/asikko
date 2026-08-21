@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { ShieldAlert, Calendar, Plus } from "lucide";
+import { ShieldAlert, Calendar, Plus } from "lucide-react";
 import Link from "next/link";
 import EventManagementList from "@/components/admin/EventManagementList";
 import { getEventsWithOrganizers } from "@/lib/admin/events";
