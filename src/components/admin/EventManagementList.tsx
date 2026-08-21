@@ -4,35 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Search, Calendar, MapPin, Trash2, ShieldAlert, CheckCircle2, AlertCircle, RefreshCw, Eye, Pencil } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-
-interface EventItem {
-  id: string;
-  title: string;
-  slug: string | null;
-  status: 'draft' | 'published' | 'sold_out' | 'completed' | 'cancelled';
-  start_date: string;
-  end_date: string | null;
-  max_attendees: number | null;
-  featured_image: string | null;
-  venue_details?: {
-    name?: string | null;
-    address?: string | null;
-  };
-  ticket_types: unknown[];
-  absorb_fees: boolean;
-  allow_flexpay: boolean;
-  commission_percent: number | null;
-  capacity_sold: number;
-  organizer?: {
-    id: string;
-    full_name: string | null;
-    email: string | null;
-    vendor_details?: {
-      business_name?: string | null;
-    };
-  } | null;
-  created_at: string;
-}
+import { EventItem } from "@/lib/admin/events";
 
 interface EventManagementProps {
   initialEvents: EventItem[];
