@@ -1,21 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Search, ShieldCheck, ShieldAlert, CheckCircle, Clock, User, Phone, Mail, Award } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 interface VendorProfile {
   id: string;
-  full_name: string;
-  email: string;
-  phone?: string;
+  full_name: string | null;
+  email: string | null;
+  phone: string | null;
   vendor_details?: {
-    business_name?: string;
-    verified?: boolean;
-    tax_id?: string;
-    bio?: string;
-  };
+    business_name?: string | null;
+    verified?: boolean | null;
+    tax_id?: string | null;
+    bio?: string | null;
+  } | null;
   created_at: string;
+  role?: string;
 }
 
 interface VendorManagementProps {

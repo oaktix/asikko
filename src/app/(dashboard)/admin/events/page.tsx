@@ -1,9 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
-import { ShieldAlert, Calendar, Plus } from "lucide-react";
+import { ShieldAlert, Calendar, Plus } from "lucide";
 import Link from "next/link";
 import EventManagementList from "@/components/admin/EventManagementList";
+import { getEventsWithOrganizers } from "@/lib/admin/events";
 
 export const dynamic = "force-dynamic";
 
@@ -33,28 +33,7 @@ export default async function AdminEventsPage() {
     );
   }
 
-  // Fetch all events including information about their organizers
-  const supabaseAdmin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
-
-  const { data: events, error } = await supabaseAdmin
-    .from("events")
-    .select(`
-      *,
-      organizer:profiles (
-        full_name,
-        email,
-        vendor_details
-      )
-    `)
-    .is("deleted_at", null)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Failed to query events inside admin page:", error.message);
-  }
+  const events = await getEventsWithOrganizers();
 
   return (
     <div className="space-y-6">

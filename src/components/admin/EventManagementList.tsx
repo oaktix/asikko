@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Search, Calendar, MapPin, Trash2, ShieldAlert, CheckCircle2, AlertCircle, RefreshCw, Eye, Pencil } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -8,19 +8,30 @@ import { createClient } from "@/lib/supabase/client";
 interface EventItem {
   id: string;
   title: string;
-  slug: string;
+  slug: string | null;
   status: 'draft' | 'published' | 'sold_out' | 'completed' | 'cancelled';
   start_date: string;
-  max_attendees?: number;
-  featured_image?: string;
-  venue_details?: { name?: string; address?: string };
-  ticket_types?: unknown[];
-  absorb_fees?: boolean;
-  organizer?: {
-    full_name?: string;
-    email?: string;
-    vendor_details?: { business_name?: string };
+  end_date: string | null;
+  max_attendees: number | null;
+  featured_image: string | null;
+  venue_details?: {
+    name?: string | null;
+    address?: string | null;
   };
+  ticket_types: unknown[];
+  absorb_fees: boolean;
+  allow_flexpay: boolean;
+  commission_percent: number | null;
+  capacity_sold: number;
+  organizer?: {
+    id: string;
+    full_name: string | null;
+    email: string | null;
+    vendor_details?: {
+      business_name?: string | null;
+    };
+  } | null;
+  created_at: string;
 }
 
 interface EventManagementProps {

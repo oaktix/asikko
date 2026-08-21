@@ -1,8 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { ShieldCheck, ShieldAlert } from "lucide-react";
 import VendorManagementList from "@/components/admin/VendorManagementList";
+import { getVendorProfilesWithEmails } from "@/lib/admin/events";
 
 export const dynamic = "force-dynamic";
 
@@ -33,21 +33,7 @@ export default async function AdminVendorsPage() {
     );
   }
 
-  // Bypass RLS selectively using service role to fetch all users who are vendors
-  const supabaseAdmin = createAdminSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
-
-  const { data: vendors, error } = await supabaseAdmin
-    .from("profiles")
-    .select("*")
-    .eq("role", "vendor")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Failed to fetch vendors inside admin panel:", error.message);
-  }
+  const vendors = await getVendorProfilesWithEmails();
 
   return (
     <div className="space-y-6">
