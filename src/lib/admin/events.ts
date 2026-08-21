@@ -65,12 +65,11 @@ export async function getEventsWithOrganizers(): Promise<EventItem[]> {
     .select(`
       *,
       venue_details,
-      organizer:profiles (
+       organizer:profiles (
           id,
           full_name,
-          email,
           vendor_details
-      )
+        )
     `)
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
@@ -128,7 +127,7 @@ export async function getVendorProfilesWithEmails(): Promise<{
 
   const { data: profiles } = await admin
     .from("profiles")
-    .select("id, full_name, email, phone, vendor_details, created_at")
+    .select("id, full_name, phone, vendor_details, created_at")
     .eq("role", "vendor")
     .order("created_at", { ascending: false });
 

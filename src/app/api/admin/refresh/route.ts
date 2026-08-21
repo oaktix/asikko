@@ -59,7 +59,7 @@ export async function GET(req: Request) {
     case "vendors": {
       const { data: profiles } = await admin
         .from("profiles")
-        .select("id, full_name, email, phone, vendor_details, created_at")
+        .select("id, full_name, phone, vendor_details, created_at")
         .eq("role", "vendor")
         .order("created_at", { ascending: false });
       return NextResponse.json({
@@ -82,7 +82,6 @@ export async function GET(req: Request) {
           organizer:profiles (
             id,
             full_name,
-            email,
             vendor_details
           )
         `)
@@ -98,7 +97,7 @@ export async function GET(req: Request) {
               ? {
                   id: organizer.id,
                   full_name: organizer.full_name,
-                  email: organizer.email ?? emailById.get(organizer.id) ?? null,
+                  email: emailById.get(organizer.id) ?? null,
                   vendor_details: organizer.vendor_details,
                 }
               : null,
@@ -112,8 +111,7 @@ export async function GET(req: Request) {
         .select(`
           *,
           buyer:profiles (
-            full_name,
-            email
+            full_name
           ),
           event:events (
             title,
@@ -122,7 +120,19 @@ export async function GET(req: Request) {
         `)
         .order("created_at", { ascending: false });
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ data: data ?? [] });
+      const enriched = (data ?? []).map((t) => {
+        const buyer = t.buyer as { id?: string; full_name?: string } | null;
+        return {
+          ...t,
+          buyer: buyer
+            ? {
+                full_name: buyer.full_name ?? null,
+                email: emailById.get(buyer.id ?? "") ?? null,
+              }
+            : null,
+        };
+      });
+      return NextResponse.json({ data: enriched });
     }
     case "professionals": {
       const { data, error } = await admin

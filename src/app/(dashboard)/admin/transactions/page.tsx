@@ -40,8 +40,7 @@ export default async function AdminTransactionsPage() {
     .select(`
       *,
       buyer:profiles (
-        full_name,
-        email
+        full_name
       ),
       event:events (
         title,
