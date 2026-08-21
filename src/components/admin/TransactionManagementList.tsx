@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Search, DollarSign, Wallet, TrendingUp, Receipt, Calendar, ArrowUpRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { fetchAdminList } from "@/lib/admin/refresh";
 
 interface TransactionItem {
   id: string;
@@ -40,23 +41,11 @@ export default function TransactionManagementList({ initialTransactions }: Trans
         "postgres_changes",
         { event: "*", schema: "public", table: "transactions" },
         async () => {
-          const { data } = await supabase
-            .from("transactions")
-            .select(`
-              *,
-              buyer:profiles (
-                full_name,
-                email
-              ),
-              event:events (
-                title,
-                slug
-              )
-            `)
-            .order("created_at", { ascending: false });
-          if (data) {
-            setTransactions(data as unknown as TransactionItem[]);
-          }
+          // Re-query server-side with the service role. Re-querying here with
+          // the anon client returned zero rows (no admin RLS policy on
+          // transactions), wiping the ledger on any change.
+          const data = await fetchAdminList("transactions");
+          setTransactions(data as unknown as TransactionItem[]);
         }
       )
       .subscribe();
@@ -178,7 +167,7 @@ export default function TransactionManagementList({ initialTransactions }: Trans
                     if (buyerEmail === "Guest Checkout" && meta.email) {
                       buyerEmail = meta.email;
                     }
-                  } catch (e) {
+                  } catch {
                     paymentChan = "Transactpay";
                   }
                 }

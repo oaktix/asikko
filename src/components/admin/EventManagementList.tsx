@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { Search, Calendar, MapPin, Trash2, ShieldAlert, CheckCircle2, AlertCircle, RefreshCw, Eye, Pencil } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { EventItem } from "@/lib/admin/events";
+import { fetchAdminList } from "@/lib/admin/refresh";
 
 interface EventManagementProps {
   initialEvents: EventItem[];
@@ -24,21 +25,10 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
         "postgres_changes",
         { event: "*", schema: "public", table: "events" },
         async () => {
-          const { data } = await supabase
-            .from("events")
-            .select(`
-              *,
-              organizer:profiles (
-                full_name,
-                email,
-                vendor_details
-              )
-            `)
-            .is("deleted_at", null)
-            .order("created_at", { ascending: false });
-          if (data) {
-            setEvents(data as unknown as EventItem[]);
-          }
+          // Re-query server-side with the service role so the realtime
+          // refresh is not gated on the anon-client's RLS evaluation.
+          const data = await fetchAdminList("events");
+          setEvents(data as unknown as EventItem[]);
         }
       )
       .subscribe();

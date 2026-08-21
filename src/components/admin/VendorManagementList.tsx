@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import { Search, ShieldCheck, ShieldAlert, CheckCircle, Clock, User, Phone, Mail, Award } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Search, User, Phone, Mail, Award, CheckCircle, Clock, ShieldCheck, ShieldAlert } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { fetchAdminList } from "@/lib/admin/refresh";
 
 interface VendorProfile {
   id: string;
@@ -26,8 +27,6 @@ interface VendorManagementProps {
 export default function VendorManagementList({ initialVendors }: VendorManagementProps) {
   const [vendors, setVendors] = useState<VendorProfile[]>(initialVendors);
   const [search, setSearch] = useState("");
-  const [loadingId, setLoadingId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const supabase = createClient();
 
   useEffect(() => {
@@ -37,14 +36,11 @@ export default function VendorManagementList({ initialVendors }: VendorManagemen
         "postgres_changes",
         { event: "*", schema: "public", table: "profiles" },
         async () => {
-          const { data } = await supabase
-            .from("profiles")
-            .select("*")
-            .eq("role", "vendor")
-            .order("created_at", { ascending: false });
-          if (data) {
-            setVendors(data as unknown as VendorProfile[]);
-          }
+          // Re-query server-side with the service role so the realtime refresh
+          // is not gated on the anon-client's RLS evaluation, and so vendor
+          // emails (which live in auth.users) are still populated.
+          const data = await fetchAdminList("vendors");
+          setVendors(data as unknown as VendorProfile[]);
         }
       )
       .subscribe();
@@ -54,7 +50,7 @@ export default function VendorManagementList({ initialVendors }: VendorManagemen
     };
   }, [supabase]);
 
-  // Filter vendors based on search input
+// Filter vendors based on search input
   const filteredVendors = vendors.filter((v) => {
     const name = v.full_name?.toLowerCase() || "";
     const email = v.email?.toLowerCase() || "";
@@ -62,21 +58,15 @@ export default function VendorManagementList({ initialVendors }: VendorManagemen
     const term = search.toLowerCase();
     return name.includes(term) || email.includes(term) || bizName.includes(term);
   });
-const total = vendors.length;
-const verifiedCount = total;
-const pendingCount = 0;
 
+  const total = vendors.length;
+  const verifiedCount = vendors.filter(
+    (v) => v.vendor_details?.verified === true
+  ).length;
+  const pendingCount = total - verifiedCount;
 
   return (
     <div className="space-y-6">
-      {/* Diagnostics / Error Alert */}
-      {error && (
-        <div className="bg-[#FF3D1F]/10 border border-flame-500/20 text-flame-400 p-4 rounded-xl text-sm flex items-center gap-3">
-          <ShieldAlert className="w-5 h-5 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
-
       {/* Grid of Key Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="glass-card p-6 bg-zinc-900/40 border border-zinc-800 rounded-2xl flex items-center justify-between">
@@ -188,9 +178,15 @@ const pendingCount = 0;
                       </div>
                     </td>
                     <td className="px-6 py-5 text-center">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400">
-                        <ShieldCheck className="w-3.5 h-3.5" /> Verified
-                      </span>
+                      {vendor.vendor_details?.verified === true ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-bamboo-500/10 border border-bamboo-500/20 text-bamboo-400">
+                          <ShieldCheck className="w-3.5 h-3.5" /> Verified
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gold-500/10 border border-gold-500/20 text-gold-500">
+                          <ShieldAlert className="w-3.5 h-3.5" /> Pending
+                        </span>
+                      )}
                     </td>
                   </tr>
                 );

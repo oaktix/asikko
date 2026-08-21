@@ -71,7 +71,14 @@ export const ADMIN_SECTIONS: HealthSection[] = [
     icon: "🏪",
     fetchStats: async (supabase) => {
       const { count: total } = await supabase.from("profiles").select("id", { count: "exact", head: true }).eq("role", "vendor");
-      const { count: pending } = await supabase.from("profiles").select("id", { count: "exact", head: true }).eq("role", "vendor").eq("vendor_verified", false);
+      // Verification flag lives in the JSONB vendor_details column
+      // (vendor_details.verified), set by /api/admin/vendors/verify. There is no
+      // top-level `vendor_verified` column — querying it silently returns 0.
+      const { count: pending } = await supabase
+        .from("profiles")
+        .select("id", { count: "exact", head: true })
+        .eq("role", "vendor")
+        .filter("vendor_details->>verified", "is", "null");
       const p = pending ?? 0;
       return [
         { label: "Total Vendors", value: total ?? 0 },
