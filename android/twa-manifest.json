@@ -1,0 +1,61 @@
+{
+  "packageId": "com.asikko.app",
+  "host": "www.asikko.com",
+  "name": "Asikko",
+  "launcherName": "Asikko",
+  "display": "standalone",
+  "themeColor": "#0D0D0D",
+  "themeColorDark": "#0D0D0D",
+  "navigationColor": "#0D0D0D",
+  "navigationColorDark": "#0D0D0D",
+  "navigationDividerColor": "#0D0D0D",
+  "navigationDividerColorDark": "#0D0D0D",
+  "backgroundColor": "#0D0D0D",
+  "enableNotifications": true,
+  "startUrl": "/?source=pwa",
+  "iconUrl": "https://www.asikko.com/icon-512.png",
+  "maskableIconUrl": "https://www.asikko.com/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "asikko-release.keystore",
+    "alias": "asikko"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1",
+  "generatorApp": "Bubblewrap",
+  "webManifestUrl": "https://www.asikko.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://www.asikko.com/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "shortcuts": [
+    {
+      "name": "My Tickets",
+      "shortName": "Tickets",
+      "url": "/dashboard/tickets",
+      "chosenIconUrl": "https://www.asikko.com/icon-192.png"
+    },
+    {
+      "name": "Scan",
+      "shortName": "Scan",
+      "url": "/scan",
+      "chosenIconUrl": "https://www.asikko.com/icon-192.png"
+    },
+    {
+      "name": "Browse Events",
+      "shortName": "Browse",
+      "url": "/events",
+      "chosenIconUrl": "https://www.asikko.com/icon-192.png"
+    }
+  ]
+}
