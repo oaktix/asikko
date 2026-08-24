@@ -4,6 +4,7 @@ import { randomUUID } from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { sendEmail } from "@/lib/email";
 import { registrationShell } from "@/lib/email";
+import { resolvePlatformFeePercent } from "@/lib/fees";
 
 /**
  * Create a group order — "Buy as a group" for paid events.
@@ -104,7 +105,8 @@ export async function POST(req: Request) {
 
   const subtotal = effectivePrice * quantity;
   const absorbFees = event.absorb_fees || false;
-  let platformFeePercent = 4.0;
+  let defaultFeePercent: number | undefined;
+  let zeroFeeMode = false;
   const { data: configData } = await admin
     .from("system_configurations")
     .select("value")
@@ -112,8 +114,14 @@ export async function POST(req: Request) {
     .maybeSingle();
   if (configData?.value) {
     const val = configData.value as { percentage?: number; zero_fee_mode?: boolean };
-    platformFeePercent = val.zero_fee_mode ? 0 : val.percentage ?? 4.0;
+    defaultFeePercent = val.percentage;
+    zeroFeeMode = val.zero_fee_mode ?? false;
   }
+  // Precedence: zero_fee_mode > admin-set per-event override > global default.
+  const platformFeePercent = resolvePlatformFeePercent(
+    (event as { commission_percent?: number | null }).commission_percent,
+    { percentage: defaultFeePercent, zero_fee_mode: zeroFeeMode }
+  );
   const F = platformFeePercent / 100;
   let totalAmount = subtotal;
   if (F > 0 && !absorbFees) totalAmount = subtotal * (1 + F);

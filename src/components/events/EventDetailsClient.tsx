@@ -35,6 +35,7 @@ interface EventDetailsClientProps {
     end_date?: string;
     ticket_types: TicketType[];
     absorb_fees?: boolean;
+    commission_percent?: number | null;
     show_ticket_volume?: boolean;
     allow_flexpay?: boolean;
     pricing_type?: string;

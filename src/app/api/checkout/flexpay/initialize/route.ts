@@ -13,6 +13,7 @@ import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { validatePaymentAmount, round2 } from "@/lib/flexpay/engine";
 import { IN_PROGRESS_STATUSES, MIN_FIRST_PAYMENT_PCT } from "@/lib/flexpay/constants";
+import { resolvePlatformFeePercent } from "@/lib/fees";
 
 export async function POST(req: Request) {
   try {
@@ -214,8 +215,8 @@ export async function POST(req: Request) {
 
     // Platform fee (same config + absorb_fees rules as the full-payment path).
     const absorbFees = event.absorb_fees || false;
-    let platformFeePercent = 4.0;
     let zeroFeeMode = false;
+    let defaultFeePercent: number | undefined;
     const { data: configData } = await supabase
       .from("system_configurations")
       .select("value")
@@ -223,10 +224,14 @@ export async function POST(req: Request) {
       .maybeSingle();
     if (configData?.value) {
       const val = configData.value as { percentage?: number; zero_fee_mode?: boolean };
-      platformFeePercent = val.percentage ?? 4.0;
+      defaultFeePercent = val.percentage;
       zeroFeeMode = val.zero_fee_mode ?? false;
     }
-    if (zeroFeeMode) platformFeePercent = 0.0;
+    // Precedence: zero_fee_mode > admin-set per-event override > global default.
+    const platformFeePercent = resolvePlatformFeePercent(
+      (event as { commission_percent?: number | null }).commission_percent,
+      { percentage: defaultFeePercent, zero_fee_mode: zeroFeeMode }
+    );
 
     const F = platformFeePercent / 100;
     let platformFeeTotal = 0;

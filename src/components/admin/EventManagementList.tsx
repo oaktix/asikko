@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, Calendar, MapPin, Trash2, ShieldAlert, CheckCircle2, AlertCircle, RefreshCw, Eye, Pencil } from "lucide-react";
+import { Search, Calendar, MapPin, Trash2, ShieldAlert, CheckCircle2, AlertCircle, RefreshCw, Eye, Pencil, Percent } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { EventItem } from "@/lib/admin/events";
@@ -16,6 +16,9 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
   const [search, setSearch] = useState("");
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Per-event commission editor: { eventId, rawInput } while the overlay is open.
+  const [editingCommission, setEditingCommission] = useState<{ id: string; value: string } | null>(null);
+  const [commissionBusy, setCommissionBusy] = useState(false);
   const supabase = createClient();
 
   useEffect(() => {
@@ -100,6 +103,48 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
   const publishedCount = events.filter((e) => e.status === "published").length;
   const draftCount = events.filter((e) => e.status === "draft").length;
   const otherCount = total - publishedCount - draftCount;
+
+  /**
+   * Persist a per-event commission override. Empty input clears the override
+   * (null) so the event falls back to the global platform_markup percentage.
+   */
+  const handleSaveCommission = async () => {
+    if (!editingCommission) return;
+    const raw = editingCommission.value.trim();
+
+    let payload: number | null;
+    if (raw === "") {
+      payload = null; // clear override → use global default
+    } else {
+      const parsed = Number(raw);
+      if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) {
+        setError("Commission must be a number between 0 and 100 (leave blank to use the platform default).");
+        return;
+      }
+      payload = Number(parsed.toFixed(2));
+    }
+
+    setCommissionBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/events/commission", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ eventId: editingCommission.id, commissionPercent: payload }),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || "Failed to update commission");
+
+      setEvents((prev) =>
+        prev.map((e) => (e.id === editingCommission.id ? { ...e, commission_percent: payload } : e))
+      );
+      setEditingCommission(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error updating commission");
+    } finally {
+      setCommissionBusy(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -246,6 +291,29 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
                             </span>
                           )}
                         </div>
+                        <button
+                          onClick={() =>
+                            setEditingCommission({
+                              id: event.id,
+                              value:
+                                event.commission_percent !== null && event.commission_percent !== undefined
+                                  ? String(event.commission_percent)
+                                  : "",
+                            })
+                          }
+                          disabled={loadingId === event.id}
+                          title="Set a manual platform commission for this event"
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-colors cursor-pointer ${
+                            event.commission_percent !== null && event.commission_percent !== undefined
+                              ? "bg-gold-500/15 border border-gold-500/30 text-gold-400 hover:bg-gold-500/25"
+                              : "bg-white/5 border border-white/10 text-zinc-400 hover:text-zinc-200 hover:border-white/20"
+                          }`}
+                        >
+                          <Percent className="w-3 h-3" />
+                          {event.commission_percent !== null && event.commission_percent !== undefined
+                            ? `Commission ${event.commission_percent}% (custom)`
+                            : "Commission: default"}
+                        </button>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
@@ -311,6 +379,83 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
           </tbody>
         </table>
       </div>
+
+      {/* Per-event commission editor overlay */}
+      {editingCommission && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          onClick={() => !commissionBusy && setEditingCommission(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2">
+              <div className="w-9 h-9 rounded-lg bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400">
+                <Percent className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="font-bold text-zinc-100 text-sm">Set Event Commission</h3>
+                <p className="text-[11px] text-zinc-500 line-clamp-1">
+                  {events.find((e) => e.id === editingCommission.id)?.title || ""}
+                </p>
+              </div>
+            </div>
+
+            <label className="block space-y-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Commission %
+              </span>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                step={0.01}
+                autoFocus
+                value={editingCommission.value}
+                onChange={(e) =>
+                  setEditingCommission({ ...editingCommission, value: e.target.value })
+                }
+                placeholder="e.g. 7.5"
+                className="w-full bg-black/40 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-all font-medium"
+              />
+            </label>
+            <p className="text-[11px] text-zinc-500 leading-relaxed">
+              Leave blank and save to clear the override — the event will use the global
+              platform commission from System settings. Zero-Fee Mode (when ON) always wins.
+            </p>
+
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <button
+                onClick={() => setEditingCommission({ ...editingCommission, value: "" })}
+                disabled={commissionBusy}
+                className="px-3 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-zinc-200 hover:bg-white/5 transition-colors disabled:opacity-50"
+              >
+                Use default
+              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setEditingCommission(null)}
+                  disabled={commissionBusy}
+                  className="px-4 py-2 rounded-lg text-xs font-bold text-zinc-300 hover:bg-white/5 transition-colors disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSaveCommission}
+                  disabled={commissionBusy}
+                  className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-black text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1.5"
+                >
+                  {commissionBusy && (
+                    <span className="w-3 h-3 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                  )}
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

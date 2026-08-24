@@ -1,4 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
+import { adminSupabase } from "@/lib/supabase/admin";
+import { buildEmailMap } from "@/lib/admin/users";
 import { redirect } from "next/navigation";
 import { Wallet, ArrowDownCircle, CheckCircle2, Clock, History } from "lucide-react";
 import SettlementForm from "@/components/dashboard/SettlementForm";
@@ -64,26 +66,40 @@ export default async function OrganizerFinances() {
 
   const availableBalance = Math.max(0, totalSales - totalWithdrawnAndPending);
 
-  // Recent transactions list
-  let recentTransactions: { id?: string; amount?: number; paid_at?: string; profiles?: { full_name?: string; email?: string } | null; events?: { title?: string } | null }[] = [];
-  if (eventIds.length > 0) {
-    const { data: tx } = await supabase
-      .from("transactions")
-      .select(`
-        *,
-        profiles:buyer_id (
-          full_name,
-          email
-        ),
-        events:event_id (
-          title
-        )
-      `)
-      .in("event_id", eventIds)
-      .order("paid_at", { ascending: false })
-      .limit(10);
-    recentTransactions = tx || [];
-  }
+   // Recent transactions list
+   let recentTransactions: { id?: string; amount?: number; paid_at?: string; profiles?: { full_name?: string; email?: string } | null; events?: { title?: string } | null }[] = [];
+   if (eventIds.length > 0) {
+     const admin = adminSupabase();
+     const emailById = await buildEmailMap();
+     const { data: tx } = await admin
+       .from("transactions")
+       .select(`
+         *,
+         profiles:buyer_id (
+           id,
+           full_name
+         ),
+         events:event_id (
+           title
+         )
+       `)
+       .in("event_id", eventIds)
+       .order("paid_at", { ascending: false })
+       .limit(10);
+     recentTransactions = (tx || []).map((t) => {
+       const profile = t.profiles as { id?: string; full_name?: string | null } | null;
+       return {
+         ...t,
+         profiles: profile
+           ? {
+               id: profile.id,
+               full_name: profile.full_name ?? null,
+               email: profile.id ? emailById.get(profile.id) ?? null : null,
+             }
+           : null,
+       };
+     });
+   }
 
   return (
     <div className="space-y-8 pb-12">

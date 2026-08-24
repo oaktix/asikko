@@ -16,7 +16,8 @@ venue_details: {
   ticket_types: unknown[];
   absorb_fees: boolean;
   allow_flexpay: boolean;
-  commission_percent: number | null;
+  /** Admin-set per-event platform fee (%). null/undefined = use global default. */
+  commission_percent?: number | null;
   capacity_sold: number;
   organizer: {
     id: string;

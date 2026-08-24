@@ -12,6 +12,7 @@ import { getMarketplaceCampaigns } from "@/lib/referrals/marketplace";
 import CampaignCard from "@/components/amplify/CampaignCard";
 import Link from "next/link";
 import HeroLiveStageBackground from "@/components/home/HeroLiveStageBackground";
+import { resolvePlatformFeePercent } from "@/lib/fees";
 import { HiMagnifyingGlass, HiArrowRight, HiTicket, HiShieldCheck, HiBolt, HiSparkles, HiRocketLaunch, HiUserGroup, HiPaperAirplane, HiShare } from "react-icons/hi2";
 import type { Metadata } from 'next';
 
@@ -36,6 +37,20 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 export default async function Home() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+
+  // Live global platform fee for the homepage stat. Honors zero_fee_mode and
+  // falls back to the 4% default when the config row is missing/unreadable.
+  const { data: markupRow } = await supabase
+    .from("system_configurations")
+    .select("value")
+    .eq("key", "platform_markup")
+    .maybeSingle();
+  const markupConfig = (markupRow?.value ?? null) as {
+    percentage?: number;
+    zero_fee_mode?: boolean;
+  } | null;
+  const platformFeePercent = resolvePlatformFeePercent(null, markupConfig);
+  const zeroFeeActive = markupConfig?.zero_fee_mode === true;
 
   // Fetch all events for homepage
   const { data: dbEvents } = await supabase
@@ -479,9 +494,23 @@ export default async function Home() {
               </div>
 
               <div className="lg:col-span-2 grid grid-cols-2 gap-4">
+                {zeroFeeActive && (
+                  <div className="col-span-2 rounded-2xl border border-bamboo-500/40 bg-bamboo-500/10 px-5 py-4 text-center">
+                    <p className="text-sm font-bold font-heading text-bamboo-700 dark:text-bamboo-400">
+                      Zero fees, all vibes.
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      For now, we&apos;re not taking a kobo from your ticket sales — our gift to
+                      your event. Every naira on your gate stays exactly where it belongs: with you.
+                    </p>
+                  </div>
+                )}
                 {[
                   { title: "0%", desc: "Setup fees" },
-                  { title: "4%", desc: "Platform fee" },
+                  {
+                    title: zeroFeeActive ? "₦0" : `${platformFeePercent}%`,
+                    desc: zeroFeeActive ? "Platform fee · our gift" : "Platform fee",
+                  },
                   { title: "24h", desc: "Payout time" },
                   { title: "QR", desc: "Instant check-in" }
                 ].map((stat, i) => (

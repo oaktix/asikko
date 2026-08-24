@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { resolvePlatformFeePercent } from "@/lib/fees";
 
 export async function POST(req: Request) {
   try {
@@ -149,8 +150,8 @@ export async function POST(req: Request) {
     // 7. Calculate expected platform fee and vendor net
     const absorbFees = event.absorb_fees || false;
 
-    let platformFeePercent = 4.0;
     let zeroFeeMode = false;
+    let defaultFeePercent: number | undefined;
     const { data: configData } = await supabase
       .from("system_configurations")
       .select("value")
@@ -159,13 +160,15 @@ export async function POST(req: Request) {
 
     if (configData?.value) {
       const val = configData.value as { percentage?: number; zero_fee_mode?: boolean };
-      platformFeePercent = val.percentage ?? 4.0;
+      defaultFeePercent = val.percentage;
       zeroFeeMode = val.zero_fee_mode ?? false;
     }
 
-    if (zeroFeeMode) {
-      platformFeePercent = 0.0;
-    }
+    // Precedence: zero_fee_mode > admin-set per-event override > global default.
+    const platformFeePercent = resolvePlatformFeePercent(
+      (event as { commission_percent?: number | null }).commission_percent,
+      { percentage: defaultFeePercent, zero_fee_mode: zeroFeeMode }
+    );
 
     const F = platformFeePercent / 100;
     let platform_fee = 0;

@@ -19,7 +19,7 @@ export interface RegistrationTicketRow {
     virtual_details: { platform?: string; link?: string; password?: string } | null;
     featured_image: string | null;
   } | null;
-  profiles: { email: string | null; full_name: string | null } | null;
+  profiles: { full_name: string | null } | null;
 }
 
 /**
@@ -84,7 +84,7 @@ export async function loadAndAuthorizeRegistrations(req: Request): Promise<
       events:event_id (
         id, title, type, organizer_id, start_date, venue_details, virtual_details, featured_image
       ),
-      profiles:buyer_id ( email, full_name )
+      profiles:buyer_id ( full_name )
     `
     )
     .in("id", ticketIds);
@@ -106,12 +106,11 @@ export async function loadAndAuthorizeRegistrations(req: Request): Promise<
   return { service, tickets: rows, userId: user.id };
 }
 
-/** Resolve the buyer email for a ticket, falling back to the auth admin API. */
+/** Resolve the buyer email for a ticket via the auth admin API. */
 export async function resolveBuyerEmail(
   service: ServiceClient,
   ticket: RegistrationTicketRow
 ): Promise<string | null> {
-  if (ticket.profiles?.email) return ticket.profiles.email;
   if (ticket.buyer_id) {
     const { data } = await service.auth.admin.getUserById(ticket.buyer_id);
     return data?.user?.email ?? null;

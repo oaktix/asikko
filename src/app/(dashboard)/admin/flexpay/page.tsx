@@ -61,14 +61,16 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
   const allPlans = (plansData as PaymentPlan[]) ?? [];
 
   // Buyer emails for display + search.
+  // profiles has no email column — resolve from auth.users via service role.
   const userIds = [...new Set(allPlans.map((p) => p.user_id))];
   const emailById = new Map<string, string>();
   const nameById = new Map<string, string>();
   if (userIds.length > 0) {
-    const { data: profiles } = await svc.from("profiles").select("id, email, full_name").in("id", userIds);
-    for (const pr of profiles ?? []) {
-      if (pr.email) emailById.set(pr.id, pr.email);
-      if (pr.full_name) nameById.set(pr.id, pr.full_name);
+    for (const uid of userIds) {
+      const { data: authUser } = await svc.auth.admin.getUserById(uid);
+      if (authUser?.user?.email) emailById.set(uid, authUser.user.email);
+      const fullName = authUser?.user?.user_metadata?.full_name;
+      if (fullName) nameById.set(uid, String(fullName));
     }
   }
 
@@ -168,8 +170,12 @@ export default async function AdminFlexPayPage({ searchParams }: { searchParams:
   }
   const refundUserIds = [...new Set(refunds.map((r) => r.user_id))];
   if (refundUserIds.length > 0) {
-    const { data: rProfiles } = await svc.from("profiles").select("id, email").in("id", refundUserIds);
-    for (const pr of rProfiles ?? []) if (pr.email) emailById.set(pr.id, pr.email);
+    for (const uid of refundUserIds) {
+      if (!emailById.has(uid)) {
+        const { data: authUser } = await svc.auth.admin.getUserById(uid);
+        if (authUser?.user?.email) emailById.set(uid, authUser.user.email);
+      }
+    }
   }
   const refundRows: AdminRefundRow[] = refunds.map((r) => ({
     id: r.id,

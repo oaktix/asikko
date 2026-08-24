@@ -7,6 +7,7 @@ import TransactpayButton from "../checkout/TransactpayButton";
 import FlexPayPanel from "../checkout/FlexPayPanel";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { resolvePlatformFeePercent } from "@/lib/fees";
 
 /** A single per-attendee registration question configured on the event. */
 interface RegistrationField {
@@ -45,6 +46,7 @@ interface TicketSelectionModalProps {
     title: string;
     slug: string;
     absorb_fees?: boolean;
+    commission_percent?: number | null;
     show_ticket_volume?: boolean;
     allow_flexpay?: boolean;
     start_date?: string;
@@ -144,18 +146,24 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           .maybeSingle();
         if (data?.value) {
           const val = data.value as { zero_fee_mode?: boolean; percentage?: number };
-          if (val.zero_fee_mode) {
-            setPlatformFeePercent(0);
-          } else if (typeof val.percentage === 'number') {
-            setPlatformFeePercent(val.percentage);
-          }
+          setPlatformFeePercent(
+            resolvePlatformFeePercent(event.commission_percent, {
+              percentage: val.percentage,
+              zero_fee_mode: val.zero_fee_mode,
+            })
+          );
+        } else {
+          // No global config row — still honor a per-event override.
+          setPlatformFeePercent(
+            resolvePlatformFeePercent(event.commission_percent, null)
+          );
         }
       } catch (err) {
         console.error("Error loading platform markup:", err);
       }
     };
     fetchConfig();
-  }, []);
+  }, [event.commission_percent]);
 
   // Recalculate discount if quantity updates
   useEffect(() => {

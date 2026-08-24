@@ -52,37 +52,61 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "At least one recipient is required for individual send." }, { status: 400 });
     }
   } else {
-    let query = admin.from("profiles").select("full_name, email").not("email", "is", null);
-
-    if (target === "attendees") {
-      query = query.eq("role", "user");
-    } else if (target === "vendors") {
-      query = query.eq("role", "vendor");
-    } else if (target === "professionals") {
+    if (target === "professionals") {
       const { data: profs } = await admin
         .from("professionals")
         .select("professional_name, email, user_id")
         .eq("status", "approved");
 
       const profRecipients: { email: string; name: string }[] = [];
+      // Emails live in auth.users (the professionals.email column may hold the auth email).
       for (const p of profs || []) {
         if (p.email) {
           profRecipients.push({ email: p.email, name: p.professional_name });
         } else if (p.user_id) {
-          const { data: profile } = await admin.from("profiles").select("email, full_name").eq("id", p.user_id).maybeSingle();
-          if (profile?.email) profRecipients.push({ email: profile.email, name: profile.full_name || p.professional_name });
+          const { data: authUser } = await admin.auth.admin.getUserById(p.user_id);
+          if (authUser?.user?.email) {
+            profRecipients.push({
+              email: authUser.user.email,
+              name: authUser.user.user_metadata?.full_name || p.professional_name,
+            });
+          }
         }
       }
       recipients = profRecipients;
-      (query as any) = null;
-    }
+    } else {
+      // profiles has no email column — fetch IDs/names here, then resolve emails
+      // from auth.users via the service-role admin SDK.
+      const roleFilter = target === "attendees" ? "user" : target === "vendors" ? "vendor" : null;
 
-    if (target !== "professionals") {
-      const { data: profiles } = await (query as any);
-      recipients = (profiles || []).map((p: any) => ({
-        email: p.email,
-        name: p.full_name || p.email?.split("@")[0] || "Member",
-      }));
+      let { data: profiles } = await admin
+        .from("profiles")
+        .select("id, full_name")
+        .eq(roleFilter ? "role" : "id", roleFilter ?? null);
+
+      if (roleFilter) {
+        ({ data: profiles } = await admin
+          .from("profiles")
+          .select("id, full_name")
+          .eq("role", roleFilter));
+      }
+
+      const profileMap = new Map<string, string>();
+      for (const p of profiles || []) {
+        const { data: authUser } = await admin.auth.admin.getUserById(p.id);
+        if (authUser?.user?.email) {
+          profileMap.set(p.id, authUser.user.email);
+        }
+      }
+
+      recipients = (profiles || []).map((p) => {
+        const email = profileMap.get(p.id);
+        if (!email) return null;
+        return {
+          email,
+          name: p.full_name || email.split("@")[0] || "Member",
+        };
+      }).filter((r): r is { email: string; name: string } => r !== null);
     }
   }
 

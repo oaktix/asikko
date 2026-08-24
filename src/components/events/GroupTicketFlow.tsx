@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { X, Users, Copy, Check, Link2, Trash2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { toast } from "sonner";
+import { resolvePlatformFeePercent } from "@/lib/fees";
 
 const NGN = (n: number) => `₦${Number(n || 0).toLocaleString()}`;
 
@@ -12,6 +13,7 @@ interface GroupModalProps {
     id: string;
     title: string;
     absorb_fees?: boolean;
+    commission_percent?: number | null;
     order_max?: number | null;
   };
   ticketType: {
@@ -65,9 +67,11 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
 
   const total = useMemo(() => {
     const subtotal = effectivePrice * quantity;
-    const F = event.absorb_fees ? 0 : 0.04;
+    // Display-only mirror of /api/group-orders: per-event override wins over
+    // the 4% default (the API remains authoritative on submit).
+    const F = event.absorb_fees ? 0 : resolvePlatformFeePercent(event.commission_percent, null) / 100;
     return Math.round(subtotal * (1 + F) * 100) / 100;
-  }, [effectivePrice, quantity, event.absorb_fees]);
+  }, [effectivePrice, quantity, event.absorb_fees, event.commission_percent]);
 
   const share = useMemo(() => Math.round((total / quantity) * 100) / 100, [total, quantity]);
 

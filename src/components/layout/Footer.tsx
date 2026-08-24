@@ -112,6 +112,11 @@ export default function Footer({ theme = "light" }: FooterProps) {
               </Link>
             </li>
             <li>
+              <Link href="/tickets/recover" className="hover:text-[#FF3D1F] transition-colors">
+                Recover Tickets
+              </Link>
+            </li>
+            <li>
               <Link href="/amplify" className="hover:text-[#FF3D1F] transition-colors">
                 Amplify
               </Link>

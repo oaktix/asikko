@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
-import { HiChevronDown, HiChevronRight, HiBars3, HiXMark, HiRocketLaunch, HiWallet, HiBriefcase, HiUserGroup, HiPaperAirplane, HiShare, HiSquares2X2, HiArrowRightOnRectangle } from "react-icons/hi2";
+import { HiChevronDown, HiChevronRight, HiBars3, HiXMark, HiRocketLaunch, HiWallet, HiBriefcase, HiUserGroup, HiPaperAirplane, HiShare, HiSquares2X2, HiArrowRightOnRectangle, HiTicket } from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/mobile/security/wipe";
 
@@ -25,6 +25,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
     { href: "/features/flexpay-chip-in", label: "FlexPay Chip-In", desc: "Let someone chip in toward your ticket.", Icon: HiShare },
     { href: "/features/group-orders", label: "Group Orders", desc: "One order. Your whole crew.", Icon: HiUserGroup },
     { href: "/features/ticket-transfers", label: "Ticket Transfers", desc: "Plans changed? Pass it on.", Icon: HiPaperAirplane },
+    { href: "/tickets/recover", label: "Recover Tickets", desc: "Lost them? We'll resend.", Icon: HiTicket },
     { href: "/professionals", label: "Professionals", desc: "Hire vetted event pros.", Icon: HiBriefcase },
   ];
 

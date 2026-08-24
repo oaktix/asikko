@@ -1,10 +1,12 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient as createServerSupabase } from "@/lib/supabase/server";
+import { adminSupabase } from "@/lib/supabase/admin";
+import { buildEmailMap } from "@/lib/admin/users";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 export async function POST(req: Request) {
   try {
-    const supabase = await createClient();
+    const supabase = await createServerSupabase();
     
     // 1. Authenticate User
     const { data: { user } } = await supabase.auth.getUser();
@@ -29,14 +31,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Event not found or not owned by you" }, { status: 404 });
     }
 
-    // 3. Fetch Ticket Holders
-    const { data: tickets, error: ticketsError } = await supabase
+    // 3. Fetch Ticket Holders (service role bypasses RLS + resolves buyer emails
+    //    via auth.users, since profiles has no email column).
+    const admin = adminSupabase();
+    const emailById = await buildEmailMap();
+
+    const { data: tickets, error: ticketsError } = await admin
       .from("tickets")
       .select(`
         id,
         buyer_id,
         profiles:buyer_id (
-          email,
           full_name
         )
       `)
@@ -46,13 +51,20 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Failed to fetch event attendees" }, { status: 500 });
     }
 
-    const recipients = tickets
-      ?.map((t) => t.profiles as { email?: string; full_name?: string })
-      .filter((p) => p && p.email);
+    const recipients = (tickets || [])
+      .map((t) => {
+        const profile = t.profiles as { full_name?: string | null } | null;
+        const buyerId = t.buyer_id as string | null | undefined;
+        return {
+          email: emailById.get(buyerId ?? "") ?? null,
+          full_name: profile?.full_name ?? null,
+        };
+      })
+      .filter((r) => r.email);
 
     // Deduplicate emails
-    const uniqueRecipients = Array.from(new Set(recipients?.map((r) => r.email)))
-      .map((email) => recipients?.find((r) => r.email === email));
+    const uniqueRecipients = Array.from(new Set(recipients.map((r) => r.email)))
+      .map((email) => recipients.find((r) => r.email === email));
 
     const recipientCount = uniqueRecipients.length;
 

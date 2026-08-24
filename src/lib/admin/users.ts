@@ -14,7 +14,7 @@ export interface AdminUserRow {
 }
 
 /** Build an id -> email map from auth.users, paging through all users. */
-async function buildEmailMap(): Promise<Map<string, string>> {
+export async function buildEmailMap(): Promise<Map<string, string>> {
   const admin = adminSupabase();
   const emailById = new Map<string, string>();
   const perPage = 1000;

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Download, ArrowUpDown, Check, X, Loader2, ArrowRightLeft } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { fetchOrganizerAttendees } from "@/lib/organizer/refresh";
 
 interface Profile {
   id?: string;
@@ -65,6 +67,8 @@ interface Ticket {
 interface AttendeeTableProps {
   initialTickets: Ticket[];
   events: Event[];
+  /** Pre-select the registration-status filter (e.g. "pending" for approvals view). */
+  initialRegStatus?: string | null;
 }
 
 type RegAction = "approve" | "reject" | "waitlist";
@@ -119,15 +123,40 @@ function csvCell(value: unknown): string {
   return s;
 }
 
-export default function AttendeeTable({ initialTickets, events }: AttendeeTableProps) {
+export default function AttendeeTable({ initialTickets, events, initialRegStatus }: AttendeeTableProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedEvent, setSelectedEvent] = useState("all");
-  const [selectedStatus, setSelectedStatus] = useState("all");
+  const [selectedStatus, setSelectedStatus] = useState(initialRegStatus || "all");
   const [tickets, setTickets] = useState(initialTickets);
   const [sortConfig, setSortConfig] = useState<{ key: string; direction: "asc" | "desc" } | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
   const [bulkBusy, setBulkBusy] = useState(false);
+  const supabase = createClient();
+
+  useEffect(() => {
+    const channel = supabase
+      .channel("organizer-attendees-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "tickets" },
+        async () => {
+          // Re-query server-side via the service-role endpoint so the realtime
+          // refresh is not gated on the anon-client's RLS evaluation (mirrors
+          // the admin list components). A failed refresh returns null and keeps
+          // the current rows rather than wiping the table.
+          const data = await fetchOrganizerAttendees();
+          if (data !== null) {
+            setTickets(data as unknown as Ticket[]);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [supabase]);
 
   const handleSort = (key: string) => {
     let direction: "asc" | "desc" = "asc";
@@ -295,6 +324,9 @@ export default function AttendeeTable({ initialTickets, events }: AttendeeTableP
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
+    // Runs in click-handler scope (not render) — react-hooks/purity cannot
+    // see through the closure.
+    // eslint-disable-next-line react-hooks/purity
     link.setAttribute("download", `attendees_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
