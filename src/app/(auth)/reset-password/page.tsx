@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { Loader2, ShieldCheck, Eye, EyeOff } from "lucide-react";
@@ -13,8 +13,18 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  // Session check: this page only makes sense after OTP verification or an
+  // emailed recovery link. Anyone landing here cold gets bounced to the flow.
+  const [sessionState, setSessionState] = useState<"checking" | "ok" | "missing">("checking");
   const router = useRouter();
   const supabase = createClient();
+
+  useEffect(() => {
+    supabase.auth
+      .getUser()
+      .then(({ data: { user } }) => setSessionState(user ? "ok" : "missing"))
+      .catch(() => setSessionState("missing"));
+  }, [supabase]);
 
   async function handleReset(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,7 +73,25 @@ export default function ResetPasswordPage() {
       </Link>
 
       <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 shadow-sm">
-        {success ? (
+        {sessionState === "checking" ? (
+          <div className="flex flex-col items-center text-center py-8">
+            <Loader2 className="w-6 h-6 animate-spin text-[#FF3D1F]" />
+            <p className="text-zinc-500 text-sm mt-3">Checking your session…</p>
+          </div>
+        ) : sessionState === "missing" ? (
+          <div className="text-center py-4">
+            <h2 className="text-xl font-bold font-heading text-zinc-900 mb-2">Session expired</h2>
+            <p className="text-zinc-500 text-sm mb-5">
+              Your password reset session isn&apos;t active. Start the flow again to get a fresh code.
+            </p>
+            <Link
+              href="/forgot-password"
+              className="inline-block w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold transition-all"
+            >
+              Back to forgot password
+            </Link>
+          </div>
+        ) : success ? (
           <div className="flex flex-col items-center text-center py-4">
             <div className="w-16 h-16 rounded-full bg-DAFB71 flex items-center justify-center mb-4 border border-bamboo-200">
               <ShieldCheck className="w-8 h-8 text-DAFB71" />

@@ -35,12 +35,14 @@ export default async function OrganizerProfilePage({ params }: PageProps) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  // Use admin client to fetch organizer profile (bypasses RLS for profile lookup)
+  // Use admin client to fetch organizer profile (bypasses RLS for profile lookup).
+  // NOTE: profiles has no email column — selecting it makes the whole query fail
+  // (PGRST204) and this page 404. Emails live in auth.users (see buildEmailMap).
   const admin = adminSupabase();
 
   const { data: profile } = await admin
     .from("profiles")
-    .select("id, full_name, avatar_url, vendor_details, email, created_at")
+    .select("id, full_name, avatar_url, vendor_details, created_at")
     .eq("id", id)
     .eq("role", "vendor")
     .maybeSingle();

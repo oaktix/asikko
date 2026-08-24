@@ -14,21 +14,9 @@ interface StaffScanner {
   id: string;
   staff_id: string;
   event_id: string;
-  profiles: {
-    full_name: string | null;
-    email: string | null;
-  } | null;
-  events: {
-    title: string;
-  } | null;
-}
-
-interface ScannerRow {
-  id: string;
-  staff_id: string;
-  event_id: string;
-  profiles: { full_name: string | null; email: string | null } | { full_name: string | null; email: string | null }[] | null;
-  events: { title: string } | { title: string }[] | null;
+  full_name: string | null;
+  email: string | null;
+  event_title: string | null;
 }
 
 export default function TeamAccessPage() {
@@ -66,36 +54,17 @@ export default function TeamAccessPage() {
         setSelectedEventId(eventsData[0].id);
       }
 
-      // 2. Fetch scanner staff assigned to those events
+      // 2. Fetch scanner staff via the server route — it resolves staff emails
+      // from auth.users (profiles has no email column) with the service role.
       const eventIds = eventsData?.map((e) => e.id) || [];
       if (eventIds.length > 0) {
-        const { data: scannersData, error: scannersError } = await supabase
-          .from("scanners")
-          .select(`
-            id,
-            staff_id,
-            event_id,
-            profiles:staff_id (
-              full_name,
-              email
-            ),
-            events:event_id (
-              title
-            )
-          `)
-          .in("event_id", eventIds);
-
-        if (scannersError) throw scannersError;
-
-        const castedScanners: StaffScanner[] = (scannersData as ScannerRow[] || []).map((s) => ({
-          id: s.id,
-          staff_id: s.staff_id,
-          event_id: s.event_id,
-          profiles: Array.isArray(s.profiles) ? s.profiles[0] : s.profiles,
-          events: Array.isArray(s.events) ? s.events[0] : s.events,
-        }));
-
-        setScanners(castedScanners);
+        const res = await fetch("/api/organizer/team");
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || "Failed to load scanner staff.");
+        }
+        const data = await res.json();
+        setScanners((data.scanners as StaffScanner[]) || []);
       } else {
         setScanners([]);
       }
@@ -127,53 +96,15 @@ export default function TeamAccessPage() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Unauthorized session.");
 
-      // 1. Find profile by email address
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("id, full_name, role")
-        .eq("email", email.trim().toLowerCase())
-        .maybeSingle();
-
-      if (profileError) throw profileError;
-
-      if (!profile) {
-        throw new Error(
-          "No user account found with this email. Please ask your staff member to register on ASIKKO first."
-        );
-      }
-
-      // 2. Check if already assigned to this event
-      const { data: existingAssignment, error: checkError } = await supabase
-        .from("scanners")
-        .select("id")
-        .eq("staff_id", profile.id)
-        .eq("event_id", selectedEventId)
-        .maybeSingle();
-
-      if (checkError) throw checkError;
-
-      if (existingAssignment) {
-        throw new Error(
-          "This staff member is already assigned to scan tickets for the selected event."
-        );
-      }
-
-      // 3. Add to scanners table
-      const { error: insertError } = await supabase.from("scanners").insert({
-        staff_id: profile.id,
-        event_id: selectedEventId,
-        assigned_by: user.id,
+      // Server route resolves the account by email via auth.users, guards
+      // duplicates/ownership, inserts the scanner, and upgrades user→staff.
+      const res = await fetch("/api/organizer/team", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), eventId: selectedEventId }),
       });
-
-      if (insertError) throw insertError;
-
-      // 4. Upgrade role to staff if they are currently a regular user
-      if (profile.role === "user") {
-        await supabase
-          .from("profiles")
-          .update({ role: "staff" })
-          .eq("id", profile.id);
-      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Failed to add staff member.");
 
       setSuccessMsg("Staff member added successfully!");
       setEmail("");
@@ -199,8 +130,13 @@ export default function TeamAccessPage() {
     setErrorMsg(null);
 
     try {
-      const { error } = await supabase.from("scanners").delete().eq("id", scannerId);
-      if (error) throw error;
+      const res = await fetch("/api/organizer/team", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scannerId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Failed to remove staff member.");
       setSuccessMsg("Staff member removed successfully.");
       fetchData();
     } catch (err: unknown) {
@@ -352,14 +288,14 @@ export default function TeamAccessPage() {
                       <tr key={scanner.id} className="hover:bg-zinc-50/50 transition-colors">
                         <td className="p-4">
                           <p className="font-bold text-zinc-800">
-                            {scanner.profiles?.full_name || "ASIKKO User"}
+                            {scanner.full_name || "ASIKKO User"}
                           </p>
                           <p className="text-xs text-zinc-400">
-                            {scanner.profiles?.email || "No email"}
+                            {scanner.email || "No email"}
                           </p>
                         </td>
                         <td className="p-4 text-zinc-700 font-semibold">
-                          {scanner.events?.title || "Unknown Event"}
+                          {scanner.event_title || "Unknown Event"}
                         </td>
                         <td className="p-4 text-right">
                           <button

@@ -16,6 +16,7 @@
  */
 import QRCode from "qrcode";
 import { randomInt } from "crypto";
+import { findUserIdByEmail } from "@/lib/admin/users";
 
 /**
  * The codebase uses loosely-typed service-role Supabase clients (no generated
@@ -280,18 +281,16 @@ export async function resolveHolder(
     }
   }
 
-  // Email-only assignment → try to bind to an existing profile (case-insensitive).
+  // Email-only assignment → resolve the holder's auth id from the email.
+  // (profiles has NO email column — querying it always failed and silently
+  // left holder_id null, breaking the "Holder reads assigned tickets" policy.)
   if (hasEmail) {
     const email = assignment.holder_email!.trim();
     try {
-      const { data: profile } = await admin
-        .from("profiles")
-        .select("id, full_name, email")
-        .ilike("email", email)
-        .maybeSingle();
+      const uid = await findUserIdByEmail(email);
       return {
-        holder_id: (profile?.id as string | null) ?? null,
-        holder_name: name ?? (profile?.full_name as string | null) ?? null,
+        holder_id: uid,
+        holder_name: name,
         holder_email: email,
       };
     } catch {

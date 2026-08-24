@@ -1,26 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
-import { Loader2, ArrowLeft, Mail, MailCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Loader2, ArrowLeft, Mail, MailCheck, ShieldCheck, KeyRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
+const CODE_LENGTH = 6;
+
 export default function ForgotPasswordPage() {
-  const [step, setStep] = useState<"email" | "sent">("email");
+  const [step, setStep] = useState<"email" | "otp">("email");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
-  const [resent, setResent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cooldown, setCooldown] = useState(0);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [resent, setResent] = useState(false);
+
+  // 6-digit code state
+  const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(""));
+  const [verifying, setVerifying] = useState(false);
+  const codeRefs = useRef<Array<HTMLInputElement | null>>([]);
+
+  const router = useRouter();
   const supabase = createClient();
 
-  async function sendLink(target: string) {
-    return supabase.auth.resetPasswordForEmail(target, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-    });
+  // Resend cooldown ticker.
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setInterval(() => setCooldown((c) => c - 1), 1000);
+    return () => clearInterval(t);
+  }, [cooldown]);
+
+  function startCooldown(seconds = 60) {
+    setCooldown(seconds);
   }
 
-  async function handleSendLink(e: React.FormEvent<HTMLFormElement>) {
+  async function sendResetCode(target: string) {
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(target, {
+      // The emailed link still works as a fallback; the primary path is the
+      // 6-digit code entered on this page.
+      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+    });
+    return resetError;
+  }
+
+  /** Step 1 → confirm the email belongs to an account, then send the code. */
+  async function handleEmailSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError(null);
@@ -28,16 +55,97 @@ export default function ForgotPasswordPage() {
     const emailValue = (formData.get("email") as string).trim().toLowerCase();
     setEmail(emailValue);
 
-    const { error: resetError } = await sendLink(emailValue);
-    if (resetError) { setError(resetError.message); setLoading(false); return; }
-    setLoading(false);
-    setStep("sent");
+    try {
+      // Honest check per product spec: only existing accounts proceed.
+      const res = await fetch("/api/auth/check-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: emailValue }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
+      if (!data.exists) {
+        throw new Error("No ASIKKO account found with that email.");
+      }
+
+      const resetError = await sendResetCode(emailValue);
+      if (resetError) throw new Error(resetError.message);
+
+      setDigits(Array(CODE_LENGTH).fill(""));
+      setStep("otp");
+      startCooldown(60);
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Something went wrong. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /** Step 2 → verify the 6-digit recovery code, then hand off to reset form. */
+  async function handleVerify(code?: string) {
+    const token = (code ?? digits.join("")).trim();
+    if (token.length !== CODE_LENGTH || verifying) return;
+
+    setVerifying(true);
+    setError(null);
+    try {
+      const { error: verifyError } = await supabase.auth.verifyOtp({
+        email,
+        token,
+        type: "recovery",
+      });
+      if (verifyError) {
+        throw new Error("That code is invalid or has expired. Request a new one.");
+      }
+      // Session is now established — the reset page updates the password.
+      router.replace("/reset-password");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Verification failed. Try again.");
+      setVerifying(false);
+    }
   }
 
   async function handleResend() {
-    setResent(false);
-    await sendLink(email);
-    setResent(true);
+    if (cooldown > 0) return;
+    setError(null);
+    const resetError = await sendResetCode(email);
+    if (!resetError) {
+      setResent(true);
+      startCooldown(60);
+    } else {
+      setError(resetError.message);
+    }
+  }
+
+  function setDigit(index: number, raw: string) {
+    const char = raw.replace(/\D/g, "").slice(-1);
+    setDigits((prev) => {
+      const next = [...prev];
+      next[index] = char;
+      return next;
+    });
+    if (char && index < CODE_LENGTH - 1) {
+      codeRefs.current[index + 1]?.focus();
+    }
+  }
+
+  function handleDigitKeyDown(index: number, e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Backspace" && !digits[index] && index > 0) {
+      codeRefs.current[index - 1]?.focus();
+    }
+    if (e.key === "Enter") {
+      void handleVerify();
+    }
+  }
+
+  function handlePaste(e: React.ClipboardEvent<HTMLInputElement>) {
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, CODE_LENGTH);
+    if (!pasted) return;
+    e.preventDefault();
+    const next = Array(CODE_LENGTH).fill("");
+    pasted.split("").forEach((c, i) => (next[i] = c));
+    setDigits(next);
+    codeRefs.current[Math.min(pasted.length, CODE_LENGTH - 1)]?.focus();
   }
 
   return (
@@ -57,11 +165,11 @@ export default function ForgotPasswordPage() {
               </div>
               <div>
                 <h1 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-100">Forgot password?</h1>
-                <p className="text-zinc-500 text-xs">We&apos;ll email you a secure reset link.</p>
+                <p className="text-zinc-500 text-xs">We&apos;ll email you a 6-digit reset code.</p>
               </div>
             </div>
 
-            <form onSubmit={handleSendLink} className="space-y-5">
+            <form onSubmit={handleEmailSubmit} className="space-y-5">
               <div className="space-y-2">
                 <label className="text-xs font-bold text-zinc-400 uppercase tracking-wide">Email Address</label>
                 <input
@@ -80,26 +188,90 @@ export default function ForgotPasswordPage() {
                 disabled={loading}
                 className="press w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] hover:-translate-y-0.5 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FF3D1F]/20 disabled:opacity-60"
               >
-                {loading ? <Loader2 className="w-5 h-5 animate-spin" style={{ animationDuration: "0.6s" }} /> : "Send reset link"}
+                {loading ? <Loader2 className="w-5 h-5 animate-spin" style={{ animationDuration: "0.6s" }} /> : "Send reset code"}
               </button>
             </form>
           </>
         ) : (
-          <div className="text-center">
+          <div>
             <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-[#FF3D1F]/10 animate-scale-in">
-              <MailCheck className="h-8 w-8 text-[#FF3D1F]" />
+              <KeyRound className="h-8 w-8 text-[#FF3D1F]" />
             </div>
-            <h1 className="font-heading text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">Check your email</h1>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-              We sent a password-reset link to <span className="font-semibold text-zinc-800 dark:text-zinc-200 break-all">{email}</span>. Tap it to choose a new password.
+            <h1 className="font-heading text-2xl font-extrabold text-zinc-900 dark:text-zinc-100 text-center">Enter your code</h1>
+            <p className="mt-2 mb-6 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 text-center">
+              We sent a 6-digit code to{" "}
+              <span className="font-semibold text-zinc-800 dark:text-zinc-200 break-all">{email}</span>.
+              Type it below to continue.
             </p>
-            <button
-              type="button"
-              onClick={handleResend}
-              className="press mt-6 w-full rounded-xl bg-[#FF3D1F] py-3.5 font-bold text-white shadow-lg shadow-[#FF3D1F]/20 transition-all hover:bg-[#E02C10] hover:-translate-y-0.5"
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleVerify();
+              }}
+              className="space-y-5"
             >
-              {resent ? "Link sent again ✓" : "Resend link"}
-            </button>
+              <div className="flex justify-between gap-2" onPaste={handlePaste}>
+                {digits.map((d, i) => (
+                  <input
+                    key={i}
+                    ref={(el) => {
+                      codeRefs.current[i] = el;
+                    }}
+                    value={d}
+                    onChange={(e) => setDigit(i, e.target.value)}
+                    onKeyDown={(e) => handleDigitKeyDown(i, e)}
+                    inputMode="numeric"
+                    autoComplete={i === 0 ? "one-time-code" : "off"}
+                    maxLength={1}
+                    aria-label={`Digit ${i + 1}`}
+                    className="press w-full h-14 text-center text-2xl font-extrabold bg-white dark:bg-zinc-950 border border-[#FF3D1F] dark:border-white/10 rounded-xl focus:outline-none focus:border-[#FF3D1F] focus:ring-2 focus:ring-[#FF3D1F]/20 transition-all text-zinc-900 dark:text-zinc-100"
+                  />
+                ))}
+              </div>
+
+              {error && <p className="text-[#FF3D1F] text-xs font-bold text-center">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={verifying || digits.join("").length !== CODE_LENGTH}
+                className="press w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] hover:-translate-y-0.5 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FF3D1F]/20 disabled:opacity-60 disabled:hover:translate-y-0"
+              >
+                {verifying ? (
+                  <Loader2 className="w-5 h-5 animate-spin" style={{ animationDuration: "0.6s" }} />
+                ) : (
+                  <>
+                    <ShieldCheck className="w-5 h-5" /> Verify code
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="mt-4 flex items-center justify-between text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setStep("email");
+                  setError(null);
+                }}
+                className="inline-flex items-center gap-1.5 text-zinc-500 hover:text-[#FF3D1F] font-bold transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Wrong email?
+              </button>
+              <button
+                type="button"
+                onClick={handleResend}
+                disabled={cooldown > 0}
+                className="font-bold text-[#FF3D1F] hover:text-[#E02C10] transition-colors disabled:text-zinc-400 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
+              </button>
+            </div>
+
+            <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-zinc-400">
+              <MailCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+              The emailed link still works too — but entering the code here is faster.
+            </p>
           </div>
         )}
 

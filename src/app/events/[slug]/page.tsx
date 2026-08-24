@@ -315,28 +315,37 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               )}
             </section>
 
-            {/* Organizer Info */}
+            {/* Organizer Info — avatar/name/bio link to the organizer's profile */}
             <section data-reveal className="p-6 flex flex-col sm:flex-row items-center gap-6 border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-zinc-950/60 rounded-2xl">
-              <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden relative shrink-0">
-                {event.organizer?.avatar_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={event.organizer.avatar_url} alt={event.organizer.full_name} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-xl font-bold bg-[#FF3D1F]/10 text-[#FF3D1F]">
-                    {event.organizer?.full_name?.[0] || "O"}
-                  </div>
-                )}
-              </div>
-              <div className="flex-1 text-center sm:text-left">
-                <p className="text-[10px] text-[#FF3D1F] dark:text-[#FF3D1F] font-bold uppercase tracking-widest mb-1">Organized By</p>
-                <h3 className="text-lg font-bold font-heading mb-1 text-zinc-900 dark:text-white">{event.organizer?.vendor_details?.business_name || event.organizer?.full_name}</h3>
-                <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{event.organizer?.vendor_details?.bio || "A verified ASIKKO organizer curation."}</p>
-                {organizerFollowerCount > 0 && (
-                  <p className="text-zinc-400 text-[11px] font-semibold mt-1.5">
-                    {organizerFollowerCount.toLocaleString()} {organizerFollowerCount === 1 ? "follower" : "followers"}
-                  </p>
-                )}
-              </div>
+              <Link
+                href={`/organizers/${event.organizer_id}`}
+                className="flex flex-col sm:flex-row items-center gap-6 flex-1 group min-w-0"
+                aria-label="View organizer profile"
+              >
+                <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden relative shrink-0">
+                  {event.organizer?.avatar_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={event.organizer.avatar_url} alt={event.organizer.full_name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xl font-bold bg-[#FF3D1F]/10 text-[#FF3D1F]">
+                      {event.organizer?.full_name?.[0] || "O"}
+                    </div>
+                  )}
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-[10px] text-[#FF3D1F] dark:text-[#FF3D1F] font-bold uppercase tracking-widest mb-1">Organized By</p>
+                  <h3 className="text-lg font-bold font-heading mb-1 text-zinc-900 dark:text-white group-hover:text-[#FF3D1F] transition-colors">{event.organizer?.vendor_details?.business_name || event.organizer?.full_name}</h3>
+                  <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{event.organizer?.vendor_details?.bio || "A verified ASIKKO organizer curation."}</p>
+                  <span className="text-[11px] text-zinc-400 group-hover:text-[#FF3D1F] font-semibold mt-2 inline-flex items-center gap-1 transition-colors">
+                    View organizer profile →
+                  </span>
+                  {organizerFollowerCount > 0 && (
+                    <span className="block text-zinc-400 text-[11px] font-semibold mt-1">
+                      {organizerFollowerCount.toLocaleString()} {organizerFollowerCount === 1 ? "follower" : "followers"}
+                    </span>
+                  )}
+                </div>
+              </Link>
               {event.organizer_id && (
                 <div className="shrink-0">
                   <FollowButton
