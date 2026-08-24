@@ -20,6 +20,8 @@ function VerifyOTPForm() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email") || "";
   const userId = searchParams.get("userId") || "";
+  const rawNext = searchParams.get("next") || "/dashboard";
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
   const supabase = createClient();
 
   // Countdown timer for resend
@@ -71,25 +73,11 @@ function VerifyOTPForm() {
     setError(null);
 
     try {
-      // 1. Try native Supabase OTP verification first (if they use native Supabase OTP template)
-      const { error: nativeError } = await supabase.auth.verifyOtp({
-        email,
-        token,
-        type: "signup",
-      });
-
-      if (!nativeError) {
-        setSuccess(true);
-        // Refresh session to make sure client is logged in
-        await supabase.auth.refreshSession();
-        setTimeout(() => router.push("/dashboard"), 1500);
-        return;
-      }
-
-      // 2. Fall back to custom Resend-backed OTP API (if native verification failed or wasn't set up yet)
+      // Verify against the app-issued 6-digit code (HMAC-signed by
+      // /api/auth/send-otp). The route confirms the email via the admin API.
       const signature = sessionStorage.getItem(`otp_sig_${email}`);
       if (!signature) {
-        setError("Invalid or expired code. Please check and try again.");
+        setError("Your code session expired. Please request a new code.");
         setLoading(false);
         return;
       }
@@ -117,7 +105,7 @@ function VerifyOTPForm() {
         setTimeout(() => router.push("/login?message=Email verified! Please log in."), 1500);
       } else {
         setSuccess(true);
-        setTimeout(() => router.push("/dashboard"), 1500);
+        setTimeout(() => router.push(next), 1500);
       }
     } catch {
       setError("Something went wrong. Please try again.");

@@ -8,6 +8,7 @@ import {
 } from "@/lib/email";
 import { socialLinksEmailHtml } from "@/lib/social";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
+import { sendOtpEmail } from "@/lib/otp";
 import { cookies } from "next/headers";
 import { recordConversionAndNotify } from "@/lib/referrals/notify";
 import {
@@ -181,11 +182,10 @@ export async function POST(req: Request) {
         });
 
         // Send the OTP verification email so the guest can confirm their
-        // account when they first log in.
+        // account when they first log in. Our own branded 6-digit code via
+        // Resend — no Supabase mailer token, no magic link.
         if (!createError && newUser?.user) {
-          await supabase.auth.resend({ type: "signup", email: customerEmail }).catch(() => {
-            // Non-fatal — guest can request a new code from the login page
-          });
+          await sendOtpEmail({ email: customerEmail }).catch(() => null);
         }
 
         if (!createError && newUser?.user) {

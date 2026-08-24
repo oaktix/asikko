@@ -9,6 +9,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail, registrationShell } from "@/lib/email";
+import { sendOtpEmail } from "@/lib/otp";
 
 const PRIMARY = "#FF3D1F";
 const SECONDARY = "#7A7570";
@@ -100,9 +101,9 @@ export async function resolveOrCreateRecipient(
 
     if (!createError && newUser?.user) {
       // Send the signup OTP so the recipient can confirm + log in later.
-      await admin.auth.resend({ type: "signup", email }).catch(() => {
-        /* Non-fatal — recipient can request a fresh code from the login page. */
-      });
+      // Our own branded 6-digit code via Resend — no Supabase mailer token,
+      // no magic link.
+      await sendOtpEmail({ email }).catch(() => null);
       await admin.from("profiles").insert({
         id: newUser.user.id,
         full_name: fullName,

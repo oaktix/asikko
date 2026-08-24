@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, ArrowLeft, Mail, MailCheck, ShieldCheck, KeyRound } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { Loader2, ArrowLeft, Mail, ShieldCheck, KeyRound } from "lucide-react";
 
 const CODE_LENGTH = 6;
 
@@ -24,7 +23,6 @@ export default function ForgotPasswordPage() {
   const codeRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   const router = useRouter();
-  const supabase = createClient();
 
   // Resend cooldown ticker.
   useEffect(() => {
@@ -37,13 +35,22 @@ export default function ForgotPasswordPage() {
     setCooldown(seconds);
   }
 
-  async function sendResetCode(target: string) {
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(target, {
-      // The emailed link still works as a fallback; the primary path is the
-      // 6-digit code entered on this page.
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-    });
-    return resetError;
+  async function sendResetCode(target: string): Promise<string | null> {
+    // Server route mints a 6-digit code on our side (always six digits) and
+    // delivers it through Resend — no Supabase token, no magic link.
+    try {
+      const res = await fetch("/api/auth/send-reset-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: target }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return data.error || "Couldn't send the reset email. Try again.";
+      sessionStorage.setItem("reset_sig", data.signature);
+      return null;
+    } catch {
+      return "Network error. Check your connection and try again.";
+    }
   }
 
   /** Step 1 → confirm the email belongs to an account, then send the code. */
@@ -69,7 +76,7 @@ export default function ForgotPasswordPage() {
       }
 
       const resetError = await sendResetCode(emailValue);
-      if (resetError) throw new Error(resetError.message);
+      if (resetError) throw new Error(resetError);
 
       setDigits(Array(CODE_LENGTH).fill(""));
       setStep("otp");
@@ -81,7 +88,7 @@ export default function ForgotPasswordPage() {
     }
   }
 
-  /** Step 2 → verify the 6-digit recovery code, then hand off to reset form. */
+  /** Step 2 → verify the 6-digit reset code, then hand off to reset form. */
   async function handleVerify(code?: string) {
     const token = (code ?? digits.join("")).trim();
     if (token.length !== CODE_LENGTH || verifying) return;
@@ -89,15 +96,19 @@ export default function ForgotPasswordPage() {
     setVerifying(true);
     setError(null);
     try {
-      const { error: verifyError } = await supabase.auth.verifyOtp({
-        email,
-        token,
-        type: "recovery",
+      const signature = sessionStorage.getItem("reset_sig");
+      const res = await fetch("/api/auth/verify-reset-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, code: token, signature }),
       });
-      if (verifyError) {
-        throw new Error("That code is invalid or has expired. Request a new one.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "That code is invalid or has expired. Request a new one.");
       }
-      // Session is now established — the reset page updates the password.
+      // Code verified — carry it + signature into the reset step.
+      sessionStorage.setItem("reset_email", email);
+      sessionStorage.setItem("reset_code", token);
       router.replace("/reset-password");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Verification failed. Try again.");
@@ -113,7 +124,7 @@ export default function ForgotPasswordPage() {
       setResent(true);
       startCooldown(60);
     } else {
-      setError(resetError.message);
+      setError(resetError);
     }
   }
 
@@ -251,6 +262,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="button"
                 onClick={() => {
+                  ["reset_sig", "reset_code", "reset_email"].forEach((k) => sessionStorage.removeItem(k));
                   setStep("email");
                   setError(null);
                 }}
@@ -267,11 +279,6 @@ export default function ForgotPasswordPage() {
                 {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
               </button>
             </div>
-
-            <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-zinc-400">
-              <MailCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              The emailed link still works too — but entering the code here is faster.
-            </p>
           </div>
         )}
 
