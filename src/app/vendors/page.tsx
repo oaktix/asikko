@@ -31,9 +31,11 @@ export default async function VendorsPage() {
   // Use admin client to fetch organizers + their event counts
   const admin = adminSupabase();
 
+  // NOTE: profiles has no email column — selecting it makes the whole query
+  // fail (PostgREST PGRST204) and the page silently falls back to placeholders.
   const { data: dbVendors } = await admin
     .from("profiles")
-    .select("id, full_name, email, avatar_url, vendor_details")
+    .select("id, full_name, avatar_url, vendor_details")
     .eq("role", "vendor");
 
   // Fetch event counts per organizer
