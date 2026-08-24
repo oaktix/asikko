@@ -74,17 +74,31 @@ export default function ResetPasswordPage() {
 
       ["reset_email", "reset_code", "reset_sig"].forEach((k) => sessionStorage.removeItem(k));
 
-      // Log the user straight in with their new credentials.
-      await supabase.auth.signInWithPassword({
-        email: credentials!.email,
+      // Log the user straight in with their new credentials — no trip back to
+      // the login page. A failed sign-in is surfaced instead of silently
+      // bouncing off the dashboard auth gate.
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: credentials.email,
         password,
       });
+      if (signInError) {
+        setError(
+          "Your password was updated, but automatic sign-in failed (" +
+            signInError.message +
+            "). Please log in with your new password."
+        );
+        setLoading(false);
+        setTimeout(() => router.push("/login"), 4000);
+        return;
+      }
 
       setSuccess(true);
       setLoading(false);
+      // Refresh so server components see the fresh session cookie, then move.
+      router.refresh();
       setTimeout(() => {
-        router.push("/dashboard");
-      }, 2000);
+        router.replace("/dashboard");
+      }, 1500);
     } catch {
       setError("Something went wrong. Please check your connection and try again.");
       setLoading(false);

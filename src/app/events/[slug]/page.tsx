@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { adminSupabase } from "@/lib/supabase/admin";
 import { notFound } from "next/navigation";
 import { Calendar, MapPin, ShieldCheck, Info, Users, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -24,9 +25,10 @@ export const generateMetadata = async ({ params }: { params: Promise<{ slug: str
   const { slug } = resolvedParams;
 
   const supabase = await createClient();
+
   const { data: dbEvent } = await supabase
     .from('events')
-    .select('*, organizer:profiles(*)')
+    .select('*')
     .eq('slug', slug)
     .maybeSingle();
 
@@ -65,15 +67,17 @@ export const generateMetadata = async ({ params }: { params: Promise<{ slug: str
 
 export default async function EventDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
+  const supabase = await createClient();
   const { slug } = resolvedParams;
 
-  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  // Query dynamic DB event
+  // Query dynamic DB event. The organizer profile is fetched separately via
+  // the service-role client below — embedding profiles here is gated by RLS
+  // ("read own profile"), so visitors would see an empty organizer card.
   const { data: dbEvent } = await supabase
     .from("events")
-    .select("*, organizer:profiles(*)")
+    .select("*")
     .eq("slug", slug)
     .maybeSingle();
 
@@ -82,6 +86,19 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   }
 
   const event = dbEvent;
+
+  // Public organizer card info (name/business/bio/avatar) — bypasses the
+  // profiles RLS restriction, mirroring /organizers/[id].
+  if (event.organizer_id) {
+    const { data: organizerProfile } = await adminSupabase()
+      .from("profiles")
+      .select("id, full_name, avatar_url, vendor_details")
+      .eq("id", event.organizer_id)
+      .maybeSingle();
+    if (organizerProfile) {
+      event.organizer = organizerProfile;
+    }
+  }
 
   // Query initial liked state for the current user
   let initialLiked = false;
