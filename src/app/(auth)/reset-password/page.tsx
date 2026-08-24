@@ -13,21 +13,32 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  // Session check: this page only makes sense after OTP verification or an
-  // emailed recovery link. Anyone landing here cold gets bounced to the flow.
-  const [sessionState, setSessionState] = useState<"checking" | "ok" | "missing">("checking");
+  // This page only makes sense after the code was verified on the
+  // forgot-password step, which stashes email + code + signature in
+  // sessionStorage. Anyone landing here cold gets bounced back to the flow.
+  const [flowState, setFlowState] = useState<"checking" | "ok" | "missing">("checking");
+  const [credentials, setCredentials] = useState<{ email: string; code: string; signature: string } | null>(null);
   const router = useRouter();
   const supabase = createClient();
 
   useEffect(() => {
-    supabase.auth
-      .getUser()
-      .then(({ data: { user } }) => setSessionState(user ? "ok" : "missing"))
-      .catch(() => setSessionState("missing"));
-  }, [supabase]);
+    const email = sessionStorage.getItem("reset_email");
+    const code = sessionStorage.getItem("reset_code");
+    const signature = sessionStorage.getItem("reset_sig");
+    if (email && code && signature) {
+      setCredentials({ email, code, signature });
+      setFlowState("ok");
+    } else {
+      setFlowState("missing");
+    }
+  }, []);
 
   async function handleReset(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!credentials) {
+      setFlowState("missing");
+      return;
+    }
     setLoading(true);
     setError(null);
 
@@ -47,21 +58,37 @@ export default function ResetPasswordPage() {
       return;
     }
 
-    const { error: updateError } = await supabase.auth.updateUser({
-      password: password,
-    });
+    try {
+      // Applied server-side via the admin API — no recovery session needed.
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...credentials, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || "Couldn't update the password right now. Please try again.");
+        setLoading(false);
+        return;
+      }
 
-    if (updateError) {
-      setError(updateError.message);
+      ["reset_email", "reset_code", "reset_sig"].forEach((k) => sessionStorage.removeItem(k));
+
+      // Log the user straight in with their new credentials.
+      await supabase.auth.signInWithPassword({
+        email: credentials!.email,
+        password,
+      });
+
+      setSuccess(true);
       setLoading(false);
-      return;
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 2000);
+    } catch {
+      setError("Something went wrong. Please check your connection and try again.");
+      setLoading(false);
     }
-
-    setSuccess(true);
-    setLoading(false);
-    setTimeout(() => {
-      router.push("/dashboard");
-    }, 2000);
   }
 
   return (
@@ -73,12 +100,12 @@ export default function ResetPasswordPage() {
       </Link>
 
       <div className="animate-fade-up w-full max-w-md p-8 relative z-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 shadow-sm">
-        {sessionState === "checking" ? (
+        {flowState === "checking" ? (
           <div className="flex flex-col items-center text-center py-8">
             <Loader2 className="w-6 h-6 animate-spin text-[#FF3D1F]" />
             <p className="text-zinc-500 text-sm mt-3">Checking your session…</p>
           </div>
-        ) : sessionState === "missing" ? (
+        ) : flowState === "missing" ? (
           <div className="text-center py-4">
             <h2 className="text-xl font-bold font-heading text-zinc-900 mb-2">Session expired</h2>
             <p className="text-zinc-500 text-sm mb-5">
@@ -102,7 +129,9 @@ export default function ResetPasswordPage() {
         ) : (
           <>
             <h1 className="text-2xl font-bold font-heading mb-2 text-center text-zinc-900 dark:text-zinc-100">Set new password</h1>
-            <p className="text-zinc-500 text-center mb-8 text-sm">Enter your new secure password below to regain access.</p>
+            <p className="text-zinc-500 text-center mb-8 text-sm">
+              New password for <span className="font-semibold break-all">{credentials?.email}</span>.
+            </p>
 
             <form onSubmit={handleReset} className="space-y-4">
               <div className="space-y-2">

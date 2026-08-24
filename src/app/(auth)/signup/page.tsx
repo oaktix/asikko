@@ -5,9 +5,8 @@ import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  User, Store, Briefcase, Loader2, Eye, EyeOff, MailCheck, ArrowRight, ArrowLeft, Check,
+  User, Store, Briefcase, Loader2, Eye, EyeOff, ArrowRight, ArrowLeft, Check,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
 
 type RoleKey = "user" | "vendor" | "professional";
 
@@ -24,7 +23,6 @@ const variants = {
 };
 
 export default function SignupPage() {
-  const supabase = createClient();
   const [role, setRole] = useState<RoleKey>("user");
   const [stepIndex, setStepIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -39,8 +37,6 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
-  const [resent, setResent] = useState(false);
 
   const steps: string[] =
     role === "vendor"
@@ -90,43 +86,39 @@ export default function SignupPage() {
       : resolvedRole === "vendor"
       ? "/organizer"
       : "/dashboard";
-    const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}`;
 
-    const { data, error: signupError } = await supabase.auth.signUp({
-      email: email.trim().toLowerCase(),
-      password,
-      options: {
-        emailRedirectTo,
-        data: {
-          full_name: fullName,
-          role: resolvedRole,
+    // Account creation happens server-side; verification is our own branded
+    // 6-digit code email — finish at /verify.
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+          fullName,
           ...(phone ? { phone } : {}),
-          ...(resolvedRole === "vendor" && {
-            vendor_details: { business_name: businessName, bio: businessBio, verified: true },
-          }),
-        },
-      },
-    });
+          role: resolvedRole,
+          businessName,
+          businessBio,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
 
-    if (signupError) { setError(signupError.message); setLoading(false); return; }
-    if (data.session && data.user) {
-      await supabase.from("profiles").upsert({ id: data.user.id, full_name: fullName, role: resolvedRole, ...(phone ? { phone } : {}) });
-      window.location.href = dest;
-      return;
+      if (!res.ok) {
+        setError(data.error || "Couldn't create your account. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      sessionStorage.setItem(`otp_sig_${email.trim().toLowerCase()}`, data.signature);
+      const params = new URLSearchParams({ email: email.trim().toLowerCase(), next: dest });
+      if (data.userId) params.set("userId", data.userId);
+      window.location.href = `/verify?${params.toString()}`;
+    } catch {
+      setError("Something went wrong. Please check your connection and try again.");
+      setLoading(false);
     }
-    setLoading(false);
-    setSent(true);
-  }
-
-  async function handleResend() {
-    setResent(false);
-    const dest = role === "vendor" ? "/organizer" : role === "professional" ? "/professionals/register" : "/dashboard";
-    await supabase.auth.resend({
-      type: "signup",
-      email: email.trim().toLowerCase(),
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}` },
-    });
-    setResent(true);
   }
 
   return (
@@ -142,23 +134,8 @@ export default function SignupPage() {
       </Link>
 
       <div className="animate-fade-up w-full max-w-md p-7 sm:p-8 relative z-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 shadow-xl shadow-black/[0.04] overflow-hidden">
-        {sent ? (
-          <div className="text-center">
-            <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-[#FF3D1F]/10 animate-scale-in">
-              <MailCheck className="h-8 w-8 text-[#FF3D1F]" />
-            </div>
-            <h1 className="font-heading text-2xl font-extrabold">Check your email</h1>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-              We sent a verification link to <span className="font-semibold text-zinc-800 dark:text-zinc-200 break-all">{email}</span>. Tap it to activate your ASIKKO account.
-            </p>
-            <button onClick={handleResend} className="press mt-6 w-full rounded-xl bg-[#FF3D1F] py-3.5 font-bold text-white shadow-lg shadow-[#FF3D1F]/20 transition-all hover:bg-[#E02C10] hover:-translate-y-0.5">
-              {resent ? "Link sent again ✓" : "Resend link"}
-            </button>
-            <Link href="/login" className="mt-3 block text-xs font-bold uppercase tracking-wide text-zinc-400 transition-colors hover:text-[#FF3D1F]">Back to log in</Link>
-          </div>
-        ) : (
-          <>
-            {/* Progress */}
+        <>
+          {/* Progress */}
             <div className="mb-6 flex items-center gap-3">
               {stepIndex > 0 && (
                 <button onClick={() => go(stepIndex - 1)} aria-label="Back" className="press grid h-8 w-8 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">
@@ -217,7 +194,7 @@ export default function SignupPage() {
                   </StepForm>
                 )}
                 {current === "email" && (
-                  <StepForm title="Your email address" subtitle="We'll send a verification link here." onSubmit={handleNext}>
+                  <StepForm title="Your email address" subtitle="We'll send a 6-digit verification code here." onSubmit={handleNext}>
                     <input autoFocus type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className={inputCls} />
                   </StepForm>
                 )}
@@ -262,8 +239,7 @@ export default function SignupPage() {
             <p className="mt-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
               Already have an account? <Link href="/login" className="font-bold text-[#FF3D1F] hover:text-[#E02C10]">Log in</Link>
             </p>
-          </>
-        )}
+        </>
       </div>
     </div>
   );

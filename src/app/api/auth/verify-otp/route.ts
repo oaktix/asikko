@@ -1,57 +1,44 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
-import crypto from "crypto";
+import { verifyOtpSignature, allowRate, findAuthUserIdByEmail } from "@/lib/otp";
+import { adminSupabase } from "@/lib/supabase/admin";
 
-const OTP_SECRET = process.env.OTP_SECRET || "asikko-otp-secret-fallback";
-
-function verifySignature(email: string, otp: string, signature: string): boolean {
-  // Check current and previous 10-min window to handle edge cases
-  const now = Math.floor(Date.now() / 600000);
-  for (const bucket of [now, now - 1]) {
-    const expected = crypto
-      .createHmac("sha256", OTP_SECRET)
-      .update(`${email}:${otp}:${bucket}`)
-      .digest("hex");
-    
-    const expectedBuf = Buffer.from(expected);
-    const signatureBuf = Buffer.from(signature);
-
-    if (expectedBuf.length === signatureBuf.length && crypto.timingSafeEqual(expectedBuf, signatureBuf)) {
-      return true;
-    }
-  }
-  return false;
-}
-
+/**
+ * Verify a 6-digit signup code and confirm the account's email via the admin
+ * API. Stateless: the code is checked against the HMAC signature issued by
+ * /api/auth/send-otp — no Supabase native token involved.
+ */
 export async function POST(req: Request) {
   try {
-    const { email, otp, signature, userId } = await req.json();
+    const { email: rawEmail, otp, signature, userId } = await req.json();
+    const email = String(rawEmail ?? "").trim().toLowerCase();
 
     if (!email || !otp || !signature) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
+    if (!allowRate(`verify-otp|${signature}`, 10, 10 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many attempts. Request a fresh code." }, { status: 429 });
+    }
+
     // Verify the HMAC signature
-    if (!verifySignature(email, otp, signature)) {
+    if (!/^\d{6}$/.test(String(otp)) || !verifyOtpSignature(email, otp, signature)) {
+      return NextResponse.json({ error: "Invalid or expired code" }, { status: 400 });
+    }
+
+    const resolvedUserId = userId || (await findAuthUserIdByEmail(email));
+    if (!resolvedUserId) {
       return NextResponse.json({ error: "Invalid or expired code" }, { status: 400 });
     }
 
     // Confirm the user's email via Supabase Admin
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const { error: confirmError } = await adminSupabase().auth.admin.updateUserById(resolvedUserId, {
+      email_confirm: true,
+      user_metadata: { otp_verified: true },
+    });
 
-    if (userId) {
-      const { error: confirmError } = await supabaseAdmin.auth.admin.updateUserById(userId, {
-        email_confirm: true,
-        user_metadata: { otp_verified: true }
-      });
-
-      if (confirmError) {
-        console.error("Confirm user error:", confirmError);
-        return NextResponse.json({ error: "Failed to confirm email" }, { status: 500 });
-      }
+    if (confirmError) {
+      console.error("Confirm user error:", confirmError);
+      return NextResponse.json({ error: "Failed to confirm email" }, { status: 500 });
     }
 
     return NextResponse.json({ success: true });
