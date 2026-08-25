@@ -1,5 +1,6 @@
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { adminSupabase } from "@/lib/supabase/admin";
+import { buildEmailMap } from "@/lib/admin/users";
 import { NextResponse } from "next/server";
 
 /**
@@ -10,7 +11,7 @@ import { NextResponse } from "next/server";
  *   - payment reference        (orders.reference, tickets.reference if present)
  *   - ticket ref / unique code (tickets.ticket_ref, tickets.unique_code)
  *   - purchaser/holder name    (profiles.full_name, tickets.holder_name)
- *   - email                    (profiles.email, tickets.holder_email)
+ *   - email                    (auth.users via buildEmailMap, tickets.holder_email)
  *
  * Uses the service-role client (bypasses RLS) but ONLY after confirming the
  * caller is an admin/super_admin via their authoritative profiles.role. Never
@@ -86,28 +87,39 @@ export async function GET(req: Request) {
     const admin = adminSupabase();
 
     // ── 3. Find matching profiles (for purchaser/holder name + email) ────────
-    const { data: matchedProfiles } = await admin
-      .from("profiles")
-      .select("id")
-      .or(`full_name.ilike.${like},email.ilike.${like}`)
-      .limit(200);
-    const profileIds = (matchedProfiles ?? []).map((p) => p.id as string);
+    // profiles has NO email column — merge emails from auth.users so a search
+    // by email still resolves to the right profile ids.
+    const [{ data: matchedProfiles }, emailById] = await Promise.all([
+      admin
+        .from("profiles")
+        .select("id, full_name")
+        .ilike("full_name", like)
+        .limit(200),
+      buildEmailMap(),
+    ]);
+    const profileIds = new Set<string>(
+      (matchedProfiles ?? []).map((p) => p.id as string),
+    );
+    for (const [uid, mail] of emailById) {
+      if (mail.toLowerCase().includes(safe.toLowerCase())) profileIds.add(uid);
+    }
+    const profileIdList = Array.from(profileIds);
 
     // ── 4. Orders: by order_number, reference, or matched purchaser ──────────
     const orderFilters = [
       `order_number.ilike.${like}`,
       `reference.ilike.${like}`,
     ];
-    if (profileIds.length > 0) {
-      orderFilters.push(`purchaser_id.in.(${profileIds.join(",")})`);
+    if (profileIdList.length > 0) {
+      orderFilters.push(`purchaser_id.in.(${profileIdList.join(",")})`);
     }
 
     const { data: orderRows, error: orderErr } = await admin
       .from("orders")
       .select(
-        `id, order_number, status, settlement_status, total, quantity, reference, created_at, event_id,
+        `id, order_number, status, settlement_status, total, quantity, reference, created_at, event_id, purchaser_id,
          event:event_id ( title ),
-         purchaser:purchaser_id ( full_name, email )`
+         purchaser:purchaser_id ( full_name )`
       )
       .or(orderFilters.join(","))
       .order("created_at", { ascending: false })
@@ -117,7 +129,8 @@ export async function GET(req: Request) {
 
     const orders: OrderResult[] = (orderRows ?? []).map((o: Record<string, unknown>) => {
       const ev = (o.event as { title?: string } | null) || null;
-      const pu = (o.purchaser as { full_name?: string; email?: string } | null) || null;
+      const pu = (o.purchaser as { full_name?: string } | null) || null;
+      const purchaserId = o.purchaser_id as string | null;
       return {
         id: o.id as string,
         order_number: (o.order_number as string) ?? null,
@@ -130,7 +143,7 @@ export async function GET(req: Request) {
         event_id: (o.event_id as string) ?? null,
         event_title: ev?.title ?? null,
         purchaser_name: pu?.full_name ?? null,
-        purchaser_email: pu?.email ?? null,
+        purchaser_email: (purchaserId && emailById.get(purchaserId)) || null,
       };
     });
 
@@ -141,8 +154,8 @@ export async function GET(req: Request) {
       `holder_name.ilike.${like}`,
       `holder_email.ilike.${like}`,
     ];
-    if (profileIds.length > 0) {
-      ticketFilters.push(`holder_id.in.(${profileIds.join(",")})`);
+    if (profileIdList.length > 0) {
+      ticketFilters.push(`holder_id.in.(${profileIdList.join(",")})`);
     }
 
     const { data: ticketRows, error: ticketErr } = await admin

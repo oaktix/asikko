@@ -126,11 +126,8 @@ export async function POST(
     return NextResponse.json({ position: existing.position, alreadyJoined: true });
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("email")
-    .eq("id", user.id)
-    .maybeSingle();
+  // The session user already carries the email — profiles has no email column.
+  const userEmail = user.email ?? "";
 
   const { data: position } = await supabase.rpc("waitlist_next_position", {
     p_event_id: eventId,
@@ -143,7 +140,7 @@ export async function POST(
       event_id: eventId,
       ticket_type: ticketType,
       user_id: user.id,
-      email: profile?.email ?? "",
+      email: userEmail,
       position: Number(position ?? 1),
       claim_token: randomUUID(),
     })

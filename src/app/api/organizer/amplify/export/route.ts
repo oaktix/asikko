@@ -10,6 +10,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { adminSupabase } from "@/lib/supabase/admin";
+import { buildEmailMap } from "@/lib/admin/users";
 
 type AnyRecord = Record<string, unknown>;
 
@@ -113,10 +114,14 @@ export async function GET(req: Request) {
     const affName = new Map<string, string>();
     const affEmail = new Map<string, string>();
     if (affiliateIds.length > 0) {
-      const { data: profiles } = await admin
-        .from("profiles")
-        .select("id, full_name, email, vendor_details")
-        .in("id", affiliateIds);
+      // profiles has NO email column — merge emails in from auth.users.
+      const [{ data: profiles }, emailById] = await Promise.all([
+        admin
+          .from("profiles")
+          .select("id, full_name, vendor_details")
+          .in("id", affiliateIds),
+        buildEmailMap(),
+      ]);
       for (const p of profiles ?? []) {
         const vd = ((p as AnyRecord).vendor_details as AnyRecord) || {};
         affName.set(
@@ -125,7 +130,10 @@ export async function GET(req: Request) {
             ((p as AnyRecord).full_name as string) ||
             "Affiliate",
         );
-        affEmail.set((p as AnyRecord).id as string, ((p as AnyRecord).email as string) || "");
+        affEmail.set(
+          (p as AnyRecord).id as string,
+          emailById.get((p as AnyRecord).id as string) || "",
+        );
       }
     }
 

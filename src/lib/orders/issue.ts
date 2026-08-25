@@ -258,19 +258,20 @@ export async function resolveHolder(
     ? assignment.holder_name.trim()
     : null;
 
-  // Explicit user id wins. Try to enrich name/email from the profile.
+  // Explicit user id wins. Try to enrich the name from the profile
+  // (profiles has no email column — the caller supplies the email).
   if (hasUserId) {
     const holderId = assignment.holder_user_id!.trim();
     try {
       const { data: profile } = await admin
         .from("profiles")
-        .select("full_name, email")
+        .select("full_name")
         .eq("id", holderId)
         .maybeSingle();
       return {
         holder_id: holderId,
         holder_name: name ?? (profile?.full_name as string | null) ?? null,
-        holder_email: (hasEmail ? assignment.holder_email!.trim() : null) ?? (profile?.email as string | null) ?? null,
+        holder_email: hasEmail ? assignment.holder_email!.trim() : null,
       };
     } catch {
       return {

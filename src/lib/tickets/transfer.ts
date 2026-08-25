@@ -10,6 +10,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail, registrationShell } from "@/lib/email";
 import { sendOtpEmail } from "@/lib/otp";
+import { resolveGuestAccount } from "@/lib/admin/users";
 
 const PRIMARY = "#FF3D1F";
 const SECONDARY = "#7A7570";
@@ -24,16 +25,6 @@ export function transferAcceptUrl(token: string): string {
   return `${SITE_URL}/tickets/transfer/accept?token=${encodeURIComponent(token)}`;
 }
 
-/** A secure temporary password, identical in shape to the webhook's generator. */
-export function generateTempPassword(): string {
-  return (
-    "ASIKKO_" +
-    Math.random().toString(36).substring(2, 10) +
-    Math.random().toString(36).substring(2, 6).toUpperCase() +
-    "!"
-  );
-}
-
 export interface ResolvedRecipient {
   /** The recipient's profile / auth user id. */
   id: string;
@@ -45,10 +36,9 @@ export interface ResolvedRecipient {
 
 /**
  * Resolve (or auto-create) the profile/auth user for a transfer recipient by
- * email. Mirrors the Transactpay webhook's guest-creation approach:
- *   1. Match an existing profile by email.
- *   2. Else match/create an auth user via the admin API + insert a profile.
- *   3. Fall back to public auth.signUp when the admin path fails.
+ * email. Delegates to the shared, pagination-safe `resolveGuestAccount`
+ * helper (auth users are matched through auth.users — profiles has NO email
+ * column) and guarantees a profiles row exists before returning.
  *
  * Returns the resolved id (or null if every path failed) plus, when a brand-new
  * account was created, the temp credentials so the caller can surface them in
@@ -64,98 +54,23 @@ export async function resolveOrCreateRecipient(
   const email = rawEmail.trim().toLowerCase();
   const fullName = (name && name.trim()) || "ASIKKO Guest";
 
-  // 1. Existing profile?
-  const { data: existingProfile } = await admin
-    .from("profiles")
-    .select("id")
-    .eq("email", email)
-    .maybeSingle();
+  const account = await resolveGuestAccount(admin as never, { email, fullName });
 
-  if (existingProfile?.id) {
-    return { id: existingProfile.id, email, credentials: null };
-  }
-
-  // 2. Admin createUser path (mirrors the webhook).
-  try {
-    const { data: existingUsers } = await admin.auth.admin.listUsers();
-    const matched = existingUsers?.users?.find(
-      (u) => u.email?.toLowerCase() === email,
-    );
-
-    if (matched) {
-      // Auth user exists but no profile row yet — ensure one exists.
-      await admin.from("profiles").upsert(
-        { id: matched.id, full_name: fullName, email, role: "user" },
-        { onConflict: "id" },
-      );
-      return { id: matched.id, email, credentials: null };
-    }
-
-    const tempPassword = generateTempPassword();
-    const { data: newUser, error: createError } = await admin.auth.admin.createUser({
+  // Freshly created account → send the signup OTP so the recipient can
+  // confirm + log in later. Our own branded 6-digit code via Resend — no
+  // Supabase mailer token, no magic link.
+  if (account.generatedPassword) {
+    await sendOtpEmail({ email }).catch(() => null);
+    return {
+      id: account.userId!,
       email,
-      password: tempPassword,
-      email_confirm: false,
-      user_metadata: { full_name: fullName, role: "user" },
-    });
-
-    if (!createError && newUser?.user) {
-      // Send the signup OTP so the recipient can confirm + log in later.
-      // Our own branded 6-digit code via Resend — no Supabase mailer token,
-      // no magic link.
-      await sendOtpEmail({ email }).catch(() => null);
-      await admin.from("profiles").insert({
-        id: newUser.user.id,
-        full_name: fullName,
-        email,
-        role: "user",
-      });
-      return {
-        id: newUser.user.id,
-        email,
-        credentials: { email, password: tempPassword },
-      };
-    }
-  } catch (err) {
-    console.warn("Transfer recipient admin createUser failed, falling back:", err);
+      credentials: { email, password: account.generatedPassword },
+    };
   }
 
-  // 3. Public signUp fallback.
-  try {
-    const tempPassword = generateTempPassword();
-    const { data: signUpData, error: signUpError } = await admin.auth.signUp({
-      email,
-      password: tempPassword,
-      options: { data: { full_name: fullName, role: "user" } },
-    });
-
-    if (!signUpError && signUpData?.user) {
-      await admin.from("profiles").insert({
-        id: signUpData.user.id,
-        full_name: fullName,
-        email,
-        role: "user",
-      });
-      return {
-        id: signUpData.user.id,
-        email,
-        credentials: { email, password: tempPassword },
-      };
-    }
-
-    // Last resort: maybe a profile got created concurrently.
-    const { data: secondaryProfile } = await admin
-      .from("profiles")
-      .select("id")
-      .eq("email", email)
-      .maybeSingle();
-    if (secondaryProfile?.id) {
-      return { id: secondaryProfile.id, email, credentials: null };
-    }
-  } catch (fallbackErr) {
-    console.error("Transfer recipient signUp fallback failed:", fallbackErr);
+  if (account.userId) {
+    return { id: account.userId, email, credentials: null };
   }
-
   return null;
 }
 

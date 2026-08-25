@@ -1,5 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { findUserIdByEmail } from "@/lib/admin/users";
 
 export async function POST(req: Request) {
   try {
@@ -9,27 +9,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Email and Full Name are required" }, { status: 400 });
     }
 
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    // profiles has NO email column — match accounts through auth.users
+    // (paginated), not the profiles table.
+    const existingId = await findUserIdByEmail(String(email));
 
-    let user = null;
-
-    // Check if profile already exists in DB
-    const { data: existingProfile } = await supabaseAdmin
-      .from("profiles")
-      .select("id, email")
-      .eq("email", email.toLowerCase())
-      .maybeSingle();
-
-    if (existingProfile) {
-      user = { id: existingProfile.id, email: existingProfile.email };
-    } else {
+    const user = existingId
+      ? { id: existingId, email: String(email).toLowerCase() }
       // It's a new guest! Return a pending status so the Transactpay payment webhook
       // securely handles account creation, secure temporary password generation, and auto-email delivery.
-      user = { id: "guest_pending", email: email.toLowerCase() };
-    }
+      : { id: "guest_pending", email: String(email).toLowerCase() };
 
     return NextResponse.json({ user });
   } catch (err: unknown) {

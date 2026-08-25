@@ -72,10 +72,10 @@ export async function POST(req: Request) {
       documentUrl = path;
     }
 
-    // Fetch current profile
+    // Fetch current profile (profiles has no email column; emails come from auth)
     const { data: profile } = await admin
       .from("profiles")
-      .select("vendor_details, full_name, email")
+      .select("vendor_details, full_name")
       .eq("id", user.id)
       .maybeSingle();
 

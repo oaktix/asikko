@@ -25,6 +25,7 @@ import {
 } from "@/lib/orders/issue";
 import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
 import { dispatchNotification } from "@/lib/notifications";
+import { resolveGuestAccount } from "@/lib/admin/users";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PaymentPlan } from "@/lib/flexpay/types";
 
@@ -37,16 +38,14 @@ async function notifyOrganizerFundsReleased(
   reason: "completed" | "event_started",
 ) {
   try {
+    // profiles has no email column — resolve the email via auth.
     const { data: profile } = await supabase
       .from("profiles")
-      .select("email, full_name")
+      .select("full_name")
       .eq("id", beneficiaryId)
       .maybeSingle();
-    let organizerEmail = profile?.email as string | undefined;
-    if (!organizerEmail) {
-      const { data: authUser } = await supabase.auth.admin.getUserById(beneficiaryId);
-      organizerEmail = authUser?.user?.email ?? undefined;
-    }
+    const { data: authUser } = await supabase.auth.admin.getUserById(beneficiaryId);
+    const organizerEmail = authUser?.user?.email ?? undefined;
     if (organizerEmail) {
       await sendOrganizerFundsReleasedEmail({
         to: organizerEmail,
@@ -386,13 +385,19 @@ export async function POST(req: Request) {
         : "Date is listed on your dashboard";
       const eventVenue = dbEvent?.venue_details?.name || "Venue is listed on your dashboard";
 
-      // Resolve the initiator as purchaser.
+      // Resolve the initiator as purchaser (email via auth — profiles has no
+      // email column).
       const { data: initiatorProfile } = await supabase
         .from("profiles")
-        .select("full_name, email")
+        .select("full_name")
         .eq("id", group.organizer_id)
         .maybeSingle();
-      const purchaser = { id: group.organizer_id, name: initiatorProfile?.full_name ?? null, email: initiatorProfile?.email ?? null };
+      const { data: initiatorAuth } = await supabase.auth.admin.getUserById(group.organizer_id);
+      const purchaser = {
+        id: group.organizer_id,
+        name: initiatorProfile?.full_name ?? null,
+        email: initiatorAuth?.user?.email ?? null,
+      };
 
       const order = await createOrder(supabase, {
         purchaserId: group.organizer_id,
@@ -502,110 +507,19 @@ export async function POST(req: Request) {
   const isGuest = !buyerId || buyerId === "guest_pending" || !uuidRegex.test(buyerId);
 
   if (isGuest && email) {
-    const customerEmail = email.toLowerCase();
-    let matchedUser = null;
+    // Shared, pagination-safe guest account resolution. Guarantees a profiles
+    // row exists for any non-null buyerId (transactions + tickets FK-reference
+    // profiles; a missing row used to cause raw foreign-key violations here).
+    const account = await resolveGuestAccount(supabase, {
+      email,
+      fullName: guest_name || null,
+    });
+    if (account.userId) buyerId = account.userId;
+    else buyerId = null;
+    generatedPassword = account.generatedPassword;
 
-    try {
-      // Try to list users to see if they already exist
-      const { data: existingUsers } = await supabase.auth.admin.listUsers();
-      if (existingUsers) {
-        matchedUser = existingUsers.users.find(u => u.email?.toLowerCase() === customerEmail);
-      }
-
-      if (!matchedUser) {
-        // Generate a secure temporary password
-        const tempPassword = "ASIKKO_" + Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 6).toUpperCase() + "!";
-        generatedPassword = tempPassword;
-
-        // Create standard confirmed user account if they don't exist
-        const customerName = guest_name || "Guest Buyer";
-        const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
-          email: customerEmail,
-          password: tempPassword,
-          email_confirm: false,
-          user_metadata: {
-            full_name: customerName,
-            role: "user",
-          }
-        });
-
-        // Send the OTP verification email so the guest can confirm their
-        // account when they first log in. Our own branded 6-digit code via
-        // Resend — no Supabase mailer token, no magic link.
-        if (!createError && newUser?.user) {
-          await sendOtpEmail({ email: customerEmail }).catch(() => null);
-        }
-
-        if (!createError && newUser?.user) {
-          matchedUser = newUser.user;
-          // Create profile record
-          await supabase.from("profiles").insert({
-            id: matchedUser.id,
-            full_name: customerName,
-            email: customerEmail,
-            role: "user"
-          });
-        }
-      }
-    } catch (err) {
-      console.warn("Webhook admin user creation failed, falling back to public signup:", err);
-    }
-
-    // Fallback: signup statelessly using public auth.signUp
-    if (!matchedUser) {
-      try {
-        const { data: existingProfile } = await supabase
-          .from("profiles")
-          .select("id")
-          .eq("email", customerEmail)
-          .maybeSingle();
-
-        if (existingProfile) {
-          buyerId = existingProfile.id;
-        } else {
-          const customerName = guest_name || "Guest Buyer";
-          const tempPassword = "ASIKKO_" + Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 6).toUpperCase() + "!";
-          generatedPassword = tempPassword;
-
-          const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
-            email: customerEmail,
-            password: tempPassword,
-            options: {
-              data: {
-                full_name: customerName,
-                role: "user"
-              }
-            }
-          });
-
-          if (!signUpError && signUpData?.user) {
-            buyerId = signUpData.user.id;
-            await supabase.from("profiles").insert({
-              id: buyerId,
-              full_name: customerName,
-              email: customerEmail,
-              role: "user"
-            });
-          } else {
-            console.warn("Public signup fallback inside webhook failed:", signUpError);
-            const { data: secondaryProfile } = await supabase
-              .from("profiles")
-              .select("id")
-              .eq("email", customerEmail)
-              .maybeSingle();
-            if (secondaryProfile) {
-              buyerId = secondaryProfile.id;
-            } else {
-              buyerId = null;
-            }
-          }
-        }
-      } catch (fallbackErr) {
-        console.error("Critical fallback failure:", fallbackErr);
-        buyerId = null;
-      }
-    } else {
-      buyerId = matchedUser.id;
+    if (account.generatedPassword) {
+      await sendOtpEmail({ email }).catch(() => null);
     }
   }
 
@@ -893,17 +807,15 @@ export async function POST(req: Request) {
   try {
     const organizerId = dbEvent?.organizer_id;
     if (organizerId) {
+      // profiles has no email column — resolve the email via auth.
       const { data: profile } = await supabase
         .from("profiles")
-        .select("email, full_name")
+        .select("full_name")
         .eq("id", organizerId)
         .single();
 
-      let organizerEmail = profile?.email;
-      if (!organizerEmail) {
-        const { data: authUser } = await supabase.auth.admin.getUserById(organizerId);
-        organizerEmail = authUser?.user?.email;
-      }
+      const { data: authUser } = await supabase.auth.admin.getUserById(organizerId);
+      const organizerEmail = authUser?.user?.email;
 
       if (organizerEmail) {
         const buyerName = guest_name || "Valued Guest";

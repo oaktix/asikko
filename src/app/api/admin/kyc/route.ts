@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { sendKYCApprovedEmail, sendKYCRejectedEmail } from "@/lib/email";
+import { buildEmailMap } from "@/lib/admin/users";
 
 async function authorizeAdmin() {
   const supabase = await createClient();
@@ -41,10 +42,14 @@ export async function GET() {
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 
-  const { data, error } = await admin
-    .from("profiles")
-    .select("id, full_name, email, vendor_details, created_at")
-    .eq("role", "vendor");
+  // profiles has NO email column — merge emails in from auth.users.
+  const [{ data, error }, emailById] = await Promise.all([
+    admin
+      .from("profiles")
+      .select("id, full_name, vendor_details, created_at")
+      .eq("role", "vendor"),
+    buildEmailMap(),
+  ]);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
@@ -72,7 +77,7 @@ export async function GET() {
         return {
           id: p.id,
           full_name: p.full_name,
-          email: p.email,
+          email: emailById.get(p.id) ?? null,
           kyc,
         };
       })
@@ -97,16 +102,18 @@ export async function POST(req: Request) {
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 
-  // Fetch current vendor_details
+  // Fetch current vendor_details (email comes from auth — profiles has none).
   const { data: profile, error: fetchError } = await admin
     .from("profiles")
-    .select("vendor_details, full_name, email")
+    .select("vendor_details, full_name")
     .eq("id", vendorId)
     .maybeSingle();
 
   if (fetchError || !profile) {
     return NextResponse.json({ error: "Vendor not found" }, { status: 404 });
   }
+  const { data: vendorAuth } = await admin.auth.admin.getUserById(vendorId);
+  const vendorEmail = vendorAuth?.user?.email ?? null;
 
   const existing = (profile.vendor_details as Record<string, unknown>) || {};
   const existingKyc = (existing.kyc as Record<string, unknown>) || {};
@@ -138,18 +145,18 @@ export async function POST(req: Request) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asikko.com";
 
   // Send approval email
-  if (action === "approve" && profile.email) {
+  if (action === "approve" && vendorEmail) {
     await sendKYCApprovedEmail({
-      to: profile.email,
+      to: vendorEmail,
       organizerName: profile.full_name ?? "Organizer",
       dashboardUrl: `${siteUrl}/organizer/finances`,
     });
   }
 
   // Send rejection email
-  if (action === "reject" && profile.email) {
+  if (action === "reject" && vendorEmail) {
     await sendKYCRejectedEmail({
-      to: profile.email,
+      to: vendorEmail,
       organizerName: profile.full_name ?? "Organizer",
       rejectionReason: reason || undefined,
       dashboardUrl: `${siteUrl}/organizer/finances`,

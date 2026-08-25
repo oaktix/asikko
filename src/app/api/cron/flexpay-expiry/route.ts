@@ -26,13 +26,13 @@ import { dispatchNotification } from "@/lib/notifications";
 async function resolveBuyer(admin: SupabaseClient, plan: PaymentPlan): Promise<{ email: string; name: string }> {
   let email = String(plan.metadata?.buyer_email ?? "");
   let name = "there";
+  // profiles has no email column — names come from profiles, emails from auth.
   const { data: profile } = await admin
     .from("profiles")
-    .select("full_name, email")
+    .select("full_name")
     .eq("id", plan.user_id)
     .maybeSingle();
   if (profile?.full_name) name = profile.full_name;
-  if (!email && profile?.email) email = profile.email as string;
   if (!email) {
     const { data: authUser } = await admin.auth.admin.getUserById(plan.user_id);
     email = authUser?.user?.email ?? "";
@@ -41,16 +41,14 @@ async function resolveBuyer(admin: SupabaseClient, plan: PaymentPlan): Promise<{
 }
 
 async function notifyOrganizerReleased(admin: SupabaseClient, plan: PaymentPlan, beneficiaryId: string, amount: number) {
+  // profiles has no email column — resolve the email via auth.
   const { data: profile } = await admin
     .from("profiles")
-    .select("full_name, email")
+    .select("full_name")
     .eq("id", beneficiaryId)
     .maybeSingle();
-  let email = profile?.email as string | undefined;
-  if (!email) {
-    const { data: authUser } = await admin.auth.admin.getUserById(beneficiaryId);
-    email = authUser?.user?.email ?? undefined;
-  }
+  const { data: authUser } = await admin.auth.admin.getUserById(beneficiaryId);
+  const email = authUser?.user?.email ?? undefined;
   if (email) {
     await sendOrganizerFundsReleasedEmail({
       to: email,

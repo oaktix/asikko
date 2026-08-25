@@ -70,18 +70,17 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssueResul
   // when absent the holder defaults to the buyer.
   const assignments = normalizeAssignments(plan.metadata?.assignments, quantity);
 
-  // Resolve the buyer's display name + email for the holder default.
+  // Resolve the buyer's display name for the holder default (profiles has no
+  // email column — the buyer email comes from plan metadata / auth below).
   const { data: buyerProfile } = await supabase
     .from("profiles")
-    .select("full_name, email")
+    .select("full_name")
     .eq("id", plan.user_id)
     .maybeSingle();
   const purchaser = {
     id: plan.user_id,
     name: (buyerProfile?.full_name as string | null) ?? null,
-    email:
-      (buyerProfile?.email as string | null) ??
-      (plan.metadata?.buyer_email ? String(plan.metadata.buyer_email) : null),
+    email: plan.metadata?.buyer_email ? String(plan.metadata.buyer_email) : null,
   };
 
   // Only create/link an order when we actually have tickets to issue (avoids a
@@ -207,16 +206,16 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
     console.error("FlexPay Amplify conversion recording failed (non-fatal):", err);
   }
 
-  // Resolve buyer email (metadata first, then profile, then auth).
+  // Resolve buyer email (metadata first, then auth — profiles has no email
+  // column) and the display name from the profile.
   let buyerEmail = String(plan.metadata?.buyer_email ?? "");
   let buyerName = purchaser.name ?? "there";
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, email")
+    .select("full_name")
     .eq("id", plan.user_id)
     .maybeSingle();
   if (profile?.full_name) buyerName = profile.full_name;
-  if (!buyerEmail && profile?.email) buyerEmail = profile.email;
   if (!buyerEmail && purchaser.email) buyerEmail = purchaser.email;
   if (!buyerEmail) {
     const { data: authUser } = await supabase.auth.admin.getUserById(plan.user_id);
