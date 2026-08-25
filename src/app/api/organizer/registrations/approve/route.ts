@@ -57,6 +57,7 @@ export async function POST(req: Request) {
         qrCodeUrl: t.qr_code_url || "",
       })),
       eventBannerUrl: ev.featured_image || "",
+      customMessage: ev.custom_message ?? null,
     });
   }
 

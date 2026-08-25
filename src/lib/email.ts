@@ -1264,6 +1264,20 @@ export async function sendRegistrationPendingEmail(opts: {
   }));
 }
 
+/**
+ * Organizer's custom note for ticket delivery emails (events.custom_message).
+ * Returns "" when unset so callers can interpolate it anywhere, safely.
+ */
+export function organizerMessageHtml(message?: string | null): string {
+  const trimmed = message?.trim();
+  if (!trimmed) return "";
+  return `
+    <div style="background:#FFF3E9; border:1px solid #FFCDB8; border-radius:16px; padding:20px; margin-bottom:32px;">
+      <p style="margin:0 0 8px 0; font-size:11px; font-weight:700; color:#FF3D1F; letter-spacing:1px; text-transform:uppercase;">A note from the organizer</p>
+      <p style="margin:0; font-size:14px; color:#111111; line-height:1.7; white-space:pre-wrap;">${trimmed}</p>
+    </div>`;
+}
+
 /** Registrant: approved. Includes meeting link for virtual, QR tickets always. */
 export async function sendRegistrationApprovedEmail(opts: {
   to: string;
@@ -1275,10 +1289,11 @@ export async function sendRegistrationApprovedEmail(opts: {
   meetingPassword?: string;
   tickets: Array<{ uniqueCode: string; qrCodeUrl: string }>;
   eventBannerUrl?: string;
+  customMessage?: string | null;
 }) {
   const {
     to, eventTitle, eventDate, eventLocation, isVirtual,
-    meetingLink, meetingPassword, tickets, eventBannerUrl,
+    meetingLink, meetingPassword, tickets, eventBannerUrl, customMessage,
   } = opts;
   const subject = `You're in — ${eventTitle} 🎟️`;
 
@@ -1310,6 +1325,7 @@ export async function sendRegistrationApprovedEmail(opts: {
     </p>
     ${eventDetailsCard({ eventTitle, eventDate, eventLocation: isVirtual ? "Virtual event" : eventLocation, eventBannerUrl })}
     ${meetingHtml}
+    ${organizerMessageHtml(customMessage)}
     <h4 style="font-size:14px; font-weight:700; color:#1A1A1A; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your ticket${tickets.length > 1 ? `s (${tickets.length})` : ""}</h4>
     ${ticketsHtml}`;
 

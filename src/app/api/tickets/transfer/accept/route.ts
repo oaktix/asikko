@@ -95,7 +95,7 @@ export async function POST(req: Request) {
       .from("tickets")
       .select(
         `id, status, unique_code, ticket_ref, qr_code_url, holder_name, holder_email, ticket_type,
-         events:event_id ( title, start_date, venue_details )`,
+         events:event_id ( title, start_date, venue_details, custom_message )`,
       )
       .eq("id", transfer.ticket_id)
       .maybeSingle();
@@ -165,6 +165,7 @@ export async function POST(req: Request) {
         },
       ],
       credentials,
+      customMessage: (event?.custom_message as string | null) ?? null,
     });
 
     // Sender confirmation (best-effort: only when we have their email).

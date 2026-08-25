@@ -18,6 +18,7 @@ export interface RegistrationTicketRow {
     venue_details: { name?: string } | null;
     virtual_details: { platform?: string; link?: string; password?: string } | null;
     featured_image: string | null;
+    custom_message: string | null;
   } | null;
   profiles: { full_name: string | null } | null;
 }
@@ -82,7 +83,7 @@ export async function loadAndAuthorizeRegistrations(req: Request): Promise<
       buyer_id,
       ticket_type,
       events:event_id (
-        id, title, type, organizer_id, start_date, venue_details, virtual_details, featured_image
+        id, title, type, organizer_id, start_date, venue_details, virtual_details, featured_image, custom_message
       ),
       profiles:buyer_id ( full_name )
     `

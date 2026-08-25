@@ -483,6 +483,7 @@ export async function POST(req: Request) {
           orderNumber: order?.order_number ?? null,
           tickets: g.tickets,
           credentials: null,
+          customMessage: dbEvent?.custom_message ?? null,
         });
       }
 
@@ -854,6 +855,7 @@ export async function POST(req: Request) {
       orderNumber: order?.order_number ?? null,
       tickets: group.tickets,
       credentials,
+      customMessage: organizerCustomMessage ?? null,
     });
   }
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { findUserIdByEmail } from "@/lib/admin/users";
-import { sendEmail, registrationShell } from "@/lib/email";
+import { sendEmail, registrationShell, organizerMessageHtml } from "@/lib/email";
 
 /**
  * Ticket recovery — event-scoped.
@@ -45,7 +45,7 @@ interface RecoveryTicket {
   holder_name: string | null;
   status: string | null;
   ticket_type: { name?: string } | null;
-  events: { title: string; start_date: string | null } | null;
+  events: { title: string; start_date: string | null; custom_message: string | null } | null;
   order: { order_number: string | null } | null;
 }
 
@@ -101,7 +101,8 @@ export async function POST(req: Request) {
       ticket_type,
       events:event_id (
         title,
-        start_date
+        start_date,
+        custom_message
       ),
       order:order_id (
         order_number
@@ -163,6 +164,7 @@ export async function POST(req: Request) {
       ${eventDate}${orderNumber ? ` &nbsp;·&nbsp; Order <span style="font-family:monospace;">${orderNumber}</span>` : ""}
     </p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${ticketBlocks}</table>
+    ${organizerMessageHtml(rows[0].events?.custom_message)}
     <p style="margin:22px 0 10px;font-size:13px;color:#666;">
       Show the reference above at the gate, or open your tickets in the app:
     </p>

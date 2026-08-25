@@ -516,6 +516,7 @@ export async function POST(req: Request) {
         orderNumber: order?.order_number ?? null,
         tickets: group.tickets,
         credentials,
+        customMessage: eventData?.custom_message ?? null,
       });
     }
   }

@@ -20,7 +20,7 @@
  * for layout so they inherit the KKo mascot footer + graceful degradation when
  * RESEND_API_KEY is absent (sendEmail already swallows that case).
  */
-import { sendEmail, registrationShell, TICKETS_EMAIL } from "@/lib/email";
+import { sendEmail, registrationShell, TICKETS_EMAIL, organizerMessageHtml } from "@/lib/email";
 
 const PRIMARY = "#FF3D1F";
 const SECONDARY = "#7A7570";
@@ -194,6 +194,7 @@ export async function sendHolderTickets(opts: {
   orderNumber?: string | null;
   tickets: HolderTicket[];
   credentials?: { email: string; password: string } | null;
+  customMessage?: string | null;
 }): Promise<void> {
   try {
     const {
@@ -205,6 +206,7 @@ export async function sendHolderTickets(opts: {
       orderNumber,
       tickets,
       credentials,
+      customMessage,
     } = opts;
 
     if (!to) return;
@@ -279,6 +281,8 @@ export async function sendHolderTickets(opts: {
           ${eventMetaRows}
         </table>
       </div>
+
+      ${organizerMessageHtml(customMessage)}
 
       <h4 style="font-size:14px; font-weight:700; color:#111111; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px;">Your ${ticketWord} (${count})</h4>
 

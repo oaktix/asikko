@@ -225,14 +225,15 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
 
   const eventTitle = String(plan.metadata?.event_title ?? "your event");
 
-  // Resolve a human event date + venue for the holder ticket emails. Best-effort.
+  // Resolve a human event date + venue + organizer note for the emails. Best-effort.
   let eventDateText: string | null = null;
   let eventVenueText: string | null = null;
+  let organizerCustomMessage: string | null = null;
   try {
     if (plan.subject_id) {
       const { data: ev } = await supabase
         .from("events")
-        .select("start_date, venue_details, location")
+        .select("start_date, venue_details, location, custom_message")
         .eq("id", plan.subject_id)
         .maybeSingle();
       if (ev?.start_date) {
@@ -249,6 +250,7 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
         (ev?.venue_details as { name?: string } | null)?.name ??
         (ev?.location as string | null) ??
         null;
+      organizerCustomMessage = (ev?.custom_message as string | null) ?? null;
     }
   } catch (err) {
     console.error("FlexPay event detail lookup failed (non-fatal):", err);
@@ -310,6 +312,7 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
         orderNumber: order?.order_number ?? null,
         tickets: group.tickets,
         credentials: null,
+        customMessage: organizerCustomMessage,
       });
     }
   }
