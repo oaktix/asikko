@@ -60,7 +60,7 @@ export async function GET(request: Request) {
         name: p?.full_name || vd?.business_name || "Unknown Vendor",
         email: emailById.get(w.vendor_id) || null,
         phone: p?.phone || null,
-        bank_name: vd?.payout_bank || null,
+        bank_name: vd?.payout_bank_name || vd?.payout_bank || null,
         account_number: vd?.payout_account_number || null,
         account_name: vd?.payout_account_name || null,
         business_name: vd?.business_name || null,

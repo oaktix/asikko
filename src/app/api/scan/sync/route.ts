@@ -102,7 +102,7 @@ export async function POST(req: Request) {
 
       if (ticket.status === "active") {
         // First successful check-in for this ticket — apply it.
-        const { error: updErr } = await admin
+        const { data: updatedRows, error: updErr } = await admin
           .from("tickets")
           .update({
             status: "used",
@@ -110,10 +110,11 @@ export async function POST(req: Request) {
             scanned_by: user.id,
           })
           .eq("id", ticket.id)
-          .eq("status", "active"); // optimistic guard against a race
+          .eq("status", "active") // optimistic guard against a race
+          .select("id");
 
-        if (updErr) {
-          // Lost the race — re-read and fall through to duplicate handling.
+        if (updErr || !updatedRows || updatedRows.length === 0) {
+          // Lost the race or already scanned — re-read and fall through to duplicate handling.
           const { data: fresh } = await admin
             .from("tickets")
             .select("scanned_at, scanned_by")

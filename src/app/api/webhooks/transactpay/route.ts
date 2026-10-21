@@ -576,6 +576,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: txError.message }, { status: 500 });
   }
 
+  // Claim ticket reservation if one was created at checkout
+  try {
+    await supabase.rpc("claim_ticket_reservation", {
+      p_reference: transactionDetails.orderReference,
+    });
+  } catch {
+    // reservation table or rpc may not yet be initialized
+  }
+
   // Increment coupon usage if a coupon was used
   if (dbTx.coupon_code) {
     try {

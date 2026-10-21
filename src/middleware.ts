@@ -84,19 +84,25 @@ export async function middleware(request: NextRequest) {
   // above. The professional area itself shows a "create your profile" CTA when
   // the account has no professional profile yet.
   if (user && (isOrganizerRoute || isAdminRoute)) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
-    const userRole = profile?.role ?? 'user'
+    // 1. Fast path: check cryptographically signed app_metadata on the JWT (0ms network cost)
+    let userRole = (user.app_metadata?.role as string) || null;
+
+    // 2. Authoritative database fallback if app_metadata is not yet present on token
+    if (!userRole) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      userRole = profile?.role ?? 'user';
+    }
 
     if (isOrganizerRoute && userRole !== 'vendor' && userRole !== 'admin' && userRole !== 'super_admin') {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
+      return NextResponse.redirect(new URL('/dashboard', request.url));
     }
 
     if (isAdminRoute && userRole !== 'admin' && userRole !== 'super_admin') {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
+      return NextResponse.redirect(new URL('/dashboard', request.url));
     }
   }
 

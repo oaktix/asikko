@@ -79,7 +79,7 @@ export async function GET(req: Request) {
     .select("*")
     .in("status", ["reserved", "active_installment"])
     .lte("deadline", now.toISOString())
-    .limit(500);
+    .limit(50);
 
   for (const plan of (toExpire as PaymentPlan[]) ?? []) {
     try {

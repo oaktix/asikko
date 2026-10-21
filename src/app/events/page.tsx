@@ -39,28 +39,32 @@ export default async function DiscoverEvents({
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Fetch live published events from Supabase
-  const { data: dbEvents } = await supabase
+  // Fetch live published events from Supabase with column projection and database-level filters
+  const nowIso = new Date().toISOString();
+  let query = supabase
     .from("events")
-    .select("*")
+    .select(
+      "id, title, slug, description, category, start_date, end_date, image_url, featured_image, location, venue_details, allow_flexpay, ticket_types, price_naira"
+    )
     .eq("status", "published")
-    .order("start_date", { ascending: true });
+    .or(`end_date.gte.${nowIso},and(end_date.is.null,start_date.gte.${nowIso})`)
+    .order("start_date", { ascending: true })
+    .limit(100);
 
+  if (categoryFilter !== "All") {
+    query = query.eq("category", categoryFilter);
+  }
+
+  if (searchFilter) {
+    const cleanSearch = searchFilter.trim();
+    query = query.or(`title.ilike.%${cleanSearch}%,description.ilike.%${cleanSearch}%,location.ilike.%${cleanSearch}%`);
+  }
+
+  const { data: dbEvents } = await query;
   const allEventsCombined = dbEvents || [];
 
-  // Apply filters
+  // Fine-grained fallback filter (e.g. for JSONB venue_details)
   const filteredEvents = allEventsCombined.filter((event) => {
-    // 1. Category Filter
-    if (categoryFilter !== "All" && event.category !== categoryFilter) {
-      return false;
-    }
-    // 2. Exclude past events based on end_date or start_date
-    const now = new Date();
-    const endDate = event.end_date ? new Date(event.end_date) : null;
-    const startDate = event.start_date ? new Date(event.start_date) : null;
-    if (endDate && endDate < now) return false;
-    if (!endDate && startDate && startDate < now) return false;
-    // 3. Search Text Filter
     if (searchFilter) {
       const q = searchFilter.toLowerCase();
       const titleMatches = event.title?.toLowerCase().includes(q);

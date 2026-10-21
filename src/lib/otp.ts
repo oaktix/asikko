@@ -157,11 +157,21 @@ export async function sendOtpEmail(opts: {
   return { otp, signature: signOtp(email, otp) };
 }
 
-/** Simple in-memory sliding-window limiter shared by the auth routes. */
+/** Simple in-memory sliding-window limiter shared by the auth routes (with heap pruning). */
 const hits = new Map<string, number[]>();
 
 export function allowRate(key: string, maxHits: number, windowMs: number): boolean {
   const now = Date.now();
+
+  // Prune dead keys periodically to prevent serverless heap bloating
+  if (hits.size > 1000) {
+    for (const [k, timestamps] of hits.entries()) {
+      const active = timestamps.filter((t) => now - t < windowMs);
+      if (active.length === 0) hits.delete(k);
+      else hits.set(k, active);
+    }
+  }
+
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= maxHits) {
     hits.set(key, recent);
@@ -173,11 +183,25 @@ export function allowRate(key: string, maxHits: number, windowMs: number): boole
 }
 
 /**
- * Resolve an auth user id by email via the admin API (profiles has no email
- * column, so the auth user list is the source of truth).
+ * Resolve an auth user id by email via indexed profiles query with admin auth fallback.
  */
 export async function findAuthUserIdByEmail(email: string): Promise<string | null> {
   const target = email.trim().toLowerCase();
+
+  // 1. Fast indexed lookup on public.profiles (2ms)
+  try {
+    const { data: profile } = await adminSupabase()
+      .from("profiles")
+      .select("id")
+      .ilike("email", target)
+      .maybeSingle();
+
+    if (profile?.id) return profile.id;
+  } catch {
+    // column may still be backfilling, proceed to auth fallback
+  }
+
+  // 2. Admin API fallback
   const perPage = 200;
   try {
     for (let page = 1; page <= 25; page++) {

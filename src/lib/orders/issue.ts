@@ -116,14 +116,17 @@ export async function issueTicket(
       const qrData = JSON.stringify({ code: uniqueCode, event_id: params.eventId });
       const qrBuffer = await QRCode.toBuffer(qrData, { width: 400 });
 
+      let qrCodeUrl = "";
       const { error: upErr } = await admin.storage
         .from(bucket)
         .upload(`${uniqueCode}.png`, qrBuffer, { contentType: "image/png", upsert: true });
+
       if (upErr) {
-        console.error("issueTicket: QR upload failed:", upErr);
-        return null;
+        console.warn("issueTicket: Storage upload failed, falling back to data URL:", upErr.message);
+        qrCodeUrl = `data:image/png;base64,${qrBuffer.toString("base64")}`;
+      } else {
+        qrCodeUrl = admin.storage.from(bucket).getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
       }
-      const qrCodeUrl = admin.storage.from(bucket).getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
 
       const { error: insErr } = await admin
         .from("tickets")

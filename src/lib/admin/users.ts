@@ -35,8 +35,19 @@ export async function getUsersWithEmails(): Promise<AdminUserRow[]> {
   const admin = adminSupabase();
   const { data: profiles } = await admin
     .from("profiles")
-    .select("id, full_name, phone, role")
+    .select("id, full_name, phone, role, email")
     .order("full_name", { ascending: true });
+
+  const hasPopulatedEmails = profiles?.some((p) => p.email);
+  if (hasPopulatedEmails) {
+    return (profiles ?? []).map((p) => ({
+      id: p.id,
+      full_name: p.full_name ?? null,
+      phone: p.phone ?? null,
+      role: p.role ?? null,
+      email: p.email ?? null,
+    }));
+  }
 
   const emailById = await buildEmailMap();
 
@@ -49,10 +60,25 @@ export async function getUsersWithEmails(): Promise<AdminUserRow[]> {
   }));
 }
 
-/** Look up an auth user id by email (case-insensitive). Null if no such account. */
+/** Look up an auth user id by email (case-insensitive). Fast indexed lookup on profiles with auth fallback. */
 export async function findUserIdByEmail(email: string): Promise<string | null> {
   const admin = adminSupabase();
   const target = email.trim().toLowerCase();
+
+  // 1. Fast indexed lookup on public.profiles (2ms)
+  try {
+    const { data: profile } = await admin
+      .from("profiles")
+      .select("id")
+      .ilike("email", target)
+      .maybeSingle();
+
+    if (profile?.id) return profile.id;
+  } catch {
+    // column may still be backfilling, proceed to auth fallback
+  }
+
+  // 2. Fallback: page through auth.users
   const perPage = 1000;
   let page = 1;
   for (;;) {

@@ -116,7 +116,7 @@ export async function POST(req: Request) {
       }, { status: 400 });
     }
 
-    // 5. Mark as scanned using the same service-role client.
+    // 5. Mark as scanned using the same service-role client (atomic optimistic lock guard).
     const { data: updatedTicket, error: updateError } = await admin
       .from("tickets")
       .update({
@@ -125,6 +125,7 @@ export async function POST(req: Request) {
         scanned_by: user.id
       })
       .eq("id", ticket.id)
+      .eq("status", "active")
       .select(`
         id,
         unique_code,
@@ -142,10 +143,26 @@ export async function POST(req: Request) {
           full_name
         )
       `)
-      .single();
+      .maybeSingle();
 
     if (updateError) {
       return NextResponse.json({ error: "Failed to verify ticket" }, { status: 500 });
+    }
+
+    if (!updatedTicket) {
+      // Race collision: ticket was checked in concurrently by another gate scanner
+      const { data: fresh } = await admin
+        .from("tickets")
+        .select("scanned_at")
+        .eq("id", ticket.id)
+        .maybeSingle();
+
+      return NextResponse.json({
+        error: "Ticket already scanned!",
+        code: "ALREADY_SCANNED",
+        scannedAt: fresh?.scanned_at ?? new Date().toISOString(),
+        ticket,
+      }, { status: 400 });
     }
 
     // Resolve the attendee (ticket holder). Legacy tickets have null holder
