@@ -380,7 +380,7 @@ export default async function Home() {
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-white mb-4">
                 Engineered to keep you in the room.
               </h2>
-              <p className="text-[#8D969E] text-base sm:text-lg">
+              <p className="text-zinc-300 text-base sm:text-lg">
                 Three modern ways Asikko removes ticket friction and empowers your entire circle.
               </p>
             </div>
@@ -388,7 +388,7 @@ export default async function Home() {
             {/* 3-Up Feature Grid with SpotlightCard Luminance */}
             <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
               {/* Group Orders */}
-              <SpotlightCard className="p-8 flex flex-col justify-between">
+              <SpotlightCard theme="dark" className="p-8 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
                 <div>
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF3D1F] mb-6">
                     <HiUserGroup className="w-6 h-6" />
@@ -396,13 +396,13 @@ export default async function Home() {
                   <h3 className="text-xl font-bold font-heading text-white mb-3">
                     Buy as a group. Everyone pays their share.
                   </h3>
-                  <p className="text-sm text-[#8D969E] leading-relaxed">
+                  <p className="text-sm text-zinc-300 leading-relaxed font-normal">
                     One reservation for your entire crew. Split the cost evenly or set custom amounts. Each member pays securely through their own link — tickets arrive instantly when everyone finishes.
                   </p>
                 </div>
                 <Link
                   href="/features/group-orders"
-                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group"
+                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group min-h-[44px]"
                 >
                   Learn how it works{" "}
                   <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -410,7 +410,7 @@ export default async function Home() {
               </SpotlightCard>
 
               {/* Ticket Transfers */}
-              <SpotlightCard className="p-8 flex flex-col justify-between">
+              <SpotlightCard theme="dark" className="p-8 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
                 <div>
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF3D1F] mb-6">
                     <HiPaperAirplane className="w-6 h-6" />
@@ -418,13 +418,13 @@ export default async function Home() {
                   <h3 className="text-xl font-bold font-heading text-white mb-3">
                     Plans changed? Pass your ticket on.
                   </h3>
-                  <p className="text-sm text-[#8D969E] leading-relaxed">
+                  <p className="text-sm text-zinc-300 leading-relaxed font-normal">
                     Hand your ticket to a friend in two taps. They accept through a cryptographic invite link and the ticket — new QR code and all — is theirs instantly. Never let an empty seat happen.
                   </p>
                 </div>
                 <Link
                   href="/features/ticket-transfers"
-                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group"
+                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group min-h-[44px]"
                 >
                   Learn about transfers{" "}
                   <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -432,7 +432,7 @@ export default async function Home() {
               </SpotlightCard>
 
               {/* FlexPay Chip-In */}
-              <SpotlightCard className="p-8 flex flex-col justify-between">
+              <SpotlightCard theme="dark" className="p-8 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
                 <div>
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF3D1F] mb-6">
                     <HiShare className="w-6 h-6" />
@@ -440,13 +440,13 @@ export default async function Home() {
                   <h3 className="text-xl font-bold font-heading text-white mb-3">
                     Let someone chip in toward your ticket.
                   </h3>
-                  <p className="text-sm text-[#8D969E] leading-relaxed">
+                  <p className="text-sm text-zinc-300 leading-relaxed font-normal">
                     With FlexPay Chip-In, share a link and let family or friends contribute to your installment balance — any amount, no account needed for them. Pure communal joy.
                   </p>
                 </div>
                 <Link
                   href="/features/flexpay-chip-in"
-                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group"
+                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group min-h-[44px]"
                 >
                   Learn about Chip-In{" "}
                   <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -242,7 +242,7 @@ export default async function DiscoverEvents({
                     href={event.slug ? `/events/${event.slug}` : "#"}
                     className="block group"
                   >
-                    <SpotlightCard className="overflow-hidden h-full flex flex-col justify-between transition-all duration-300">
+                    <SpotlightCard theme="dark" className="overflow-hidden h-full flex flex-col justify-between transition-all duration-300 bg-[#16181A] border-white/10 text-white">
                       <div>
                         {/* Event Cover Banner */}
                         <div className="h-52 relative overflow-hidden bg-black border-b border-white/10">

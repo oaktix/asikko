@@ -128,7 +128,7 @@ export default async function OrganizerFinances() {
 
       {/* Financial Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <SpotlightCard className="p-6 flex flex-col justify-between">
+        <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
           <div>
             <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block mb-1">
               Available to Withdraw
@@ -142,7 +142,7 @@ export default async function OrganizerFinances() {
           </div>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6 flex flex-col justify-between">
+        <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
           <div>
             <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block mb-1">
               Total Withdrawn
@@ -156,7 +156,7 @@ export default async function OrganizerFinances() {
           </div>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6 flex flex-col justify-between">
+        <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
           <div>
             <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block mb-1">
               Total Sales (Net)
@@ -170,7 +170,7 @@ export default async function OrganizerFinances() {
           </div>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6 flex flex-col justify-between">
+        <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
           <div>
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block">

@@ -8,6 +8,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   spotlightColor?: string;
   radius?: number;
+  theme?: "dark" | "light" | "auto";
 }
 
 export function SpotlightCard({
@@ -15,6 +16,7 @@ export function SpotlightCard({
   className = "",
   spotlightColor = "rgba(255, 61, 31, 0.12)",
   radius = 350,
+  theme = "auto",
   ...props
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -30,6 +32,13 @@ export function SpotlightCard({
   const handleMouseEnter = () => setOpacity(1);
   const handleMouseLeave = () => setOpacity(0);
 
+  const themeClasses =
+    theme === "dark"
+      ? "bg-[#16181A] border-white/10 text-white"
+      : theme === "light"
+      ? "bg-white border-black/[0.08] text-zinc-900"
+      : "bg-white dark:bg-[#16181A] border-black/[0.08] dark:border-white/[0.08] text-zinc-900 dark:text-white";
+
   return (
     <div
       ref={cardRef}
@@ -37,7 +46,8 @@ export function SpotlightCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative overflow-hidden rounded-[20px] border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#16181A] transition-all",
+        "relative overflow-hidden rounded-[20px] border transition-all",
+        themeClasses,
         className
       )}
       {...props}

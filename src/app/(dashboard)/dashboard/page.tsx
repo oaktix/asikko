@@ -74,36 +74,36 @@ export default async function UserDashboard() {
 
       {/* 3. High-Contrast Financial Metric Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <SpotlightCard className="p-6 flex items-center gap-5">
+        <SpotlightCard theme="dark" className="p-6 flex items-center gap-5 bg-[#16181A] border-white/10 text-white">
           <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
             <Ticket className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
-            <span className="text-[10px] font-bold text-[#8D969E] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
               Upcoming Passes
             </span>
             <p className="text-3xl font-black font-heading text-white mt-0.5">{upcomingCount}</p>
           </div>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6 flex items-center gap-5">
+        <SpotlightCard theme="dark" className="p-6 flex items-center gap-5 bg-[#16181A] border-white/10 text-white">
           <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
             <Heart className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
-            <span className="text-[10px] font-bold text-[#8D969E] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
               Saved Lineups
             </span>
             <p className="text-3xl font-black font-heading text-white mt-0.5">0</p>
           </div>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6 flex items-center gap-5">
+        <SpotlightCard theme="dark" className="p-6 flex items-center gap-5 bg-[#16181A] border-white/10 text-white">
           <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
             <Calendar className="w-6 h-6 text-[#3D6B4A]" />
           </div>
           <div>
-            <span className="text-[10px] font-bold text-[#8D969E] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
               Events Attended
             </span>
             <p className="text-3xl font-black font-heading text-white mt-0.5">{attendedCount}</p>

@@ -133,7 +133,7 @@ export default async function VendorDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Total Revenue → Financials */}
         <Link href="/organizer/finances" className="block group">
-          <SpotlightCard className="p-6 flex flex-col justify-between h-full transition-all">
+          <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between h-full transition-all bg-[#16181A] border-white/10 text-white">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block">
@@ -156,7 +156,7 @@ export default async function VendorDashboard() {
 
         {/* Tickets Sold → Attendees */}
         <Link href="/organizer/attendees" className="block group">
-          <SpotlightCard className="p-6 flex flex-col justify-between h-full transition-all">
+          <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between h-full transition-all bg-[#16181A] border-white/10 text-white">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block">
@@ -179,7 +179,7 @@ export default async function VendorDashboard() {
 
         {/* Active Events → Events */}
         <Link href="/organizer/events" className="block group">
-          <SpotlightCard className="p-6 flex flex-col justify-between h-full transition-all">
+          <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between h-full transition-all bg-[#16181A] border-white/10 text-white">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block">
@@ -202,7 +202,7 @@ export default async function VendorDashboard() {
 
         {/* Pending Approvals */}
         <Link href="/organizer/attendees?status=pending" className="block group">
-          <SpotlightCard className="p-6 flex flex-col justify-between h-full transition-all">
+          <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between h-full transition-all bg-[#16181A] border-white/10 text-white">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block">
