@@ -51,31 +51,38 @@ export default async function ScanDashboardPage() {
 
   return (
     <div className="space-y-8 pb-12">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
-          <Ticket className="w-6 h-6 text-[#FF3D1F]" />
-        </div>
-        <div className="flex-1">
-          <h1 className="text-3xl font-bold font-heading">Ticket Scanner</h1>
-          <p className="text-zinc-400">Select an event to launch the camera-based check-in console.</p>
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/10 pb-6">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 flex items-center justify-center shrink-0">
+            <Ticket className="w-5 h-5 text-[#FF3D1F]" />
+          </div>
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold font-heading tracking-tight text-zinc-900 dark:text-white">
+              Staff Gate Scanner
+            </h1>
+            <p className="text-sm text-zinc-500 mt-0.5">
+              Select an event to launch high-speed camera validation console.
+            </p>
+          </div>
         </div>
         <Link
           href="/scan/conflicts"
-          className="flex items-center gap-1.5 text-xs font-bold text-[#FF3D1F] hover:text-[#FF3D1F]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/10 dark:border-white/10 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-black/30 dark:hover:border-white/30 transition-colors self-start sm:self-auto"
         >
-          <AlertTriangle className="w-4 h-4" /> Conflicts
+          <AlertTriangle className="w-3.5 h-3.5 text-gold-500" /> View Sync Conflicts
         </Link>
       </div>
 
       {scanEvents.length === 0 ? (
-        <div className="glass-card p-12 flex flex-col items-center text-center space-y-4 border-dashed border-white/5 bg-transparent">
-          <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-zinc-500">
-            <ShieldAlert className="w-8 h-8" />
+        <div className="rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 p-12 flex flex-col items-center text-center space-y-4 shadow-sm">
+          <div className="w-14 h-14 rounded-full bg-zinc-100 dark:bg-white/5 flex items-center justify-center text-zinc-400">
+            <ShieldAlert className="w-7 h-7" />
           </div>
           <div>
-            <p className="text-lg font-bold">No active events for scanning</p>
-            <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-1">
-              You must be the organizer of an event or assigned as scanner staff to check-in guests.
+            <p className="text-lg font-bold font-heading text-zinc-900 dark:text-white">No active events for scanning</p>
+            <p className="text-zinc-500 text-sm max-w-sm mx-auto mt-1">
+              You must be the event organizer or assigned as scanner staff to validate attendees at the gate.
             </p>
           </div>
         </div>
@@ -84,29 +91,34 @@ export default async function ScanDashboardPage() {
           {scanEvents.map((event) => {
             const startDate = event.start_date ? new Date(event.start_date) : null;
             return (
-              <div key={event.id} className="glass-card p-6 flex flex-col justify-between hover:border-[#FF3D1F]/30 transition-all duration-300">
+              <div
+                key={event.id}
+                className="rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 p-6 flex flex-col justify-between hover:border-black/20 dark:hover:border-white/20 transition-all shadow-sm group"
+              >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/5 text-[#FF3D1F] border border-white/5 uppercase">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-black/5 dark:border-white/5 uppercase tracking-wider">
                       {event.role}
                     </span>
-                    <span className="text-xs text-zinc-500 font-bold uppercase">
+                    <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
                       {event.status}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold font-heading mb-2 line-clamp-1">{event.title}</h3>
+                  <h3 className="text-xl font-bold font-heading text-zinc-900 dark:text-white mb-2 line-clamp-1">
+                    {event.title}
+                  </h3>
                   <p className="text-zinc-500 text-xs flex items-center gap-1.5 mt-2">
-                    <Calendar className="w-4 h-4 text-[#FF3D1F]" />
-                    {startDate ? startDate.toLocaleString() : "No Date Set"}
+                    <Calendar className="w-3.5 h-3.5 text-[#FF3D1F]" />
+                    {startDate ? startDate.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "No Date Set"}
                   </p>
                 </div>
                 
                 <Link 
                   href={`/scan/${event.id}`}
-                  className="mt-6 w-full py-3 rounded-xl bg-[#FF3D1F] hover:bg-[#0D0D0D] text-white font-bold transition-all text-center flex items-center justify-center gap-2 group text-sm"
+                  className="mt-6 w-full py-3 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-sm hover:opacity-90 transition-opacity text-center flex items-center justify-center gap-2 group shadow-sm"
                 >
-                  Launch Scanner 
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  Launch Gate Scanner 
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             );
@@ -115,7 +127,7 @@ export default async function ScanDashboardPage() {
       )}
 
       {scanEvents.length > 0 && (
-        <div className="glass-card p-6">
+        <div className="rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 p-6 shadow-sm">
           <DownloadedEventsManager
             events={scanEvents.map((e) => ({ id: e.id, title: e.title }))}
           />

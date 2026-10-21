@@ -396,3 +396,141 @@ body.asikko-nav-open nav[aria-label="Primary"] { display: none; }
   }
   .press:active { transform: none; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   REVOLUT DESIGN SYSTEM UTILITIES (skills/awesome design-md/revolut)
+   Editorial typography, pill geometries, surface luminance.
+   ───────────────────────────────────────────────────────────── */
+
+/* Display Typography: Tight lineHeight: 1.0, Negative tracking */
+.display-xxl {
+  font-size: clamp(3.25rem, 7.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+}
+
+.display-xl {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.display-lg {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.stat-metric {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Revolut Pill Button Standards (rounded-full) */
+.btn-pill {
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  touch-action: manipulation;
+}
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+/* Primary Button on Dark Canvas: The brightest pixel (#FFFFFF on #000000) */
+.btn-revolut-primary {
+  background-color: #FFFFFF;
+  color: #000000;
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  height: 3rem;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.btn-revolut-primary:hover {
+  background-color: #E5E5E5;
+}
+.btn-revolut-primary:active {
+  transform: scale(0.97);
+}
+
+/* Primary Button on Light Canvas: Dark pill (#000000 on #F5F0E8 / #FFFFFF) */
+.btn-revolut-dark {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  height: 3rem;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.btn-revolut-dark:hover {
+  background-color: #1A1A1A;
+}
+.btn-revolut-dark:active {
+  transform: scale(0.97);
+}
+
+/* Asikko Flame Button: The deliberate brand stamp (#FF3D1F) */
+.btn-revolut-flame {
+  background-color: #FF3D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  height: 3rem;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.btn-revolut-flame:hover {
+  background-color: #E02C10;
+}
+.btn-revolut-flame:active {
+  transform: scale(0.97);
+}
+
+/* Revolut Outline Buttons */
+.btn-revolut-outline-dark {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  height: 3rem;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.btn-revolut-outline-dark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.btn-revolut-outline-dark:active {
+  transform: scale(0.97);
+}
+
+/* Revolut Card Luminance (No drop shadows) */
+.card-revolut-dark {
+  background-color: #16181A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.card-revolut-light {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+}
+
+.card-revolut-flame-featured {
+  background-color: #FF3D1F;
+  color: #FFFFFF;
+  border-radius: 20px;
+}
+

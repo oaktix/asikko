@@ -101,24 +101,24 @@ export default function OfflineOrdersHydrator({
 
   if (orderList.length === 0) {
     return (
-      <div className="glass-card p-12 flex flex-col items-center text-center space-y-4 border-dashed border-white/5 bg-transparent">
-        <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center">
-          <Receipt className="w-8 h-8 text-zinc-600" />
+      <div className="rounded-[20px] bg-[#16181A] border border-white/10 p-12 flex flex-col items-center text-center space-y-4">
+        <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+          <Receipt className="w-8 h-8 text-zinc-500" />
         </div>
         <div>
-          <p className="text-lg font-bold">No orders yet</p>
-          <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-1">
+          <p className="text-xl font-bold font-heading text-white">No orders yet</p>
+          <p className="text-[#8D969E] text-sm max-w-xs mx-auto mt-1">
             Once you purchase tickets, your orders and receipts will show up here.
           </p>
         </div>
         {offline ? (
-          <span className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-500/10 text-zinc-500 font-bold text-sm mt-4">
+          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-zinc-400 font-bold text-xs mt-4">
             <WifiOff className="w-4 h-4" /> Connect to the internet to buy tickets
           </span>
         ) : (
           <Link
             href="/events"
-            className="px-6 py-3 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition-colors mt-4"
+            className="px-7 py-3 rounded-full bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-all mt-4 active:scale-95 shadow-md"
           >
             Browse Events
           </Link>
@@ -131,8 +131,8 @@ export default function OfflineOrdersHydrator({
     <div className="space-y-4">
       <OfflineDataBadge fromCache={fromCache} stale={stale} />
       {offline && (
-        <div className="flex items-center gap-2 rounded-xl border border-zinc-500/20 bg-zinc-500/[0.06] px-4 py-3 text-sm text-zinc-500">
-          <WifiOff className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-xs text-[#8D969E]">
+          <WifiOff className="w-4 h-4 shrink-0 text-[#FF3D1F]" />
           You&apos;re offline — this is your last-synced order history. Buying or
           paying for tickets needs an internet connection.
         </div>
@@ -145,16 +145,16 @@ export default function OfflineOrdersHydrator({
             <Link
               key={order.id}
               href={`/dashboard/orders/${order.order_number}`}
-              className="group glass-card flex items-center gap-4 p-4 hover:border-flame-500/30 transition-colors"
+              className="group rounded-[20px] bg-[#16181A] border border-white/10 hover:border-white/25 p-5 flex items-center gap-5 transition-all shadow-sm"
             >
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-zinc-800">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-black border border-white/10">
                 {event?.featured_image ? (
                   <Image
                     src={event.featured_image}
                     alt={event?.title ?? "Event"}
                     fill
                     sizes="64px"
-                    className="object-cover"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center">
@@ -165,24 +165,24 @@ export default function OfflineOrdersHydrator({
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-mono text-xs text-zinc-400">
+                  <p className="font-mono text-xs text-[#8D969E]">
                     {order.order_number}
                   </p>
                   <span
-                    className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${statusBadgeClasses(
+                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${statusBadgeClasses(
                       order.status
                     )}`}
                   >
                     {statusLabel(order.status)}
                   </span>
                   {order.payment_plan_id && (
-                    <span className="inline-flex items-center rounded-full border border-flame-500/20 bg-flame-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-flame-500">
+                    <span className="inline-flex items-center rounded-full border border-[#FF3D1F]/30 bg-[#FF3D1F]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FF3D1F]">
                       FlexPay
                     </span>
                   )}
                 </div>
-                <p className="mt-1 truncate font-bold">{event?.title ?? "Event"}</p>
-                <p className="text-xs text-zinc-500">
+                <p className="mt-1 truncate font-bold text-white group-hover:text-[#FF3D1F] transition-colors">{event?.title ?? "Event"}</p>
+                <p className="text-xs text-[#8D969E] mt-0.5">
                   {order.created_at
                     ? format(new Date(order.created_at), "d MMM yyyy, h:mm a")
                     : ""}
@@ -192,10 +192,10 @@ export default function OfflineOrdersHydrator({
               </div>
 
               <div className="flex shrink-0 flex-col items-end gap-1">
-                <p className="font-bold">
+                <p className="font-black text-white text-base font-heading">
                   ₦{Number(order.total ?? 0).toLocaleString()}
                 </p>
-                <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-flame-500 transition-colors" />
+                <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
               </div>
             </Link>
           );

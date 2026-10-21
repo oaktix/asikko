@@ -596,38 +596,38 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
 
       <main className="flex-1 flex flex-col md:flex-row gap-6 p-6 max-w-6xl mx-auto w-full">
         <div className="flex-1 flex flex-col items-center justify-center gap-6">
-          <div className="relative w-full max-w-sm aspect-square bg-zinc-900 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+          <div className="relative w-full max-w-sm aspect-square bg-zinc-950 border border-white/10 rounded-[24px] overflow-hidden shadow-2xl">
             <div id="reader" className="w-full h-full object-cover" />
 
             {scannerActive && !verifying && !result && (
-              <div className="absolute inset-0 border-[3px] border-dashed border-flame-500/30 pointer-events-none rounded-2xl animate-pulse">
-                <div className="absolute top-1/2 left-0 w-full h-[2px] bg-flame-500/80 shadow-lg shadow-flame-500 animate-bounce" />
+              <div className="absolute inset-0 border-[2px] border-dashed border-white/30 pointer-events-none rounded-[24px] animate-pulse">
+                <div className="absolute top-1/2 left-0 w-full h-[2px] bg-white shadow-lg shadow-white/50 animate-bounce" />
               </div>
             )}
 
             {verifying && (
-              <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-                <Loader2 className="w-12 h-12 text-flame-500 animate-spin" />
-                <p className="font-bold text-sm text-zinc-300">Validating…</p>
+              <div className="absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+                <Loader2 className="w-10 h-10 text-white animate-spin" />
+                <p className="font-semibold text-sm text-zinc-300">Validating pass…</p>
               </div>
             )}
 
             {/* SUCCESS — big check, large touch target */}
             {result?.ok && (
               <div className="absolute inset-0 bg-bamboo-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <CheckCircle2 className="w-24 h-24 text-bamboo-400 animate-bounce" />
+                <CheckCircle2 className="w-20 h-20 text-bamboo-400 animate-bounce" />
                 <div>
-                  <p className="text-xs text-bamboo-400 font-bold uppercase tracking-widest">
+                  <p className="text-[11px] text-bamboo-400 font-semibold uppercase tracking-wider">
                     Access Granted
                     {result.source === "offline" && (
                       <span className="ml-1 text-gold-400">· Offline</span>
                     )}
                   </p>
-                  <h3 className="text-3xl font-bold font-heading text-white mt-1">
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white mt-1">
                     {result.name}
                   </h3>
                   <p className="text-zinc-300 text-sm mt-1">
-                    Tier: <span className="font-bold">{result.tier}</span>
+                    Tier: <span className="font-semibold text-white">{result.tier}</span>
                   </p>
                   {result.ref && (
                     <p className="text-zinc-400 text-xs mt-1">
@@ -637,9 +637,9 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                 </div>
                 <button
                   onClick={resumeScanning}
-                  className="px-6 py-4 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition-colors text-base w-full max-w-[260px]"
+                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm"
                 >
-                  Scan Next
+                  Scan Next Ticket
                 </button>
               </div>
             )}
@@ -647,19 +647,19 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             {/* ALREADY USED — distinct gold state so staff read it instantly */}
             {result && !result.ok && result.alreadyUsed && (
               <div className="absolute inset-0 bg-gold-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <AlertTriangle className="w-24 h-24 text-gold-400 animate-bounce" />
+                <AlertTriangle className="w-20 h-20 text-gold-400 animate-bounce" />
                 <div>
-                  <p className="text-xs text-gold-300 font-bold uppercase tracking-widest">
-                    Already Used
+                  <p className="text-[11px] text-gold-300 font-semibold uppercase tracking-wider">
+                    Already Checked In
                     {result.source === "offline" && (
                       <span className="ml-1 text-gold-400">· Offline</span>
                     )}
                   </p>
-                  <h3 className="text-2xl font-bold text-white mt-2 leading-snug">
-                    This ticket has already been used
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-2 leading-snug">
+                    Ticket Already Used
                   </h3>
                   {result.usedAt && (
-                    <p className="text-gold-200/80 text-sm mt-2">
+                    <p className="text-gold-200/80 text-xs mt-2">
                       Checked in{" "}
                       {new Date(result.usedAt).toLocaleString("en-NG", {
                         dateStyle: "medium",
@@ -675,19 +675,19 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                 </div>
                 <button
                   onClick={resumeScanning}
-                  className="px-6 py-4 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition-colors text-base w-full max-w-[260px]"
+                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm"
                 >
-                  Scan Next
+                  Scan Next Ticket
                 </button>
               </div>
             )}
 
             {/* ERROR — big X, large touch target (not-found / wrong event / invalid) */}
             {result && !result.ok && !result.alreadyUsed && (
-              <div className="absolute inset-0 bg-flame-950/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <XCircle className="w-24 h-24 text-EE3D5A animate-bounce" />
+              <div className="absolute inset-0 bg-[#160000]/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 space-y-4">
+                <XCircle className="w-20 h-20 text-[#FF3D1F] animate-bounce" />
                 <div>
-                  <p className="text-xs text-flame-400 font-bold uppercase tracking-widest">
+                  <p className="text-[11px] text-[#FF3D1F] font-semibold uppercase tracking-wider">
                     Access Denied
                     {result.source === "offline" && (
                       <span className="ml-1 text-gold-400">· Offline</span>
@@ -697,16 +697,16 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                     {result.error}
                   </h3>
                   {scanDebug && result.debug && (
-                    <p className="text-flame-300/70 text-[10px] font-mono mt-3 break-all max-w-[280px] mx-auto">
+                    <p className="text-[#FF3D1F]/70 text-[10px] font-mono mt-3 break-all max-w-[280px] mx-auto">
                       {result.debug}
                     </p>
                   )}
                 </div>
                 <button
                   onClick={resumeScanning}
-                  className="px-6 py-4 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition-colors text-base w-full max-w-[260px]"
+                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm"
                 >
-                  Scan Next
+                  Scan Next Ticket
                 </button>
               </div>
             )}
@@ -721,43 +721,45 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
         </div>
 
         {/* History */}
-        <div className="w-full md:w-80 flex flex-col bg-white/5 border border-white/5 rounded-2xl p-6 h-[400px]">
-          <h3 className="text-md font-bold font-heading mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-            <History className="w-4 h-4 text-flame-400" />
-            Check-In History ({history.length})
+        <div className="w-full md:w-80 flex flex-col bg-[#16181A] border border-white/10 rounded-[20px] p-5 h-[420px] shadow-sm">
+          <h3 className="text-sm font-semibold tracking-tight text-white mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+            <span className="flex items-center gap-2">
+              <History className="w-4 h-4 text-zinc-400" /> Check-In Stream
+            </span>
+            <span className="text-[11px] font-mono text-zinc-400">{history.length}</span>
           </h3>
-          <div className="flex-1 overflow-y-auto space-y-3 custom-scrollbar pr-1">
+          <div className="flex-1 overflow-y-auto space-y-2.5 custom-scrollbar pr-1">
             {history.length === 0 ? (
               <div className="h-full flex items-center justify-center text-center text-xs text-zinc-500 p-4">
-                Scans will be logged here for tracking.
+                Validated tickets will appear here live.
               </div>
             ) : (
               history.map((h, i) => (
                 <div
                   key={i}
                   className={cn(
-                    "p-3 rounded-xl border text-xs flex justify-between items-center",
+                    "p-3 rounded-[14px] border text-xs flex justify-between items-center transition-colors",
                     h.status === "success"
-                      ? "bg-bamboo-500/5 border-bamboo-500/10 text-bamboo-400"
-                      : "bg-[#FF3D1F]/5 border-flame-500/10 text-flame-400"
+                      ? "bg-bamboo-500/10 border-bamboo-500/20 text-bamboo-400"
+                      : "bg-[#FF3D1F]/10 border-[#FF3D1F]/20 text-[#FF3D1F]"
                   )}
                 >
                   <div className="space-y-0.5 truncate flex-1 mr-2">
-                    <p className="font-bold truncate text-white">
+                    <p className="font-semibold truncate text-white">
                       {h.status === "success" ? h.name : "Invalid Pass"}
                     </p>
-                    <p className="text-[10px] text-zinc-500 truncate">
+                    <p className="text-[10px] text-zinc-400 truncate">
                       {h.status === "success" ? h.tier : h.error}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="font-mono text-[10px] text-zinc-500">{h.time}</p>
+                    <p className="font-mono text-[10px] text-zinc-400">{h.time}</p>
                     <p
                       className={cn(
-                        "text-[9px] font-bold uppercase",
+                        "text-[9px] font-semibold uppercase tracking-wider",
                         h.source === "offline"
                           ? "text-gold-400"
-                          : "text-zinc-600"
+                          : "text-zinc-500"
                       )}
                     >
                       {h.source}

@@ -4,26 +4,26 @@ import { createClient } from "@/lib/supabase/server";
 import { format } from "date-fns";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import type { Metadata } from 'next';
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import type { Metadata } from "next";
 
 export const generateMetadata = async (): Promise<Metadata> => ({
-  title: 'Discover Events – ASIKKO',
-  description: 'Explore live events, concerts, festivals, and more across Nigeria.',
+  title: "Discover Events – ASIKKO",
+  description: "Explore live events, concerts, festivals, and more across Nigeria.",
   openGraph: {
-    title: 'Discover Events – ASIKKO',
-    description: 'Explore live events, concerts, festivals, and more across Nigeria.',
-    images: [{ url: '/logo-header.png', width: 1200, height: 630, alt: 'ASIKKO' }],
-    type: 'website',
+    title: "Discover Events – ASIKKO",
+    description: "Explore live events, concerts, festivals, and more across Nigeria.",
+    images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
+    type: "website",
     url: process.env.NEXT_PUBLIC_SITE_URL,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Discover Events – ASIKKO',
-    description: 'Explore live events, concerts, festivals, and more across Nigeria.',
-    images: ['/logo-header.png'],
+    card: "summary_large_image",
+    title: "Discover Events – ASIKKO",
+    description: "Explore live events, concerts, festivals, and more across Nigeria.",
+    images: ["/logo-header.png"],
   },
 });
-
 
 export default async function DiscoverEvents({
   searchParams,
@@ -35,7 +35,9 @@ export default async function DiscoverEvents({
   const searchFilter = resolvedParams.query || "";
 
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   // Fetch live published events from Supabase
   const { data: dbEvents } = await supabase
@@ -44,11 +46,10 @@ export default async function DiscoverEvents({
     .eq("status", "published")
     .order("start_date", { ascending: true });
 
-  // Use live database events only
   const allEventsCombined = dbEvents || [];
 
   // Apply filters
-  const filteredEvents = allEventsCombined.filter(event => {
+  const filteredEvents = allEventsCombined.filter((event) => {
     // 1. Category Filter
     if (categoryFilter !== "All" && event.category !== categoryFilter) {
       return false;
@@ -70,95 +71,145 @@ export default async function DiscoverEvents({
     return true;
   });
 
+  const categories = [
+    "All",
+    "Concerts",
+    "Conferences",
+    "Festivals",
+    "Sports",
+    "Theatre",
+    "Comedy",
+    "Workshops",
+    "Parties",
+  ];
+
   return (
-    <div className="min-h-screen bg-[#0D0D0D] text-white overflow-hidden flex flex-col justify-between">
-      
-      {/* 1. Header Navigation - Styled Dark */}
+    <div className="min-h-screen bg-[#000000] text-white flex flex-col justify-between selection:bg-[#FF3D1F] selection:text-white">
+      {/* 1. Global Floating Pill Header */}
       <Navbar user={user} theme="dark" />
 
-      {/* 2. Main Content Container */}
-      <main className="flex-1 max-w-7xl mx-auto w-full pt-32 pb-20 px-6 md:px-12">
-        <div className="space-y-8">
-          
-          <div data-reveal className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* 2. Main Discovery Catalogue */}
+      <main className="flex-1 max-w-7xl mx-auto w-full pt-32 pb-24 px-6 md:px-12">
+        <div className="space-y-10">
+          {/* Header Row */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
             <div>
-              <h1 className="text-4xl font-bold font-heading tracking-tight mb-2">Discover Events</h1>
-              <p className="text-zinc-500">Find the best experiences happening near you.</p>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF3D1F] block mb-2 font-heading">
+                Live Experiences
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black font-heading tracking-tight text-white mb-3">
+                Discover Events
+              </h1>
+              <p className="text-[#8D969E] text-base max-w-xl">
+                Explore concerts, festivals, conferences, and culture happening across Nigeria.
+              </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button aria-label="Switch to map view" className="press flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-all text-sm font-bold text-zinc-300">
-                <MapPin className="w-4 h-4 text-[#FF3D1F]" /> Map View
+            <div className="flex items-center gap-3">
+              <button
+                aria-label="Switch to map view"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-xs font-bold text-zinc-300 active:scale-95 cursor-pointer"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#FF3D1F]" /> Map View
               </button>
-              <div className="flex p-1 bg-zinc-900 rounded-xl border border-zinc-800">
-                <button aria-label="Grid view" className="press p-2 rounded-lg bg-[#FF3D1F] text-white shadow-lg">
-                  <Grid className="w-4 h-4" />
+              <div className="flex p-1 bg-white/5 rounded-full border border-white/10">
+                <button
+                  aria-label="Grid view"
+                  className="p-2 rounded-full bg-white text-black shadow-md cursor-pointer"
+                >
+                  <Grid className="w-3.5 h-3.5" />
                 </button>
-                <button aria-label="List view" className="press p-2 rounded-lg text-zinc-500 hover:text-white">
-                  <ListIcon className="w-4 h-4" />
+                <button
+                  aria-label="List view"
+                  className="p-2 rounded-full text-zinc-400 hover:text-white cursor-pointer transition-colors"
+                >
+                  <ListIcon className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* 3. Search & Filter Bar - HIGH CONTRAST DARK MODE */}
-          <form data-reveal method="GET" action="/events" className="p-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl flex flex-col lg:flex-row items-center gap-4">
-            <div className="flex-1 w-full flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl focus-within:border-[#FF3D1F] transition-all">
-              <Search className="w-5 h-5 text-[#FF3D1F]" />
-              <input 
+          {/* 3. Revolut High-Contrast Search & Filter Pill Dock */}
+          <form
+            method="GET"
+            action="/events"
+            className="p-2 sm:p-2.5 bg-[#16181A] border border-white/10 rounded-[24px] sm:rounded-full flex flex-col lg:flex-row items-center gap-2 shadow-2xl"
+          >
+            <div className="flex-1 w-full flex items-center gap-3 px-5 py-3">
+              <Search className="w-5 h-5 text-white/50 shrink-0" />
+              <input
                 name="query"
-                type="text" 
+                type="text"
                 defaultValue={searchFilter}
-                placeholder="Search by keyword, artist, or event..." 
-                className="bg-transparent border-none outline-none w-full text-white placeholder:text-zinc-500 text-sm py-1 font-medium"
+                placeholder="Search by keyword, artist, or event..."
+                className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/40 text-sm font-medium focus:ring-0"
               />
             </div>
-            
-            <div className="w-full lg:w-48 flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl">
-              <MapPin className="w-5 h-5 text-[#FF3D1F]" />
-              <select 
-                aria-label="Filter by location" 
-                title="Location" 
-                className="bg-zinc-900 border-none outline-none w-full text-white text-sm py-1 font-medium cursor-pointer"
+
+            <div className="w-full lg:w-48 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full">
+              <MapPin className="w-4 h-4 text-[#FF3D1F] shrink-0" />
+              <select
+                aria-label="Filter by location"
+                title="Location"
+                className="bg-transparent border-none outline-none w-full text-white text-xs font-semibold cursor-pointer"
               >
-                <option value="all" className="bg-zinc-900 text-white">All States</option>
-                <option value="lagos" className="bg-zinc-900 text-white">Lagos, NG</option>
-                <option value="abuja" className="bg-zinc-900 text-white">Abuja, NG</option>
-                <option value="calabar" className="bg-zinc-900 text-white">Calabar, NG</option>
-              </select>
-            </div>
-            
-            <div className="w-full lg:w-48 flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-zinc-850 rounded-xl">
-              <Calendar className="w-5 h-5 text-[#FF3D1F]" />
-              <select 
-                aria-label="Filter by date" 
-                title="Date" 
-                className="bg-zinc-900 border-none outline-none w-full text-white text-sm py-1 font-medium cursor-pointer"
-              >
-                <option value="all" className="bg-zinc-900 text-white">Any Date</option>
-                <option value="today" className="bg-zinc-900 text-white">Today</option>
-                <option value="weekend" className="bg-zinc-900 text-white">This Weekend</option>
-                <option value="month" className="bg-zinc-900 text-white">This Month</option>
+                <option value="all" className="bg-[#16181A] text-white">
+                  All Locations
+                </option>
+                <option value="lagos" className="bg-[#16181A] text-white">
+                  Lagos, NG
+                </option>
+                <option value="abuja" className="bg-[#16181A] text-white">
+                  Abuja, NG
+                </option>
+                <option value="calabar" className="bg-[#16181A] text-white">
+                  Calabar, NG
+                </option>
               </select>
             </div>
 
-            <button type="submit" className="press w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#FF3D1F] text-white font-bold transition-all text-sm cursor-pointer shadow-lg shadow-[#FF3D1F]/10">
-              <SlidersHorizontal className="w-4 h-4" /> Search
+            <div className="w-full lg:w-48 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full">
+              <Calendar className="w-4 h-4 text-[#FF3D1F] shrink-0" />
+              <select
+                aria-label="Filter by date"
+                title="Date"
+                className="bg-transparent border-none outline-none w-full text-white text-xs font-semibold cursor-pointer"
+              >
+                <option value="all" className="bg-[#16181A] text-white">
+                  Any Date
+                </option>
+                <option value="today" className="bg-[#16181A] text-white">
+                  Today
+                </option>
+                <option value="weekend" className="bg-[#16181A] text-white">
+                  This Weekend
+                </option>
+                <option value="month" className="bg-[#16181A] text-white">
+                  This Month
+                </option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full lg:w-auto flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs transition-all active:scale-[0.97] cursor-pointer shadow-md"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" /> Apply Filters
             </button>
           </form>
 
-          {/* 4. Categories Scrollable Filter */}
-          <div data-reveal className="flex items-center gap-3 overflow-x-auto pb-4 scrollbar-hide">
-            {['All', 'Concerts', 'Conferences', 'Festivals', 'Sports', 'Theatre', 'Comedy', 'Workshops', 'Parties'].map((cat) => {
+          {/* 4. Scrollable Category Rail */}
+          <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-hide">
+            {categories.map((cat) => {
               const isActive = categoryFilter === cat;
               return (
                 <Link
-                  href={cat === 'All' ? '/events' : `/events?category=${cat}`}
+                  href={cat === "All" ? "/events" : `/events?category=${cat}`}
                   key={cat}
-                  className={`press px-6 py-2.5 rounded-full border text-sm font-bold whitespace-nowrap transition-all ${
-                    isActive 
-                      ? "bg-[#FF3D1F] text-white border-[#FF3D1F]/40 shadow-md shadow-[#FF3D1F]/10" 
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
+                  className={`px-5 py-2 rounded-full border text-xs font-bold whitespace-nowrap transition-all duration-150 active:scale-95 ${
+                    isActive
+                      ? "bg-white text-black border-white shadow-md"
+                      : "bg-white/5 border-white/10 text-[#8D969E] hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {cat}
@@ -167,100 +218,120 @@ export default async function DiscoverEvents({
             })}
           </div>
 
-          {/* 5. Combined Live & Dummy Events Grid */}
+          {/* 5. Events 3-Up Grid with SpotlightCard Luminance */}
           {filteredEvents.length > 0 ? (
-            <div data-reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               {filteredEvents.map((event) => {
                 const date = event.start_date ? new Date(event.start_date) : null;
                 const formattedDate = date ? format(date, "MMM d • h:mm a") : "Coming Soon";
-                
+
+                const hasFlexPay =
+                  event.allow_flexpay !== false &&
+                  (event.ticket_types || []).some(
+                    (tier: { price?: number | string | null; flexpay_enabled?: boolean | null }) =>
+                      tier.flexpay_enabled !== false && Number(tier.price) > 0
+                  );
+
                 return (
                   <Link
                     key={event.id}
-                    href={event.slug ? `/events/${event.slug}` : '#'}
-                    className="bg-zinc-950 border border-zinc-850 rounded-2xl overflow-hidden group cursor-pointer hover:border-[#FF3D1F]/40 transition-all duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-[#FF3D1F]/5 press hover-lift"
+                    href={event.slug ? `/events/${event.slug}` : "#"}
+                    className="block group"
                   >
-                    <div>
-                      <div className="h-56 relative overflow-hidden bg-zinc-900 border-b border-zinc-850">
-                        {event.image_url || event.featured_image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img 
-                            src={event.image_url || event.featured_image} 
-                            alt={event.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : (
-                          <div className={`absolute inset-0 bg-[#0D0D0D] flex items-center justify-center p-6 group-hover:scale-105 transition-transform duration-500`}>
-                            <Ticket className="w-12 h-12 text-[#FF3D1F]/30" />
-                          </div>
-                        )}
-                        <span className="absolute top-4 left-4 bg-[#FF3D1F] text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">
-                          {event.category}
-                        </span>
-                        {/* Optimistic list-level FlexPay badge. We intentionally do
-                            NOT run per-tier allocation RPCs in this list loop (could
-                            be many calls). Show the badge when the event allows
-                            FlexPay AND has at least one paid tier with FlexPay
-                            enabled. The authoritative per-tier availability gate
-                            lives on the event detail page + checkout initialize. */}
-                        {event.allow_flexpay !== false &&
-                          (event.ticket_types || []).some(
-                            (tier: { price?: number | string | null; flexpay_enabled?: boolean | null }) =>
-                              tier.flexpay_enabled !== false && Number(tier.price) > 0,
-                          ) && (
+                    <SpotlightCard className="overflow-hidden h-full flex flex-col justify-between transition-all duration-300">
+                      <div>
+                        {/* Event Cover Banner */}
+                        <div className="h-52 relative overflow-hidden bg-black border-b border-white/10">
+                          {event.image_url || event.featured_image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={event.image_url || event.featured_image}
+                              alt={event.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 bg-black flex items-center justify-center p-6 group-hover:scale-105 transition-transform duration-500">
+                              <Ticket className="w-12 h-12 text-zinc-700" />
+                            </div>
+                          )}
+
+                          <span className="absolute top-3.5 left-3.5 bg-black/75 backdrop-blur-md text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full border border-white/10 shadow-sm">
+                            {event.category}
+                          </span>
+
+                          {hasFlexPay && (
                             <span
-                              title="Reserve with just 30% upfront."
-                              className="absolute top-4 right-4 bg-[#FF3D1F] text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-sm"
+                              title="Reserve with just 30% upfront on Asikko FlexPay."
+                              className="absolute top-3.5 right-3.5 bg-[#FF3D1F] text-white text-[10px] uppercase font-extrabold tracking-wider px-3 py-1 rounded-full shadow-md"
                             >
-                              🟠 FlexPay
+                              FlexPay 30%
                             </span>
                           )}
-                      </div>
-                      
-                      <div className="p-6">
-                        <div className="flex items-center gap-2 text-[#FF3D1F] text-xs font-bold mb-2 uppercase tracking-wider">
-                          <Calendar className="w-3.5 h-3.5" />
-                          <span>{formattedDate}</span>
                         </div>
-                        <h3 className="text-xl font-bold mb-2 font-heading text-white group-hover:text-[#FF3D1F] transition-colors line-clamp-1">{event.title}</h3>
-                        <div className="flex items-center gap-1.5 text-zinc-500 text-sm mb-4">
-                          <MapPin className="w-3.5 h-3.5 text-zinc-650" />
-                          <span className="line-clamp-1">{event.location || event.venue_details?.name || "Virtual"}</span>
-                        </div>
-                        <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed mb-4">{event.description}</p>
-                      </div>
-                    </div>
 
-                    <div className="p-6 pt-4 mt-auto border-t border-zinc-850/50 flex items-center justify-between">
-                      <div>
-                        <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-wide">Tickets from</span>
-                        <span className="text-lg font-bold text-white">
-                          {(() => {
-                            const price = Number(event.price_naira || event.ticket_types?.[0]?.price || 0);
-                            return price === 0 ? "Free" : `₦${price.toLocaleString()}`;
-                          })()}
+                        {/* Event Details */}
+                        <div className="p-6">
+                          <div className="flex items-center gap-2 text-[#FF3D1F] text-xs font-bold mb-2">
+                            <Calendar className="w-3.5 h-3.5" />
+                            <span>{formattedDate}</span>
+                          </div>
+                          <h3 className="text-xl font-bold mb-2 font-heading text-white group-hover:text-[#FF3D1F] transition-colors line-clamp-1">
+                            {event.title}
+                          </h3>
+                          <div className="flex items-center gap-1.5 text-[#8D969E] text-xs mb-3">
+                            <MapPin className="w-3.5 h-3.5 text-zinc-500" />
+                            <span className="line-clamp-1">
+                              {event.location || event.venue_details?.name || "Virtual Venue"}
+                            </span>
+                          </div>
+                          <p className="text-zinc-400 text-xs line-clamp-2 leading-relaxed">
+                            {event.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Card Footer */}
+                      <div className="p-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                          <span className="text-[10px] text-[#8D969E] font-bold block uppercase tracking-wider">
+                            Tickets from
+                          </span>
+                          <span className="text-lg font-black text-white font-heading">
+                            {(() => {
+                              const price = Number(
+                                event.price_naira || event.ticket_types?.[0]?.price || 0
+                              );
+                              return price === 0 ? "Free" : `₦${price.toLocaleString()}`;
+                            })()}
+                          </span>
+                        </div>
+                        <span className="px-5 py-2.5 rounded-full bg-white text-black group-hover:bg-[#FF3D1F] group-hover:text-white transition-all font-bold text-xs shadow-md">
+                          Book Tickets
                         </span>
                       </div>
-                      <span className="px-5 py-2.5 rounded-xl bg-[#FF3D1F]/10 text-[#FF3D1F] group-hover:bg-[#FF3D1F] group-hover:text-white transition-all font-bold text-xs">
-                        Book Tickets
-                      </span>
-                    </div>
+                    </SpotlightCard>
                   </Link>
                 );
               })}
             </div>
           ) : (
-            <div data-reveal className="py-20 text-center border border-dashed border-zinc-800 rounded-3xl bg-zinc-950/40">
-              <p className="text-zinc-500 text-sm font-medium">No events found matching your criteria.</p>
+            <div className="py-24 text-center border border-white/10 rounded-[20px] bg-[#16181A]">
+              <Ticket className="w-12 h-12 text-zinc-600 mx-auto mb-3" />
+              <p className="text-white text-base font-bold">No events found matching your filter.</p>
+              <p className="text-[#8D969E] text-sm mt-1">Try switching categories or clearing search keywords.</p>
+              <Link
+                href="/events"
+                className="mt-6 inline-flex px-6 py-2.5 rounded-full bg-white text-black font-bold text-xs hover:bg-zinc-200 transition-all"
+              >
+                Reset Filters
+              </Link>
             </div>
           )}
-
         </div>
       </main>
 
-      {/* 6. Footer Section - Styled Dark */}
+      {/* 6. Stark Black Revolut Footer */}
       <Footer theme="dark" />
-
     </div>
   );
 }

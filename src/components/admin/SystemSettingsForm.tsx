@@ -130,22 +130,22 @@ ON CONFLICT (key) DO NOTHING;`;
         </div>
       )}
 
-      <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Platforms markup fee settings */}
         <div className="lg:col-span-2 space-y-6">
           {/* Card 1: Platform Markup fee */}
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
-              <Percent className="w-5 h-5 text-flame-500" /> Global Platform Markup Fee
+          <div className="p-6 bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm rounded-[20px] space-y-6">
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-white flex items-center gap-2 border-b border-black/[0.06] dark:border-white/10 pb-4">
+              <Percent className="w-4 h-4 text-[#FF3D1F]" /> Global Platform Markup Fee
             </h2>
 
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <label htmlFor="markup-fee-input" className="font-bold text-sm text-zinc-700">Platform Charge Percentage</label>
-                  <p className="text-xs text-zinc-400">The commission rate automatically deducted from gross sales.</p>
+                  <label htmlFor="markup-fee-input" className="font-semibold text-sm text-zinc-900 dark:text-white">Platform Charge Percentage</label>
+                  <p className="text-xs text-zinc-500">The commission rate automatically deducted from gross sales.</p>
                 </div>
-                <div className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-xl font-bold font-mono text-zinc-750">
+                <div className="flex items-center gap-1.5 bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 px-3.5 py-1.5 rounded-full font-semibold font-mono text-zinc-900 dark:text-white text-sm">
                   <input
                     id="markup-fee-input"
                     type="number"
@@ -154,7 +154,7 @@ ON CONFLICT (key) DO NOTHING;`;
                     max="100"
                     value={settings.platform_markup_fee}
                     onChange={(e) => setSettings({ ...settings, platform_markup_fee: Number(e.target.value) })}
-                    className="w-12 bg-transparent text-right outline-none font-bold text-zinc-800 focus:text-flame-600 transition-colors"
+                    className="w-12 bg-transparent text-right outline-none font-semibold text-zinc-900 dark:text-white focus:text-[#FF3D1F] transition-colors"
                   />
                   <span>%</span>
                 </div>
@@ -168,14 +168,14 @@ ON CONFLICT (key) DO NOTHING;`;
                 step="0.5"
                 value={settings.platform_markup_fee}
                 onChange={(e) => setSettings({ ...settings, platform_markup_fee: Number(e.target.value) })}
-                className="w-full h-1.5 bg-zinc-100 rounded-lg appearance-none cursor-pointer accent-flame-500"
+                className="w-full h-1.5 bg-zinc-100 dark:bg-white/10 rounded-full appearance-none cursor-pointer accent-[#FF3D1F]"
                 aria-label="Platform Charge Percentage Slider"
               />
 
-              <div className="border-t border-flame-50 pt-4 flex items-center justify-between">
+              <div className="border-t border-black/[0.06] dark:border-white/10 pt-4 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-sm text-zinc-700 block">Promotional Zero-Fee Mode</span>
-                  <span className="text-xs text-zinc-400">Temporarily suspend all platform fees globally.</span>
+                  <span className="font-semibold text-sm text-zinc-900 dark:text-white block">Promotional Zero-Fee Mode</span>
+                  <span className="text-xs text-zinc-500">Temporarily suspend all platform fees globally.</span>
                 </div>
                 <button
                   type="button"
@@ -184,9 +184,9 @@ ON CONFLICT (key) DO NOTHING;`;
                   aria-label="Toggle Promotional Zero-Fee Mode"
                 >
                   {settings.zero_fee_mode ? (
-                    <ToggleRight className="w-12 h-12 text-flame-500 transition-transform active:scale-95" />
+                    <ToggleRight className="w-10 h-10 text-bamboo-600 dark:text-bamboo-400 transition-transform active:scale-95" />
                   ) : (
-                    <ToggleLeft className="w-12 h-12 text-zinc-300 transition-transform active:scale-95" />
+                    <ToggleLeft className="w-10 h-10 text-zinc-300 dark:text-zinc-600 transition-transform active:scale-95" />
                   )}
                 </button>
               </div>
@@ -194,21 +194,21 @@ ON CONFLICT (key) DO NOTHING;`;
           </div>
 
           {/* Card 2: Announcements */}
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
-              <Megaphone className="w-5 h-5 text-flame-500" /> Platform-wide Global Banner
+          <div className="p-6 bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm rounded-[20px] space-y-6">
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-white flex items-center gap-2 border-b border-black/[0.06] dark:border-white/10 pb-4">
+              <Megaphone className="w-4 h-4 text-[#FF3D1F]" /> Platform-wide Global Banner
             </h2>
 
             <div className="space-y-4">
               <div className="space-y-2">
-                <label htmlFor="announcement-input" className="text-sm font-bold text-zinc-700">Announcement Banner Message</label>
+                <label htmlFor="announcement-input" className="text-sm font-semibold text-zinc-900 dark:text-white">Announcement Banner Message</label>
                 <textarea
                   id="announcement-input"
                   value={settings.global_announcement}
                   onChange={(e) => setSettings({ ...settings, global_announcement: e.target.value })}
                   placeholder="Enter message to display across the header of all platform pages..."
                   rows={3}
-                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-flame-500 outline-none transition-all text-sm resize-none font-medium text-zinc-750"
+                  className="w-full px-4 py-3 rounded-[16px] bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 focus:border-black dark:focus:border-white outline-none transition-colors text-sm resize-none font-medium text-zinc-900 dark:text-white placeholder:text-zinc-400"
                 />
               </div>
             </div>
@@ -217,17 +217,17 @@ ON CONFLICT (key) DO NOTHING;`;
 
         {/* Right Column: Feature Flags */}
         <div className="space-y-6">
-          <div className="glass-card p-6 bg-white border border-[#E0DAD0] shadow-sm rounded-2xl space-y-6">
-            <h2 className="text-lg font-bold text-zinc-800 flex items-center gap-2 border-b border-[#E0DAD0] pb-4">
+          <div className="p-6 bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm rounded-[20px] space-y-6">
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-white flex items-center gap-2 border-b border-black/[0.06] dark:border-white/10 pb-4">
               System Feature Flags
             </h2>
 
             <div className="space-y-4">
               {/* Flag 1 */}
-              <div className="flex items-center justify-between py-2 border-b border-[#E0DAD0]">
+              <div className="flex items-center justify-between py-2 border-b border-black/[0.06] dark:border-white/10">
                 <div>
-                  <span className="font-bold text-sm text-zinc-700 block">Guest Checkout</span>
-                  <span className="text-xs text-zinc-400">Allow bookings without accounts.</span>
+                  <span className="font-semibold text-sm text-zinc-900 dark:text-white block">Guest Checkout</span>
+                  <span className="text-xs text-zinc-500">Allow bookings without accounts.</span>
                 </div>
                 <button
                   type="button"
@@ -236,9 +236,9 @@ ON CONFLICT (key) DO NOTHING;`;
                   aria-label="Toggle Guest Checkout"
                 >
                   {settings.enable_guest_checkout ? (
-                    <ToggleRight className="w-10 h-10 text-flame-500" />
+                    <ToggleRight className="w-10 h-10 text-bamboo-600 dark:text-bamboo-400" />
                   ) : (
-                    <ToggleLeft className="w-10 h-10 text-zinc-300" />
+                    <ToggleLeft className="w-10 h-10 text-zinc-300 dark:text-zinc-600" />
                   )}
                 </button>
               </div>
@@ -246,8 +246,8 @@ ON CONFLICT (key) DO NOTHING;`;
               {/* Flag 2 */}
               <div className="flex items-center justify-between py-2">
                 <div>
-                  <span className="font-bold text-sm text-zinc-700 block">Camera Scan Audio</span>
-                  <span className="text-xs text-zinc-400">Chime on successful scanner validation.</span>
+                  <span className="font-semibold text-sm text-zinc-900 dark:text-white block">Camera Scan Audio</span>
+                  <span className="text-xs text-zinc-500">Chime on successful scanner validation.</span>
                 </div>
                 <button
                   type="button"
@@ -256,9 +256,9 @@ ON CONFLICT (key) DO NOTHING;`;
                   aria-label="Toggle Camera Scan Audio"
                 >
                   {settings.enable_qr_sound ? (
-                    <ToggleRight className="w-10 h-10 text-flame-500" />
+                    <ToggleRight className="w-10 h-10 text-bamboo-600 dark:text-bamboo-400" />
                   ) : (
-                    <ToggleLeft className="w-10 h-10 text-zinc-300" />
+                    <ToggleLeft className="w-10 h-10 text-zinc-300 dark:text-zinc-600" />
                   )}
                 </button>
               </div>
@@ -268,9 +268,9 @@ ON CONFLICT (key) DO NOTHING;`;
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-2xl bg-flame-500 hover:bg-flame-600 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-flame-500/20 cursor-pointer text-sm"
+            className="w-full py-3.5 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm cursor-pointer text-sm disabled:opacity-50"
           >
-            {loading && <Loader2 className="w-5 h-5 animate-spin" />}
+            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             Save & Publish System Configs
           </button>
         </div>

@@ -84,6 +84,8 @@ import InstallPrompt from "@/components/mobile/InstallPrompt";
 import SyncStatusBadge from "@/components/mobile/SyncStatusBadge";
 import UpdatePrompt from "@/components/mobile/UpdatePrompt";
 
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -97,15 +99,17 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <MobileProvider>
-            <ServiceWorkerRegister />
-            <ScrollReveals />
-            {children}
-            <PublicTabBar />
-            <InstallPrompt />
-            <SyncStatusBadge />
-            <UpdatePrompt />
-          </MobileProvider>
+          <SmoothScrollProvider>
+            <MobileProvider>
+              <ServiceWorkerRegister />
+              <ScrollReveals />
+              {children}
+              <PublicTabBar />
+              <InstallPrompt />
+              <SyncStatusBadge />
+              <UpdatePrompt />
+            </MobileProvider>
+          </SmoothScrollProvider>
           <Toaster
             position="top-center"
             offset={16}

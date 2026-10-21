@@ -117,10 +117,10 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
   };
 
   return (
-    <div className="glass-card overflow-hidden transition-all duration-300 hover:border-[#FF3D1F]/30">
+    <div className="rounded-[20px] bg-[#16181A] border border-white/10 hover:border-white/20 overflow-hidden transition-all duration-300 shadow-sm">
       <div className="flex flex-col md:flex-row">
         {/* Event Thumbnail */}
-        <div className="w-full md:w-48 h-48 md:h-auto bg-zinc-800 relative shrink-0">
+        <div className="w-full md:w-52 h-48 md:h-auto bg-black relative shrink-0 overflow-hidden">
           {event?.featured_image ? (
             <Image 
               src={event.featured_image} 
@@ -129,52 +129,52 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
               className="object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-[#0D0D0D] flex items-center justify-center">
-              <span className="text-white/20 font-bold text-2xl">ASIKKO</span>
+            <div className="w-full h-full bg-[#000000] flex items-center justify-center">
+              <span className="text-white/20 font-bold text-2xl font-heading">ASIKKO</span>
             </div>
           )}
-          <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-xs font-bold text-white uppercase">
+          <div className="absolute top-3 right-3 bg-black/75 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full text-[10px] font-extrabold text-white uppercase tracking-wider">
             {ticket.status}
           </div>
         </div>
 
         {/* Ticket Details */}
-        <div className="p-6 flex-1 flex flex-col justify-between">
+        <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <p className="text-xs text-[#FF3D1F] font-bold uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="text-xs text-[#FF3D1F] font-extrabold uppercase tracking-widest font-heading">
                 {ticket.ticket_type?.name || "General Admission"}
-              </p>
+              </span>
               {ticket.payment_plan_id && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF3D1F] bg-[#FF3D1F]/10 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#FF3D1F] bg-[#FF3D1F]/15 border border-[#FF3D1F]/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                   🟠 FlexPay
                 </span>
               )}
             </div>
-            <h3 className="text-2xl font-bold font-heading mb-2">{event?.title || "Unknown Event"}</h3>
+            <h3 className="text-2xl font-bold font-heading text-white mb-2">{event?.title || "Unknown Event"}</h3>
             
-            <div className="flex flex-wrap gap-4 mt-4 text-sm text-zinc-400">
+            <div className="flex flex-wrap gap-4 mt-3 text-xs text-[#8D969E]">
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#FF3D1F]" />
+                <Calendar className="w-3.5 h-3.5 text-[#FF3D1F]" />
                 <span>
                   {startDate ? format(startDate, "MMM do, yyyy 'at' p") : "TBA"}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#FF3D1F]" />
+                <MapPin className="w-3.5 h-3.5 text-zinc-500" />
                 <span className="line-clamp-1">{event?.venue_details?.name || "Virtual Event"}</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-6 flex items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <button 
               onClick={() => setIsExpanded(!isExpanded)}
-              className="px-4 py-2 rounded-lg bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-colors flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] flex items-center gap-2 cursor-pointer shadow-md"
             >
               <QrCode className="w-4 h-4" />
-              {isExpanded ? "Hide Ticket" : "View Ticket"}
-              {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              {isExpanded ? "Hide Pass" : "View Pass"}
+              {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
             {event?.start_date && (
               <AddToCalendar
@@ -196,24 +196,24 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
             <button
               onClick={handleShare}
               aria-label="Share Event"
-              className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors text-zinc-300"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all text-zinc-300 cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
             </button>
 
-            {/* Transfer action — only the current holder of an active ticket. */}
+            {/* Transfer action */}
             {pendingTransferEmail ? (
-              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-xs font-bold">
+              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 text-[#FF3D1F] text-xs font-bold">
                 <Send className="w-3.5 h-3.5" />
-                Transfer pending to {pendingTransferEmail}
+                Pending transfer to {pendingTransferEmail}
               </span>
             ) : canTransfer ? (
               <button
                 onClick={() => setShowTransferModal(true)}
-                className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 font-bold text-sm transition-colors"
+                className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs transition-all active:scale-95 cursor-pointer"
               >
-                <Send className="w-4 h-4" />
-                Transfer ticket
+                <Send className="w-3.5 h-3.5 text-[#FF3D1F]" />
+                Transfer Pass
               </button>
             ) : null}
           </div>
@@ -230,13 +230,11 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
 
       {/* Expanded QR Code Section */}
       {isExpanded && (
-        <div className="border-t border-white/10 p-6 bg-white/5 flex flex-col items-stretch gap-6 animate-in slide-in-from-top-4 fade-in duration-200">
+        <div className="border-t border-white/10 p-6 sm:p-8 bg-black/50 flex flex-col items-stretch gap-6 animate-in slide-in-from-top-4 fade-in duration-200">
           <div className="flex flex-col md:flex-row items-center justify-center gap-8">
-            <div className="bg-white p-4 rounded-xl shadow-2xl shrink-0">
+            <div className="bg-white p-4 rounded-[16px] shadow-2xl shrink-0">
               {ticket.qr_data_url || ticket.qr_code_url ? (
                 <Image
-                  // Prefer the offline-cached data URL so the QR renders with no
-                  // network; data URLs must bypass the Next image optimizer.
                   src={(ticket.qr_data_url || ticket.qr_code_url) as string}
                   alt="Ticket QR Code"
                   width={200}
@@ -245,9 +243,9 @@ export default function TicketCard({ ticket, currentUserId, pendingTransferEmail
                   className="w-48 h-48"
                 />
               ) : (
-                <div className="w-48 h-48 bg-zinc-100 flex items-center justify-center flex-col gap-2">
+                <div className="w-48 h-48 bg-zinc-100 flex items-center justify-center flex-col gap-2 rounded-[12px]">
                   <QrCode className="w-12 h-12 text-zinc-300" />
-                  <span className="text-zinc-400 text-xs text-center px-4">QR Code generating...</span>
+                  <span className="text-zinc-500 text-xs text-center px-4 font-semibold">QR Code generating...</span>
                 </div>
               )}
             </div>

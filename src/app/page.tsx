@@ -13,33 +13,51 @@ import CampaignCard from "@/components/amplify/CampaignCard";
 import Link from "next/link";
 import HeroLiveStageBackground from "@/components/home/HeroLiveStageBackground";
 import { resolvePlatformFeePercent } from "@/lib/fees";
-import { HiMagnifyingGlass, HiArrowRight, HiTicket, HiShieldCheck, HiBolt, HiSparkles, HiRocketLaunch, HiUserGroup, HiPaperAirplane, HiShare } from "react-icons/hi2";
-import type { Metadata } from 'next';
+import {
+  HiMagnifyingGlass,
+  HiArrowRight,
+  HiTicket,
+  HiShieldCheck,
+  HiBolt,
+  HiSparkles,
+  HiRocketLaunch,
+  HiUserGroup,
+  HiPaperAirplane,
+  HiShare,
+  HiCheckBadge,
+} from "react-icons/hi2";
+import ShimmerBadge from "@/components/ui/ShimmerBadge";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import type { Metadata } from "next";
 
 export const generateMetadata = async (): Promise<Metadata> => ({
   title: "ASIKKO — Live events, elevated.",
-  description: "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
+  description:
+    "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
   openGraph: {
     title: "ASIKKO — Live events, elevated.",
-    description: "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
+    description:
+      "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
     images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
     type: "website",
-    url: process.env.NEXT_PUBLIC_SITE_URL
+    url: process.env.NEXT_PUBLIC_SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
     title: "ASIKKO — Live events, elevated.",
-    description: "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
-    images: ["/logo-header.png"]
-  }
+    description:
+      "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
+    images: ["/logo-header.png"],
+  },
 });
 
 export default async function Home() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  // Live global platform fee for the homepage stat. Honors zero_fee_mode and
-  // falls back to the 4% default when the config row is missing/unreadable.
+  // Live global platform fee
   const { data: markupRow } = await supabase
     .from("system_configurations")
     .select("value")
@@ -52,7 +70,7 @@ export default async function Home() {
   const platformFeePercent = resolvePlatformFeePercent(null, markupConfig);
   const zeroFeeActive = markupConfig?.zero_fee_mode === true;
 
-  // Fetch all events for homepage
+  // Fetch all published events
   const { data: dbEvents } = await supabase
     .from("events")
     .select("*")
@@ -60,12 +78,14 @@ export default async function Home() {
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
 
-  // Fetch professionals for homepage section
+  // Fetch featured professionals
   const professionalsCategoryGroups = await getFeaturedByCategory(4);
 
+  // Fetch marketplace amplify campaigns
   const amplifyCampaigns = (await getMarketplaceCampaigns(60))
     .sort((a, b) => b.earningPotential - a.earningPotential)
     .slice(0, 6);
+
   let amplifyJoinedIds: string[] = [];
   let amplifyOwnIds: string[] = [];
   if (user && amplifyCampaigns.length > 0) {
@@ -82,23 +102,22 @@ export default async function Home() {
   }
 
   const allEvents = dbEvents || [];
-  
   const thresholdTime = new Date(Date.now() - 3 * 60 * 60 * 1000).getTime();
-  
-  const activeEvents = allEvents.filter(e => {
+
+  const activeEvents = allEvents.filter((e) => {
     const end = e.end_date ? new Date(e.end_date).getTime() : new Date(e.start_date).getTime();
     return end >= thresholdTime;
   });
 
-  const pastEvents = allEvents.filter(e => {
+  const pastEvents = allEvents.filter((e) => {
     const end = e.end_date ? new Date(e.end_date).getTime() : new Date(e.start_date).getTime();
     return end < thresholdTime;
   });
 
-  const carouselEvents = activeEvents.slice(0, 4);
+  const carouselEvents = activeEvents.slice(0, 6);
   const archiveEvents = pastEvents.slice(0, 4);
 
-  // Fetch actual categories to get accurate dynamic event counts
+  // Dynamic Category Counts
   const { data: allCategoriesData } = await supabase
     .from("events")
     .select("category")
@@ -123,504 +142,502 @@ export default async function Home() {
     { label: "Parties", emoji: "🥳" },
   ];
 
-  const homepageCategories = defaultCategories.map(cat => {
+  const homepageCategories = defaultCategories.map((cat) => {
     const count = categoryCounts[cat.label] || 0;
     return {
       ...cat,
-      count: `${count} ${count === 1 ? 'event' : 'events'}`
+      count: `${count} ${count === 1 ? "event" : "events"}`,
     };
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
-      
-      {/* 1. Header Navigation */}
-      <Navbar user={user} theme="light" />
+    <div className="flex flex-col min-h-screen bg-[#000000] text-zinc-900 antialiased selection:bg-[#FF3D1F] selection:text-white">
+      {/* 1. Global Floating Pill Header */}
+      <Navbar user={user} theme="dark" />
 
-      {/* Main Body */}
+      {/* Main Experience */}
       <main className="flex-1 flex flex-col pt-16">
-        
-        {/* 2. Hero Section — Abstract Live Event Stage Background */}
-        <div className="relative w-full overflow-hidden bg-[#0D0D0D] pt-24 pb-24 md:pt-32 md:pb-36 px-6 md:px-12 flex flex-col items-center">
-          
-          {/* Abstract Live Event Stage Background Canvas & Spotlights */}
+        {/* ========================================================================= */}
+        {/* BAND 1: Stark Black Flagship Hero (#000000)                               */}
+        {/* ========================================================================= */}
+        <section className="relative w-full overflow-hidden bg-[#000000] pt-24 pb-28 md:pt-36 md:pb-40 px-6 md:px-12 flex flex-col items-center justify-center">
+          {/* Concert Stage Light & Particle Background */}
           <HeroLiveStageBackground />
 
-          <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center stagger">
-            {/* Asikko Crown Badge */}
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 dark:bg-white/5 border border-white/15 text-xs font-bold text-white mb-6 backdrop-blur-xl shadow-lg shadow-[#FF3D1F]/10">
-              <HiSparkles className="w-3.5 h-3.5 text-[#F0C040]" />
-              <span>Africa&apos;s Next-Gen Event OS</span>
-            </span>
+          <div className="relative z-10 w-full max-w-5xl flex flex-col items-center text-center">
+            {/* Revolut Traveling Shimmer Lightbeam Badge */}
+            <div className="mb-8">
+              <ShimmerBadge variant="flame" size="md">
+                <span className="flex items-center gap-1.5">
+                  <HiSparkles className="w-3.5 h-3.5 text-[#F0C040]" />
+                  <span>Africa&apos;s Next-Gen Event Operating System</span>
+                </span>
+              </ShimmerBadge>
+            </div>
 
-            {/* Apple High-Contrast Headline with Asikko Flame */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-heading tracking-tight leading-[1.08] mb-6 text-white max-w-3xl">
-              Live events, <br className="hidden sm:inline" />
-              <span className="text-[#FF3D1F]">
-                elevated.
-              </span>
+            {/* Revolut Display Flagship Headline */}
+            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black font-heading tracking-tight leading-[0.96] mb-8 text-white max-w-4xl">
+              Live events,
+              <br />
+              <span className="text-[#FF3D1F]">elevated.</span>
             </h1>
 
-            {/* Crisp Subtitle */}
-            <p className="text-base sm:text-xl text-zinc-300 max-w-2xl mb-12 font-normal leading-relaxed">
+            {/* Editorial Subtitle with Muted Revolut Luminance */}
+            <p className="text-base sm:text-xl text-[#8D969E] max-w-2xl mb-12 font-normal leading-relaxed">
               Discover concerts, festivals, conferences, and culture. Reserve in seconds, walk in effortlessly.
             </p>
-            
-            {/* Hero Search Bar — Translucent Apple Floating Dock */}
-            <div className="bg-white/15 dark:bg-zinc-900/60 backdrop-blur-2xl border border-white/20 dark:border-white/10 w-full max-w-2xl flex flex-col md:flex-row items-center p-2 rounded-full gap-2 shadow-2xl shadow-black/40">
+
+            {/* Revolut Floating Search Pill Dock */}
+            <form
+              action="/events"
+              method="GET"
+              className="w-full max-w-2xl bg-white/10 hover:bg-white/[0.14] focus-within:bg-white/[0.16] backdrop-blur-2xl border border-white/15 focus-within:border-white/30 transition-all rounded-full p-2 flex flex-col sm:flex-row items-center gap-2 shadow-2xl shadow-black/60"
+            >
               <div className="flex-1 flex items-center gap-3 px-5 py-3 w-full">
-                <HiMagnifyingGlass className="w-5 h-5 text-white/70" />
-                <input 
-                  type="text" 
-                  placeholder="Search events, artists, venues..." 
+                <HiMagnifyingGlass className="w-5 h-5 text-white/70 shrink-0" />
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Search events, artists, venues..."
                   className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/50 text-sm font-medium focus:ring-0"
                 />
               </div>
-              <button className="press w-full md:w-auto px-8 py-3.5 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-semibold transition-all active:scale-[0.97] flex items-center justify-center gap-2 shadow-lg shadow-[#FF3D1F]/25 cursor-pointer text-sm">
+              <button
+                type="submit"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-sm tracking-tight transition-all active:scale-[0.97] flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              >
                 Search
               </button>
-            </div>
+            </form>
 
-            {/* FlexPay supporting message */}
-            <p className="mt-6 text-xs sm:text-sm text-white/80 font-medium flex items-center gap-1.5 justify-center">
-              <span>🎟️ Love it now, pay your way — reserve with</span>
+            {/* FlexPay Teaser Pill */}
+            <Link
+              href="/flexpay"
+              className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-xs text-zinc-300 font-medium group"
+            >
+              <span className="inline-block w-2 h-2 rounded-full bg-[#FF3D1F]" />
+              <span>Reserve with just</span>
               <span className="text-[#F0C040] font-bold">30% upfront</span>
-              <span>on Asikko FlexPay.</span>
-              <Link href="/flexpay" className="underline font-semibold hover:text-[#FF3D1F] transition-colors ml-1">Learn more</Link>
-            </p>
+              <span>on Asikko FlexPay</span>
+              <HiArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-white transition-all" />
+            </Link>
 
-            {/* Micro Feature Indicators */}
-            <div className="flex flex-wrap items-center justify-center gap-8 mt-12 text-xs font-semibold text-white/80 tracking-wide">
+            {/* Micro Feature Indicators with 1px Hairlines */}
+            <div className="flex flex-wrap items-center justify-center gap-8 mt-12 text-xs font-semibold text-[#8D969E] tracking-wide">
               <span className="flex items-center gap-2">
-                <HiShieldCheck className="w-4 h-4 text-[#3D6B4A]" /> Secure Checkout
+                <HiShieldCheck className="w-4 h-4 text-[#3D6B4A]" /> Bank-Grade Security
               </span>
               <span className="flex items-center gap-2">
-                <HiBolt className="w-4 h-4 text-[#FF3D1F]" /> Instant Digital Ticket
+                <HiBolt className="w-4 h-4 text-[#FF3D1F]" /> Instant QR Delivery
               </span>
               <span className="flex items-center gap-2">
-                <HiSparkles className="w-4 h-4 text-[#FF3D1F]" /> Zero Hidden Fees
+                <HiCheckBadge className="w-4 h-4 text-[#F0C040]" /> Zero Hidden Fees
               </span>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Content Centered Container */}
-        <div className="w-full max-w-6xl mx-auto px-6 md:px-12 py-16 flex flex-col items-center">
-
-          {/* 2.5 Asikko FlexPay feature strip */}
-          <div data-reveal className="w-full mb-16 relative z-10">
-            <div className="rounded-2xl border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/20 bg-[#FF3D1F]/10 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <span className="text-2xl shrink-0">🟠</span>
-                <div>
-                  <p className="font-bold font-heading text-zinc-900 dark:text-white">Reserve Now. Pay Your Way.</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 max-w-xl">
-                    Spread the cost, keep the seat. Lock in eligible tickets with just 30% upfront and finish paying before the doors open — only with Asikko FlexPay.
-                  </p>
+        {/* ========================================================================= */}
+        {/* BAND 2: Panda Ivory Catalogue (#F5F0E8)                                   */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#F5F0E8] text-zinc-900 border-t border-black/[0.08] py-20 px-6 md:px-12">
+          <div className="max-w-6xl mx-auto flex flex-col items-center">
+            {/* FlexPay Hero Banner Card */}
+            <div className="w-full mb-20">
+              <div className="rounded-[20px] bg-white border border-black/[0.08] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm hover:border-black/15 transition-all">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 flex items-center justify-center shrink-0">
+                    <span className="text-xl">🎟️</span>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-black font-heading uppercase tracking-wider text-[#FF3D1F]">
+                        Asikko FlexPay
+                      </span>
+                      <span className="inline-block w-1 h-1 rounded-full bg-zinc-300" />
+                      <span className="text-xs font-semibold text-zinc-500">Pay in 3 Installments</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-zinc-900">
+                      Reserve Now. Pay Your Way.
+                    </h3>
+                    <p className="text-sm text-zinc-600 mt-1 max-w-2xl leading-relaxed">
+                      Spread the cost, keep the seat. Lock in eligible tickets with just 30% upfront and finish paying before the doors open — zero interest, zero stress.
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <Link
-                href="/flexpay"
-                className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#FF3D1F] text-white font-bold text-sm hover:opacity-95 transition shadow-md shadow-[#FF3D1F]/20"
-              >
-                Learn More
-              </Link>
-            </div>
-          </div>
-
-          {/* 2.6 Asikko Pulse — personalized sections (logged-in only; each
-              returns null when empty, so logged-out / empty states are clean). */}
-          {user && (
-            <>
-              <ForYouSection userId={user.id} />
-              <FromOrganizersYouFollowSection userId={user.id} />
-              <RecentlyViewedSection userId={user.id} />
-              <SavedForLaterSection userId={user.id} />
-            </>
-          )}
-
-          {/* 3. Browse by Category */}
-          <div data-reveal className="w-full mb-24 relative z-10">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Browse by category</h2>
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">Whatever moves you, it&apos;s here.</p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 stagger">
-              {homepageCategories.map((cat, i) => (
-                <Link 
-                  href={`/events?category=${cat.label}`} 
-                  key={i} 
-                  className="glass-card p-5 text-center hover:border-[#FF3D1F]/40 transition-all duration-300 hover:shadow-md hover:shadow-[#FF3D1F]/5 group press hover-lift"
+                <Link
+                  href="/flexpay"
+                  className="shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all active:scale-[0.98] shadow-md shadow-[#FF3D1F]/20"
                 >
-                  <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">{cat.emoji}</div>
-                  <h4 className="font-bold text-sm text-zinc-800 dark:text-zinc-100">{cat.label}</h4>
-                  <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mt-1">{cat.count}</span>
+                  Explore FlexPay
                 </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* 4. Trending Now / Featured Events */}
-          <div data-reveal className="w-full mb-24 relative z-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-              <div>
-                <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">Trending now</h2>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">The events everyone&apos;s talking about right now.</p>
               </div>
-              <Link href="/events" className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
-                View all events <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
             </div>
 
-            {carouselEvents.length > 0 ? (
-              <div className="flex flex-col items-center">
-                <div className="w-full mb-10">
-                  <LatestEventsCarousel events={carouselEvents} />
+            {/* Asikko Pulse — Personalized Sections for Logged-In Fans */}
+            {user && (
+              <div className="w-full mb-16 space-y-12">
+                <ForYouSection userId={user.id} />
+                <FromOrganizersYouFollowSection userId={user.id} />
+                <RecentlyViewedSection userId={user.id} />
+                <SavedForLaterSection userId={user.id} />
+              </div>
+            )}
+
+            {/* Browse by Category Rail */}
+            <div className="w-full mb-24">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+                <div>
+                  <span className="text-xs font-bold font-heading uppercase tracking-wider text-[#FF3D1F] mb-1.5 block">
+                    Curated Lineups
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-black font-heading text-black tracking-tight">
+                    Browse by category
+                  </h2>
                 </div>
-                <Link 
+                <p className="text-zinc-500 text-sm mt-2 sm:mt-0 font-medium">
+                  Whatever moves you, it&apos;s here.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {homepageCategories.map((cat, i) => (
+                  <Link
+                    href={`/events?category=${encodeURIComponent(cat.label)}`}
+                    key={i}
+                    className="group bg-white border border-black/[0.08] hover:border-[#FF3D1F]/40 rounded-[20px] p-6 text-center transition-all duration-200 hover:shadow-md hover:scale-[1.02] flex flex-col items-center justify-center"
+                  >
+                    <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">
+                      {cat.emoji}
+                    </div>
+                    <h4 className="font-bold text-sm text-zinc-900 group-hover:text-[#FF3D1F] transition-colors">
+                      {cat.label}
+                    </h4>
+                    <span className="text-[11px] text-zinc-400 font-semibold block mt-1">
+                      {cat.count}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Trending Now / Featured Events Carousel */}
+            <div className="w-full mb-12">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+                <div>
+                  <span className="text-xs font-bold font-heading uppercase tracking-wider text-[#FF3D1F] mb-1.5 block">
+                    Happening Soon
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-black font-heading text-black tracking-tight">
+                    Trending now
+                  </h2>
+                </div>
+                <Link
                   href="/events"
-                  className="px-8 py-4 rounded-2xl bg-[#FF3D1F] hover:bg-[#FF3D1F]/90 text-white font-bold text-sm transition-all shadow-lg shadow-[#FF3D1F]/20 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 group cursor-pointer"
+                  className="flex items-center gap-1.5 text-black hover:text-[#FF3D1F] transition-colors font-bold text-sm mt-3 sm:mt-0 group"
                 >
-                  View More Events
+                  View all events
                   <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            ) : (
-              <div className="w-full text-center py-16 px-6 bg-white dark:bg-zinc-900 border border-[#FF3D1F] dark:border-white/10 rounded-3xl shadow-sm">
-                <HiTicket className="w-12 h-12 text-[#FF3D1F]/30 mx-auto mb-3 animate-pulse" />
-                <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">Nothing on the calendar — yet.</h3>
-                <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">Check back soon, or become an organizer and be the first to light up the lineup.</p>
-              </div>
-            )}
-          </div>
 
-          {/* 4.5 Earn With Asikko — Amplify discovery (everyone; null if empty) */}
-          {amplifyCampaigns.length > 0 && (
-            <div data-reveal className="w-full mb-24 relative z-10">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
-                    <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
-                  </span>
-                  <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
-                    Earn With Asikko
-                  </h2>
-                  <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
-                    Share the events you love and earn on every ticket you bring through the door.
+              {carouselEvents.length > 0 ? (
+                <div className="flex flex-col items-center">
+                  <div className="w-full mb-10">
+                    <LatestEventsCarousel events={carouselEvents} />
+                  </div>
+                  <Link
+                    href="/events"
+                    className="px-8 py-3.5 rounded-full bg-black hover:bg-zinc-800 text-white font-bold text-sm transition-all active:scale-[0.98] flex items-center gap-2 group cursor-pointer shadow-lg"
+                  >
+                    Explore All Events
+                    <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              ) : (
+                <div className="w-full text-center py-20 px-6 bg-white border border-black/[0.08] rounded-[20px] shadow-sm">
+                  <HiTicket className="w-12 h-12 text-zinc-300 mx-auto mb-3" />
+                  <h3 className="text-lg font-bold text-zinc-900">Nothing on the calendar yet.</h3>
+                  <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">
+                    Check back soon, or become an organizer and be the first to light up the lineup.
                   </p>
                 </div>
-                <Link
-                  href="/amplify"
-                  className="flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm mt-4 sm:mt-0 group"
-                >
-                  Browse all campaigns{" "}
-                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {amplifyCampaigns.map((card) => (
-                  <CampaignCard
-                    key={card.campaignId}
-                    card={card}
-                    loggedIn={!!user}
-                    joined={amplifyJoinedIds.includes(card.campaignId)}
-                    isOwnEvent={amplifyOwnIds.includes(card.campaignId)}
-                  />
-                ))}
-              </div>
+              )}
             </div>
-          )}
+          </div>
+        </section>
 
-          {/* 4.6 More ways to go — Group Orders + Ticket Transfers + FlexPay Chip-In */}
-          <div data-reveal className="w-full mb-24 relative z-10">
-            <div className="text-center mb-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
-                <HiSparkles className="w-3.5 h-3.5" /> More ways to go
+        {/* ========================================================================= */}
+        {/* BAND 3: Pitch-Black Elevated Band (#000000 - FlexPay & Amplify Engine)   */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#000000] text-white py-24 sm:py-32 px-6 md:px-12 border-t border-white/10">
+          <div className="max-w-6xl mx-auto flex flex-col items-center">
+            {/* Band Headline */}
+            <div className="text-center mb-16 max-w-3xl">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FF3D1F] text-xs font-bold uppercase tracking-wider mb-4">
+                <HiSparkles className="w-3.5 h-3.5" /> High-Utility Engine
               </span>
-              <h2 className="text-3xl font-bold font-heading text-[#FF3D1F] tracking-tight">
-                Go together. Or pass it on.
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-white mb-4">
+                Engineered to keep you in the room.
               </h2>
-              <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1.5">
-                Three ways Asikko keeps you in the room.
+              <p className="text-[#8D969E] text-base sm:text-lg">
+                Three modern ways Asikko removes ticket friction and empowers your entire circle.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* 3-Up Feature Grid with SpotlightCard Luminance */}
+            <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
               {/* Group Orders */}
-              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
-                  <HiUserGroup className="w-6 h-6" />
+              <SpotlightCard className="p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF3D1F] mb-6">
+                    <HiUserGroup className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold font-heading text-white mb-3">
+                    Buy as a group. Everyone pays their share.
+                  </h3>
+                  <p className="text-sm text-[#8D969E] leading-relaxed">
+                    One reservation for your entire crew. Split the cost evenly or set custom amounts. Each member pays securely through their own link — tickets arrive instantly when everyone finishes.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
-                  Buy as a group. Everyone pays their share.
-                </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
-                  One order for your whole crew. Split the cost evenly or set custom amounts, and each
-                  member pays their own share through a secure link — tickets land in every inbox when
-                  the group completes.
-                </p>
                 <Link
                   href="/features/group-orders"
-                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
+                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group"
                 >
-                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  Learn how it works{" "}
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              </div>
+              </SpotlightCard>
 
               {/* Ticket Transfers */}
-              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
-                  <HiPaperAirplane className="w-6 h-6" />
+              <SpotlightCard className="p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF3D1F] mb-6">
+                    <HiPaperAirplane className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold font-heading text-white mb-3">
+                    Plans changed? Pass your ticket on.
+                  </h3>
+                  <p className="text-sm text-[#8D969E] leading-relaxed">
+                    Hand your ticket to a friend in two taps. They accept through a cryptographic invite link and the ticket — new QR code and all — is theirs instantly. Never let an empty seat happen.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
-                  Plans changed? Pass your ticket on.
-                </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
-                  Hand your ticket to a friend in two taps. They accept through a secure invite link and
-                  the ticket — QR code and all — is theirs. Never let a ticket go to waste.
-                </p>
                 <Link
                   href="/features/ticket-transfers"
-                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
+                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group"
                 >
-                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  Learn about transfers{" "}
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              </div>
+              </SpotlightCard>
 
               {/* FlexPay Chip-In */}
-              <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 flex flex-col">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF3D1F]/10 text-[#FF3D1F] mb-4">
-                  <HiShare className="w-6 h-6" />
+              <SpotlightCard className="p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF3D1F] mb-6">
+                    <HiShare className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold font-heading text-white mb-3">
+                    Let someone chip in toward your ticket.
+                  </h3>
+                  <p className="text-sm text-[#8D969E] leading-relaxed">
+                    With FlexPay Chip-In, share a link and let family or friends contribute to your installment balance — any amount, no account needed for them. Pure communal joy.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">
-                  Let someone chip in toward your ticket.
-                </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed flex-1">
-                  With FlexPay Chip-In, share a link and let family or friends contribute to your
-                  installment balance — any amount, no account needed for them.
-                </p>
                 <Link
                   href="/features/flexpay-chip-in"
-                  className="mt-6 inline-flex items-center gap-1.5 text-[#FF3D1F] hover:opacity-80 transition-opacity font-bold text-sm group"
+                  className="mt-8 inline-flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm group"
                 >
-                  Learn more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  Learn about Chip-In{" "}
+                  <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              </div>
+              </SpotlightCard>
             </div>
-          </div>
 
-          {/* 4.7 For Event Professionals CTA Section */}
-          <div data-reveal className="w-full mb-12 relative z-10">
-            <div className="rounded-3xl bg-[#FF3D1F]/10 dark:bg-[#FF3D1F]/5 border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
-
-              <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
-                  For Event Professionals
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] dark:text-[#FF3D1F] tracking-tight leading-tight">
-                  Get booked for the events that need you.
-                </h2>
-                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
-                  Photographers, DJs, MCs, decorators and more — join our vetted directory, get discovered by clients searching right now, and keep 100% of what you earn. We never take a cut.
-                </p>
-
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <Link
-                    href="/professionals/register"
-                    className="px-6 py-3 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
-                  >
-                    Create Your Profile
-                  </Link>
-                  <Link
-                    href="/login?next=/professional"
-                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/40 text-[#FF3D1F] dark:text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
-                  >
-                    Professional Login
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-2 grid grid-cols-2 gap-4">
-                {[
-                  { title: "₦0", desc: "listing fee" },
-                  { title: "Free", desc: "forever plan" },
-                  { title: "1,000+", desc: "monthly searches" },
-                  { title: "Direct", desc: "client contact" },
-                ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
-                    <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          </div>
-
-          {/* 4.8 Discover Event Professionals Section */}
-          <HomepageProfessionalsSection categoryGroups={professionalsCategoryGroups} />
-
-          {/* 5. For Event Organisers Section */}
-          <div data-reveal className="w-full mb-8 relative z-10">
-            <div className="rounded-3xl bg-[#FF3D1F]/10 dark:bg-[#FF3D1F]/5 border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
-              
-              <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
-                  For event organisers
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] dark:text-[#FF3D1F] tracking-tight leading-tight">
-                  Sell tickets in minutes. Get paid in hours.
-                </h2>
-                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
-                  List your event, set your tiers and pricing, and start selling in minutes. Get paid securely through Transactpay, check guests in with a QR scan, and run the whole show from one dashboard.
-                </p>
-
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <Link 
-                    href="/signup" 
-                    className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
-                  >
-                    List your event
-                  </Link>
-                  <Link 
-                    href="/login" 
-                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/40 text-[#FF3D1F] dark:text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
-                  >
-                    Organiser login
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-2 grid grid-cols-2 gap-4">
-                {zeroFeeActive && (
-                  <div className="col-span-2 rounded-2xl border border-bamboo-500/40 bg-bamboo-500/10 px-5 py-4 text-center">
-                    <p className="text-sm font-bold font-heading text-bamboo-700 dark:text-bamboo-400">
-                      Zero fees, all vibes.
-                    </p>
-                    <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      For now, we&apos;re not taking a kobo from your ticket sales — our gift to
-                      your event. Every naira on your gate stays exactly where it belongs: with you.
+            {/* Asikko Amplify Marketplace Section (Earn by Sharing) */}
+            {amplifyCampaigns.length > 0 && (
+              <div className="w-full">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FF3D1F] text-xs font-bold uppercase tracking-wide mb-2">
+                      <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl font-black font-heading text-white tracking-tight">
+                      Earn with every ticket you inspire.
+                    </h2>
+                    <p className="text-[#8D969E] text-sm mt-1.5">
+                      Share the events you love and earn real cash on every attendee you bring through the door.
                     </p>
                   </div>
-                )}
-                {[
-                  { title: "0%", desc: "Setup fees" },
-                  {
-                    title: zeroFeeActive ? "₦0" : `${platformFeePercent}%`,
-                    desc: zeroFeeActive ? "Platform fee · our gift" : "Platform fee",
-                  },
-                  { title: "24h", desc: "Payout time" },
-                  { title: "QR", desc: "Instant check-in" }
-                ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/40 dark:border-[#FF3D1F]/40 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
-                    <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          </div>
-
-          {/* 5.4 Asikko Amplify — always-on promo (earn by promoting events) */}
-          <div data-reveal className="w-full mt-12 mb-8 relative z-10">
-            <div className="rounded-3xl bg-[#FF3D1F]/[0.06] dark:bg-[#FF3D1F]/[0.05] border border-[#FF3D1F]/20 dark:border-[#FF3D1F]/15 p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
-
-              <div className="lg:col-span-3 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-xs font-bold text-[#FF3D1F] uppercase tracking-wide">
-                  <HiRocketLaunch className="w-3.5 h-3.5" /> Asikko Amplify
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight leading-tight">
-                  Promote events. Earn rewards.
-                </h2>
-                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-lg">
-                  Turn your audience into income. Join a campaign, share your link or promo code, and earn on every ticket you drive — free to join, no approvals, no waiting.
-                </p>
-
-                <div className="flex flex-wrap gap-4 pt-2">
                   <Link
                     href="/amplify"
-                    className="px-6 py-3 rounded-xl bg-[#FF3D1F] hover:opacity-90 text-white font-bold text-sm transition-all shadow-md shadow-[#FF3D1F]/10"
+                    className="flex items-center gap-1.5 text-white hover:text-[#FF3D1F] transition-colors font-bold text-sm mt-4 sm:mt-0 group"
                   >
-                    Start earning
-                  </Link>
-                  <Link
-                    href="/amplify"
-                    className="px-6 py-3 rounded-xl border border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5 font-bold text-sm transition-all"
-                  >
-                    Browse campaigns
+                    Browse all campaigns{" "}
+                    <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-              </div>
 
-              <div className="lg:col-span-2 grid grid-cols-2 gap-4">
-                {[
-                  { title: "₦0", desc: "To join" },
-                  { title: "Per sale", desc: "You earn" },
-                  { title: "30-day", desc: "Link tracking" },
-                  { title: "Instant", desc: "Link + promo" },
-                ].map((stat, i) => (
-                  <div key={i} className="bg-white/80 dark:bg-white/5 p-5 rounded-2xl border border-[#FF3D1F]/10 dark:border-[#FF3D1F]/15 text-center min-w-0">
-                    <div className="text-2xl sm:text-3xl font-bold font-heading text-[#FF3D1F] mb-1 break-words">{stat.title}</div>
-                    <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">{stat.desc}</div>
-                  </div>
-                ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {amplifyCampaigns.map((card) => (
+                    <CampaignCard
+                      key={card.campaignId}
+                      card={card}
+                      loggedIn={!!user}
+                      joined={amplifyJoinedIds.includes(card.campaignId)}
+                      isOwnEvent={amplifyOwnIds.includes(card.campaignId)}
+                    />
+                  ))}
+                </div>
               </div>
-
-            </div>
+            )}
           </div>
+        </section>
 
-          {/* 5.5 Past Events Archive Section */}
-          {archiveEvents.length > 0 && (
-            <div data-reveal className="w-full mt-12 relative z-10">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
-                <div>
-                  <h2 className="text-2xl font-bold font-heading text-zinc-400 dark:text-zinc-500 tracking-tight">Past Events Archive</h2>
-                  <p className="text-zinc-500 text-sm mt-1">Relive the moments that brought everyone together.</p>
+        {/* ========================================================================= */}
+        {/* BAND 4: Cream / Ivory Marketplace Band (#F5F0E8 - Organizers & Pros)     */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#F5F0E8] text-zinc-900 border-t border-black/[0.08] py-24 px-6 md:px-12">
+          <div className="max-w-6xl mx-auto flex flex-col items-center">
+            {/* For Event Organisers Section */}
+            <div className="w-full mb-24">
+              <div className="rounded-[20px] bg-white border border-black/[0.08] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-10 items-center shadow-sm">
+                <div className="lg:col-span-3 space-y-6">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-bold text-zinc-800 uppercase tracking-wide">
+                    For Event Organisers
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-black tracking-tight leading-tight">
+                    Sell tickets in minutes. Get paid in hours.
+                  </h2>
+                  <p className="text-zinc-600 text-base leading-relaxed max-w-lg">
+                    List your event, configure custom tiers, and start selling across Nigeria in minutes. Rapid settlements, cryptographically verified QR scanning at the gate, and full financial telemetry from one workspace.
+                  </p>
+
+                  <div className="flex flex-wrap gap-4 pt-2">
+                    <Link
+                      href="/signup"
+                      className="px-8 py-3.5 rounded-full bg-black hover:bg-zinc-800 text-white font-bold text-sm transition-all active:scale-[0.98] shadow-md cursor-pointer"
+                    >
+                      List your event
+                    </Link>
+                    <Link
+                      href="/login"
+                      className="px-8 py-3.5 rounded-full border border-black/20 hover:border-black text-black font-bold text-sm transition-all cursor-pointer"
+                    >
+                      Organiser login
+                    </Link>
+                  </div>
                 </div>
-                <Link href="/archive" className="flex items-center gap-1.5 text-zinc-400 hover:text-zinc-500 transition-colors font-bold text-sm mt-4 sm:mt-0 group">
-                  See more <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 opacity-80 hover:opacity-100 transition-opacity duration-300">
-                {archiveEvents.map((event) => (
-                  <Link href={event.slug ? `/events/${event.slug}` : '#'} key={event.id} className="block group">
-                    <div className="glass-card overflow-hidden h-full flex flex-col border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 transition-colors">
-                      <div className="relative h-40 w-full bg-zinc-800 overflow-hidden shrink-0">
-                        {event.featured_image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={event.featured_image} alt={event.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-                        ) : (
-                          <div className="w-full h-full bg-zinc-900 flex items-center justify-center">
-                            <HiTicket className="w-8 h-8 text-zinc-700" />
-                          </div>
-                        )}
-                        <div className="absolute top-2 right-2 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] font-bold text-zinc-300 uppercase tracking-wider">
-                          Ended
-                        </div>
+                <div className="lg:col-span-2 grid grid-cols-2 gap-4">
+                  {zeroFeeActive && (
+                    <div className="col-span-2 rounded-[20px] border border-bamboo-500/40 bg-bamboo-500/10 px-5 py-4 text-center">
+                      <p className="text-sm font-bold font-heading text-bamboo-700">
+                        Zero fees, all vibes.
+                      </p>
+                      <p className="mt-1 text-xs text-zinc-600 leading-relaxed">
+                        For now, we&apos;re taking ₦0 from your ticket sales. Every single naira stays exactly where it belongs: with you.
+                      </p>
+                    </div>
+                  )}
+                  {[
+                    { title: "0%", desc: "Setup fees" },
+                    {
+                      title: zeroFeeActive ? "₦0" : `${platformFeePercent}%`,
+                      desc: zeroFeeActive ? "Platform fee · our gift" : "Platform fee",
+                    },
+                    { title: "24h", desc: "Payout velocity" },
+                    { title: "QR", desc: "Instant gate check-in" },
+                  ].map((stat, i) => (
+                    <div
+                      key={i}
+                      className="bg-[#F5F0E8]/60 p-6 rounded-[20px] border border-black/[0.08] text-center"
+                    >
+                      <div className="text-3xl font-black font-heading text-black mb-1">
+                        {stat.title}
                       </div>
-                      <div className="p-4 flex flex-col flex-1">
-                        <h3 className="font-bold text-sm text-zinc-800 dark:text-zinc-200 line-clamp-1 mb-1">{event.title}</h3>
-                        <p className="text-xs text-zinc-500">
-                          {event.start_date ? new Date(event.start_date).toLocaleDateString() : 'TBA'}
-                        </p>
+                      <div className="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">
+                        {stat.desc}
                       </div>
                     </div>
-                  </Link>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-          )}
 
-        </div>
+            {/* Event Professionals Showcase */}
+            <div className="w-full mb-16">
+              <HomepageProfessionalsSection categoryGroups={professionalsCategoryGroups} />
+            </div>
+
+            {/* Past Events Archive Section */}
+            {archiveEvents.length > 0 && (
+              <div className="w-full mt-12">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+                  <div>
+                    <h2 className="text-2xl font-bold font-heading text-zinc-500 tracking-tight">
+                      Past Events Archive
+                    </h2>
+                    <p className="text-zinc-400 text-sm mt-1">
+                      Relive the moments that brought everyone together.
+                    </p>
+                  </div>
+                  <Link
+                    href="/archive"
+                    className="flex items-center gap-1.5 text-zinc-600 hover:text-black transition-colors font-bold text-sm mt-4 sm:mt-0 group"
+                  >
+                    See full archive{" "}
+                    <HiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                  {archiveEvents.map((event) => (
+                    <Link
+                      href={event.slug ? `/events/${event.slug}` : "#"}
+                      key={event.id}
+                      className="block group"
+                    >
+                      <div className="bg-white rounded-[20px] border border-black/[0.08] overflow-hidden h-full flex flex-col hover:border-black/20 hover:shadow-md transition-all">
+                        <div className="relative h-40 w-full bg-zinc-900 overflow-hidden shrink-0">
+                          {event.featured_image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={event.featured_image}
+                              alt={event.title}
+                              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-zinc-900 flex items-center justify-center">
+                              <HiTicket className="w-8 h-8 text-zinc-700" />
+                            </div>
+                          )}
+                          <div className="absolute top-2 right-2 px-2.5 py-1 bg-black/70 backdrop-blur-md rounded-full text-[10px] font-bold text-zinc-300 uppercase tracking-wider">
+                            Ended
+                          </div>
+                        </div>
+                        <div className="p-4 flex flex-col flex-1">
+                          <h3 className="font-bold text-sm text-zinc-900 line-clamp-1 mb-1">
+                            {event.title}
+                          </h3>
+                          <p className="text-xs text-zinc-400">
+                            {event.start_date
+                              ? new Date(event.start_date).toLocaleDateString()
+                              : "TBA"}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
       </main>
 
-      {/* 6. Footer Section */}
-      <Footer theme="light" />
-
+      {/* 5. Stark Black Revolut Footer */}
+      <Footer theme="dark" />
     </div>
   );
 }

@@ -1,164 +1,184 @@
 "use client";
 
 import Link from "next/link";
-import BrandLogo from "@/components/layout/BrandLogo";
 import { SOCIAL_LINKS } from "@/lib/social";
 
 interface FooterProps {
-  theme?: "light" | "dark";
+  theme?: "light" | "dark" | string;
 }
 
-export default function Footer({ theme = "light" }: FooterProps) {
+export default function Footer({ theme = "dark" }: FooterProps = {}) {
   return (
-    <footer
-      className="border-t py-16 transition-all duration-300 border-black/[0.06] dark:border-white/[0.08] bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white"
-    >
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-6 gap-10">
-        <div className="md:col-span-2 space-y-6">
-          <Link href="/" className="flex items-center gap-2 group">
-            <BrandLogo className="h-10 w-auto object-contain" />
+    <footer className="w-full bg-black text-[#8D969E] pt-20 pb-16 px-6 md:px-12 border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-6 gap-10 md:gap-8 pb-16">
+        {/* Brand Column */}
+        <div className="col-span-2 space-y-4">
+          <Link href="/" className="inline-block">
+            <span className="font-heading font-extrabold text-2xl tracking-tight text-white">
+              ASI<span className="text-[#FF3D1F]">KK</span>O
+            </span>
           </Link>
-          <p className="text-xs leading-relaxed max-w-sm text-zinc-500 dark:text-zinc-400 font-medium">
-            ASIKKO is where organizers discover their next venue, professionals find their next gig,
-            and audiences find their next unforgettable night.
+          <p className="text-sm text-[#8D969E] max-w-sm leading-relaxed">
+            Africa&apos;s Event Operating System. Discover experiences, reserve with flexible payments, and enter effortlessly with cryptographic digital passes.
           </p>
-          <div className="text-xs font-semibold text-zinc-400 dark:text-zinc-500">
-            Support:{" "}
-            <a href="mailto:hello@asikko.com" className="text-[#FF3D1F] hover:underline font-bold">
+          <div className="pt-2 text-xs font-semibold text-zinc-500">
+            Direct Support:{" "}
+            <a href="mailto:hello@asikko.com" className="text-white hover:text-[#FF3D1F] transition-colors underline">
               hello@asikko.com
             </a>
           </div>
         </div>
 
+        {/* Discover */}
         <div>
-          <h4 className="text-[11px] font-bold uppercase tracking-widest mb-4 text-zinc-800 dark:text-zinc-300">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
             Discover
           </h4>
-          <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <ul className="space-y-3 text-sm font-medium">
             <li>
-              <Link href="/events" className="hover:text-[#FF3D1F] transition-colors">
-                Browse events
+              <Link href="/events" className="hover:text-white transition-colors">
+                Browse Events
               </Link>
             </li>
             <li>
-              <Link href="/categories" className="hover:text-[#FF3D1F] transition-colors">
+              <Link href="/categories" className="hover:text-white transition-colors">
                 Categories
               </Link>
             </li>
             <li>
-              <Link href="/vendors" className="hover:text-[#FF3D1F] transition-colors">
-                Organisers
+              <Link href="/vendors" className="hover:text-white transition-colors">
+                Organizers
               </Link>
             </li>
             <li>
-              <Link href="/events?featured=1" className="hover:text-[#FF3D1F] transition-colors">
-                Featured
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-[11px] font-bold uppercase tracking-widest mb-4 text-zinc-800 dark:text-zinc-300">
-            Sell
-          </h4>
-          <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-            <li>
-              <Link href="/signup" className="hover:text-[#FF3D1F] transition-colors">
-                List your event
-              </Link>
-            </li>
-            <li>
-              <Link href="/login" className="hover:text-[#FF3D1F] transition-colors">
-                Organiser login
-              </Link>
-            </li>
-            <li>
-              <Link href="/scan" className="hover:text-[#FF3D1F] transition-colors">
-                Staff scanner
-              </Link>
-            </li>
-            <li>
-              <Link href="/pricing" className="hover:text-[#FF3D1F] transition-colors">
-                Pricing
+              <Link href="/events?featured=1" className="hover:text-white transition-colors">
+                Featured Drops
               </Link>
             </li>
           </ul>
         </div>
 
+        {/* For Organizers */}
         <div>
-          <h4 className="text-[11px] font-bold uppercase tracking-widest mb-4 text-zinc-800 dark:text-zinc-300">
-            Features
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            Organizers
           </h4>
-          <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <ul className="space-y-3 text-sm font-medium">
             <li>
-              <Link href="/flexpay" className="hover:text-[#FF3D1F] transition-colors">
-                FlexPay
+              <Link href="/signup" className="hover:text-white transition-colors">
+                List Your Event
               </Link>
             </li>
             <li>
-              <Link href="/features/flexpay-chip-in" className="hover:text-[#FF3D1F] transition-colors">
-                FlexPay Chip-In
+              <Link href="/login" className="hover:text-white transition-colors">
+                Organizer Login
               </Link>
             </li>
             <li>
-              <Link href="/features/group-orders" className="hover:text-[#FF3D1F] transition-colors">
+              <Link href="/scan" className="hover:text-white transition-colors">
+                Gate Scanner Tool
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className="hover:text-white transition-colors">
+                Pricing & Fees
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Features & Innovation */}
+        <div>
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            Innovation
+          </h4>
+          <ul className="space-y-3 text-sm font-medium">
+            <li>
+              <Link href="/flexpay" className="hover:text-white transition-colors">
+                FlexPay Installments
+              </Link>
+            </li>
+            <li>
+              <Link href="/amplify" className="hover:text-white transition-colors">
+                Amplify Affiliates
+              </Link>
+            </li>
+            <li>
+              <Link href="/features/group-orders" className="hover:text-white transition-colors">
                 Group Orders
               </Link>
             </li>
             <li>
-              <Link href="/features/ticket-transfers" className="hover:text-[#FF3D1F] transition-colors">
+              <Link href="/features/ticket-transfers" className="hover:text-white transition-colors">
                 Ticket Transfers
               </Link>
             </li>
             <li>
-              <Link href="/tickets/recover" className="hover:text-[#FF3D1F] transition-colors">
-                Recover Tickets
-              </Link>
-            </li>
-            <li>
-              <Link href="/amplify" className="hover:text-[#FF3D1F] transition-colors">
-                Amplify
+              <Link href="/professionals" className="hover:text-white transition-colors">
+                Event Pros Hub
               </Link>
             </li>
           </ul>
         </div>
 
+        {/* Company & Legal */}
         <div>
-          <h4 className="text-[11px] font-bold uppercase tracking-widest mb-4 text-zinc-800 dark:text-zinc-300">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
             Company
           </h4>
-          <ul className="space-y-2.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <ul className="space-y-3 text-sm font-medium">
             <li>
-              <Link href="/about" className="hover:text-[#FF3D1F] transition-colors">
-                About ASIKKO
+              <Link href="/about" className="hover:text-white transition-colors">
+                About Asikko
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-[#FF3D1F] transition-colors">
-                Contact
+              <Link href="/contact" className="hover:text-white transition-colors">
+                Contact & Press
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-[#FF3D1F] transition-colors">
-                Terms
+              <Link href="/terms" className="hover:text-white transition-colors">
+                Terms of Service
               </Link>
             </li>
             <li>
-              <Link href="/privacy" className="hover:text-[#FF3D1F] transition-colors">
-                Privacy
+              <Link href="/privacy" className="hover:text-white transition-colors">
+                Privacy Policy
               </Link>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 pt-10 mt-10 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold uppercase tracking-wider border-black/[0.06] dark:border-white/[0.08] text-zinc-400">
-        <p>© 2026 ASIKKO. All rights reserved.</p>
-        <div className="flex gap-5">
-          <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF3D1F] transition-colors">Instagram</a>
-          <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF3D1F] transition-colors">X</a>
-          <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF3D1F] transition-colors">TikTok</a>
+      {/* Bottom Bar — Hairline Divider + Copyright & Socials */}
+      <div className="max-w-6xl mx-auto pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium text-zinc-500">
+        <p>© 2026 ASIKKO. All rights reserved. Africa&apos;s Event Operating System.</p>
+        <div className="flex items-center gap-6">
+          <a
+            href={SOCIAL_LINKS.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            Instagram
+          </a>
+          <a
+            href={SOCIAL_LINKS.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            X (Twitter)
+          </a>
+          <a
+            href={SOCIAL_LINKS.tiktok}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            TikTok
+          </a>
         </div>
       </div>
     </footer>

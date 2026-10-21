@@ -166,19 +166,19 @@ export default function OfflineTicketsHydrator({
 
   if (heldTickets.length === 0) {
     return (
-      <div className="glass-card p-12 flex flex-col items-center text-center space-y-4 border-dashed border-white/5 bg-transparent">
-        <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center">
-          <TicketIcon className="w-8 h-8 text-zinc-600" />
+      <div className="rounded-[20px] bg-[#16181A] border border-white/10 p-12 flex flex-col items-center text-center space-y-4">
+        <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+          <TicketIcon className="w-8 h-8 text-zinc-500" />
         </div>
         <div>
-          <p className="text-lg font-bold">No tickets found</p>
-          <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-1">
-            You haven&apos;t purchased any tickets yet.
+          <p className="text-xl font-bold font-heading text-white">No tickets found</p>
+          <p className="text-[#8D969E] text-sm max-w-xs mx-auto mt-1">
+            You haven&apos;t purchased or received any event passes yet.
           </p>
         </div>
         <Link
           href="/events"
-          className="px-6 py-3 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition-colors mt-4"
+          className="px-7 py-3 rounded-full bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-all mt-4 active:scale-95 shadow-md"
         >
           Browse Events
         </Link>

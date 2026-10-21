@@ -218,7 +218,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   );
 
   return (
-    <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-white flex flex-col justify-between overflow-hidden">
+    <div className="min-h-screen bg-[#000000] text-white flex flex-col justify-between selection:bg-[#FF3D1F] selection:text-white">
 
       {/* Pulse: record a recently-viewed impression (skip the organizer's own view). */}
       {user?.id !== event.organizer_id && <RecordView eventId={event.id} />}
@@ -227,11 +227,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
       <RefTracker />
 
       {/* 1. Navigation Header */}
-      <Navbar user={user} theme="light" />
+      <Navbar user={user} theme="dark" />
 
       <div className="flex-1 w-full pt-16">
         {/* 2. Hero Header Image Banner */}
-        <div className="relative h-[50vh] w-full overflow-hidden">
+        <div className="relative h-[55vh] min-h-[420px] w-full overflow-hidden">
           {event.image_url || event.featured_image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img 
@@ -240,30 +240,30 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className={`w-full h-full bg-[#0D0D0D]`} />
+            <div className="w-full h-full bg-[#16181A]" />
           )}
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-black/60 to-black/30" />
           
-          <div data-reveal="scale" className="absolute bottom-0 left-0 w-full p-6 md:p-12 max-w-7xl mx-auto">
+          <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 max-w-7xl mx-auto z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="space-y-4">
+              <div className="space-y-4 max-w-3xl">
                 <Link 
                   href="/events" 
-                  className="press inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900/10 dark:bg-white/10 hover:bg-zinc-900/20 dark:hover:bg-white/20 text-xs font-bold text-zinc-800 dark:text-white transition-colors mb-2 uppercase tracking-wide cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-all active:scale-95 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> Back to Discover
                 </Link>
-                <div className="flex items-center gap-2 text-[#FF3D1F] font-bold text-sm uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-[#FF3D1F] font-bold text-xs uppercase tracking-widest">
                   <Calendar className="w-4 h-4" />
                   {format(startDate, "EEEE, MMMM do, yyyy")}
                 </div>
-                <h1 className="text-3xl md:text-5xl font-bold font-heading tracking-tight text-zinc-900 dark:text-white">{event.title}</h1>
-                <div className="flex flex-wrap items-center gap-6 text-zinc-700 dark:text-zinc-300">
-                  <div className="flex items-center gap-1.5 text-sm font-bold">
+                <h1 className="text-4xl md:text-6xl font-black font-heading tracking-tight text-white leading-[1.05]">{event.title}</h1>
+                <div className="flex flex-wrap items-center gap-6 text-[#8D969E]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold">
                     <MapPin className="w-4 h-4 text-[#FF3D1F]" />
                     {event.venue_details?.name || "Virtual Event"}
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm font-bold">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold">
                     <Users className="w-4 h-4 text-[#FF3D1F]" />
                     {event.max_attendees || "Uncapped"} Capacity
                   </div>
@@ -282,12 +282,15 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
         </div>
 
         {/* 3. Main Details Grid */}
-        <main className="max-w-7xl mx-auto px-6 md:px-12 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <main className="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Left Column: Details */}
           <div className="lg:col-span-2 space-y-12">
-            <section data-reveal className="space-y-4">
-              <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">About this Event</h2>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+            <section className="space-y-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF3D1F] block font-heading">
+                About this Experience
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black font-heading text-white">Event Overview</h2>
+              <p className="text-zinc-300 leading-relaxed text-base font-normal whitespace-pre-line">
                 {event.description || "No description provided for this event."}
               </p>
             </section>
@@ -333,13 +336,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             </section>
 
             {/* Organizer Info — avatar/name/bio link to the organizer's profile */}
-            <section data-reveal className="p-6 flex flex-col sm:flex-row items-center gap-6 border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-zinc-950/60 rounded-2xl">
+            <section className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 border border-white/10 bg-[#16181A] rounded-[20px]">
               <Link
                 href={`/organizers/${event.organizer_id}`}
                 className="flex flex-col sm:flex-row items-center gap-6 flex-1 group min-w-0"
                 aria-label="View organizer profile"
               >
-                <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden relative shrink-0">
+                <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 overflow-hidden relative shrink-0">
                   {event.organizer?.avatar_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={event.organizer.avatar_url} alt={event.organizer.full_name} className="w-full h-full object-cover" />
@@ -350,14 +353,14 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   )}
                 </div>
                 <div className="text-center sm:text-left">
-                  <p className="text-[10px] text-[#FF3D1F] dark:text-[#FF3D1F] font-bold uppercase tracking-widest mb-1">Organized By</p>
-                  <h3 className="text-lg font-bold font-heading mb-1 text-zinc-900 dark:text-white group-hover:text-[#FF3D1F] transition-colors">{event.organizer?.vendor_details?.business_name || event.organizer?.full_name}</h3>
-                  <p className="text-zinc-500 text-xs line-clamp-2 leading-relaxed">{event.organizer?.vendor_details?.bio || "A verified ASIKKO organizer curation."}</p>
-                  <span className="text-[11px] text-zinc-400 group-hover:text-[#FF3D1F] font-semibold mt-2 inline-flex items-center gap-1 transition-colors">
+                  <p className="text-[10px] text-[#FF3D1F] font-bold uppercase tracking-widest mb-1">Curated By</p>
+                  <h3 className="text-lg font-bold font-heading mb-1 text-white group-hover:text-[#FF3D1F] transition-colors">{event.organizer?.vendor_details?.business_name || event.organizer?.full_name}</h3>
+                  <p className="text-[#8D969E] text-xs line-clamp-2 leading-relaxed">{event.organizer?.vendor_details?.bio || "A verified ASIKKO organizer curation."}</p>
+                  <span className="text-[11px] text-zinc-400 group-hover:text-white font-semibold mt-2 inline-flex items-center gap-1 transition-colors">
                     View organizer profile →
                   </span>
                   {organizerFollowerCount > 0 && (
-                    <span className="block text-zinc-400 text-[11px] font-semibold mt-1">
+                    <span className="block text-zinc-500 text-[11px] font-semibold mt-1">
                       {organizerFollowerCount.toLocaleString()} {organizerFollowerCount === 1 ? "follower" : "followers"}
                     </span>
                   )}
@@ -377,30 +380,28 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               )}
             </section>
 
-            {/* Amplify: Become an Affiliate CTA (only when a campaign is active). */}
+            {/* Amplify: Become an Affiliate CTA */}
             {amplifyCampaign && (
               <section
-                data-reveal
-                className="p-6 rounded-2xl border border-[#FF3D1F]/30 bg-[#FF3D1F]/[0.04] flex flex-col sm:flex-row sm:items-center gap-5"
+                className="p-6 sm:p-8 rounded-[20px] border border-white/10 bg-[#16181A] flex flex-col sm:flex-row sm:items-center gap-6"
               >
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1.5">
+                  <div className="flex items-center gap-2 mb-2">
                     <span
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white"
-                      style={{ background: "#FF3D1F" }}
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-extrabold text-white tracking-wider uppercase bg-[#FF3D1F]"
                     >
                       <Rocket className="w-3 h-3" /> ASIKKO AMPLIFY
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold font-heading text-zinc-900 dark:text-white">
+                  <h3 className="text-xl font-bold font-heading text-white">
                     Become an Affiliate — earn by promoting this event
                   </h3>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-                    Share your link and earn{" "}
-                    <span className="font-bold text-[#FF3D1F]">
+                  <p className="text-sm text-[#8D969E] mt-1.5 leading-relaxed">
+                    Share your custom tracking link and earn{" "}
+                    <span className="font-bold text-white">
                       {amplifyCampaign.commissionLabel}
                     </span>{" "}
-                    on every ticket you drive.
+                    on every attendee ticket driven through your referral.
                   </p>
                 </div>
                 <div className="sm:w-56 shrink-0">
@@ -418,35 +419,35 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             <EventReviews eventId={event.id} currentUserId={user?.id} />
           </div>
 
-          {/* Right Column: Side Card */}
+          {/* Right Column: Sticky Info Card */}
           <div className="space-y-8">
-            <div data-reveal className="p-6 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-850 rounded-2xl space-y-6 sticky top-24">
-              <div className="space-y-4">
-                <h3 className="font-bold font-heading text-lg text-zinc-900 dark:text-white">Event Details</h3>
-                <div className="space-y-4">
-                  <div className="flex gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#FF3D1F]/10 flex items-center justify-center shrink-0">
-                      <Calendar className="w-5 h-5 text-[#FF3D1F]" />
+            <div className="p-6 sm:p-8 bg-[#16181A] border border-white/10 rounded-[20px] space-y-6 sticky top-24 shadow-2xl">
+              <div className="space-y-6">
+                <h3 className="font-bold font-heading text-lg text-white">Event Log</h3>
+                <div className="space-y-5">
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                      <Calendar className="w-4 h-4 text-[#FF3D1F]" />
                     </div>
                     <div>
-                      <p className="font-bold text-sm text-zinc-900 dark:text-white">Date & Time</p>
-                      <p className="text-zinc-500 text-xs">{format(startDate, "PPP")}</p>
-                      <p className="text-zinc-500 text-xs">{format(startDate, "p")} (WAT)</p>
+                      <p className="font-bold text-sm text-white">Date & Time</p>
+                      <p className="text-[#8D969E] text-xs mt-0.5">{format(startDate, "PPP")}</p>
+                      <p className="text-[#8D969E] text-xs">{format(startDate, "p")} (WAT)</p>
                     </div>
                   </div>
-                  <div className="flex gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#FF3D1F]/10 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-[#FF3D1F]" />
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-[#FF3D1F]" />
                     </div>
                     <div>
-                      <p className="font-bold text-sm text-zinc-900 dark:text-white">Location</p>
-                      <p className="text-zinc-500 text-xs">{event.venue_details?.name || "Online"}</p>
-                      <p className="text-zinc-500 dark:text-zinc-650 text-[10px] mt-0.5">{event.venue_details?.address}</p>
+                      <p className="font-bold text-sm text-white">Location</p>
+                      <p className="text-[#8D969E] text-xs mt-0.5">{event.venue_details?.name || "Online"}</p>
+                      <p className="text-zinc-500 text-[11px] mt-0.5">{event.venue_details?.address}</p>
                     </div>
                   </div>
 
                   {event.venue_details?.address && event.venue_details?.address.toLowerCase() !== "online" && (
-                    <div className="mt-4 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 h-44 w-full relative">
+                    <div className="mt-4 rounded-[16px] overflow-hidden border border-white/10 h-44 w-full relative">
                       <iframe
                         title="Event Location Map"
                         src={`https://maps.google.com/maps?q=${encodeURIComponent(event.venue_details.address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
@@ -459,14 +460,14 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 </div>
               </div>
 
-              <div className="space-y-3 pt-6 border-t border-zinc-200 dark:border-zinc-850/60">
-                <div className="flex items-center gap-2 text-xs text-zinc-500 font-bold">
-                  <ShieldCheck className="w-4 h-4 text-[#FF3D1F]" />
-                  Verified & Secure Transaction
+              <div className="space-y-3 pt-6 border-t border-white/10">
+                <div className="flex items-center gap-2 text-xs text-[#8D969E] font-medium">
+                  <ShieldCheck className="w-4 h-4 text-[#3D6B4A]" />
+                  Cryptographic QR Pass Verified
                 </div>
-                <div className="flex items-center gap-2 text-xs text-zinc-500 font-bold">
+                <div className="flex items-center gap-2 text-xs text-[#8D969E] font-medium">
                   <Info className="w-4 h-4 text-[#FF3D1F]" />
-                  Refunds available until 48h before
+                  Refundable up to 48 hours before doors open
                 </div>
               </div>
             </div>
@@ -474,8 +475,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
         </main>
       </div>
 
-      {/* 4. Footer Section */}
-      <Footer theme="light" />
+      {/* 4. Stark Black Revolut Footer */}
+      <Footer theme="dark" />
 
     </div>
   );

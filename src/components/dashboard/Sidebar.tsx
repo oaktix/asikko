@@ -32,7 +32,7 @@ import { createClient } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/mobile/security/wipe";
 
 interface SidebarProps {
-  role: 'user' | 'vendor' | 'admin' | 'super_admin' | 'staff' | 'professional';
+  role: "user" | "vendor" | "admin" | "super_admin" | "staff" | "professional";
 }
 
 type NavItem =
@@ -59,7 +59,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Amplify", href: "/dashboard/amplify", icon: HiRocketLaunch },
       { name: "Saved Events", href: "/dashboard/saved", icon: HiHeart },
       { name: "Settings", href: "/dashboard/settings", icon: HiCog6Tooth },
-      { separator: true, label: "Pro" },
+      { separator: true, label: "Marketplace" },
       { name: "Professional Hub", href: "/professional", icon: HiBriefcase },
     ],
     vendor: [
@@ -76,7 +76,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Amplify", href: "/organizer/amplify", icon: HiRocketLaunch },
       { name: "Financials", href: "/organizer/finances", icon: HiWallet },
       { name: "Settings", href: "/organizer/settings", icon: HiCog6Tooth },
-      { separator: true, label: "Pro" },
+      { separator: true, label: "Marketplace" },
       { name: "Professional Hub", href: "/professional", icon: HiBriefcase },
     ],
     professional: [
@@ -102,7 +102,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Broadcast", href: "/admin/broadcast", icon: HiMegaphone },
       { name: "Coupons", href: "/admin/coupons", icon: HiTag },
       { name: "System", href: "/admin/system", icon: HiCog6Tooth },
-      { separator: true, label: "Pro" },
+      { separator: true, label: "Marketplace" },
       { name: "Professional Hub", href: "/professional", icon: HiBriefcase },
     ],
     super_admin: [
@@ -121,28 +121,30 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "Broadcast", href: "/admin/broadcast", icon: HiMegaphone },
       { name: "Coupons", href: "/admin/coupons", icon: HiTag },
       { name: "System", href: "/admin/system", icon: HiCog6Tooth },
-      { separator: true, label: "Pro" },
+      { separator: true, label: "Marketplace" },
       { name: "Professional Hub", href: "/professional", icon: HiBriefcase },
     ],
-    staff: [
-      { name: "Scan Tickets", href: "/scan", icon: HiTicket },
-    ],
+    staff: [{ name: "Scan Tickets", href: "/scan", icon: HiTicket }],
   };
 
   const items = navItems[role] || navItems.user;
 
   return (
-    <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-[#F5F0E8] dark:bg-[#1A1A1A] border-r border-black/[0.06] dark:border-white/[0.08] relative">
+    <div className="w-full lg:w-64 h-full flex flex-col p-6 bg-[#000000] border-r border-white/10 relative text-white">
+      {/* Brand Header */}
       <Link href="/" className="flex items-center mb-8 px-2" aria-label="Back to main website">
         <BrandLogo className="h-7 w-auto object-contain" />
       </Link>
 
-      <nav className="flex-1 space-y-1.5 overflow-y-auto pr-1">
+      {/* Nav List with Pill Geometry */}
+      <nav className="flex-1 space-y-1.5 overflow-y-auto pr-1 [scrollbar-width:none]">
         {items.map((item, i) => {
           if ("separator" in item) {
             return (
-              <div key={`sep-${i}`} className="pt-4 pb-1 px-3">
-                <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">{item.label}</p>
+              <div key={`sep-${i}`} className="pt-5 pb-1 px-3">
+                <p className="text-[10px] font-extrabold text-zinc-500 uppercase tracking-widest">
+                  {item.label}
+                </p>
               </div>
             );
           }
@@ -151,42 +153,48 @@ export function Sidebar({ role }: SidebarProps) {
             <Link
               key={item.name}
               href={item.href}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all duration-200 group text-sm font-semibold ${
+              className={`flex items-center gap-3 px-4 py-2.5 rounded-full transition-all duration-150 group text-xs font-semibold ${
                 isActive
-                  ? "bg-[#FF3D1F]/10 text-[#FF3D1F] shadow-xs font-bold"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-[#FF3D1F] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
+                  ? "bg-white text-black font-bold shadow-md"
+                  : "text-[#8D969E] hover:text-white hover:bg-white/5"
               }`}
             >
-              <item.icon className={`w-5 h-5 ${isActive ? "text-[#FF3D1F]" : "text-zinc-400 group-hover:text-[#FF3D1F]"}`} />
-              <span>{item.name}</span>
+              <item.icon
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  isActive ? "text-black" : "text-[#8D969E] group-hover:text-white"
+                }`}
+              />
+              <span className="truncate">{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
-      {role === 'vendor' && (
-        <Link 
+      {/* Organizer Quick CTA Button */}
+      {role === "vendor" && (
+        <Link
           href="/organizer/events/new"
-          className="mb-4 mt-2 flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#FF3D1F] text-white font-semibold hover:bg-[#FF3D1F]/90 transition-all shadow-md shadow-[#FF3D1F]/20 text-sm"
+          className="mb-4 mt-3 flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.98] shadow-md shadow-[#FF3D1F]/20 cursor-pointer"
         >
-          <HiPlusCircle className="w-5 h-5" />
+          <HiPlusCircle className="w-4 h-4" />
           Create Event
         </Link>
       )}
 
-      <div className="mt-auto border-t border-black/[0.06] dark:border-white/[0.08] pt-4 space-y-1">
+      {/* Footer Utility Actions */}
+      <div className="mt-auto border-t border-white/10 pt-4 space-y-1">
         <Link
           href="/"
-          className="flex items-center gap-3 px-3.5 py-2.5 w-full rounded-2xl text-zinc-500 hover:text-[#FF3D1F] hover:bg-black/5 dark:hover:bg-white/5 transition-all text-sm font-medium"
+          className="flex items-center gap-3 px-4 py-2.5 w-full rounded-full text-[#8D969E] hover:text-white hover:bg-white/5 transition-all text-xs font-semibold"
         >
-          <HiGlobeAlt className="w-5 h-5 text-zinc-400" />
-          <span>Main website</span>
+          <HiGlobeAlt className="w-4 h-4 text-zinc-500" />
+          <span>Main Website</span>
         </Link>
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-3 px-3.5 py-2.5 w-full rounded-2xl text-zinc-500 hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 transition-all text-sm font-medium cursor-pointer"
+          className="flex items-center gap-3 px-4 py-2.5 w-full rounded-full text-[#8D969E] hover:text-[#FF3D1F] hover:bg-[#FF3D1F]/10 transition-all text-xs font-semibold cursor-pointer"
         >
-          <HiArrowRightOnRectangle className="w-5 h-5" />
+          <HiArrowRightOnRectangle className="w-4 h-4 text-zinc-500" />
           <span>Sign Out</span>
         </button>
       </div>

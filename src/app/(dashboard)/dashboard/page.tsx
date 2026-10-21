@@ -5,10 +5,13 @@ import { redirect } from "next/navigation";
 import TicketCard from "@/components/dashboard/TicketCard";
 import FlexPayWidget from "@/components/dashboard/FlexPayWidget";
 import OfflinePulseInbox from "@/components/dashboard/pulse/OfflinePulseInbox";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 export default async function UserDashboard() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) {
     redirect("/login");
@@ -31,86 +34,104 @@ export default async function UserDashboard() {
     .or(`buyer_id.eq.${user.id},holder_id.eq.${user.id}`)
     .order("created_at", { ascending: false });
 
-  // Keep only tickets where the user is the effective holder (a ticket they
-  // bought but transferred away is no longer theirs).
+  // Keep only tickets where the user is the effective holder
   const activeTickets = (tickets || []).filter((t) => {
     const effectiveHolderId = t.holder_id ?? t.buyer_id;
     return effectiveHolderId === user.id;
   });
-  const upcomingCount = activeTickets.filter(t => t.status === "active").length;
-  const attendedCount = activeTickets.filter(t => t.status === "used" || t.status === "checked_in").length;
+  const upcomingCount = activeTickets.filter((t) => t.status === "active").length;
+  const attendedCount = activeTickets.filter(
+    (t) => t.status === "used" || t.status === "checked_in"
+  ).length;
 
   return (
-    <div className="space-y-8 pb-12">
-      {/* Welcome Banner */}
-      <div className="glass-card p-8 bg-[#FF3D1F]/10 border-[#FF3D1F]/20 relative overflow-hidden">
-        <div className="relative z-10">
-          <h1 className="text-3xl font-bold font-heading mb-2">Welcome back! 👋</h1>
-          <p className="text-zinc-400">Ready for your next unforgettable experience?</p>
-          <div className="flex gap-4 mt-6">
-            <Link href="/events" className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold hover:bg-[#0D0D0D] transition-colors flex items-center gap-2">
+    <div className="space-y-10 pb-12">
+      {/* 1. Welcome Banner Card */}
+      <div className="rounded-[20px] bg-[#16181A] border border-white/10 p-8 sm:p-10 relative overflow-hidden shadow-sm">
+        <div className="relative z-10 max-w-2xl">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF3D1F] block mb-2 font-heading">
+            Personal Dashboard
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-black font-heading text-white tracking-tight mb-3">
+            Welcome back 👋
+          </h1>
+          <p className="text-[#8D969E] text-base leading-relaxed">
+            Ready for your next live experience? Track your tickets, manage installment plans, and discover newly announced lineups.
+          </p>
+          <div className="flex gap-4 mt-8">
+            <Link
+              href="/events"
+              className="px-7 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] flex items-center gap-2 shadow-md"
+            >
               <Search className="w-4 h-4" /> Discover Events
             </Link>
           </div>
         </div>
-        {/* Soft glow via radial-gradient (no filter:blur — avoids mobile GPU
-            compositing artifacts; same look, clean on every device). */}
-        <div
-          className="absolute top-0 right-0 w-64 h-64 -mr-20 -mt-20 rounded-full pointer-events-none"
-          style={{
-            background:
-              "rgba(255,61,31,0.08)",
-          }}
-        />
       </div>
 
-      {/* FlexPay progress widget (renders only when there's an active plan) */}
+      {/* 2. FlexPay progress widget (renders only when there's an active plan) */}
       <FlexPayWidget userId={user.id} />
 
-      {/* Quick Stats */}
+      {/* 3. High-Contrast Financial Metric Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="glass-card p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
+        <SpotlightCard className="p-6 flex items-center gap-5">
+          <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
             <Ticket className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
-            <p className="text-sm text-zinc-500">Upcoming Tickets</p>
-            <p className="text-2xl font-bold">{upcomingCount}</p>
+            <span className="text-[10px] font-bold text-[#8D969E] uppercase tracking-wider block">
+              Upcoming Passes
+            </span>
+            <p className="text-3xl font-black font-heading text-white mt-0.5">{upcomingCount}</p>
           </div>
-        </div>
-        <div className="glass-card p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-flame-600/10 flex items-center justify-center">
-            <Heart className="w-6 h-6 text-flame-500" />
-          </div>
-          <div>
-            <p className="text-sm text-zinc-500">Saved Events</p>
-            <p className="text-2xl font-bold">0</p>
-          </div>
-        </div>
-        <div className="glass-card p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
-            <Calendar className="w-6 h-6 text-[#FF3D1F]" />
+        </SpotlightCard>
+
+        <SpotlightCard className="p-6 flex items-center gap-5">
+          <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+            <Heart className="w-6 h-6 text-[#FF3D1F]" />
           </div>
           <div>
-            <p className="text-sm text-zinc-500">Events Attended</p>
-            <p className="text-2xl font-bold">{attendedCount}</p>
+            <span className="text-[10px] font-bold text-[#8D969E] uppercase tracking-wider block">
+              Saved Lineups
+            </span>
+            <p className="text-3xl font-black font-heading text-white mt-0.5">0</p>
           </div>
-        </div>
+        </SpotlightCard>
+
+        <SpotlightCard className="p-6 flex items-center gap-5">
+          <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+            <Calendar className="w-6 h-6 text-[#3D6B4A]" />
+          </div>
+          <div>
+            <span className="text-[10px] font-bold text-[#8D969E] uppercase tracking-wider block">
+              Events Attended
+            </span>
+            <p className="text-3xl font-black font-heading text-white mt-0.5">{attendedCount}</p>
+          </div>
+        </SpotlightCard>
       </div>
 
-      {/* Next Event Countdown */}
+      {/* 4. Upcoming Events & Pulse Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold font-heading">Upcoming for You</h2>
-            <Link href="/dashboard/tickets" className="text-sm text-[#FF3D1F] font-bold flex items-center gap-1 hover:text-[#FF3D1F]">
-              View All <ArrowRight className="w-4 h-4" />
+        <div className="lg:col-span-2 space-y-6">
+          <div className="flex items-center justify-between pb-2 border-b border-white/10">
+            <div>
+              <span className="text-[10px] font-bold text-[#FF3D1F] uppercase tracking-wider block font-heading">
+                Digital Wallet
+              </span>
+              <h2 className="text-2xl font-bold font-heading text-white">Upcoming for You</h2>
+            </div>
+            <Link
+              href="/dashboard/tickets"
+              className="text-xs text-[#8D969E] hover:text-white font-bold flex items-center gap-1 transition-colors"
+            >
+              View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          
+
           {activeTickets.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4">
-              {activeTickets.slice(0, 2).map((ticket) => (
+            <div className="grid grid-cols-1 gap-5">
+              {activeTickets.slice(0, 3).map((ticket) => (
                 <TicketCard
                   key={ticket.id || ticket.unique_code}
                   ticket={ticket}
@@ -119,23 +140,28 @@ export default async function UserDashboard() {
               ))}
             </div>
           ) : (
-            <div className="glass-card p-12 flex flex-col items-center text-center space-y-4 border-dashed border-white/5 bg-transparent">
-              <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center">
-                <Calendar className="w-8 h-8 text-zinc-600" />
+            <div className="p-12 rounded-[20px] bg-[#16181A] border border-white/10 flex flex-col items-center text-center space-y-4">
+              <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                <Calendar className="w-8 h-8 text-zinc-500" />
               </div>
               <div>
-                <p className="text-lg font-bold">No upcoming events</p>
-                <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-1">Start exploring and book your first ticket today!</p>
+                <p className="text-lg font-bold text-white">No upcoming passes</p>
+                <p className="text-[#8D969E] text-sm max-w-xs mx-auto mt-1">
+                  Start exploring live concerts and conferences across Nigeria.
+                </p>
               </div>
-              <Link href="/events" className="text-[#FF3D1F] font-bold hover:underline">
-                Browse the catalog
+              <Link
+                href="/events"
+                className="mt-2 px-6 py-2.5 rounded-full bg-white text-black font-bold text-xs hover:bg-zinc-200 transition-all"
+              >
+                Browse Events
               </Link>
             </div>
           )}
         </div>
 
         <div className="space-y-8">
-          {/* Asikko Pulse — recent updates/notifications, offline-readable. */}
+          {/* Asikko Pulse — recent updates/notifications */}
           <OfflinePulseInbox userId={user.id} />
         </div>
       </div>

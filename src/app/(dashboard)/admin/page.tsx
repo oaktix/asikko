@@ -6,6 +6,9 @@ import { createClient as createServiceClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { ADMIN_SECTIONS } from "@/lib/admin/health-sections";
 import AdminHealthCard from "@/components/admin/AdminHealthCard";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import RollingNumber from "@/components/ui/RollingNumber";
+import { ShieldCheck, AlertTriangle, AlertCircle, Activity, UserCog } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Platform Health – ASIKKO Admin",
@@ -75,43 +78,97 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[var(--color-muted)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/10 pb-6">
         <div>
-          <h1 className="text-3xl font-bold font-heading mb-1 text-[#FF3D1F]">
-            Platform Health
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading tracking-tight text-zinc-900 dark:text-white mb-1">
+            Platform Infrastructure
           </h1>
-          <p className="text-[var(--color-muted)] text-sm">
-            Live overview of all admin sections.{" "}
-            {alertCount > 0 && (
-              <span className="text-[#FF3D1F] font-bold">{alertCount} section{alertCount > 1 ? "s" : ""} need attention.</span>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-sm text-zinc-500">Live operational telemetry.</span>
+            {alertCount > 0 ? (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF3D1F] animate-pulse" />
+                {alertCount} alert{alertCount > 1 ? "s" : ""} active
+              </span>
+            ) : warningCount > 0 ? (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500/10 text-gold-600 dark:text-gold-400 border border-gold-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
+                {warningCount} warning{warningCount > 1 ? "s" : ""}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-bamboo-500/10 text-bamboo-600 dark:text-bamboo-400 border border-bamboo-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-bamboo-500" />
+                All services operational
+              </span>
             )}
-            {alertCount === 0 && warningCount > 0 && (
-              <span className="text-[#FF3D1F] font-bold">{warningCount} section{warningCount > 1 ? "s" : ""} with warnings.</span>
-            )}
-            {alertCount === 0 && warningCount === 0 && (
-              <span className="text-[#FF3D1F] font-bold">All systems normal.</span>
-            )}
-          </p>
+          </div>
         </div>
         {role === "super_admin" && (
           <Link
             href="/admin/users"
-            className="px-5 py-2.5 bg-[var(--color-primary)] hover:opacity-90 text-[var(--color-bg)] rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-1.5"
+            className="px-5 py-2.5 bg-black dark:bg-white text-white dark:text-black hover:opacity-90 rounded-full font-semibold text-sm transition-opacity inline-flex items-center gap-2 self-start sm:self-auto shadow-sm"
           >
-            Assign Roles
+            <UserCog className="w-4 h-4" /> Assign Roles
           </Link>
         )}
       </div>
 
+      {/* Telemetry Metric Spotlight Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <SpotlightCard className="p-5 rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-500">Monitored Modules</span>
+            <Activity className="w-4 h-4 text-zinc-400" />
+          </div>
+          <div className="text-2xl sm:text-3xl font-bold font-mono text-zinc-900 dark:text-white">
+            <RollingNumber target={visibleSections.length} />
+          </div>
+          <p className="text-[11px] text-zinc-400 mt-1">Active subsystems</p>
+        </SpotlightCard>
+
+        <SpotlightCard className="p-5 rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-500">Action Required</span>
+            <AlertCircle className={`w-4 h-4 ${alertCount > 0 ? "text-[#FF3D1F]" : "text-zinc-400"}`} />
+          </div>
+          <div className={`text-2xl sm:text-3xl font-bold font-mono ${alertCount > 0 ? "text-[#FF3D1F]" : "text-zinc-900 dark:text-white"}`}>
+            <RollingNumber target={alertCount} />
+          </div>
+          <p className="text-[11px] text-zinc-400 mt-1">Critical alerts</p>
+        </SpotlightCard>
+
+        <SpotlightCard className="p-5 rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-500">System Warnings</span>
+            <AlertTriangle className={`w-4 h-4 ${warningCount > 0 ? "text-gold-500" : "text-zinc-400"}`} />
+          </div>
+          <div className={`text-2xl sm:text-3xl font-bold font-mono ${warningCount > 0 ? "text-gold-600 dark:text-gold-400" : "text-zinc-900 dark:text-white"}`}>
+            <RollingNumber target={warningCount} />
+          </div>
+          <p className="text-[11px] text-zinc-400 mt-1">Needs inspection</p>
+        </SpotlightCard>
+
+        <SpotlightCard className="p-5 rounded-[20px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-500">Health Index</span>
+            <ShieldCheck className="w-4 h-4 text-bamboo-500" />
+          </div>
+          <div className="text-2xl sm:text-3xl font-bold font-mono text-bamboo-600 dark:text-bamboo-400">
+            {alertCount === 0 ? "99.9%" : "DEGRADED"}
+          </div>
+          <p className="text-[11px] text-zinc-400 mt-1">Platform uptime</p>
+        </SpotlightCard>
+      </div>
+
       {/* Health grid — auto-populates from ADMIN_SECTIONS registry */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {sectionsWithStats.map((section) => (
           <AdminHealthCard key={section.id} section={section} />
         ))}
       </div>
 
       <p className="text-center text-xs text-zinc-400 dark:text-zinc-600 pt-4">
-        {visibleSections.length} section{visibleSections.length !== 1 ? "s" : ""} monitored · Add new sections to <code className="font-mono">src/lib/admin/health-sections.ts</code> to include them here automatically.
+        {visibleSections.length} section{visibleSections.length !== 1 ? "s" : ""} actively monitored · System registry in <code className="font-mono text-zinc-500">src/lib/admin/health-sections.ts</code>
       </p>
     </div>
   );

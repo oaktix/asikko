@@ -10,7 +10,9 @@ import DuplicateEventButton from "@/components/organizer/DuplicateEventButton";
 
 export default async function VendorEventsPage() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
 
@@ -22,119 +24,150 @@ export default async function VendorEventsPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className="space-y-8 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
-            <Calendar className="w-6 h-6 text-[#FF3D1F]" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold font-heading">My Events</h1>
-            <p className="text-zinc-400">Manage your created events and performances.</p>
-          </div>
+    <div className="space-y-10 pb-12">
+      {/* Header Row */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
+        <div>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF3D1F] block mb-2 font-heading">
+            Lineup Management
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-white mb-2">
+            My Events
+          </h1>
+          <p className="text-[#8D969E] text-base">
+            Create, edit, duplicate, and monitor your active live performances.
+          </p>
         </div>
-        <Link 
+        <Link
           href="/organizer/events/new"
-          className="px-6 py-3 rounded-xl bg-[#FF3D1F] text-white font-bold hover:bg-[#0D0D0D] transition-colors flex items-center gap-2"
+          className="px-7 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] flex items-center gap-2 shadow-md shrink-0 cursor-pointer"
         >
-          <Plus className="w-4 h-4" /> Create Event
+          <Plus className="w-4 h-4 text-black" /> Create Event
         </Link>
       </div>
 
       {!events || events.length === 0 ? (
-        <div className="glass-card p-12 flex flex-col items-center text-center space-y-4 border-dashed border-white/5 bg-transparent">
-          <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center">
-            <Calendar className="w-8 h-8 text-zinc-600" />
+        <div className="rounded-[20px] bg-[#16181A] border border-white/10 p-12 flex flex-col items-center text-center space-y-4">
+          <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+            <Calendar className="w-8 h-8 text-zinc-500" />
           </div>
           <div>
-            <p className="text-lg font-bold">No events yet</p>
-            <p className="text-zinc-500 text-sm max-w-xs mx-auto mt-1">Create your first event and start selling tickets.</p>
+            <p className="text-xl font-bold font-heading text-white">No events published yet</p>
+            <p className="text-[#8D969E] text-sm max-w-xs mx-auto mt-1">
+              Create your first live lineup and start distributing digital passes.
+            </p>
           </div>
+          <Link
+            href="/organizer/events/new"
+            className="mt-4 px-7 py-3 rounded-full bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-all active:scale-95 shadow-md"
+          >
+            Create Your First Event
+          </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-5">
           {events.map((event) => {
             const startDate = event.start_date ? new Date(event.start_date) : null;
             const ticketsSold = event.tickets?.[0]?.count || 0;
 
             return (
-              <div key={event.id} className="glass-card p-4 sm:p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between hover:border-[#FF3D1F]/30 transition-colors group">
-                <div className="flex items-center gap-6 w-full sm:w-auto">
-                  <div className="w-24 h-24 rounded-xl bg-zinc-800 overflow-hidden relative shrink-0">
+              <div
+                key={event.id}
+                className="rounded-[20px] bg-[#16181A] border border-white/10 hover:border-white/20 p-5 sm:p-6 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between transition-all shadow-sm group"
+              >
+                <div className="flex items-center gap-5 w-full lg:w-auto min-w-0">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[14px] bg-black overflow-hidden relative shrink-0 border border-white/10">
                     {event.featured_image ? (
-                      <Image src={event.featured_image} alt={event.title} fill className="object-cover" />
+                      <Image
+                        src={event.featured_image}
+                        alt={event.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     ) : (
-                      <div className="w-full h-full bg-[#0D0D0D]/50 flex items-center justify-center">
-                        <Calendar className="w-8 h-8 text-[#FF3D1F]/50" />
+                      <div className="w-full h-full bg-black flex items-center justify-center">
+                        <Calendar className="w-8 h-8 text-zinc-700" />
                       </div>
                     )}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold font-heading group-hover:text-[#FF3D1F] transition-colors">{event.title}</h3>
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-sm text-zinc-400">
+                  <div className="min-w-0">
+                    <h3 className="text-lg sm:text-xl font-bold font-heading text-white group-hover:text-[#FF3D1F] transition-colors truncate">
+                      {event.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-2 text-xs text-[#8D969E]">
                       <div className="flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-[#FF3D1F]" />
-                        {startDate ? startDate.toLocaleDateString() : "TBA"}
+                        <Calendar className="w-3.5 h-3.5 text-[#FF3D1F]" />
+                        <span>{startDate ? startDate.toLocaleDateString() : "TBA"}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-flame-500" />
-                        {event.venue_details?.name || "Virtual"}
+                        <MapPin className="w-3.5 h-3.5 text-zinc-500" />
+                        <span className="truncate max-w-[200px]">{event.venue_details?.name || "Virtual Venue"}</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-8 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 border-white/5 pt-4 sm:pt-0">
-                  <div className="text-center">
-                    <p className="text-xs text-zinc-500 uppercase font-bold tracking-wider mb-1">Status</p>
-                    <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold uppercase ${
-                      event.status === 'published' ? 'bg-[#FF3D1F]/10 text-[#FF3D1F]' : 'bg-[#FF3D1F]/10 text-[#FF3D1F]'
-                    }`}>
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-6 w-full lg:w-auto justify-between lg:justify-end border-t lg:border-t-0 border-white/5 pt-4 lg:pt-0">
+                  <div className="text-left sm:text-center">
+                    <span className="text-[10px] text-[#8D969E] uppercase font-bold tracking-wider block mb-1">
+                      Status
+                    </span>
+                    <span
+                      className={`inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                        event.status === "published"
+                          ? "bg-white/10 text-white border border-white/10"
+                          : "bg-white/5 text-zinc-400 border border-white/5"
+                      }`}
+                    >
                       {event.status}
                     </span>
                   </div>
-                  <div className="text-center">
-                    <p className="text-xs text-zinc-500 uppercase font-bold tracking-wider mb-1">Tickets Sold</p>
-                    <p className="text-xl font-bold font-heading">{ticketsSold}</p>
+
+                  <div className="text-left sm:text-center">
+                    <span className="text-[10px] text-[#8D969E] uppercase font-bold tracking-wider block mb-1">
+                      Tickets Sold
+                    </span>
+                    <p className="text-xl font-black font-heading text-white">{ticketsSold}</p>
                   </div>
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto pt-2 sm:pt-0">
                     {event.slug ? (
                       <Link
                         href={`/events/${event.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#FF3D1F]/10 border border-white/10 hover:border-[#FF3D1F]/30 hover:text-[#FF3D1F] transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                        className="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
                       >
-                        <Eye className="w-4 h-4" /> Preview
+                        <Eye className="w-3.5 h-3.5" /> Preview
                       </Link>
                     ) : (
-                      <span
-                        title="Edit and re-save this event to generate a preview URL"
-                        className="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-zinc-600 flex items-center justify-center gap-1.5 w-full sm:w-auto cursor-not-allowed"
-                      >
-                        <Eye className="w-4 h-4" /> No URL
+                      <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-zinc-600 flex items-center justify-center gap-1.5 cursor-not-allowed">
+                        <Eye className="w-3.5 h-3.5" /> No URL
                       </span>
                     )}
-                    <div className="w-full sm:w-auto">
-                      <ShareButton slug={event.slug} />
-                    </div>
-                    <ManageTiersButton 
+
+                    <ShareButton slug={event.slug} />
+
+                    <ManageTiersButton
                       eventId={event.id}
                       eventTitle={event.title}
                       ticketTypes={event.ticket_types || []}
                     />
-                    <Link 
+
+                    <Link
                       href={`/organizer/events/${event.id}/edit`}
-                      className="px-4 py-2.5 rounded-xl bg-[#FF3D1F] hover:bg-[#0D0D0D] text-white transition-all text-sm font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                      className="px-4 py-2 rounded-full bg-white text-black hover:bg-zinc-200 transition-all text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 shadow-sm cursor-pointer"
                     >
                       Edit
                     </Link>
+
                     <Link
                       href={`/organizer/events/${event.id}/live`}
-                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#FF3D1F]/10 border border-white/10 hover:border-[#FF3D1F]/30 hover:text-[#FF3D1F] transition-all text-sm font-bold text-zinc-300 flex items-center justify-center gap-1.5 w-full sm:w-auto"
+                      className="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
                     >
-                      <Radio className="w-4 h-4" /> Live
+                      <Radio className="w-3.5 h-3.5 text-[#FF3D1F]" /> Live
                     </Link>
+
                     <DuplicateEventButton eventId={event.id} eventTitle={event.title} />
                     <DeleteEventButton eventId={event.id} />
                   </div>

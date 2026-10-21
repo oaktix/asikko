@@ -169,17 +169,17 @@ export default async function AttendeesPage({ searchParams }: AttendeesPageProps
 
   return (
     <div className="space-y-8 pb-12">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-12 h-12 rounded-xl bg-[#FF3D1F]/10 flex items-center justify-center">
-          <Users className="w-6 h-6 text-[#FF3D1F]" />
+      <div className="flex items-center gap-4 mb-8">
+        <div className="w-12 h-12 rounded-full bg-[#FF3D1F]/10 border border-[#FF3D1F]/20 flex items-center justify-center shrink-0">
+          <Users className="w-5 h-5 text-[#FF3D1F]" />
         </div>
         <div>
-          <h1 className="text-3xl font-bold font-heading">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white font-heading">
             {initialRegStatus === "pending"
               ? "Attendees Requesting Approval"
               : "Attendee Management"}
           </h1>
-          <p className="text-zinc-400">
+          <p className="text-sm text-zinc-500 mt-0.5">
             {initialRegStatus === "pending"
               ? "Registration requests awaiting your review — approve, reject, or waitlist."
               : "View guest lists, search for orders, and export details."}

@@ -30,7 +30,7 @@ export default function JoinCampaignButton({
   const [joined, setJoined] = useState(alreadyJoined);
 
   const baseClass =
-    "inline-flex items-center justify-center gap-1.5 w-full h-10 px-4 rounded-xl text-sm font-bold transition-all duration-150 active:scale-[0.97] select-none";
+    "inline-flex items-center justify-center gap-1.5 w-full h-11 px-5 rounded-full text-xs font-bold tracking-tight transition-all duration-150 active:scale-[0.97] select-none cursor-pointer";
 
   if (isOwnEvent) {
     return (

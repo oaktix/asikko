@@ -49,25 +49,28 @@ export default function HomepageProfessionalsSection({
       </div>
 
       {/* CTA Banner */}
-      <div className="mt-8 rounded-3xl bg-gradient-to-r from-flame-500 to-flame-600 p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="text-center sm:text-left">
-          <h3 className="text-xl font-bold text-white mb-1">
+      <div className="mt-12 rounded-[20px] bg-black text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10 shadow-lg">
+        <div className="text-center sm:text-left max-w-lg">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#FF3D1F] block mb-1">
+            Directory Membership
+          </span>
+          <h3 className="text-2xl font-bold font-heading text-white mb-2">
             Are you an event professional?
           </h3>
-          <p className="text-flame-100 text-sm">
-            Create your free profile and start receiving bookings from thousands of event organisers.
+          <p className="text-[#8D969E] text-sm leading-relaxed">
+            Create your profile and start receiving direct inquiries from thousands of event organizers across Nigeria. Free forever, 0% cut taken.
           </p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+        <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full sm:w-auto">
           <Link
             href="/professionals/register"
-            className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition-all shadow-md shadow-gold-500/20 text-center"
+            className="px-7 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-sm transition-all active:scale-[0.97] text-center cursor-pointer shadow-md"
           >
             Join as a Professional
           </Link>
           <Link
             href="/professionals"
-            className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-all border border-white/20 text-center"
+            className="px-7 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition-all border border-white/15 text-center cursor-pointer"
           >
             Browse Directory
           </Link>

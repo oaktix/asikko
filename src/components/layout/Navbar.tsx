@@ -3,7 +3,20 @@
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import Link from "next/link";
-import { HiChevronDown, HiChevronRight, HiBars3, HiXMark, HiRocketLaunch, HiWallet, HiBriefcase, HiUserGroup, HiPaperAirplane, HiShare, HiSquares2X2, HiArrowRightOnRectangle, HiTicket } from "react-icons/hi2";
+import {
+  HiChevronDown,
+  HiBars3,
+  HiXMark,
+  HiRocketLaunch,
+  HiWallet,
+  HiBriefcase,
+  HiUserGroup,
+  HiPaperAirplane,
+  HiShare,
+  HiSquares2X2,
+  HiArrowRightOnRectangle,
+  HiTicket,
+} from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/mobile/security/wipe";
 
@@ -18,15 +31,13 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
   const [offersMobileOpen, setOffersMobileOpen] = useState(false);
   const supabase = createClient();
 
-  // Grouped under the "Do More" dropdown — Asikko's offerings beyond browsing events.
   const offerLinks = [
-    { href: "/amplify", label: "Amplify", desc: "Promote events. Earn rewards.", Icon: HiRocketLaunch },
-    { href: "/flexpay", label: "FlexPay", desc: "Reserve now. Pay your way.", Icon: HiWallet },
-    { href: "/features/flexpay-chip-in", label: "FlexPay Chip-In", desc: "Let someone chip in toward your ticket.", Icon: HiShare },
-    { href: "/features/group-orders", label: "Group Orders", desc: "One order. Your whole crew.", Icon: HiUserGroup },
-    { href: "/features/ticket-transfers", label: "Ticket Transfers", desc: "Plans changed? Pass it on.", Icon: HiPaperAirplane },
-    { href: "/tickets/recover", label: "Recover Tickets", desc: "Lost them? We'll resend.", Icon: HiTicket },
-    { href: "/professionals", label: "Professionals", desc: "Hire vetted event pros.", Icon: HiBriefcase },
+    { href: "/flexpay", label: "FlexPay", desc: "Reserve now. Pay your way in installments.", Icon: HiWallet },
+    { href: "/amplify", label: "Amplify", desc: "Promote events & earn direct commissions.", Icon: HiRocketLaunch },
+    { href: "/features/group-orders", label: "Group Orders", desc: "One order. Split tickets with your whole crew.", Icon: HiUserGroup },
+    { href: "/features/ticket-transfers", label: "Ticket Transfers", desc: "Instant secure attendee transfers.", Icon: HiPaperAirplane },
+    { href: "/tickets/recover", label: "Recover Tickets", desc: "Lost your ticket? Instant verification resend.", Icon: HiTicket },
+    { href: "/professionals", label: "Professionals Hub", desc: "Hire vetted staging, sound & event pros.", Icon: HiBriefcase },
   ];
 
   const handleSignOut = () => {
@@ -37,6 +48,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
   };
 
   const isTransparent = theme === "transparent";
+  const isDarkTheme = theme === "dark";
 
   useEffect(() => {
     document.body.classList.toggle("asikko-nav-open", isOpen);
@@ -45,32 +57,44 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
 
   return (
     <header className="relative w-full">
-      {/* Main Nav Container */}
+      {/* Revolut-Standard 64px Floating Pill Header */}
       <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
+        className={`fixed top-0 w-full z-50 h-16 transition-colors duration-200 border-b flex items-center justify-between px-6 md:px-10 ${
           isTransparent
             ? "bg-transparent border-white/10 text-white"
-            : "bg-[#F5F0E8]/80 dark:bg-[#0D0D0D]/80 backdrop-blur-2xl border-black/[0.06] dark:border-white/[0.08] text-zinc-900 dark:text-white"
-        } px-6 py-4 flex items-center justify-between`}
+            : isDarkTheme
+            ? "bg-black/90 backdrop-blur-xl border-white/[0.08] text-white"
+            : "bg-[#F5F0E8]/90 dark:bg-black/90 backdrop-blur-xl border-black/[0.08] dark:border-white/[0.08] text-zinc-900 dark:text-white"
+        }`}
       >
-        <Link href="/" className="flex items-center gap-2 group">
-          {isTransparent ? (
+        {/* Left: Brand Wordmark */}
+        <Link href="/" className="flex items-center gap-2 group shrink-0">
+          {isTransparent || isDarkTheme ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/logo-light.png" alt="ASIKKO" className="h-8 w-auto group-hover:scale-[1.02] transition-transform object-contain" />
+            <img
+              src="/logo-light.png"
+              alt="ASIKKO"
+              className="h-7 w-auto group-hover:opacity-90 transition-opacity object-contain"
+            />
           ) : (
-            <BrandLogo className="h-8 w-auto group-hover:scale-[1.02] transition-transform object-contain" />
+            <BrandLogo className="h-7 w-auto group-hover:opacity-90 transition-opacity object-contain" />
           )}
         </Link>
 
-        {/* Desktop Links */}
+        {/* Center: Editorial Navigation Links */}
         <div
-          className={`hidden md:flex items-center gap-8 text-sm font-semibold tracking-tight ${
-            isTransparent ? "text-zinc-200" : "text-zinc-600 dark:text-zinc-300"
+          className={`hidden md:flex items-center gap-7 text-[14px] font-semibold tracking-normal ${
+            isTransparent || isDarkTheme ? "text-zinc-300" : "text-zinc-600 dark:text-zinc-300"
           }`}
         >
-          <Link href="/events" className="hover:text-[#FF3D1F] transition-colors">
-            Browse Events
+          <Link
+            href="/events"
+            className="hover:text-black dark:hover:text-white transition-colors"
+          >
+            Explore Events
           </Link>
+
+          {/* Do More Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setOffersOpen(true)}
@@ -81,29 +105,30 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               aria-haspopup="true"
               aria-expanded={offersOpen}
               onClick={() => setOffersOpen((v) => !v)}
-              className="flex items-center gap-1 hover:text-[#FF3D1F] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors cursor-pointer py-2"
             >
-              Do More
+              <span>Platform</span>
               <HiChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${offersOpen ? "rotate-180" : ""}`}
               />
             </button>
+
             {offersOpen && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-72 z-50 animate-fade-up">
-                <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F0E8]/95 dark:bg-[#141414]/95 backdrop-blur-2xl shadow-2xl shadow-black/10 p-2">
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-80 z-50">
+                <div className="rounded-[20px] border border-black/[0.08] dark:border-white/[0.1] bg-white/95 dark:bg-[#16181A]/95 backdrop-blur-2xl p-2 shadow-xl shadow-black/10">
                   {offerLinks.map(({ href, label, desc, Icon }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={() => setOffersOpen(false)}
-                      className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                      className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
                     >
-                      <Icon className="w-5 h-5 text-[#FF3D1F] shrink-0 mt-0.5" />
+                      <Icon className="w-5 h-5 text-[#FF3D1F] shrink-0 mt-0.5 group-hover:scale-105 transition-transform" />
                       <span className="min-w-0">
-                        <span className="block text-sm font-bold text-zinc-800 dark:text-zinc-100">
+                        <span className="block text-sm font-semibold text-zinc-900 dark:text-white">
                           {label}
                         </span>
-                        <span className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 leading-snug">
+                        <span className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
                           {desc}
                         </span>
                       </span>
@@ -113,239 +138,194 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
               </div>
             )}
           </div>
-          <Link href="/categories" className="hover:text-[#FF3D1F] transition-colors">
+
+          <Link href="/categories" className="hover:text-black dark:hover:text-white transition-colors">
             Categories
           </Link>
-          <Link href="/vendors" className="hover:text-[#FF3D1F] transition-colors">
-            Organisers
+          <Link href="/vendors" className="hover:text-black dark:hover:text-white transition-colors">
+            Organizers
           </Link>
-          <Link href="/about" className="hover:text-[#FF3D1F] transition-colors">
-            About
+          <Link href="/professionals" className="hover:text-black dark:hover:text-white transition-colors">
+            Professionals
           </Link>
-          <Link href="/contact" className="hover:text-[#FF3D1F] transition-colors">
-            Contact
+          <Link href="/pricing" className="hover:text-black dark:hover:text-white transition-colors">
+            Pricing
           </Link>
         </div>
 
-        {/* Desktop CTA / Auth */}
-        <div className="hidden md:flex items-center gap-5">
+        {/* Right: Revolut High-Contrast Pill Actions */}
+        <div className="hidden md:flex items-center gap-3">
           {user ? (
             <>
               <Link
-                href="/professional"
-                className="text-sm font-semibold transition-colors text-zinc-600 dark:text-zinc-300 hover:text-[#FF3D1F]"
-              >
-                Pro Dashboard
-              </Link>
-              <Link
                 href="/organizer/events"
-                className="text-sm font-semibold flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-[#FF3D1F] transition-colors"
+                className="btn-pill text-xs px-4 h-9 border border-black/10 dark:border-white/15 text-zinc-700 dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors gap-1.5"
               >
-                <HiSquares2X2 className="w-4 h-4 text-[#FF3D1F]" />
-                Dashboard
+                <HiSquares2X2 className="w-3.5 h-3.5 text-[#FF3D1F]" />
+                <span>Dashboard</span>
               </Link>
               <button
                 onClick={handleSignOut}
-                className="text-sm font-semibold flex items-center gap-1.5 text-zinc-500 hover:text-[#FF3D1F] transition-colors cursor-pointer"
+                className="btn-pill text-xs px-3 h-9 text-zinc-500 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+                aria-label="Sign Out"
               >
                 <HiArrowRightOnRectangle className="w-4 h-4" />
-                Sign Out
               </button>
             </>
           ) : (
             <>
               <Link
-                href="/professionals/register"
-                className="text-sm font-semibold transition-colors text-zinc-500 dark:text-zinc-400 hover:text-[#FF3D1F]"
-              >
-                Join as Pro
-              </Link>
-              <Link
                 href="/login"
-                className="text-sm font-semibold transition-colors text-zinc-700 dark:text-zinc-300 hover:text-[#FF3D1F]"
+                className="btn-pill text-xs font-semibold px-4 h-9 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors"
               >
-                Sign in
+                Log In
               </Link>
+
+              {/* Revolut Primary Pill: White on Dark Canvas, Dark on Light Canvas */}
               <Link
                 href="/signup"
-                className="press px-5 py-2.5 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white text-sm font-semibold transition-all shadow-lg shadow-[#FF3D1F]/20 active:scale-[0.97]"
+                className={`btn-pill text-xs px-5 h-9 font-semibold transition-all shadow-sm ${
+                  isTransparent || isDarkTheme
+                    ? "bg-white text-black hover:bg-zinc-200"
+                    : "bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                }`}
               >
-                List your event
+                List Your Event
               </Link>
             </>
           )}
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-4">
+        {/* Mobile Hamburger Toggle */}
+        <div className="flex md:hidden items-center gap-3">
           {!user && (
             <Link
-              href="/signup"
-              className="press px-4 py-2 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white text-xs font-semibold transition-all shadow-md shadow-[#FF3D1F]/20"
+              href="/login"
+              className="text-xs font-semibold px-3 py-1.5 rounded-full border border-black/10 dark:border-white/15"
             >
-              List Event
+              Sign In
             </Link>
           )}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
             aria-label="Toggle menu"
-            className={`p-2 rounded-xl transition-colors ${
-              isTransparent ? "hover:bg-white/5 text-white" : "hover:bg-black/5 dark:hover:bg-white/5 text-zinc-950 dark:text-zinc-100"
-            }`}
           >
             {isOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer Overlay */}
-      <div
-        className={`fixed inset-0 z-40 transition-all duration-300 md:hidden ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        {/* Backdrop */}
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
-
-        {/* Content Side Drawer */}
-        <div
-          className={`absolute right-0 top-0 h-full w-4/5 max-w-sm p-8 shadow-2xl transition-transform duration-300 flex flex-col justify-between ${
-            isTransparent ? "bg-[#0D0D0D] text-white" : "bg-[#F5F0E8] dark:bg-[#0D0D0D] text-[#0D0D0D] dark:text-white"
-          } ${isOpen ? "translate-x-0" : "translate-x-full"}`}
-        >
-          <div className="space-y-8 mt-12">
-            <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-              {isTransparent ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/logo-light.png" alt="ASIKKO" className="h-7 w-auto object-contain" />
-          ) : (
-            <BrandLogo className="h-7 w-auto object-contain" />
-          )}
+      {/* Mobile Full-Bleed Menu Drawer */}
+      {isOpen && (
+        <div className="fixed inset-0 top-16 z-40 bg-black/95 backdrop-blur-2xl text-white flex flex-col justify-between p-6 overflow-y-auto animate-fade-up">
+          <div className="space-y-6 pt-4">
+            <Link
+              href="/events"
+              onClick={() => setIsOpen(false)}
+              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+            >
+              Explore Events
             </Link>
 
-            {/* Navigation links */}
-            <div className="flex flex-col gap-6 text-base font-bold">
-              <Link
-                href="/events"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
+            <div>
+              <button
+                onClick={() => setOffersMobileOpen(!offersMobileOpen)}
+                className="w-full flex items-center justify-between text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors py-1"
               >
-                Browse Events <HiChevronRight className="w-4 h-4 text-zinc-400" />
-              </Link>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setOffersMobileOpen((v) => !v)}
-                  aria-expanded={offersMobileOpen}
-                  className="w-full flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
-                >
-                  Do More
-                  <HiChevronDown
-                    className={`w-4 h-4 text-zinc-400 transition-transform ${offersMobileOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {offersMobileOpen && (
-                  <div className="mt-3 ml-1 flex flex-col gap-3 border-l border-[#FF3D1F]/30 dark:border-white/10 pl-4">
-                    {offerLinks.map(({ href, label, Icon }) => (
-                      <Link
-                        key={href}
-                        href={href}
-                        onClick={() => setIsOpen(false)}
-                        className="flex items-center gap-2 text-sm font-bold hover:text-[#FF3D1F] transition-colors"
-                      >
-                        <Icon className="w-4 h-4 text-[#FF3D1F]" /> {label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <Link
-                href="/categories"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
-              >
-                Categories <HiChevronRight className="w-4 h-4 text-zinc-400" />
-              </Link>
-              <Link
-                href="/vendors"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
-              >
-                Organisers <HiChevronRight className="w-4 h-4 text-zinc-400" />
-              </Link>
-              <Link
-                href="/about"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
-              >
-                About <HiChevronRight className="w-4 h-4 text-zinc-400" />
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between hover:text-[#FF3D1F] transition-colors"
-              >
-                Contact <HiChevronRight className="w-4 h-4 text-zinc-400" />
-              </Link>
+                <span>Platform Offerings</span>
+                <HiChevronDown className={`w-5 h-5 transition-transform ${offersMobileOpen ? "rotate-180" : ""}`} />
+              </button>
+              {offersMobileOpen && (
+                <div className="mt-3 pl-4 space-y-3 border-l border-white/10">
+                  {offerLinks.map(({ href, label, Icon }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 text-base text-zinc-300 hover:text-white py-1"
+                    >
+                      <Icon className="w-4 h-4 text-[#FF3D1F]" />
+                      <span>{label}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
+
+            <Link
+              href="/categories"
+              onClick={() => setIsOpen(false)}
+              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+            >
+              Categories
+            </Link>
+            <Link
+              href="/vendors"
+              onClick={() => setIsOpen(false)}
+              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+            >
+              Organizers
+            </Link>
+            <Link
+              href="/professionals"
+              onClick={() => setIsOpen(false)}
+              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+            >
+              Professionals Hub
+            </Link>
+            <Link
+              href="/pricing"
+              onClick={() => setIsOpen(false)}
+              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+            >
+              Pricing & Fees
+            </Link>
           </div>
 
-          {/* Bottom actions inside drawer */}
-          <div className="space-y-4 pt-6 border-t border-zinc-200/50 dark:border-white/10">
+          <div className="pt-8 border-t border-white/10 space-y-3">
             {user ? (
               <>
                 <Link
-                  href="/professional"
-                  onClick={() => setIsOpen(false)}
-                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5`}
-                >
-                  Pro Dashboard
-                </Link>
-                <Link
                   href="/organizer/events"
                   onClick={() => setIsOpen(false)}
-                  className="press w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-center block transition-all shadow-md shadow-[#FF3D1F]/20"
+                  className="w-full h-12 rounded-full bg-white text-black font-semibold flex items-center justify-center gap-2"
                 >
-                  Go to Dashboard
+                  <HiSquares2X2 className="w-4 h-4 text-[#FF3D1F]" />
+                  <span>Go to Dashboard</span>
                 </Link>
                 <button
                   onClick={() => {
-                    handleSignOut();
                     setIsOpen(false);
+                    handleSignOut();
                   }}
-                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/5`}
+                  className="w-full h-12 rounded-full border border-white/20 text-zinc-300 font-semibold flex items-center justify-center gap-2"
                 >
-                  Sign Out
+                  <HiArrowRightOnRectangle className="w-4 h-4" />
+                  <span>Sign Out</span>
                 </button>
               </>
             ) : (
               <>
                 <Link
-                  href="/professionals/register"
+                  href="/signup"
                   onClick={() => setIsOpen(false)}
-                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-[#FF3D1F]/30 text-[#FF3D1F] hover:bg-[#FF3D1F]/5`}
+                  className="w-full h-12 rounded-full bg-white text-black font-semibold flex items-center justify-center text-sm"
                 >
-                  Join as Professional
+                  List Your Event
                 </Link>
                 <Link
                   href="/login"
                   onClick={() => setIsOpen(false)}
-                  className={`w-full py-3.5 rounded-xl border font-bold text-center block transition-all border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/5`}
+                  className="w-full h-12 rounded-full border border-white/20 text-white font-semibold flex items-center justify-center text-sm"
                 >
                   Sign In
-                </Link>
-                <Link
-                  href="/signup"
-                  onClick={() => setIsOpen(false)}
-                  className="press w-full py-3.5 rounded-xl bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-center block transition-all shadow-md shadow-[#FF3D1F]/20"
-                >
-                  Get Started
                 </Link>
               </>
             )}
           </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

@@ -72,7 +72,7 @@ export default function BottomTabBar({
 
   return (
     <nav
-      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#E0DAD0] dark:border-white/10 bg-white/95 dark:bg-zinc-950/95"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#000000]/95 backdrop-blur-xl text-white"
       aria-label="Primary"
     >
       <div className="flex items-stretch">

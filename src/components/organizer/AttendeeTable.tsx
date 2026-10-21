@@ -340,16 +340,16 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
   return (
     <div className="space-y-6">
       {/* Controls */}
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center bg-white dark:bg-white/5 border border-zinc-200 dark:border-white/5 p-6 rounded-2xl shadow-sm dark:shadow-none">
-        <div className="flex-1 flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 p-5 md:p-6 rounded-[20px] shadow-sm">
+        <div className="flex-1 flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-5 h-5 text-zinc-400 dark:text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search name, email, order number, or ticket ref..."
+              placeholder="Search name, email, order, or ticket ref..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-flame-600 dark:focus:border-flame-500 transition-colors placeholder:text-zinc-500 text-zinc-900 dark:text-white text-sm"
+              className="w-full bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full pl-11 pr-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white transition-colors placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-zinc-900 dark:text-white text-sm"
             />
           </div>
           <select
@@ -357,11 +357,11 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
             aria-label="Filter by event"
             value={selectedEvent}
             onChange={(e) => setSelectedEvent(e.target.value)}
-            className="bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-flame-600 dark:focus:border-flame-500 transition-colors text-sm text-zinc-900 dark:text-zinc-300"
+            className="bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white transition-colors text-sm text-zinc-900 dark:text-zinc-200"
           >
             <option value="all">All Events</option>
             {events.map((e) => (
-              <option key={e.id} value={e.id}>{e.title}</option>
+              <option key={e.id} value={e.id} className="dark:bg-[#16181A] dark:text-white">{e.title}</option>
             ))}
           </select>
           <select
@@ -369,17 +369,17 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
             aria-label="Filter by registration status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="bg-white dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-flame-600 dark:focus:border-flame-500 transition-colors text-sm text-zinc-900 dark:text-zinc-300 capitalize"
+            className="bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white transition-colors text-sm text-zinc-900 dark:text-zinc-200 capitalize"
           >
             <option value="all">All Statuses</option>
             {REG_STATUSES.map((s) => (
-              <option key={s} value={s} className="capitalize">{s}</option>
+              <option key={s} value={s} className="capitalize dark:bg-[#16181A] dark:text-white">{s}</option>
             ))}
           </select>
         </div>
         <button
           onClick={exportCSV}
-          className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors text-sm"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold hover:opacity-90 transition-opacity text-sm shrink-0 shadow-sm"
         >
           <Download className="w-4 h-4" /> Export CSV
         </button>
@@ -387,35 +387,35 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
 
       {/* Bulk action bar */}
       {selectedIds.size > 0 && (
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-flame-50 dark:bg-flame-500/10 border border-flame-200 dark:border-flame-500/20 px-6 py-4 rounded-2xl">
-          <span className="text-sm font-bold text-flame-700 dark:text-flame-300">
-            {selectedIds.size} selected
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-flame-500/10 border border-flame-500/20 px-6 py-4 rounded-[20px]">
+          <span className="text-sm font-semibold text-flame-700 dark:text-flame-400">
+            {selectedIds.size} attendee{selectedIds.size > 1 ? "s" : ""} selected
           </span>
           <div className="flex items-center gap-3">
             <button
               onClick={() => runBulk("approve")}
               disabled={bulkBusy}
-              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-bamboo-600 text-white text-sm font-bold hover:bg-bamboo-700 transition-colors disabled:opacity-50"
+              className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-bamboo-600 text-white text-xs font-semibold hover:bg-bamboo-700 transition-colors disabled:opacity-50"
             >
-              {bulkBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Approve selected
+              {bulkBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} Approve selected
             </button>
             <button
               onClick={() => runBulk("reject")}
               disabled={bulkBusy}
-              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-flame-600 text-white text-sm font-bold hover:bg-flame-700 transition-colors disabled:opacity-50"
+              className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#FF3D1F] text-white text-xs font-semibold hover:bg-[#e0351b] transition-colors disabled:opacity-50"
             >
-              {bulkBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <X className="w-4 h-4" />} Reject selected
+              {bulkBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <X className="w-3.5 h-3.5" />} Reject selected
             </button>
           </div>
         </div>
       )}
 
       {/* Table */}
-      <div className="glass-card overflow-hidden border-zinc-200 dark:border-transparent bg-white dark:bg-white/5">
+      <div className="rounded-[20px] overflow-hidden border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16181A]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-zinc-200 dark:border-white/10 text-xs uppercase font-bold text-zinc-600 dark:text-zinc-400">
+              <tr className="border-b border-black/[0.08] dark:border-white/10 text-xs uppercase font-semibold text-zinc-500 dark:text-zinc-400 bg-zinc-50/50 dark:bg-white/[0.02]">
                 <th className="p-4 w-10">
                   <input
                     type="checkbox"
@@ -423,11 +423,11 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
                     aria-label="Select all"
                     checked={allVisibleSelected}
                     onChange={toggleSelectAll}
-                    className="w-4 h-4 rounded border-zinc-300 dark:border-white/10 text-flame-600 focus:ring-flame-600 focus:ring-offset-0 cursor-pointer"
+                    className="w-4 h-4 rounded border-zinc-300 dark:border-white/20 text-flame-600 focus:ring-flame-600 focus:ring-offset-0 cursor-pointer"
                   />
                 </th>
                 <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("name")}>
-                  <div className="flex items-center gap-1">Attendee (Holder) <ArrowUpDown className="w-3 h-3" /></div>
+                  <div className="flex items-center gap-1">Attendee <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
                 <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("order")}>
                   <div className="flex items-center gap-1">Order <ArrowUpDown className="w-3 h-3" /></div>
@@ -437,21 +437,21 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
                   <div className="flex items-center gap-1">Event <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
                 <th className="p-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors" onClick={() => handleSort("code")}>
-                  <div className="flex items-center gap-1">Ticket Ref <ArrowUpDown className="w-3 h-3" /></div>
+                  <div className="flex items-center gap-1">Ref <ArrowUpDown className="w-3 h-3" /></div>
                 </th>
                 <th className="p-4">Tier</th>
-                <th className="p-4">Registration Answers</th>
-                <th className="p-4">Price Paid</th>
+                <th className="p-4">Answers</th>
+                <th className="p-4">Price</th>
                 <th className="p-4">Check-in</th>
                 <th className="p-4">Status</th>
-                <th className="p-4">Registration</th>
+                <th className="p-4">Reg</th>
                 <th className="p-4">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
               {filteredTickets.length === 0 ? (
                 <tr>
-                  <td colSpan={13} className="p-12 text-center text-zinc-500">
+                  <td colSpan={13} className="p-12 text-center text-sm text-zinc-500">
                     No attendees found.
                   </td>
                 </tr>
@@ -462,7 +462,7 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
                   const canAct = reg === "pending" || reg === "waitlist";
                   const regSummary = registrationSummary(t.registration);
                   return (
-                    <tr key={t.id} className="border-b border-zinc-200 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-white/5 transition-colors text-sm text-zinc-900 dark:text-white align-top">
+                    <tr key={t.id} className="hover:bg-zinc-50/70 dark:hover:bg-white/[0.03] transition-colors text-sm text-zinc-900 dark:text-white align-top">
                       <td className="p-4">
                         <input
                           type="checkbox"
@@ -470,40 +470,40 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
                           aria-label="Select row"
                           checked={selectedIds.has(t.id)}
                           onChange={() => toggleSelect(t.id)}
-                          className="w-4 h-4 rounded border-zinc-300 dark:border-white/10 text-flame-600 focus:ring-flame-600 focus:ring-offset-0 cursor-pointer"
+                          className="w-4 h-4 rounded border-zinc-300 dark:border-white/20 text-flame-600 focus:ring-flame-600 focus:ring-offset-0 cursor-pointer"
                         />
                       </td>
                       <td className="p-4">
-                        <div className="font-bold">{holderName(t)}</div>
-                        <div className="text-xs text-zinc-600 dark:text-zinc-400">{holderEmail(t) || "N/A"}</div>
+                        <div className="font-semibold text-zinc-900 dark:text-white">{holderName(t)}</div>
+                        <div className="text-xs text-zinc-500">{holderEmail(t) || "N/A"}</div>
                         {t.transfer && (
-                          <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-gold-700 dark:text-gold-400">
+                          <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-gold-600 dark:text-gold-400">
                             <ArrowRightLeft className="w-3 h-3" />
                             Transfer {t.transfer.status || "pending"} → {t.transfer.to_name || t.transfer.to_email}
                           </div>
                         )}
                       </td>
-                      <td className="p-4 font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      <td className="p-4 font-mono text-xs text-zinc-500">
                         {t.order?.order_number || "—"}
                       </td>
                       <td className="p-4">
-                        <div className="font-medium">{purchaserName(t)}</div>
-                        <div className="text-xs text-zinc-600 dark:text-zinc-400">{purchaserEmail(t)}</div>
+                        <div className="font-medium text-zinc-800 dark:text-zinc-200">{purchaserName(t)}</div>
+                        <div className="text-xs text-zinc-500">{purchaserEmail(t)}</div>
                       </td>
-                      <td className="p-4 font-medium">{t.events?.title || "N/A"}</td>
-                      <td className="p-4 font-mono text-zinc-600 dark:text-zinc-400">{t.ticket_ref || t.unique_code || "—"}</td>
+                      <td className="p-4 font-medium text-zinc-800 dark:text-zinc-200">{t.events?.title || "N/A"}</td>
+                      <td className="p-4 font-mono text-xs text-zinc-500">{t.ticket_ref || t.unique_code || "—"}</td>
                       <td className="p-4">
-                        <span className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-xs text-zinc-700 dark:text-zinc-300">
+                        <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10 text-xs text-zinc-700 dark:text-zinc-300 border border-black/5 dark:border-white/5">
                           {t.ticket_type?.name || "GA"}
                         </span>
                       </td>
-                      <td className="p-4 text-xs text-zinc-600 dark:text-zinc-400 max-w-[16rem]">
-                        {regSummary ? <span className="line-clamp-3" title={regSummary}>{regSummary}</span> : "—"}
+                      <td className="p-4 text-xs text-zinc-500 max-w-[14rem]">
+                        {regSummary ? <span className="line-clamp-2" title={regSummary}>{regSummary}</span> : "—"}
                       </td>
-                      <td className="p-4 font-bold">₦{Number(t.price_paid || 0).toLocaleString()}</td>
+                      <td className="p-4 font-semibold text-zinc-900 dark:text-white">₦{Number(t.price_paid || 0).toLocaleString()}</td>
                       <td className="p-4">
                         {t.scanned_at ? (
-                          <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-bamboo-100 dark:bg-bamboo-500/10 text-bamboo-700 dark:text-bamboo-400" title={new Date(t.scanned_at).toLocaleString()}>
+                          <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-bamboo-500/10 text-bamboo-600 dark:text-bamboo-400 border border-bamboo-500/20" title={new Date(t.scanned_at).toLocaleString()}>
                             Checked in
                           </span>
                         ) : (
@@ -511,31 +511,31 @@ export default function AttendeeTable({ initialTickets, events, initialRegStatus
                         )}
                       </td>
                       <td className="p-4">
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
-                          t.status === 'active' ? 'bg-bamboo-100 dark:bg-bamboo-500/10 text-bamboo-700 dark:text-bamboo-400' : 'bg-[#FF3D1F] dark:bg-[#FF3D1F]/10 text-flame-700 dark:text-flame-400'
+                        <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${
+                          t.status === 'active' ? 'bg-bamboo-500/10 text-bamboo-600 dark:text-bamboo-400 border-bamboo-500/20' : 'bg-flame-500/10 text-flame-600 dark:text-flame-400 border-flame-500/20'
                         }`}>
                           {t.status || 'active'}
                         </span>
                       </td>
                       <td className="p-4">
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold uppercase ${regBadgeClasses[reg] || regBadgeClasses.approved}`}>
+                        <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${regBadgeClasses[reg] || regBadgeClasses.approved}`}>
                           {reg}
                         </span>
                       </td>
                       <td className="p-4">
                         {canAct ? (
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5">
                             <button
                               onClick={() => runAction("approve", [t.id])}
                               disabled={busy}
-                              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-bamboo-600 text-white text-xs font-bold hover:bg-bamboo-700 transition-colors disabled:opacity-50"
+                              className="flex items-center gap-1 px-3 py-1 rounded-full bg-bamboo-600 text-white text-xs font-semibold hover:bg-bamboo-700 transition-colors disabled:opacity-50"
                             >
                               {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />} Approve
                             </button>
                             <button
                               onClick={() => runAction("reject", [t.id])}
                               disabled={busy}
-                              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FF3D1F] dark:bg-[#FF3D1F]/10 text-flame-700 dark:text-flame-400 text-xs font-bold hover:bg-flame-200 dark:hover:bg-[#FF3D1F]/20 transition-colors disabled:opacity-50"
+                              className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FF3D1F]/10 text-flame-600 dark:text-flame-400 border border-flame-500/20 text-xs font-semibold hover:bg-[#FF3D1F]/20 transition-colors disabled:opacity-50"
                             >
                               {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <X className="w-3 h-3" />} Reject
                             </button>

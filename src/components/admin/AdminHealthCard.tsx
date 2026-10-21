@@ -8,7 +8,7 @@ interface Props {
 function StatusDot({ status }: { status?: StatItem["status"] }) {
   if (!status || status === "ok") return null;
   const colors = {
-    warning: "bg-gold-400",
+    warning: "bg-gold-500",
     alert: "bg-[#FF3D1F]",
   };
   return (
@@ -23,30 +23,30 @@ export default function AdminHealthCard({ section }: Props) {
   return (
     <Link
       href={section.href}
-      className={`glass-card p-5 border transition-all hover:shadow-md hover:-translate-y-0.5 group block ${
+      className={`rounded-[20px] p-5 transition-all group block shadow-sm border ${
         hasAlert
-          ? "border-flame-200 dark:border-flame-900/40"
+          ? "bg-white dark:bg-[#16181A] border-[#FF3D1F]/30 hover:border-[#FF3D1F]"
           : hasWarning
-          ? "border-gold-200 dark:border-gold-900/40"
-          : "border-[var(--color-muted)]"
+          ? "bg-white dark:bg-[#16181A] border-gold-500/30 hover:border-gold-500"
+          : "bg-white dark:bg-[#16181A] border-black/[0.08] dark:border-white/10 hover:border-black/20 dark:hover:border-white/20"
       }`}
     >
       {/* Section header */}
       <div className="flex items-center justify-between mb-4">
         <span className="text-2xl">{section.icon}</span>
         {hasAlert && (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FF3D1F] dark:bg-flame-900/30 text-flame-600 dark:text-flame-400 border border-flame-200 dark:border-flame-800">
+          <span className="text-[11px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] border border-[#FF3D1F]/20">
             Action Needed
           </span>
         )}
         {hasWarning && !hasAlert && (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gold-100 dark:bg-gold-900/30 text-gold-600 dark:text-gold-400 border border-gold-200 dark:border-gold-800">
+          <span className="text-[11px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-gold-500/10 text-gold-600 dark:text-gold-400 border border-gold-500/20">
             Attention
           </span>
         )}
       </div>
 
-      <h3 className="font-bold text-sm text-zinc-900 dark:text-white mb-3 group-hover:text-flame-600 dark:group-hover:text-flame-400 transition-colors">
+      <h3 className="font-semibold text-sm text-zinc-900 dark:text-white mb-3 group-hover:text-[#FF3D1F] transition-colors">
         {section.title}
       </h3>
 
@@ -54,15 +54,15 @@ export default function AdminHealthCard({ section }: Props) {
       <div className="space-y-2">
         {section.stats.map((stat, i) => (
           <div key={i} className="flex items-center justify-between text-xs">
-            <span className="text-zinc-500 dark:text-zinc-400">{stat.label}</span>
+            <span className="text-zinc-500">{stat.label}</span>
             <span
-              className={`font-bold ${
+              className={`font-semibold ${
                 stat.status === "alert"
-                  ? "text-EE3D5A"
+                  ? "text-[#FF3D1F]"
                   : stat.status === "warning"
-                  ? "text-gold-500"
+                  ? "text-gold-600 dark:text-gold-400"
                   : stat.status === "ok"
-                  ? "text-bamboo-500"
+                  ? "text-bamboo-600 dark:text-bamboo-400"
                   : "text-zinc-800 dark:text-zinc-200"
               }`}
             >
@@ -74,8 +74,8 @@ export default function AdminHealthCard({ section }: Props) {
       </div>
 
       {/* View section arrow */}
-      <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-end">
-        <span className="text-[10px] text-zinc-400 group-hover:text-flame-500 transition-colors font-bold uppercase tracking-wider">
+      <div className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/10 flex items-center justify-end">
+        <span className="text-[10px] text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors font-semibold uppercase tracking-wider">
           View section →
         </span>
       </div>

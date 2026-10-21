@@ -146,13 +146,15 @@ export default function FlexPayDashboard({
       )}
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-[#FF3D1F]">
+      <div className="flex gap-2 pb-2 overflow-x-auto">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2.5 text-sm font-bold border-b-2 -mb-px transition ${
-              tab === t.key ? "border-[#FF3D1F] text-[#FF3D1F]" : "border-transparent text-zinc-500 hover:text-zinc-700"
+            className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-150 active:scale-95 cursor-pointer ${
+              tab === t.key
+                ? "bg-white text-black font-extrabold shadow-md"
+                : "bg-white/5 border border-white/10 text-[#8D969E] hover:text-white hover:bg-white/10"
             }`}
           >
             {t.label}
@@ -161,54 +163,60 @@ export default function FlexPayDashboard({
       </div>
 
       {visible.length === 0 ? (
-        <div className="glass-card p-12 text-center bg-white border border-[#FF3D1F]">
-          <p className="font-bold text-zinc-700">No {tab} plans yet</p>
-          <p className="text-zinc-500 text-sm mt-1">
+        <div className="rounded-[20px] bg-[#16181A] border border-white/10 p-12 text-center text-white">
+          <p className="font-bold text-lg text-white">No {tab} plans yet</p>
+          <p className="text-[#8D969E] text-sm mt-1 max-w-sm mx-auto">
             {tab === "active"
-              ? "Reserve an eligible event with just 30% upfront and it'll show here."
+              ? "Reserve an eligible event with just 30% upfront and it will show here."
               : tab === "completed"
-              ? "Completed reservations will appear here."
-              : "Cancelled plans are kept here for your records."}
+              ? "Completed installment reservations will appear here."
+              : "Cancelled plans are kept here for your financial records."}
           </p>
-          <Link href="/events" className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-[#FF3D1F] text-white font-bold">
-            Explore events
+          <Link
+            href="/events"
+            className="inline-block mt-5 px-7 py-3 rounded-full bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition-all active:scale-95 shadow-md"
+          >
+            Explore Events
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {visible.map((p) => (
-            <div key={p.id} className="glass-card bg-white border border-[#FF3D1F] overflow-hidden flex flex-col">
+            <div
+              key={p.id}
+              className="rounded-[20px] bg-[#16181A] border border-white/10 hover:border-white/20 overflow-hidden flex flex-col transition-all shadow-sm text-white"
+            >
               {p.eventBanner && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.eventBanner} alt={p.eventTitle} className="w-full h-32 object-cover" />
+                <img src={p.eventBanner} alt={p.eventTitle} className="w-full h-36 object-cover" />
               )}
-              <div className="p-5 space-y-4 flex-1 flex flex-col">
+              <div className="p-6 space-y-4 flex-1 flex flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-bold text-zinc-900 leading-tight">{p.eventTitle}</h3>
-                    <p className="text-xs text-zinc-500 mt-0.5">{p.quantity}× {p.ticketTypeName}</p>
+                    <h3 className="font-bold font-heading text-lg text-white leading-tight">{p.eventTitle}</h3>
+                    <p className="text-xs text-[#8D969E] mt-0.5">{p.quantity}× {p.ticketTypeName}</p>
                   </div>
-                  <span className={`shrink-0 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full ${STATUS_STYLE[p.status]}`}>
+                  <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FF3D1F]/15 border border-[#FF3D1F]/30 text-[#FF3D1F]">
                     {PLAN_STATUS_LABEL[p.status]}
                   </span>
                 </div>
 
                 <div>
                   <Progress value={p.percent} />
-                  <div className="flex justify-between text-xs mt-1.5">
+                  <div className="flex justify-between text-xs mt-2">
                     <span className="font-bold text-[#FF3D1F]">{p.percent}% Paid</span>
-                    <span className="text-zinc-500">{NGN(p.paid)} of {NGN(p.total)}</span>
+                    <span className="text-[#8D969E] font-medium">{NGN(p.paid)} of {NGN(p.total)}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-sm py-1 border-y border-white/5">
                   <div>
-                    <p className="text-[11px] text-zinc-500 uppercase font-bold tracking-wide">Remaining</p>
-                    <p className="font-bold text-zinc-900">{NGN(p.remaining)}</p>
+                    <p className="text-[10px] text-[#8D969E] uppercase font-bold tracking-wider">Remaining Balance</p>
+                    <p className="font-black text-white text-base font-heading mt-0.5">{NGN(p.remaining)}</p>
                   </div>
                   {TAB_OF[p.status] === "active" && (
-                    <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                      <CalendarClock className="w-4 h-4" /> {countdown(p.deadline)}
+                    <div className="flex items-center gap-1.5 text-xs text-[#8D969E] font-medium">
+                      <CalendarClock className="w-4 h-4 text-[#FF3D1F]" /> {countdown(p.deadline)}
                     </div>
                   )}
                 </div>
@@ -216,17 +224,17 @@ export default function FlexPayDashboard({
                 {/* Payment history */}
                 {p.installments.length > 0 && (
                   <details className="text-xs">
-                    <summary className="cursor-pointer text-zinc-500 font-semibold flex items-center gap-1.5">
-                      <Receipt className="w-3.5 h-3.5" /> Payment history ({p.installments.length})
+                    <summary className="cursor-pointer text-[#8D969E] hover:text-white font-semibold flex items-center gap-1.5 transition-colors">
+                      <Receipt className="w-3.5 h-3.5" /> Payment breakdown ({p.installments.length})
                     </summary>
-                    <ul className="mt-2 space-y-1.5 border-l-2 border-[#FF3D1F]/20 pl-3">
+                    <ul className="mt-2.5 space-y-1.5 border-l-2 border-[#FF3D1F]/30 pl-3">
                       {p.installments.map((i, idx) => (
-                        <li key={idx} className="flex justify-between text-zinc-600">
+                        <li key={idx} className="flex justify-between text-zinc-400">
                           <span>
                             {i.paidAt ? new Date(i.paidAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "—"}
                             {i.paidByName && <span className="text-[#FF3D1F] ml-1.5">({i.paidByName})</span>}
                           </span>
-                          <span className="font-bold">{NGN(i.amount)}</span>
+                          <span className="font-bold text-white">{NGN(i.amount)}</span>
                         </li>
                       ))}
                     </ul>
@@ -242,33 +250,36 @@ export default function FlexPayDashboard({
                   />
                 )}
 
-                <div className="mt-auto pt-2">
+                <div className="mt-auto pt-3">
                   {TAB_OF[p.status] === "active" && p.remaining > 0 ? (
                     <div className="space-y-2">
                       <button
                         onClick={() => setContinuePlan(p)}
-                        className="w-full py-3 rounded-xl bg-[#FF3D1F] text-white font-bold transition hover:opacity-95"
+                        className="w-full py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer shadow-md"
                       >
                         Continue Payment
                       </button>
-                      {/* Only not-fully-paid plans qualify for a refund (funds still in escrow). */}
+                      {/* Only not-fully-paid plans qualify for a refund */}
                       {p.installments.length > 1 &&
                         (new Date(p.deadline).getTime() - new Date().getTime()) / 3_600_000 >= REFUND_MIN_HOURS_BEFORE && (
                         <button
                           onClick={() => { setRefundForm({ bankName: "", accountNumber: "", accountName: "" }); setRefundPlan(p); }}
                           disabled={refundBusy === p.id}
-                          className="w-full py-2 rounded-xl border border-zinc-200 text-zinc-600 font-semibold text-xs hover:bg-zinc-50 disabled:opacity-50"
+                          className="w-full py-2.5 rounded-full border border-white/10 bg-white/5 text-zinc-300 font-semibold text-xs hover:bg-white/10 disabled:opacity-50 transition-all cursor-pointer"
                         >
-                          {refundBusy === p.id ? "Submitting…" : "Request refund"}
+                          {refundBusy === p.id ? "Submitting…" : "Request Refund"}
                         </button>
                       )}
                     </div>
                   ) : p.status === "ticket_issued" ? (
-                    <Link href="/dashboard/tickets" className="block text-center w-full py-3 rounded-xl bg-[#FF3D1F] text-white font-bold">
-                      View ticket
+                    <Link
+                      href="/dashboard/tickets"
+                      className="block text-center w-full py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.98] shadow-md"
+                    >
+                      View Digital Pass
                     </Link>
                   ) : (
-                    <p className="text-center text-xs text-zinc-400 py-2">Kept for your records.</p>
+                    <p className="text-center text-xs text-zinc-500 py-2">Kept for your financial records.</p>
                   )}
                 </div>
               </div>
@@ -277,11 +288,14 @@ export default function FlexPayDashboard({
         </div>
       )}
 
-      {/* Continue payment modal — portal to body to escape transformed/sticky ancestors */}
+      {/* Continue payment modal */}
       {continuePlan && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setContinuePlan(null)} />
-          <div className="w-full max-w-md p-5 sm:p-7 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
+          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setContinuePlan(null)} />
+          <div 
+            data-lenis-prevent="true"
+            className="w-full max-w-md p-6 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
+          >
             <button aria-label="Close" onClick={() => setContinuePlan(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
               <X className="w-6 h-6" />
             </button>
@@ -313,8 +327,11 @@ export default function FlexPayDashboard({
       {/* Refund request modal — collects bank details for manual payout */}
       {refundPlan && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setRefundPlan(null)} />
-          <div className="w-full max-w-md p-5 sm:p-7 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
+          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setRefundPlan(null)} />
+          <div 
+            data-lenis-prevent="true"
+            className="w-full max-w-md p-6 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
+          >
             <button aria-label="Close" onClick={() => setRefundPlan(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
               <X className="w-6 h-6" />
             </button>

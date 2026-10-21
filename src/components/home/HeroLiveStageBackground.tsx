@@ -63,9 +63,9 @@ export default function HeroLiveStageBackground() {
 
       // Dark Stage Base Fill
       const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, "#0D0D0D");
-      bgGrad.addColorStop(0.6, "#0D0D0D");
-      bgGrad.addColorStop(1, "#0D0D0D");
+      bgGrad.addColorStop(0, "#000000");
+      bgGrad.addColorStop(0.6, "#000000");
+      bgGrad.addColorStop(1, "#000000");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -136,8 +136,8 @@ export default function HeroLiveStageBackground() {
     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
       <canvas ref={canvasRef} className="w-full h-full block" />
       {/* Top and Bottom Stage Vignette Gradients */}
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0D0D0D] to-transparent z-10" />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0D0D0D] to-transparent z-10" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#000000] to-transparent z-10" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#000000] to-transparent z-10" />
     </div>
   );
 }

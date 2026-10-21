@@ -161,14 +161,14 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
 
           if (isEventPast) {
             statusBadge = (
-              <span className="ml-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-zinc-500/15 border border-zinc-500/30 text-zinc-400">
+              <span className="ml-2.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-500">
                 Ended
               </span>
             );
             actionButtonText = "Event Ended";
           } else if (isClosed || isSoldOut) {
             statusBadge = (
-              <span className="ml-2.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#FF3D1F]/15 border border-flame-500/30 text-flame-400">
+              <span className="ml-2.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/10 border border-white/15 text-zinc-400">
                 Sold Out
               </span>
             );
@@ -181,13 +181,13 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
             const remaining = Number(ticket.capacity) - (ticket.sold_count || 0);
             if (remaining <= 5) {
               capacityText = (
-                <span className="text-flame-500 text-xs font-bold block mt-1">
+                <span className="text-[#FF3D1F] text-xs font-bold block mt-1">
                   🔥 Only {remaining} left!
                 </span>
               );
             } else {
               capacityText = (
-                <span className="text-zinc-400 text-xs block mt-1">
+                <span className="text-[#8D969E] text-xs block mt-1">
                   {remaining} tickets available
                 </span>
               );
@@ -212,7 +212,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
             }
             
             earlyBirdText = (
-              <span className="text-gold-400 text-xs font-bold block mt-1">
+              <span className="text-[#F0C040] text-xs font-bold block mt-1">
                 ⏳ Early bird {details.join(" • ")}
               </span>
             );
@@ -221,20 +221,20 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
           return (
             <div 
               key={idx} 
-              className={`glass-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors group ${
+              className={`p-6 sm:p-8 rounded-[20px] bg-[#16181A] border flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all group ${
                 isUnavailable 
-                  ? "border-flame-500/10 opacity-60" 
-                  : "border-flame-500/10 hover:border-flame-500/30"
+                  ? "border-white/5 opacity-60" 
+                  : "border-white/10 hover:border-white/20 shadow-sm"
               }`}
             >
-              <div className="space-y-1">
+              <div className="space-y-1.5 flex-1">
                 <h3 className={`text-xl font-bold font-heading transition-colors flex items-center ${
-                  isUnavailable ? "text-zinc-400 dark:text-zinc-400" : "text-zinc-900 dark:text-zinc-100 group-hover:text-flame-500"
+                  isUnavailable ? "text-zinc-500" : "text-white group-hover:text-[#FF3D1F]"
                 }`}>
                   {ticket.name}
                   {statusBadge}
                 </h3>
-                <p className="text-zinc-500 text-sm">{ticket.description || "Access to the event."}</p>
+                <p className="text-[#8D969E] text-sm leading-relaxed">{ticket.description || "Access to the event."}</p>
                 
                 {capacityText}
                 {earlyBirdText}
@@ -242,60 +242,63 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                 {ticket.perks && ticket.perks.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
                     {ticket.perks.map((perk: string, pIdx: number) => (
-                      <span key={pIdx} className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/5 text-zinc-500 dark:text-zinc-400">
+                      <span key={pIdx} className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#8D969E]">
                         {perk}
                       </span>
                     ))}
                   </div>
                 )}
               </div>
+
               <div className="flex items-center gap-6">
                 <div className="text-right">
-                  <p className="text-xs text-zinc-500 uppercase font-bold tracking-wider">Price</p>
+                  <p className="text-[10px] text-[#8D969E] uppercase font-bold tracking-wider">Ticket Price</p>
                   {isEarlyBirdActive ? (
                     <>
-                      <p className="text-xs text-gold-600 font-bold mb-1">
-                        Early‑bird! ✅
+                      <p className="text-[11px] text-[#F0C040] font-bold mb-0.5">
+                        Early‑bird rate ✅
                       </p>
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex items-baseline gap-2 justify-end">
                         {Number(ticket.price) !== 0 && (
-                          <span className="text-gold-500 line-through text-sm">₦{Number(ticket.price).toLocaleString()}</span>
+                          <span className="text-zinc-500 line-through text-xs">₦{Number(ticket.price).toLocaleString()}</span>
                         )}
-                        <span className="text-xl font-bold text-gold-600">₦{Number(ticket.early_bird_price ?? ticket.price).toLocaleString()}</span>
+                        <span className="text-2xl font-black text-[#F0C040] font-heading">₦{Number(ticket.early_bird_price ?? ticket.price).toLocaleString()}</span>
                       </div>
                     </>
                   ) : (
-                    <p className={`text-2xl font-bold font-heading ${isUnavailable ? "text-zinc-400" : "text-zinc-900 dark:text-white"}`}>
+                    <p className={`text-2xl font-black font-heading ${isUnavailable ? "text-zinc-500" : "text-white"}`}>
                       {Number(ticket.price) === 0 ? "Free" : `₦${Number(ticket.price).toLocaleString()}`}
                     </p>
                   )}
                   {!isUnavailable && Number(ticket.price) > 0 && event.allow_flexpay !== false && ticket.flexpay_available !== false && (
-                    <div className="mt-2 max-w-[190px] ml-auto text-right">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-flame-700 bg-flame-100 px-2 py-0.5 rounded-full">🟠 FlexPay Available</span>
-                      <p className="text-[11px] text-zinc-500 mt-1 leading-snug">Reserve your ticket today with just 30% upfront.</p>
-                      <p className="text-[11px] text-zinc-400 mt-0.5 leading-snug">Complete payment anytime before the event starts.</p>
+                    <div className="mt-2 max-w-[200px] ml-auto text-right">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#FF3D1F] bg-[#FF3D1F]/15 border border-[#FF3D1F]/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        🟠 FlexPay 30%
+                      </span>
+                      <p className="text-[11px] text-[#8D969E] mt-1 leading-snug">Lock in your seat with 30% upfront.</p>
                     </div>
                   )}
                 </div>
+
                 {isUnavailable ? (
                   <button 
                     disabled
-                    className="px-8 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/50 text-zinc-400 dark:text-zinc-500 font-bold cursor-not-allowed select-none min-w-[120px]"
+                    className="px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-zinc-500 font-bold text-xs uppercase tracking-wider cursor-not-allowed select-none min-w-[130px]"
                   >
                     {actionButtonText}
                   </button>
                 ) : (
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-2 shrink-0">
                     <button 
                       onClick={() => setSelectedTicket(ticket)}
-                      className="px-8 py-3 rounded-xl bg-flame-600 text-white font-bold hover:bg-flame-700 transition-colors min-w-[120px]"
+                      className="px-8 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] min-w-[130px] cursor-pointer shadow-md"
                     >
                       Select
                     </button>
                     {Number(ticket.price) > 0 && (
                       <button
                         onClick={() => setGroupTicket(ticket)}
-                        className="px-8 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-bold hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-xs"
+                        className="px-6 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs transition-all active:scale-[0.97] cursor-pointer"
                       >
                         Buy as a group
                       </button>

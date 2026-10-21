@@ -420,7 +420,10 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="w-full max-w-md p-5 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-2xl shadow-2xl text-zinc-800">
+      <div 
+        data-lenis-prevent="true"
+        className="w-full max-w-md p-5 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
+      >
         <button aria-label="Close modal" onClick={onClose} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 transition-colors cursor-pointer">
           <X className="w-6 h-6" />
         </button>
