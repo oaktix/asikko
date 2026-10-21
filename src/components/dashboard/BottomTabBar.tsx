@@ -72,7 +72,7 @@ export default function BottomTabBar({
 
   return (
     <nav
-      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#000000]/95 backdrop-blur-xl text-white"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#000000]/95 backdrop-blur-xl text-white pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
       aria-label="Primary"
     >
       <div className="flex items-stretch">
@@ -83,25 +83,25 @@ export default function BottomTabBar({
             <Link
               key={tab.href}
               href={tab.href}
-              className="press relative flex-1 flex flex-col items-center justify-center gap-1 pt-2.5 pb-2"
+              className="press relative flex-1 flex flex-col items-center justify-center gap-1 pt-2 pb-1.5 min-h-[50px]"
             >
               {active && (
                 <motion.span
                   layoutId="bottomTabIndicator"
-                  className="absolute top-0 h-[3px] w-9 rounded-full bg-flame-500"
+                  className="absolute top-0 h-[3px] w-9 rounded-full bg-[#FF3D1F]"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                 />
               )}
               <Icon
                 className={cn(
                   "w-[22px] h-[22px] transition-colors duration-150",
-                  active ? "text-flame-500" : "text-zinc-400 dark:text-zinc-500"
+                  active ? "text-[#FF3D1F]" : "text-zinc-400"
                 )}
               />
               <span
                 className={cn(
                   "text-[10px] font-bold tracking-tight transition-colors duration-150",
-                  active ? "text-flame-500" : "text-zinc-500 dark:text-zinc-400"
+                  active ? "text-[#FF3D1F]" : "text-zinc-400"
                 )}
               >
                 {tab.name}
@@ -114,18 +114,16 @@ export default function BottomTabBar({
           <button
             type="button"
             onClick={onMore}
-            className="press relative flex-1 flex flex-col items-center justify-center gap-1 pt-2.5 pb-2"
-            aria-label="More"
+            className="press relative flex-1 flex flex-col items-center justify-center gap-1 pt-2 pb-1.5 min-h-[50px] cursor-pointer"
+            aria-label="More options"
           >
-            <Menu className="w-[22px] h-[22px] text-zinc-400 dark:text-zinc-500" />
-            <span className="text-[10px] font-bold tracking-tight text-zinc-500 dark:text-zinc-400">
+            <Menu className="w-[22px] h-[22px] text-zinc-400" />
+            <span className="text-[10px] font-bold tracking-tight text-zinc-400">
               More
             </span>
           </button>
         )}
       </div>
-      {/* Safe-area spacer for home-indicator devices */}
-      <div className="pb-safe" />
     </nav>
   );
 }

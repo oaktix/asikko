@@ -112,22 +112,22 @@ export default async function DiscoverEvents({
             <div className="flex items-center gap-3">
               <button
                 aria-label="Switch to map view"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-xs font-bold text-zinc-300 active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-xs font-bold text-zinc-300 active:scale-95 cursor-pointer min-h-[44px]"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#FF3D1F]" /> Map View
               </button>
-              <div className="flex p-1 bg-white/5 rounded-full border border-white/10">
+              <div className="flex p-1 bg-white/5 rounded-full border border-white/10 min-h-[44px] items-center">
                 <button
                   aria-label="Grid view"
-                  className="p-2 rounded-full bg-white text-black shadow-md cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white text-black shadow-md cursor-pointer flex items-center justify-center"
                 >
-                  <Grid className="w-3.5 h-3.5" />
+                  <Grid className="w-4 h-4" />
                 </button>
                 <button
                   aria-label="List view"
-                  className="p-2 rounded-full text-zinc-400 hover:text-white cursor-pointer transition-colors"
+                  className="w-9 h-9 rounded-full text-zinc-400 hover:text-white cursor-pointer transition-colors flex items-center justify-center"
                 >
-                  <ListIcon className="w-3.5 h-3.5" />
+                  <ListIcon className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -146,11 +146,11 @@ export default async function DiscoverEvents({
                 type="text"
                 defaultValue={searchFilter}
                 placeholder="Search by keyword, artist, or event..."
-                className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/40 text-sm font-medium focus:ring-0"
+                className="bg-transparent border-none outline-none w-full text-white placeholder:text-zinc-400 text-sm font-medium focus:ring-0"
               />
             </div>
 
-            <div className="w-full lg:w-48 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full">
+            <div className="w-full lg:w-48 flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-full">
               <MapPin className="w-4 h-4 text-[#FF3D1F] shrink-0" />
               <select
                 aria-label="Filter by location"
@@ -172,7 +172,7 @@ export default async function DiscoverEvents({
               </select>
             </div>
 
-            <div className="w-full lg:w-48 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full">
+            <div className="w-full lg:w-48 flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-full">
               <Calendar className="w-4 h-4 text-[#FF3D1F] shrink-0" />
               <select
                 aria-label="Filter by date"
@@ -196,7 +196,7 @@ export default async function DiscoverEvents({
 
             <button
               type="submit"
-              className="w-full lg:w-auto flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs transition-all active:scale-[0.97] cursor-pointer shadow-md"
+              className="w-full lg:w-auto flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] cursor-pointer shadow-md min-h-[44px]"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" /> Apply Filters
             </button>
@@ -210,10 +210,10 @@ export default async function DiscoverEvents({
                 <Link
                   href={cat === "All" ? "/events" : `/events?category=${cat}`}
                   key={cat}
-                  className={`px-5 py-2 rounded-full border text-xs font-bold whitespace-nowrap transition-all duration-150 active:scale-95 ${
+                  className={`px-5 py-2 rounded-full border text-xs font-bold whitespace-nowrap transition-all duration-150 active:scale-95 min-h-[40px] inline-flex items-center ${
                     isActive
                       ? "bg-white text-black border-white shadow-md"
-                      : "bg-white/5 border-white/10 text-[#8D969E] hover:text-white hover:bg-white/10"
+                      : "bg-white/5 border-white/10 text-zinc-300 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {cat}

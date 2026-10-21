@@ -201,14 +201,14 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
           {!user && (
             <Link
               href="/login"
-              className="text-xs font-semibold px-3 py-1.5 rounded-full border border-black/10 dark:border-white/15"
+              className="text-xs font-semibold px-3 py-1.5 rounded-full border border-black/10 dark:border-white/15 min-h-[36px] flex items-center"
             >
               Sign In
             </Link>
           )}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
             aria-label="Toggle menu"
           >
             {isOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
@@ -218,12 +218,12 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
 
       {/* Mobile Full-Bleed Menu Drawer */}
       {isOpen && (
-        <div className="fixed inset-0 top-16 z-40 bg-black/95 backdrop-blur-2xl text-white flex flex-col justify-between p-6 overflow-y-auto animate-fade-up">
-          <div className="space-y-6 pt-4">
+        <div className="fixed inset-0 top-16 z-40 bg-black/95 backdrop-blur-2xl text-white flex flex-col justify-between p-6 overflow-y-auto animate-fade-up pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
+          <div className="space-y-4 pt-4">
             <Link
               href="/events"
               onClick={() => setIsOpen(false)}
-              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+              className="min-h-[44px] flex items-center text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
             >
               Explore Events
             </Link>
@@ -231,19 +231,19 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
             <div>
               <button
                 onClick={() => setOffersMobileOpen(!offersMobileOpen)}
-                className="w-full flex items-center justify-between text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors py-1"
+                className="w-full min-h-[44px] flex items-center justify-between text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors cursor-pointer"
               >
                 <span>Platform Offerings</span>
                 <HiChevronDown className={`w-5 h-5 transition-transform ${offersMobileOpen ? "rotate-180" : ""}`} />
               </button>
               {offersMobileOpen && (
-                <div className="mt-3 pl-4 space-y-3 border-l border-white/10">
+                <div className="mt-2 pl-4 space-y-2 border-l border-white/10">
                   {offerLinks.map(({ href, label, Icon }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 text-base text-zinc-300 hover:text-white py-1"
+                      className="flex items-center gap-3 text-base text-zinc-300 hover:text-white py-2 min-h-[44px]"
                     >
                       <Icon className="w-4 h-4 text-[#FF3D1F]" />
                       <span>{label}</span>
@@ -256,28 +256,28 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
             <Link
               href="/categories"
               onClick={() => setIsOpen(false)}
-              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+              className="min-h-[44px] flex items-center text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
             >
               Categories
             </Link>
             <Link
               href="/vendors"
               onClick={() => setIsOpen(false)}
-              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+              className="min-h-[44px] flex items-center text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
             >
               Organizers
             </Link>
             <Link
               href="/professionals"
               onClick={() => setIsOpen(false)}
-              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+              className="min-h-[44px] flex items-center text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
             >
               Professionals Hub
             </Link>
             <Link
               href="/pricing"
               onClick={() => setIsOpen(false)}
-              className="block text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
+              className="min-h-[44px] flex items-center text-2xl font-bold font-heading hover:text-[#FF3D1F] transition-colors"
             >
               Pricing & Fees
             </Link>
@@ -299,7 +299,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                     setIsOpen(false);
                     handleSignOut();
                   }}
-                  className="w-full h-12 rounded-full border border-white/20 text-zinc-300 font-semibold flex items-center justify-center gap-2"
+                  className="w-full h-12 rounded-full border border-white/20 text-zinc-300 font-semibold flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <HiArrowRightOnRectangle className="w-4 h-4" />
                   <span>Sign Out</span>

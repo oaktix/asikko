@@ -282,7 +282,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
         </div>
 
         {/* 3. Main Details Grid */}
-        <main className="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <main className="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-28 lg:pb-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Left Column: Details */}
           <div className="lg:col-span-2 space-y-12">
             <section className="space-y-4">
@@ -297,7 +297,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
 
             {/* Ticket Tiers */}
             <section data-reveal className="space-y-6">
-              <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">Select Tickets</h2>
+              <h2 id="tickets-section" className="text-2xl font-bold font-heading text-white scroll-mt-24">Select Tickets</h2>
 
               {/* Sold out → waitlist CTA */}
               {eventSoldOut && (
@@ -329,7 +329,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   user={user ? { id: user.id, email: user.email || "" } : null} 
                 />
               ) : (
-                <div className="p-8 text-center text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/40 rounded-2xl font-bold">
+                <div className="p-8 text-center text-zinc-400 border border-dashed border-white/10 bg-white/5 rounded-2xl font-bold">
                   Tickets are not yet available for this event.
                 </div>
               )}
@@ -474,6 +474,30 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           </div>
         </main>
       </div>
+
+      {/* Mobile Sticky Booking Bar */}
+      {!eventSoldOut && ticketTypes.length > 0 && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#16181A]/95 backdrop-blur-xl border-t border-white/10 px-5 py-3.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] flex items-center justify-between shadow-2xl">
+          <div>
+            <span className="text-[10px] uppercase font-bold text-[#8D969E] tracking-wider block">
+              Tickets From
+            </span>
+            <p className="text-xl font-black font-heading text-white">
+              {(() => {
+                const prices = ticketTypes.map((t: any) => Number(t.price));
+                const minPrice = Math.min(...prices);
+                return minPrice === 0 ? "Free" : `₦${minPrice.toLocaleString()}`;
+              })()}
+            </p>
+          </div>
+          <a
+            href="#tickets-section"
+            className="px-6 py-3 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md shadow-[#FF3D1F]/25 cursor-pointer touch-target"
+          >
+            Get Tickets
+          </a>
+        </div>
+      )}
 
       {/* 4. Stark Black Revolut Footer */}
       <Footer theme="dark" />

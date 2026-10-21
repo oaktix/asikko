@@ -488,13 +488,13 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
   return (
     <div className="min-h-screen bg-[#0D0D0D] text-white flex flex-col">
       {/* Header */}
-      <header className="p-4 border-b border-white/10 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-20">
+      <header className="p-3 sm:p-4 border-b border-white/10 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-20">
         <button
           onClick={async () => {
             await stopScanner();
             router.push("/scan");
           }}
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+          className="min-h-[44px] min-w-[44px] inline-flex items-center gap-2 -ml-2 px-3 py-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5" /> Back
         </button>
@@ -508,7 +508,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
           {/* Online / Offline indicator */}
           <span
             className={cn(
-              "flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide",
+              "flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide",
               isOffline
                 ? "bg-gold-500/15 text-gold-400"
                 : "bg-bamboo-500/15 text-bamboo-400"
@@ -525,7 +525,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
       </header>
 
       {/* Status bar: counts + pending sync */}
-      <div className="px-4 py-2.5 bg-white/[0.03] border-b border-white/5 flex items-center justify-between text-xs">
+      <div className="px-3 sm:px-4 py-2.5 bg-white/[0.03] border-b border-white/5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
         <div className="flex items-center gap-4">
           {hasOfflineData ? (
             <span className="text-zinc-300">
@@ -536,13 +536,13 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             <span className="text-zinc-500">No offline dataset</span>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           {/* BULK MODE toggle — auto-resumes scanning after each ticket */}
           <button
             onClick={() => setBulkMode((v) => !v)}
             aria-pressed={bulkMode}
             className={cn(
-              "flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full border transition-colors",
+              "min-h-[36px] flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-3 py-1.5 rounded-full border transition-colors cursor-pointer",
               bulkMode
                 ? "bg-flame-500/20 text-flame-300 border-flame-500/40"
                 : "bg-white/[0.03] text-zinc-500 border-white/10 hover:text-zinc-300"
@@ -554,7 +554,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
           {pendingCount > 0 ? (
             <button
               onClick={handleForceSync}
-              className="flex items-center gap-1.5 text-gold-400 font-bold"
+              className="min-h-[36px] flex items-center gap-1.5 text-gold-400 font-bold px-2 py-1 cursor-pointer"
             >
               <CloudUpload className="w-3.5 h-3.5" />
               {pendingCount} pending
@@ -568,7 +568,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             <button
               onClick={handleDownload}
               disabled={downloading || isOffline}
-              className="flex items-center gap-1.5 text-flame-400 font-bold disabled:opacity-40"
+              className="min-h-[36px] flex items-center gap-1.5 text-flame-400 font-bold disabled:opacity-40 px-2 py-1 cursor-pointer"
             >
               {downloading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -581,7 +581,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
             <button
               onClick={handleDownload}
               disabled={downloading || isOffline}
-              className="flex items-center gap-1.5 text-zinc-400 font-bold disabled:opacity-40"
+              className="min-h-[36px] flex items-center gap-1.5 text-zinc-400 font-bold disabled:opacity-40 px-2 py-1 cursor-pointer"
             >
               {downloading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -594,7 +594,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
         </div>
       </div>
 
-      <main className="flex-1 flex flex-col md:flex-row gap-6 p-6 max-w-6xl mx-auto w-full">
+      <main className="flex-1 flex flex-col md:flex-row gap-6 p-4 sm:p-6 max-w-6xl mx-auto w-full pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
         <div className="flex-1 flex flex-col items-center justify-center gap-6">
           <div className="relative w-full max-w-sm aspect-square bg-zinc-950 border border-white/10 rounded-[24px] overflow-hidden shadow-2xl">
             <div id="reader" className="w-full h-full object-cover" />
@@ -637,7 +637,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                 </div>
                 <button
                   onClick={resumeScanning}
-                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm"
+                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm min-h-[48px] flex items-center justify-center cursor-pointer"
                 >
                   Scan Next Ticket
                 </button>
@@ -675,7 +675,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                 </div>
                 <button
                   onClick={resumeScanning}
-                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm"
+                  className="px-6 py-3.5 rounded-full bg-white text-black font-bold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm min-h-[48px] flex items-center justify-center cursor-pointer"
                 >
                   Scan Next Ticket
                 </button>
@@ -704,7 +704,7 @@ export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
                 </div>
                 <button
                   onClick={resumeScanning}
-                  className="px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm"
+                  className="px-6 py-3.5 rounded-full bg-white text-black font-bold hover:opacity-90 transition-opacity text-sm w-full max-w-[240px] shadow-sm min-h-[48px] flex items-center justify-center cursor-pointer"
                 >
                   Scan Next Ticket
                 </button>

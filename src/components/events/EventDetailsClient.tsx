@@ -250,15 +250,15 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                 )}
               </div>
 
-              <div className="flex items-center gap-6">
-                <div className="text-right">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 pt-4 sm:pt-0 border-t sm:border-t-0 border-white/10 w-full md:w-auto">
+                <div className="text-left sm:text-right">
                   <p className="text-[10px] text-[#8D969E] uppercase font-bold tracking-wider">Ticket Price</p>
                   {isEarlyBirdActive ? (
                     <>
                       <p className="text-[11px] text-[#F0C040] font-bold mb-0.5">
                         Early‑bird rate ✅
                       </p>
-                      <div className="flex items-baseline gap-2 justify-end">
+                      <div className="flex items-baseline gap-2 justify-start sm:justify-end">
                         {Number(ticket.price) !== 0 && (
                           <span className="text-zinc-500 line-through text-xs">₦{Number(ticket.price).toLocaleString()}</span>
                         )}
@@ -271,7 +271,7 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                     </p>
                   )}
                   {!isUnavailable && Number(ticket.price) > 0 && event.allow_flexpay !== false && ticket.flexpay_available !== false && (
-                    <div className="mt-2 max-w-[200px] ml-auto text-right">
+                    <div className="mt-2 max-w-[200px] sm:ml-auto text-left sm:text-right">
                       <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#FF3D1F] bg-[#FF3D1F]/15 border border-[#FF3D1F]/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         🟠 FlexPay 30%
                       </span>
@@ -283,22 +283,22 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
                 {isUnavailable ? (
                   <button 
                     disabled
-                    className="px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-zinc-500 font-bold text-xs uppercase tracking-wider cursor-not-allowed select-none min-w-[130px]"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-zinc-500 font-bold text-xs uppercase tracking-wider cursor-not-allowed select-none min-w-[130px] min-h-[44px] flex items-center justify-center"
                   >
                     {actionButtonText}
                   </button>
                 ) : (
-                  <div className="flex flex-col gap-2 shrink-0">
+                  <div className="flex flex-col gap-2 w-full sm:w-auto shrink-0">
                     <button 
                       onClick={() => setSelectedTicket(ticket)}
-                      className="px-8 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] min-w-[130px] cursor-pointer shadow-md"
+                      className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.97] min-w-[130px] min-h-[44px] flex items-center justify-center cursor-pointer shadow-md"
                     >
                       Select
                     </button>
                     {Number(ticket.price) > 0 && (
                       <button
                         onClick={() => setGroupTicket(ticket)}
-                        className="px-6 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs transition-all active:scale-[0.97] cursor-pointer"
+                        className="w-full sm:w-auto px-6 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs transition-all active:scale-[0.97] min-h-[40px] flex items-center justify-center cursor-pointer"
                       >
                         Buy as a group
                       </button>
