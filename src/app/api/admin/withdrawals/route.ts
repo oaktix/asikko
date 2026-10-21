@@ -2,6 +2,7 @@ import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { sendWithdrawalStatusEmail } from "@/lib/email";
+import { buildEmailMap } from "@/lib/admin/users";
 
 // GET: list withdrawals, optional status filter
 export async function GET(request: Request) {
@@ -23,10 +24,51 @@ export async function GET(request: Request) {
   const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
   const query = admin.from("withdrawals").select("id, vendor_id, amount, requested_at, status, processed_at, kind");
   if (status) query.eq("status", status);
-  const { data, error } = await query.order("requested_at", { ascending: false });
+  const { data: withdrawals, error } = await query.order("requested_at", { ascending: false });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ withdrawals: data });
+
+  const vendorIds = Array.from(new Set((withdrawals || []).map((w: any) => w.vendor_id).filter(Boolean)));
+  const profileMap = new Map<string, any>();
+
+  if (vendorIds.length > 0) {
+    const { data: profiles, error: pError } = await admin
+      .from("profiles")
+      .select("id, full_name, phone, role, vendor_details")
+      .in("id", vendorIds);
+    if (!pError && profiles) {
+      for (const p of profiles) {
+        profileMap.set(p.id, p);
+      }
+    }
+  }
+
+  let emailById = new Map<string, string>();
+  try {
+    emailById = await buildEmailMap();
+  } catch (err) {
+    console.error("Failed to build email map for withdrawals:", err);
+  }
+
+  const enrichedWithdrawals = (withdrawals || []).map((w: any) => {
+    const p = profileMap.get(w.vendor_id);
+    const vd = (p?.vendor_details as Record<string, any> | null) || {};
+    return {
+      ...w,
+      vendor: {
+        id: w.vendor_id,
+        name: p?.full_name || vd?.business_name || "Unknown Vendor",
+        email: emailById.get(w.vendor_id) || null,
+        phone: p?.phone || null,
+        bank_name: vd?.payout_bank || null,
+        account_number: vd?.payout_account_number || null,
+        account_name: vd?.payout_account_name || null,
+        business_name: vd?.business_name || null,
+      },
+    };
+  });
+
+  return NextResponse.json({ withdrawals: enrichedWithdrawals });
 }
 
 // POST: approve or reject a withdrawal
@@ -65,22 +107,18 @@ export async function POST(request: Request) {
 
   if (wdError || !wd) {
     console.error('Failed to fetch withdrawal for email', wdError);
-    return NextResponse.json({ error: 'Failed to fetch withdrawal details' }, { status: 500 });
+    return NextResponse.json({ success: true, status: newStatus });
   }
 
-  // Fetch vendor email
-  const { data: vendorProfile, error: vpError } = await supabase
-    .from("profiles")
-    .select("email")
-    .eq("id", wd.vendor_id)
-    .single();
-
-  if (vpError) {
-    console.error('Failed to fetch vendor email', vpError);
-  }
-
-  if (vendorProfile?.email) {
-    await sendWithdrawalStatusEmail(vendorProfile.email, wd.amount, newStatus as any);
+  // Fetch vendor email reliably from Auth Admin SDK
+  try {
+    const { data: authUserData } = await admin.auth.admin.getUserById(wd.vendor_id);
+    const vendorEmail = authUserData?.user?.email;
+    if (vendorEmail) {
+      await sendWithdrawalStatusEmail(vendorEmail, wd.amount, newStatus as any);
+    }
+  } catch (emailErr) {
+    console.error("Failed to fetch user email or send withdrawal notification:", emailErr);
   }
 
   return NextResponse.json({ success: true, status: newStatus });
