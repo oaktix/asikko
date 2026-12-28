@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, CalendarDays, Sparkles, Heart, UserRound, Crown, Users, Wallet, Zap, X } from "lucide-react";
+import { Home, CalendarDays, Sparkles, UserRound, Crown, Users, Wallet, Zap, X, Gift, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const HIDE_PREFIXES = [
@@ -35,7 +35,9 @@ export default function PublicTabBar() {
   const [hubOpen, setHubOpen] = useState(false);
 
   const hidden =
-    HIDE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
+    HIDE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/")) ||
+    // Event pages have their own fixed "Get Tickets" bar in the same place.
+    /^\/events\/[^/]+$/.test(pathname);
 
   useEffect(() => {
     document.body.classList.toggle("has-public-tabbar", !hidden);
@@ -64,7 +66,7 @@ export default function PublicTabBar() {
       {/* Asikko Dynamic Island Quick Hub Drawer */}
       <AnimatePresence>
         {hubOpen && (
-          <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4">
+          <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center pb-[calc(6rem+var(--safe-bottom))] px-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -91,7 +93,8 @@ export default function PublicTabBar() {
                 </div>
                 <button
                   onClick={() => setHubOpen(false)}
-                  className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white"
+                  aria-label="Close hub"
+                  className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -132,6 +135,24 @@ export default function PublicTabBar() {
                   <Sparkles className="w-5 h-5 text-gold-400 mb-1.5 group-hover:scale-110 transition-transform" />
                   <span className="text-xs font-bold block text-white">Hire Pros</span>
                   <span className="text-[10px] text-zinc-400 block">DJs, sound, caterers</span>
+                </button>
+
+                <button
+                  onClick={() => handleHubSelect("/features/sponsored-tickets")}
+                  className="press flex flex-col items-start p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition-all text-left"
+                >
+                  <Gift className="w-5 h-5 text-[#FF3D1F] mb-1.5" />
+                  <span className="text-xs font-bold block text-white">Sponsor Tickets</span>
+                  <span className="text-[10px] text-zinc-400 block">Gift with one link</span>
+                </button>
+
+                <button
+                  onClick={() => handleHubSelect("/features/event-websites")}
+                  className="press flex flex-col items-start p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition-all text-left"
+                >
+                  <Globe className="w-5 h-5 text-[#F0C040] mb-1.5" />
+                  <span className="text-xs font-bold block text-white">Event Websites</span>
+                  <span className="text-[10px] text-zinc-400 block">Build yours, no code</span>
                 </button>
               </div>
             </motion.div>

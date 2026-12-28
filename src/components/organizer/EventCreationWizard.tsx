@@ -7,6 +7,19 @@ import { Plus, Trash2, MapPin, Calendar, Image as ImageIcon, Ticket, CreditCard,
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Wizard, type WizardStep } from "@/components/ui/wizard";
+import FlyerImport from "./FlyerImport";
+import type { FlyerDetails } from "@/lib/ai/flyer";
+
+/** ISO timestamp to the value a datetime-local input expects, in local time. */
+const toLocalInput = (iso?: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? ""
+    : new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+};
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const LocationPickerMap = dynamic(
   () => import("./LocationPickerMap"),
@@ -111,6 +124,8 @@ export default function EventCreationWizard({
   const supabase = createClient();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Kept here so skipping the flyer import survives moving between steps.
+  const [flyerSkipped, setFlyerSkipped] = useState(false);
   // Track whether the organiser has manually customised the slug so we don't
   // overwrite it when the title changes.
   const [slugManuallySet, setSlugManuallySet] = useState(!!(event?.slug));
@@ -136,8 +151,8 @@ export default function EventCreationWizard({
     description: event?.description || "",
     category: event?.category ? (DEFAULT_CATEGORIES.includes(event.category) ? event.category : "custom") : "Concerts",
     customCategory: event?.category && !DEFAULT_CATEGORIES.includes(event.category) ? event.category : "",
-    start_date: event?.start_date ? new Date(event.start_date).toISOString().slice(0, 16) : "",
-    end_date: event?.end_date ? new Date(event.end_date).toISOString().slice(0, 16) : "",
+    start_date: toLocalInput(event?.start_date),
+    end_date: toLocalInput(event?.end_date),
     venue_name: event?.venue_details?.name && event.venue_details.name !== "Virtual" ? event.venue_details.name : "",
     venue_address: event?.venue_details?.address && event.venue_details.address !== "Online" ? event.venue_details.address : "",
     latitude: event?.venue_details?.latitude || null as number | null,
@@ -265,12 +280,43 @@ export default function EventCreationWizard({
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > MAX_IMAGE_BYTES) {
+        setError("Use a JPG, PNG or WEBP image up to 5MB.");
+        e.target.value = "";
+        return;
+      }
+      setError(null);
       updateForm("imageFile", file);
       updateForm("imagePreview", URL.createObjectURL(file));
     }
   };
 
-  const handleSubmit = async () => {
+  /** Fill the form from an AI-read flyer. Only fields the flyer showed change. */
+  const applyFlyer = (d: FlyerDetails, file: File) => {
+    const usableImage = /^image\/(jpeg|png|webp)$/.test(file.type) && file.size <= MAX_IMAGE_BYTES;
+    setFormData((prev) => ({
+      ...prev,
+      title: d.title ?? prev.title,
+      slug: d.title && !slugManuallySet ? toSlug(d.title) : prev.slug,
+      description: d.description ?? prev.description,
+      ...(d.category
+        ? DEFAULT_CATEGORIES.includes(d.category)
+          ? { category: d.category }
+          : { category: "custom", customCategory: d.category }
+        : {}),
+      start_date: d.start_date ?? prev.start_date,
+      end_date: d.end_date ?? prev.end_date,
+      isVirtual: d.is_virtual,
+      venue_name: d.venue_name ?? prev.venue_name,
+      venue_address: d.venue_address ?? prev.venue_address,
+      ticketTypes: d.ticket_types.length
+        ? d.ticket_types.map((t) => ({ name: t.name, price: t.price, description: t.description ?? "", perks: [] }))
+        : prev.ticketTypes,
+      ...(usableImage ? { imageFile: file, imagePreview: URL.createObjectURL(file) } : {}),
+    }));
+  };
+
+  const handleSubmit = async (asDraft = false) => {
   setLoading(true);
   setError(null);
   try {
@@ -285,10 +331,11 @@ export default function EventCreationWizard({
     // existing event, organisers must still be able to save changes even if the
     // event is happening today, is already underway, or has passed (e.g. fixing
     // venue/details). Blocking edits here was silently failing saves.
-    if (!event?.id && startDate < now) throw new Error("Start date cannot be in the past");
+    if (!event?.id && !asDraft && startDate < now) throw new Error("Start date cannot be in the past");
     // If end date provided, it must be after start date
     const endDate = formData.end_date ? new Date(formData.end_date) : null;
-    if (endDate && endDate < startDate) throw new Error("End date must be after start date");
+    if (!endDate) throw new Error("End date is required");
+    if (endDate < startDate) throw new Error("End date must be after start date");
 
     // ── FlexPay per-tier allocation validation ───────────────────────────────
     // Only meaningful when FlexPay is enabled for the event. Empty allocation =
@@ -324,13 +371,7 @@ export default function EventCreationWizard({
     }
 
     // Resolve and validate slug – always produce a URL-safe value
-    const resolvedSlug =
-      formData.slug ||
-      formData.title
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+    const resolvedSlug = toSlug(formData.slug || formData.title);
 
     if (!resolvedSlug) {
       throw new Error("Event title is required to generate a URL slug.");
@@ -397,7 +438,7 @@ export default function EventCreationWizard({
       description: formData.description,
       category: formData.category === "custom" ? formData.customCategory : formData.category,
       start_date: startDate.toISOString(),
-      end_date: endDate ? endDate.toISOString() : null,
+      end_date: endDate.toISOString(),
       venue_details: {
         name: formData.isVirtual ? "Virtual" : formData.venue_name,
         address: formData.isVirtual ? "Online" : formData.venue_address,
@@ -413,7 +454,7 @@ export default function EventCreationWizard({
       ticket_types: formData.ticketTypes,
       featured_image: featured_image_url,
       absorb_fees: formData.absorb_fees,
-      status: event?.status || "published",
+      status: asDraft ? "draft" : !event?.status || event.status === "draft" ? "published" : event.status,
       show_ticket_volume: formData.show_ticket_volume,
       allow_flexpay: formData.allow_flexpay,
       order_min: orderMin,
@@ -444,10 +485,13 @@ export default function EventCreationWizard({
       if (updateError) throw new Error(updateError.message);
     } else {
       // ── Organiser insert path ─────────────────────────────────────────────
-      const { error: insertError } = await supabase.from("events").insert({
-        ...eventPayload,
-        organizer_id: user.id,
-      });
+      const insert = (slug: string) =>
+        supabase.from("events").insert({ ...eventPayload, slug, organizer_id: user.id });
+      let { error: insertError } = await insert(resolvedSlug);
+      if (insertError?.code === "23505") {
+        // Another event already uses this link.
+        ({ error: insertError } = await insert(`${resolvedSlug}-${Math.random().toString(36).slice(2, 6)}`));
+      }
 
       if (insertError) throw new Error(insertError.message);
     }
@@ -468,8 +512,26 @@ export default function EventCreationWizard({
       key: "basics",
       title: "Basic Details",
       subtitle: "Let's start with the name and description.",
+      validate: () => {
+        if (!formData.title.trim()) return "Add an event title.";
+        if (!toSlug(formData.slug || formData.title)) return "The title needs at least one letter or number.";
+        if (formData.category === "custom" && !formData.customCategory.trim()) return "Name your custom category.";
+        return null;
+      },
       render: () => (
         <div className="space-y-4">
+          {!event?.id &&
+            (flyerSkipped ? (
+              <button
+                type="button"
+                onClick={() => setFlyerSkipped(false)}
+                className="min-h-11 text-sm font-bold text-flame-600 underline dark:text-flame-400"
+              >
+                Fill in from a flyer instead
+              </button>
+            ) : (
+              <FlyerImport onApply={applyFlyer} onSkip={() => setFlyerSkipped(true)} />
+            ))}
           <div>
             <label className="text-sm font-bold text-zinc-800 dark:text-zinc-200">Event Title</label>
             <input
@@ -496,11 +558,12 @@ export default function EventCreationWizard({
               type="text"
               value={formData.slug}
               onChange={(e) => {
-                // Sanitise on every keystroke so no invalid chars can enter
-                const sanitised = toSlug(e.target.value);
-                updateForm("slug", sanitised);
+                // Keep a trailing hyphen while typing; it is trimmed on blur.
+                updateForm("slug", e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, ""));
                 setSlugManuallySet(true);
               }}
+              onBlur={() => updateForm("slug", toSlug(formData.slug))}
+              autoCapitalize="none"
               placeholder="lagos-tech-summit-2026"
               className="w-full mt-1 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded-xl px-4 py-3 focus:border-flame-600 dark:focus:border-flame-500 font-mono text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-none"
             />
@@ -554,6 +617,13 @@ export default function EventCreationWizard({
       key: "date-location",
       title: "Date & Location",
       subtitle: "When and where is it happening?",
+      validate: () => {
+        if (!formData.start_date) return "Choose a start date and time.";
+        if (!formData.end_date) return "Choose an end date and time.";
+        if (new Date(formData.end_date) <= new Date(formData.start_date)) return "The end must be after the start.";
+        if (!formData.isVirtual && !formData.venue_name.trim()) return "Add a venue name, or mark this as virtual.";
+        return null;
+      },
       render: () => (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -705,7 +775,7 @@ export default function EventCreationWizard({
       title: "Event Image",
       subtitle: "Upload a high-quality banner for your event.",
       render: () => (
-        <div className="border-2 border-dashed border-zinc-300 dark:border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center text-center relative overflow-hidden group hover:border-flame-500/50 transition-colors h-64 bg-white/50 dark:bg-transparent">
+        <div className="border-2 border-dashed border-zinc-300 dark:border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center text-center relative overflow-hidden group hover:border-flame-500/50 transition-colors h-56 sm:h-64 bg-white/50 dark:bg-transparent">
           {formData.imagePreview ? (
             <>
               <Image src={formData.imagePreview} alt="Preview" fill className="object-cover opacity-50 pointer-events-none" />
@@ -729,7 +799,7 @@ export default function EventCreationWizard({
             title="Upload Event Banner"
             aria-label="Upload Event Banner"
             placeholder="Choose banner image"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             onChange={handleImageChange}
             className="absolute inset-0 z-20 w-full h-full opacity-0 cursor-pointer"
           />
@@ -741,6 +811,17 @@ export default function EventCreationWizard({
       key: "tickets",
       title: "Tickets",
       subtitle: "Create your ticket tiers and pricing.",
+      validate: () => {
+        const names = formData.ticketTypes.map((t) => t.name.trim().toLowerCase());
+        if (names.some((n) => !n)) return "Give every ticket tier a name.";
+        // Tickets are matched to tiers by name, so duplicates would share stock.
+        if (new Set(names).size !== names.length) return "Each ticket tier needs a different name.";
+        for (const t of formData.ticketTypes) {
+          if (!(t.price >= 0) || (t.early_bird_price ?? 0) < 0) return `Check the price for "${t.name}".`;
+          if (t.early_bird_price != null && t.early_bird_price > t.price) return `The early bird price for "${t.name}" is higher than its normal price.`;
+        }
+        return null;
+      },
       render: () => (
         <div className="space-y-6">
           <div className="flex items-center justify-end">
@@ -753,7 +834,7 @@ export default function EventCreationWizard({
             </button>
           </div>
 
-          <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
+          <div className="space-y-4 md:max-h-[60dvh] md:overflow-y-auto md:pr-2 custom-scrollbar">
             {formData.ticketTypes.map((ticket, idx) => (
               <div key={idx} className="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 space-y-4 relative">
                 {idx > 0 && (
@@ -765,7 +846,7 @@ export default function EventCreationWizard({
                       const newTickets = formData.ticketTypes.filter((_, i) => i !== idx);
                       setFormData(prev => ({ ...prev, ticketTypes: newTickets }));
                     }}
-                    className="absolute top-4 right-4 text-zinc-500 hover:text-flame-400"
+                    className="absolute top-1 right-1 z-10 grid h-11 w-11 place-items-center text-zinc-500 hover:text-flame-400"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -784,7 +865,7 @@ export default function EventCreationWizard({
                   <div>
                     <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Price (₦)</label>
                     <input
-                      type="number"
+                      type="number" inputMode="decimal"
                       value={ticket.price}
                       onChange={(e) => updateTicketType(idx, "price", parseFloat(e.target.value) || 0)}
                       placeholder="0 for Free"
@@ -792,7 +873,7 @@ export default function EventCreationWizard({
                     />
                     <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400 mt-2">Early Bird Price (₦) (optional)</label>
                     <input
-                      type="number"
+                      type="number" inputMode="decimal"
                       value={ticket.early_bird_price ?? ''}
                       onChange={(e) => updateTicketType(idx, "early_bird_price", e.target.value ? parseFloat(e.target.value) : null)}
                       placeholder="Leave blank if none"
@@ -814,7 +895,7 @@ export default function EventCreationWizard({
                   <div>
                     <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Tier Capacity (Optional)</label>
                     <input
-                      type="number"
+                      type="number" inputMode="decimal"
                       value={ticket.capacity ?? ""}
                       onChange={(e) => updateTicketType(idx, "capacity", e.target.value ? parseInt(e.target.value) : undefined)}
                       placeholder="Unlimited"
@@ -824,7 +905,7 @@ export default function EventCreationWizard({
                   <div>
                     <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Early Bird Capacity (Optional)</label>
                     <input
-                      type="number"
+                      type="number" inputMode="decimal"
                       value={ticket.early_bird_capacity ?? ""}
                       onChange={(e) => updateTicketType(idx, "early_bird_capacity", e.target.value ? parseInt(e.target.value) : undefined)}
                       placeholder="Unlimited"
@@ -835,7 +916,7 @@ export default function EventCreationWizard({
                     <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Early Bird Sales End (Optional)</label>
                     <input
                       type="datetime-local"
-                      value={ticket.early_bird_until ? new Date(ticket.early_bird_until).toISOString().slice(0, 16) : ""}
+                      value={toLocalInput(ticket.early_bird_until)}
                       onChange={(e) => updateTicketType(idx, "early_bird_until", e.target.value ? new Date(e.target.value).toISOString() : undefined)}
                       className="w-full mt-1 bg-white dark:bg-black/20 border border-zinc-300 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:border-flame-600 dark:focus:border-flame-500 text-zinc-900 dark:text-white outline-none font-medium"
                     />
@@ -867,7 +948,7 @@ export default function EventCreationWizard({
                         <div className="mt-3 pl-6">
                           <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">FlexPay Allocation (Optional)</label>
                           <input
-                            type="number"
+                            type="number" inputMode="decimal"
                             min={0}
                             step={1}
                             value={ticket.flexpay_allocation ?? ""}
@@ -915,7 +996,7 @@ export default function EventCreationWizard({
           <div>
             <label className="text-sm font-bold text-zinc-800 dark:text-zinc-300">Total Event Capacity (Optional)</label>
             <input
-              type="number"
+              type="number" inputMode="decimal"
               value={formData.max_attendees}
               onChange={(e) => updateForm("max_attendees", e.target.value)}
               placeholder="Leave blank for unlimited"
@@ -924,6 +1005,28 @@ export default function EventCreationWizard({
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
               The overall cap across all ticket tiers. Leave blank for unlimited.
             </p>
+          </div>
+
+          <div className="space-y-4 border-t border-zinc-200 pt-4 dark:border-white/10">
+            {(
+              [
+                ["absorb_fees", "I'll cover the service fee", "Buyers pay only the ticket price. The fee comes out of your earnings."],
+                ["allow_flexpay", "Allow Asikko FlexPay", "Buyers can reserve paid tickets with 30% and pay the rest before the event starts."],
+              ] as const
+            ).map(([key, label, hint]) => (
+              <label key={key} className="flex cursor-pointer items-start gap-3 text-sm font-bold text-zinc-800 dark:text-zinc-300">
+                <input
+                  type="checkbox"
+                  checked={formData[key]}
+                  onChange={(e) => updateForm(key, e.target.checked)}
+                  className="mt-0.5 h-5 w-5 cursor-pointer rounded border-zinc-300 text-flame-600"
+                />
+                <span>
+                  {label}
+                  <span className="mt-0.5 block text-xs font-normal text-zinc-500 dark:text-zinc-400">{hint}</span>
+                </span>
+              </label>
+            ))}
           </div>
 
 <div className="pt-4 border-t border-zinc-200 dark:border-white/10">
@@ -951,7 +1054,7 @@ export default function EventCreationWizard({
                 value={formData.custom_message || ""}
                 onChange={(e) => updateForm("custom_message", e.target.value)}
                 placeholder="Enter your custom message here (optional)..."
-                className="w-full mt-1 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded-xl px-4 py-3 focus:border-flame-600 dark:focus:border-flame-500 text-zinc-900 dark:text-white outline-none min-h[120px]"
+                className="w-full mt-1 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded-xl px-4 py-3 focus:border-flame-600 dark:focus:border-flame-500 text-zinc-900 dark:text-white outline-none min-h-[120px]"
               />
 </div>
         </div>
@@ -975,7 +1078,7 @@ export default function EventCreationWizard({
               <div>
                 <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Minimum per order</label>
                 <input
-                  type="number"
+                  type="number" inputMode="decimal"
                   min={1}
                   step={1}
                   value={formData.order_min}
@@ -987,7 +1090,7 @@ export default function EventCreationWizard({
               <div>
                 <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Maximum per order</label>
                 <input
-                  type="number"
+                  type="number" inputMode="decimal"
                   min={1}
                   step={1}
                   value={formData.order_max}
@@ -1034,7 +1137,7 @@ export default function EventCreationWizard({
                       title="Remove field"
                       aria-label="Remove field"
                       onClick={() => removeRegistrationField(idx)}
-                      className="absolute top-4 right-4 text-zinc-500 hover:text-flame-400"
+                      className="absolute top-1 right-1 z-10 grid h-11 w-11 place-items-center text-zinc-500 hover:text-flame-400"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1070,12 +1173,13 @@ export default function EventCreationWizard({
                         <label className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Options (comma-separated)</label>
                         <input
                           type="text"
-                          value={(field.options || []).join(", ")}
+                          value={(field.options || []).join(",")}
                           onChange={(e) =>
                             updateRegistrationField(
                               idx,
                               "options",
-                              e.target.value.split(",").map((o) => o.trim()).filter(Boolean)
+                              // Trimmed on save, so commas and spaces can be typed.
+                              e.target.value.split(",")
                             )
                           }
                           placeholder="Small, Medium, Large"
@@ -1107,7 +1211,7 @@ export default function EventCreationWizard({
       title: "Review & Publish",
       subtitle: "Check your details before making it live.",
       render: () => (
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/20 p-6 space-y-6">
+        <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/20 p-4 sm:p-6 space-y-6">
           <div>
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white">{formData.title || "Untitled Event"}</h3>
             <p className="text-sm text-flame-600 dark:text-flame-400 mt-2 flex items-center gap-2">
@@ -1175,22 +1279,22 @@ export default function EventCreationWizard({
       ),
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  ], [formData, slugManuallySet, usedByTier]);
+  ], [formData, slugManuallySet, usedByTier, flyerSkipped]);
 
   return (
     <div className="max-w-3xl mx-auto mt-8">
-      <div className="glass-card p-8 min-h-[400px]">
-        {error && (
-          <div className="mb-6 p-4 rounded-xl bg-flame-50 dark:bg-[#FF3D1F]/10 border border-flame-200 dark:border-flame-500/20 text-flame-600 dark:text-flame-400 text-sm">
-            {error}
-          </div>
-        )}
-
+      <div className="glass-card p-4 sm:p-8 min-h-[400px]">
         <Wizard
           steps={steps}
-          onComplete={handleSubmit}
+          onComplete={() => handleSubmit()}
           submitting={loading}
-          submitLabel="Publish Event"
+          externalError={error}
+          submitLabel={!event?.status || event.status === "draft" ? "Publish Event" : "Save Changes"}
+          secondaryAction={
+            !event?.status || event.status === "draft"
+              ? { label: "Save as draft", onClick: () => handleSubmit(true) }
+              : undefined
+          }
           nextLabel="Next"
         />
       </div>

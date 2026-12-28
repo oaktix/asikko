@@ -7,6 +7,7 @@
  * inventory. Here we only validate, price, and create the pending transaction
  * the Transactpay SDK will charge.
  */
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -14,6 +15,7 @@ import { createClient as createServerClient } from "@/lib/supabase/server";
 import { validatePaymentAmount, round2 } from "@/lib/flexpay/engine";
 import { IN_PROGRESS_STATUSES, MIN_FIRST_PAYMENT_PCT } from "@/lib/flexpay/constants";
 import { resolvePlatformFeePercent } from "@/lib/fees";
+import { CheckoutError, parseQuantity, reserveInventory } from "@/lib/checkout/quote";
 
 export async function POST(req: Request) {
   try {
@@ -42,7 +44,7 @@ export async function POST(req: Request) {
 
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      getSupabaseSecretKey(),
     );
 
     const buyerEmail = (user.email ?? "").toLowerCase();
@@ -118,6 +120,7 @@ export async function POST(req: Request) {
     if (!event_id || !ticket_type_name || !quantity) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
+    parseQuantity(quantity);
     if (!terms_accepted) {
       return NextResponse.json({ error: "Please accept the FlexPay Terms to continue." }, { status: 400 });
     }
@@ -125,6 +128,12 @@ export async function POST(req: Request) {
     const { data: event } = await supabase.from("events").select("*").eq("id", event_id).maybeSingle();
     if (!event) {
       return NextResponse.json({ error: "Event not found" }, { status: 400 });
+    }
+    if (event.status !== "published" || event.deleted_at) {
+      return NextResponse.json({ error: "Registration isn't open for this event." }, { status: 400 });
+    }
+    if (Number(quantity) > Math.max(1, Number(event.order_max) || 10)) {
+      return NextResponse.json({ error: "That's more tickets than this event allows per order." }, { status: 400 });
     }
     if (event.allow_flexpay === false) {
       return NextResponse.json({ error: "FlexPay isn't available for this event." }, { status: 400 });
@@ -292,6 +301,13 @@ export async function POST(req: Request) {
       },
     };
 
+    await reserveInventory(supabase, {
+      eventId: event_id,
+      tierName: ticket_type_name,
+      quantity: Number(quantity),
+      reference,
+    });
+
     const { error: txError } = await supabase.from("transactions").insert({
       reference,
       buyer_id: user.id,
@@ -316,6 +332,9 @@ export async function POST(req: Request) {
       min_first_payment: round2(grandTotal * MIN_FIRST_PAYMENT_PCT),
     });
   } catch (err: unknown) {
+    if (err instanceof CheckoutError) {
+      return NextResponse.json({ error: err.message }, { status: err.status });
+    }
     console.error("FlexPay initialize error:", err);
     return NextResponse.json({ error: (err as Error).message || "Internal Server Error" }, { status: 500 });
   }

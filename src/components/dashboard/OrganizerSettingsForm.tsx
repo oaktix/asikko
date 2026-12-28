@@ -511,7 +511,7 @@ export default function OrganizerSettingsForm({ profile, user }: OrganizerSettin
       {/* Delete Account Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-zinc-200 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+          <div className="modal-panel text-zinc-900 bg-white rounded-2xl max-w-md w-full p-6 border border-zinc-200 shadow-2xl relative animate-in fade-in zoom-in duration-200">
             <h3 className="text-xl font-bold text-flame-600 mb-2">Delete ASIKKO Account?</h3>
             <p className="text-zinc-600 text-sm mb-4">
               This action is permanent and irreversible. Please type your account email <strong className="text-zinc-800">{user.email || ""}</strong> below to confirm.

@@ -5,11 +5,11 @@ dotenv.config({ path: '.env.local' });
 async function main() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   // Use service role key — MUST be the real service_role key, not the anon key
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const serviceKey = process.env.SUPABASE_SECRET_KEY;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   if (!supabaseUrl || !anonKey) {
-    console.error("❌ Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local");
+    console.error("❌ Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local");
     process.exit(1);
   }
 
@@ -39,7 +39,7 @@ async function main() {
   const hasServiceKey = serviceKey && serviceKey !== anonKey && serviceKey.length > 100;
 
   if (!hasServiceKey) {
-    console.log("\n⚠️  No distinct SUPABASE_SERVICE_ROLE_KEY found in .env.local.");
+    console.log("\n⚠️  No distinct SUPABASE_SECRET_KEY found in .env.local.");
     console.log("   The user_metadata.role will be updated using the user's own session.");
     console.log("   The profiles table update requires RLS to allow it (may fail).\n");
   }

@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -7,7 +8,7 @@ async function authorizeAdmin() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { user: null, allowed: false };
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   return { user, allowed: role === "admin" || role === "super_admin" };
 }
 
@@ -18,7 +19,7 @@ export async function GET() {
 
   const admin = createAdminSupabase(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   try {

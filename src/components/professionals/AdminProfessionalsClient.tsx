@@ -213,7 +213,7 @@ export default function AdminProfessionalsClient({ professionals }: AdminProfess
       {/* Reject Modal */}
       {rejectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
+          <div className="modal-panel bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
             <h3 className="font-bold text-zinc-900 dark:text-white mb-1">Reject Application</h3>
             <p className="text-sm text-zinc-500 mb-4">
               Rejecting <strong>{rejectModal.name}</strong>. Please provide a reason so they can improve their application.

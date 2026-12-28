@@ -286,7 +286,7 @@ function DocViewer({ url }: { url: string }) {
               <img
                 src={url}
                 alt="KYC Document"
-                className="w-full max-h-[50vh] object-contain bg-zinc-100 p-2 cursor-zoom-in"
+                className="w-full max-h-[50dvh] object-contain bg-zinc-100 p-2 cursor-zoom-in"
                 onClick={() => setLightbox(true)}
               />
               <button
@@ -330,7 +330,7 @@ function DocViewer({ url }: { url: string }) {
             <img
               src={url}
               alt="KYC Document — full size"
-              className="max-h-[90vh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
+              className="max-h-[90dvh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
             />
             <p className="text-white/50 text-xs">Click outside or press Escape to close</p>
           </div>

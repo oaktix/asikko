@@ -9,6 +9,7 @@
  *
  * ALWAYS returns 204 — a click-tracking hiccup must never surface to the user.
  */
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { createHash } from "crypto";
 import { NextResponse, type NextRequest } from "next/server";
@@ -27,7 +28,7 @@ async function record(code: string | null, req: NextRequest): Promise<void> {
 
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      getSupabaseSecretKey(),
     );
 
     // Resolve the active affiliate membership for this code (ref OR promo).

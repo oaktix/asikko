@@ -3,7 +3,7 @@ require('dotenv').config({ path: '.env.local' });
 
 async function main() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceRoleKey = process.env.SUPABASE_SECRET_KEY;
 
   if (!supabaseUrl || !serviceRoleKey) {
     console.error("Missing Supabase env vars in .env.local!");
@@ -11,9 +11,9 @@ async function main() {
   }
 
   // Check if Service Role Key is equal to Anon Key
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (serviceRoleKey === anonKey) {
-    console.error("\n❌ ERROR: Your SUPABASE_SERVICE_ROLE_KEY in .env.local is currently set to your ANON KEY!");
+    console.error("\n❌ ERROR: Your SUPABASE_SECRET_KEY in .env.local is currently set to your ANON KEY!");
     console.error("Please retrieve the secret service_role key from your Supabase Dashboard (Settings -> API) and paste it into .env.local, then run this script again!\n");
     process.exit(1);
   }

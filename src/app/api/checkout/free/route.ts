@@ -1,5 +1,16 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { createClient as createSessionClient } from "@/lib/supabase/server";
+import {
+  EMAIL_RE,
+  checkoutErrorResponse,
+  orderReference,
+  resolveEmbed,
+  quoteTickets,
+  reserveInventory,
+  type Quote,
+} from "@/lib/checkout/quote";
 import { Resend } from "resend";
 import {
   sendRegistrationPendingEmail,
@@ -8,7 +19,7 @@ import {
 } from "@/lib/email";
 import { socialLinksEmailHtml } from "@/lib/social";
 import { autoFollowOrganizer } from "@/lib/pulse/auto-follow";
-import { sendOtpEmail } from "@/lib/otp";
+import { allowRate, sendOtpEmail } from "@/lib/otp";
 import { cookies } from "next/headers";
 import { recordConversionAndNotify } from "@/lib/referrals/notify";
 import {
@@ -21,8 +32,6 @@ import {
 import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
 import { resolveGuestAccount } from "@/lib/admin/users";
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
 export async function POST(req: Request) {
   let body: {
     email?: string;
@@ -34,6 +43,8 @@ export async function POST(req: Request) {
     coupon_code?: string;
     ref?: string;
     assignments?: Assignment[];
+    request_id?: string;
+    embed_id?: string;
   };
 
   try {
@@ -43,46 +54,49 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const { email, event_id, ticket_type_name, quantity, user_id, guest_name } = body;
+  const { event_id, ticket_type_name, guest_name } = body;
+  const {
+    data: { user: sessionUser },
+  } = await (await createSessionClient()).auth.getUser();
+  const email = String(body.email || sessionUser?.email || "").trim().toLowerCase();
 
-  // 1. Validate required fields
-  if (!email || !event_id || !ticket_type_name || !quantity) {
-    return NextResponse.json(
-      { error: "Missing required fields: email, event_id, ticket_type_name, quantity" },
-      { status: 400 }
-    );
+  if (!event_id || !ticket_type_name || !EMAIL_RE.test(email)) {
+    return NextResponse.json({ error: "Enter a valid email and choose a ticket." }, { status: 400 });
+  }
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (!allowRate(`free|${ip}`, 20, 10 * 60 * 1000)) {
+    return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
   }
 
-  // 2. Create service role Supabase client
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  );
+  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
 
-  // 3. Fetch event
-  const { data: eventData, error: eventError } = await supabase
-    .from("events")
-    .select("*")
-    .eq("id", event_id)
-    .single();
-
-  if (eventError || !eventData) {
-    console.error("Event not found for free checkout:", event_id, eventError);
-    return NextResponse.json({ error: "Event not found" }, { status: 404 });
+  // Free means the server's own total is zero: a free tier, or a 100% coupon.
+  let quote: Quote;
+  let embedId: string | null;
+  try {
+    embedId = await resolveEmbed(supabase, body.embed_id, event_id);
+    quote = await quoteTickets(supabase, {
+      eventId: event_id,
+      tierName: ticket_type_name,
+      quantity: body.quantity,
+      couponCode: body.coupon_code,
+    });
+  } catch (err) {
+    const { error, status } = checkoutErrorResponse(err);
+    return NextResponse.json({ error }, { status });
   }
-
-  // 4. Find the ticket tier
-  const tier = (eventData.ticket_types as Array<{ name: string; price: number | string; capacity?: number }>)?.find(
-    (t) => t.name === ticket_type_name
-  );
-
-  if (!tier) {
-    return NextResponse.json({ error: "Ticket type not found" }, { status: 400 });
+  if (quote.total !== 0) {
+    return NextResponse.json({ error: "This order needs payment." }, { status: 400 });
   }
-
-  // 5. SECURITY CHECK: ensure the ticket is actually free
-  if (Number(tier.price) !== 0) {
-    return NextResponse.json({ error: "This ticket type is not free" }, { status: 400 });
+  const { event: eventData, tier, quantity } = quote;
+  const reference = orderReference("FREE", body.request_id);
+  if (body.request_id) {
+    const { data: existing } = await supabase
+      .from("transactions")
+      .select("event_id")
+      .eq("reference", reference)
+      .maybeSingle();
+    if (existing?.event_id === event_id) return NextResponse.json({ success: true, reference });
   }
 
   // 5b. Read approval/waitlist config + event format
@@ -101,32 +115,27 @@ export async function POST(req: Request) {
         ? eventData.max_attendees
         : null;
 
-  // Per-tier approved count (used for the tier-specific capacity gate).
-  const tierApprovedQuery = supabase
-    .from("tickets")
-    .select("*", { count: "exact", head: true })
-    .eq("event_id", event_id)
-    .in("status", ["active", "used"])
-    .eq("registration_status", "approved")
-    .eq("ticket_type->>name", ticket_type_name);
-
-  // Event-wide approved count (used when capacity comes from max_attendees).
-  const eventApprovedQuery = supabase
-    .from("tickets")
-    .select("*", { count: "exact", head: true })
-    .eq("event_id", event_id)
-    .in("status", ["active", "used"])
-    .eq("registration_status", "approved");
-
-  const { count: tierApprovedCount } = await tierApprovedQuery;
-  const { count: eventApprovedCount } = await eventApprovedQuery;
-
-  // When capacity is the tier capacity, compare against the tier approved count;
-  // otherwise (max_attendees) compare against the event-wide approved count.
-  const approvedCount =
-    typeof tier.capacity === "number" ? tierApprovedCount ?? 0 : eventApprovedCount ?? 0;
-
-  const capacityFull = effectiveCapacity !== null && approvedCount >= effectiveCapacity;
+  // Events with only an overall limit are checked event-wide. Tier limits are
+  // enforced by the atomic hold below, which also counts paid checkouts.
+  let capacityFull = false;
+  if (effectiveCapacity !== null && !Number(tier.capacity)) {
+    const { count } = await supabase
+      .from("tickets")
+      .select("id", { count: "exact", head: true })
+      .eq("event_id", event_id)
+      .in("status", ["active", "used"])
+      .eq("registration_status", "approved");
+    capacityFull = (count ?? 0) + quantity > effectiveCapacity;
+  }
+  if (!capacityFull) {
+    try {
+      await reserveInventory(supabase, { eventId: event_id, tierName: ticket_type_name, quantity, reference });
+    } catch (err) {
+      const { error, status } = checkoutErrorResponse(err);
+      if (status !== 409 || !enableWaitlist) return NextResponse.json({ error }, { status });
+      capacityFull = true;
+    }
+  }
 
   // Decide the registration status for the new tickets.
   // 'approved' (default) → full ticket/meeting email
@@ -147,8 +156,7 @@ export async function POST(req: Request) {
   // 7. Resolve buyer user — shared, pagination-safe guest account resolution.
   //    Guarantees a profiles row exists for any non-null buyerId (transactions
   //    and tickets FK-reference profiles; a missing row caused raw DB errors).
-  let buyerId: string | undefined =
-    user_id && UUID_RE.test(user_id) ? user_id : undefined;
+  let buyerId: string | undefined = sessionUser?.id;
   let generatedPassword: string | null = null;
 
   if (!buyerId && email) {
@@ -163,19 +171,6 @@ export async function POST(req: Request) {
     }
   }
 
-  // 8. Generate reference
-  const reference = `FREE-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-
-  // 9. Fetch sold count (for record-keeping — capacity already checked above)
-  const { count: currentSoldCount } = await supabase
-    .from("tickets")
-    .select("*", { count: "exact", head: true })
-    .eq("event_id", event_id)
-    .in("status", ["active", "used"])
-    .eq("ticket_type->>name", ticket_type_name);
-
-  console.log(`Free checkout: ${currentSoldCount ?? 0} tickets already sold for ${ticket_type_name}`);
-
   // 10. Insert transaction row
   const { data: insertedTx, error: txInsertError } = await supabase
     .from("transactions")
@@ -189,12 +184,16 @@ export async function POST(req: Request) {
       status: "success",
       payment_channel: "Free",
       paid_at: new Date().toISOString(),
-      coupon_code: null,
-      discount_amount: 0,
+      source_embed_id: embedId,
+      fulfilled_at: new Date().toISOString(),
+      coupon_code: quote.couponCode,
+      discount_amount: quote.discount,
     })
     .select("id")
     .maybeSingle();
 
+  // A simultaneous retry of the same request already registered them.
+  if (txInsertError?.code === "23505") return NextResponse.json({ success: true, reference });
   if (txInsertError) {
     console.error("Free checkout transaction insert error:", txInsertError);
     return NextResponse.json({ error: txInsertError.message }, { status: 500 });
@@ -207,7 +206,7 @@ export async function POST(req: Request) {
   let eventBannerUrl = "";
 
   if (eventData.start_date) {
-    eventDateText = new Date(eventData.start_date).toLocaleString("en-US", {
+    eventDateText = new Date(eventData.start_date).toLocaleString("en-US", { timeZone: "Africa/Lagos",
       weekday: "long",
       year: "numeric",
       month: "long",
@@ -258,7 +257,7 @@ export async function POST(req: Request) {
     total: 0,
     vendorNet: 0,
     quantity: Number(quantity) || 1,
-    couponCode: null,
+    couponCode: quote.couponCode,
     paymentPlanId: null,
     metadata: { ticket_type_name, registration_status: registrationStatus, assignments },
   });
@@ -302,6 +301,15 @@ export async function POST(req: Request) {
     });
   }
 
+  // The tickets now count as sold, so the temporary hold can go.
+  await supabase.rpc("claim_ticket_reservation", { p_reference: reference });
+  if (quote.couponCode) {
+    await supabase.rpc("increment_coupon_usage", { coupon_code_param: quote.couponCode });
+  }
+  if (generatedTickets.length === 0) {
+    return NextResponse.json({ error: "We couldn't issue your ticket. Please try again." }, { status: 500 });
+  }
+
   // 11b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
   await autoFollowOrganizer(supabase, buyerId, eventData?.organizer_id);
 
@@ -324,7 +332,7 @@ export async function POST(req: Request) {
         subjectId: event_id,
         transactionId: insertedTx.id,
         buyerId: buyerId ?? null,
-        ticketValue: Number(tier.price) || 0,
+        ticketValue: 0,
         quantity: Number(quantity) || 1,
         eventEnd: eventData?.end_date ?? eventData?.start_date ?? null,
         eventTitle,
@@ -548,5 +556,5 @@ export async function POST(req: Request) {
   }
 
   // 14. Return success
-  return NextResponse.json({ success: true, reference });
+  return NextResponse.json({ success: true, reference, registration_status: registrationStatus });
 }

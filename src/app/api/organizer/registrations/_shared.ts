@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient as createServiceClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
@@ -69,7 +70,7 @@ export async function loadAndAuthorizeRegistrations(req: Request): Promise<
   // Service-role client to read across RLS + resolve buyer emails.
   const service = createServiceClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   const { data: tickets, error: ticketsError } = await service
@@ -122,7 +123,7 @@ export async function resolveBuyerEmail(
 /** Format an event's start date for emails, mirroring the free route. */
 export function formatEventDate(startDate: string | null): string {
   if (!startDate) return "Date is listed on your dashboard";
-  return new Date(startDate).toLocaleString("en-US", {
+  return new Date(startDate).toLocaleString("en-US", { timeZone: "Africa/Lagos",
     weekday: "long",
     year: "numeric",
     month: "long",

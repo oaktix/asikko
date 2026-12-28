@@ -1,4 +1,6 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 
 /**
@@ -18,7 +20,7 @@ export async function GET(
 
   const admin = createAdminSupabase(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    getSupabaseSecretKey(),
   );
 
   const { data: group, error } = await admin
@@ -28,9 +30,14 @@ export async function GET(
     .maybeSingle();
   if (error || !group) return NextResponse.json({ error: "Group order not found" }, { status: 404 });
 
-  // Invite-token access is public (email link) — no auth required for that path.
-  if (invite && group.invite_token !== invite) {
-    return NextResponse.json({ error: "Invalid invite token" }, { status: 403 });
+  // The invite link is enough on its own; otherwise only the initiator may look.
+  if (!invite || group.invite_token !== invite) {
+    const {
+      data: { user },
+    } = await (await createClient()).auth.getUser();
+    if (!user || user.id !== group.organizer_id) {
+      return NextResponse.json({ error: "Open this group from your invite link." }, { status: 403 });
+    }
   }
 
   const { data: members } = await admin

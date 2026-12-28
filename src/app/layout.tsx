@@ -104,10 +104,12 @@ export default function RootLayout({
               <ServiceWorkerRegister />
               <ScrollReveals />
               {children}
-              <PublicTabBar />
-              <InstallPrompt />
-              <SyncStatusBadge />
-              <UpdatePrompt />
+              <div data-app-chrome>
+                <PublicTabBar />
+                <InstallPrompt />
+                <SyncStatusBadge />
+                <UpdatePrompt />
+              </div>
             </MobileProvider>
           </SmoothScrollProvider>
           <Toaster

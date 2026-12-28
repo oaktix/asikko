@@ -51,7 +51,7 @@ export default function TransferTicketModal({ ticketId, eventTitle, onClose }: P
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md glass-card p-6 relative"
+        className="modal-panel w-full max-w-md glass-card p-6 relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button

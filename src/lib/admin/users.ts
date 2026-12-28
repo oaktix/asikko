@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { adminSupabase } from "@/lib/supabase/admin";
 
 /**
@@ -70,7 +71,7 @@ export async function findUserIdByEmail(email: string): Promise<string | null> {
     const { data: profile } = await admin
       .from("profiles")
       .select("id")
-      .ilike("email", target)
+      .eq("email", target)
       .maybeSingle();
 
     if (profile?.id) return profile.id;
@@ -170,10 +171,7 @@ export async function resolveGuestAccount(
   // 2. Create a fresh account (the on_auth_user_created trigger also creates
   //    the profile; ensureProfileRow below is belt-and-suspenders).
   const tempPassword =
-    "ASIKKO_" +
-    Math.random().toString(36).substring(2, 10) +
-    Math.random().toString(36).substring(2, 6).toUpperCase() +
-    "!";
+    "ASIKKO_" + randomBytes(12).toString("base64url") + "!";
   const { data: newUser, error: createError } = await admin.auth.admin.createUser({
     email,
     password: tempPassword,

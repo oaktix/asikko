@@ -6,6 +6,7 @@ import {
   sendTransferSenderConfirmationEmail,
 } from "@/lib/tickets/transfer";
 import { sendHolderTickets } from "@/lib/orders/emails";
+import { createTicketCode } from "@/lib/orders/issue";
 import { dispatchNotification } from "@/lib/notifications";
 
 /**
@@ -94,7 +95,7 @@ export async function POST(req: Request) {
     const { data: ticket, error: ticketError } = await admin
       .from("tickets")
       .select(
-        `id, status, unique_code, ticket_ref, qr_code_url, holder_name, holder_email, ticket_type,
+        `id, event_id, status, unique_code, ticket_ref, qr_code_url, holder_name, holder_email, ticket_type,
          events:event_id ( title, start_date, venue_details, custom_message )`,
       )
       .eq("id", transfer.ticket_id)
@@ -113,22 +114,9 @@ export async function POST(req: Request) {
 
     const fromHolderEmail = (ticket.holder_email ?? "").trim();
 
-    const { error: updateTicketError } = await admin
-      .from("tickets")
-      .update({
-        holder_id: recipientId,
-        holder_name: transfer.to_name,
-        holder_email: transfer.to_email,
-      })
-      .eq("id", transfer.ticket_id);
-
-    if (updateTicketError) {
-      console.error("Transfer accept: ticket update failed:", updateTicketError);
-      return NextResponse.json({ error: "Could not transfer the ticket" }, { status: 500 });
-    }
-
+    // Claim the transfer first, so two simultaneous accepts can't both apply.
     const history = Array.isArray(transfer.history) ? transfer.history : [];
-    const { error: updateTransferError } = await admin
+    const { data: claimed, error: claimError } = await admin
       .from("ticket_transfers")
       .update({
         status: "accepted",
@@ -137,11 +125,38 @@ export async function POST(req: Request) {
         history: [...history, { action: "accepted", by: recipientId, at: nowIso }],
       })
       .eq("id", transfer.id)
-      .eq("status", "pending"); // guard against a concurrent accept
+      .eq("status", "pending")
+      .select("id");
+    if (claimError) {
+      console.error("Transfer accept: claim failed:", claimError);
+      return NextResponse.json({ error: "Could not transfer the ticket" }, { status: 500 });
+    }
+    if (!claimed?.length) {
+      return NextResponse.json({ error: "This transfer was already handled" }, { status: 409 });
+    }
 
-    if (updateTransferError) {
-      console.error("Transfer accept: transfer update failed:", updateTransferError);
-      // Ticket already moved; surface success rather than a confusing error.
+    // A new door code: the sender's copy must stop working once this is accepted.
+    const fresh = await createTicketCode(admin, ticket.event_id);
+    const { data: moved, error: updateTicketError } = await admin
+      .from("tickets")
+      .update({
+        holder_id: recipientId,
+        holder_name: transfer.to_name,
+        holder_email: transfer.to_email,
+        unique_code: fresh.uniqueCode,
+        qr_code_url: fresh.qrCodeUrl,
+      })
+      .eq("id", transfer.ticket_id)
+      .eq("status", "active")
+      .select("id");
+
+    if (updateTicketError || !moved?.length) {
+      console.error("Transfer accept: ticket update failed:", updateTicketError);
+      await admin
+        .from("ticket_transfers")
+        .update({ status: "pending", to_holder_id: null, responded_at: null, history })
+        .eq("id", transfer.id);
+      return NextResponse.json({ error: "Could not transfer the ticket" }, { status: 500 });
     }
 
     // Emails — fully defensive, never throw.
@@ -159,8 +174,8 @@ export async function POST(req: Request) {
       tickets: [
         {
           ticket_ref: ticket.ticket_ref ?? null,
-          unique_code: ticket.unique_code ?? null,
-          qr_code_url: ticket.qr_code_url ?? null,
+          unique_code: fresh.uniqueCode,
+          qr_code_url: fresh.qrCodeUrl,
           ticket_type_name: ticketTypeName,
         },
       ],

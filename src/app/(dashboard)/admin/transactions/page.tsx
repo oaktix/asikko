@@ -18,7 +18,7 @@ export default async function AdminTransactionsPage() {
     .eq("id", user.id)
     .maybeSingle();
 
-  const userRole = profile?.role || user.user_metadata?.role;
+  const userRole = profile?.role;
 
   if (userRole !== "admin" && userRole !== "super_admin") {
     return (

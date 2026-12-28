@@ -49,7 +49,7 @@ export default function OrganizerPhoneModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="w-full max-w-sm glass-card bg-white border border-[#E0DAD0] shadow-2xl shadow-black/10 rounded-2xl p-6 relative">
+      <div className="modal-panel w-full max-w-sm glass-card bg-white border border-[#E0DAD0] shadow-2xl shadow-black/10 rounded-2xl p-6 relative">
         {/* Dismiss */}
         <button
           onClick={() => setDismissed(true)}

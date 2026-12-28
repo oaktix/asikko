@@ -1,4 +1,5 @@
 /** Admin: export FlexPay plans (default) or per-ticket-type allocation (?view=allocation) as CSV. */
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
@@ -39,7 +40,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
   }
 
-  const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
   const { data } = await svc.from("payment_plans").select("*").order("created_at", { ascending: false });
   const plans = (data as PaymentPlan[]) ?? [];
 

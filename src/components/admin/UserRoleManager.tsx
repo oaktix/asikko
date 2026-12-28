@@ -298,7 +298,7 @@ function getRoleBadge(role: string | null) {
       {/* Manual Promotion Modal */}
       {showPromoteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-zinc-200 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+          <div className="modal-panel text-zinc-900 bg-white rounded-2xl max-w-md w-full p-6 border border-zinc-200 shadow-2xl relative animate-in fade-in zoom-in duration-200">
             <h3 className="text-xl font-bold text-zinc-800 mb-2">Promote User Manually</h3>
             <p className="text-zinc-500 text-sm mb-4">
               Directly assign administrative authority to a user using their registered account email.

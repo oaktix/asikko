@@ -3,7 +3,7 @@ require('dotenv').config({ path: '.env.local' });
 
 async function main() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const supabase = createClient(supabaseUrl, supabaseKey);
 
   console.log("Fetching one record from profiles...");

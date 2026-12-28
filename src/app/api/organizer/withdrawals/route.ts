@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -31,6 +32,13 @@ export async function POST(req: Request) {
 
     if (profileError || !profile) {
       return NextResponse.json({ error: "Profile not found" }, { status: 404 });
+    }
+
+    if (profile.vendor_details?.kyc?.status !== "approved") {
+      return NextResponse.json(
+        { error: "Please complete identity verification (KYC) before withdrawing." },
+        { status: 403 },
+      );
     }
 
     const payoutAccount = profile.vendor_details?.payout_account_number;
@@ -86,7 +94,7 @@ export async function POST(req: Request) {
     //    balance check above and both insert).
     const admin = createAdminSupabase(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
+      getSupabaseSecretKey()
     );
 
     const { data: withdrawal, error: insertError } = await admin

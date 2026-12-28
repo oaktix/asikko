@@ -1,3 +1,4 @@
+import { getSupabasePublishableKey } from "@/lib/supabase/keys";
 import { createBrowserClient } from '@supabase/ssr'
 
 function getValidUrl(url?: string) {
@@ -10,6 +11,6 @@ function getValidUrl(url?: string) {
 export function createClient() {
   return createBrowserClient(
     getValidUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-key'
+    getSupabasePublishableKey()
   )
 }

@@ -144,6 +144,10 @@ export async function issueTicketsForPlan(plan: PaymentPlan): Promise<IssueResul
     });
   }
 
+  if (issued.length < toCreate) {
+    // Leave the plan 'fully_paid' so the redelivered webhook issues the rest.
+    throw new Error(`FlexPay plan ${plan.id}: issued ${issued.length} of ${toCreate} tickets`);
+  }
   await markTicketIssued(plan.id, supabase as never);
   return { tickets: issued, order, purchaser, ticketTypeName };
 }
@@ -236,7 +240,7 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
         .eq("id", plan.subject_id)
         .maybeSingle();
       if (ev?.start_date) {
-        eventDateText = new Date(ev.start_date as string).toLocaleString("en-US", {
+        eventDateText = new Date(ev.start_date as string).toLocaleString("en-US", { timeZone: "Africa/Lagos",
           weekday: "long",
           year: "numeric",
           month: "long",

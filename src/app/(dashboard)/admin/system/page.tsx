@@ -18,7 +18,7 @@ export default async function AdminSystemPage() {
     .eq("id", user.id)
     .maybeSingle();
 
-  const userRole = profile?.role || user.user_metadata?.role;
+  const userRole = profile?.role;
 
   if (userRole !== "super_admin") {
     return (
@@ -39,6 +39,7 @@ export default async function AdminSystemPage() {
     global_announcement: "Enjoy zero platform charges on selected events this season!",
     enable_guest_checkout: true,
     enable_qr_sound: true,
+    event_site_price: 30000,
   };
 
   try {
@@ -49,6 +50,9 @@ export default async function AdminSystemPage() {
     if (configData && configData.length > 0) {
       const markupData = configData.find((c) => c.key === "platform_markup");
       const generalData = configData.find((c) => c.key === "general_configs");
+
+      const sitePrice = Number(configData.find((c) => c.key === "event_site_price")?.value?.amount);
+      if (sitePrice > 0) currentSettings.event_site_price = sitePrice;
 
       if (markupData?.value) {
         currentSettings.platform_markup_fee = markupData.value.percentage ?? 4.0;

@@ -1,3 +1,4 @@
+import { getSupabasePublishableKey, getSupabaseSecretKey } from "@/lib/supabase/keys";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -20,7 +21,7 @@ export default async function AdminDashboardPage() {
   const cookieStore = await cookies();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    getSupabasePublishableKey(),
     {
       cookies: {
         getAll() { return cookieStore.getAll(); },
@@ -48,7 +49,7 @@ export default async function AdminDashboardPage() {
   // Service role client for unrestricted data access
   const adminSupabase = createServiceClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   // Filter sections by role, then fetch all stats in parallel

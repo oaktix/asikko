@@ -21,6 +21,7 @@ interface SystemSettings {
   global_announcement: string;
   enable_guest_checkout: boolean;
   enable_qr_sound: boolean;
+  event_site_price: number;
 }
 
 interface SystemSettingsFormProps {
@@ -93,8 +94,13 @@ ON CONFLICT (key) DO NOTHING;`;
           }
         });
 
-      if (err1 || err2) {
-        throw new Error(err1?.message || err2?.message || "Failed to update configurations row.");
+      if (!(settings.event_site_price > 0)) throw new Error("Website price must be above zero.");
+      const { error: err3 } = await supabase
+        .from("system_configurations")
+        .upsert({ key: "event_site_price", value: { amount: Math.round(settings.event_site_price) } });
+
+      if (err1 || err2 || err3) {
+        throw new Error(err1?.message || err2?.message || err3?.message || "Failed to update configurations row.");
       }
 
       setSuccessMsg("Global platform settings updated and persisted successfully!");
@@ -191,6 +197,22 @@ ON CONFLICT (key) DO NOTHING;`;
                 </button>
               </div>
             </div>
+          </div>
+
+          <div className="p-6 bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 shadow-sm rounded-[20px] flex items-center justify-between gap-4">
+            <div>
+              <label htmlFor="site-price-input" className="font-semibold text-sm text-zinc-900 dark:text-white">Event website price (₦)</label>
+              <p className="text-xs text-zinc-500">One-time fee per event.</p>
+            </div>
+            <input
+              id="site-price-input"
+              type="number"
+              min="1"
+              step="1"
+              value={settings.event_site_price}
+              onChange={(e) => setSettings({ ...settings, event_site_price: Number(e.target.value) })}
+              className="w-32 rounded-full border border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-white/5 px-4 py-2 text-right font-mono text-sm font-semibold text-zinc-900 dark:text-white outline-none"
+            />
           </div>
 
           {/* Card 2: Announcements */}

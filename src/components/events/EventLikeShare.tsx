@@ -177,7 +177,7 @@ export default function EventLikeShare({
             aria-hidden="true"
           />
           
-          <div className="relative bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 md:p-8 w-full max-w-md shadow-2xl text-center z-10 animate-in zoom-in-95 duration-200">
+          <div className="modal-panel relative bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 md:p-8 w-full max-w-md shadow-2xl text-center z-10 animate-in zoom-in-95 duration-200">
             {/* Close Button */}
             <button
               onClick={() => setIsOpen(false)}

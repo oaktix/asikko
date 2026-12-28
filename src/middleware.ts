@@ -1,5 +1,30 @@
+import { getSupabasePublishableKey } from "@/lib/supabase/keys";
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { subdomainFromHost } from '@/lib/sites/domain'
+
+const originCache = new Map<string, { origins: string[]; until: number }>()
+
+/** Websites allowed to frame an embed. Cached for a minute per instance. */
+async function embedOrigins(id: string): Promise<string[]> {
+  const hit = originCache.get(id)
+  if (hit && hit.until > Date.now()) return hit.origins
+  let origins: string[] = []
+  try {
+    const res = await fetch(`${getValidUrl(process.env.NEXT_PUBLIC_SUPABASE_URL)}/rest/v1/rpc/embed_origins`, {
+      method: 'POST',
+      headers: { apikey: getSupabasePublishableKey(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_id: id }),
+    })
+    if (!res.ok) return []
+    origins = ((await res.json()) as string[] | null) ?? []
+  } catch {
+    return [] // Fail closed: the host page keeps its fallback link.
+  }
+  if (originCache.size > 500) originCache.clear()
+  originCache.set(id, { origins, until: Date.now() + 60_000 })
+  return origins
+}
 
 function getValidUrl(url?: string) {
   if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
@@ -9,6 +34,26 @@ function getValidUrl(url?: string) {
 }
 
 export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  // Event websites: my-event.asikko.com serves /sites/my-event.
+  const site = subdomainFromHost(request.headers.get('host'))
+  if (site) {
+    if (pathname === '/') return NextResponse.rewrite(new URL(`/sites/${site}`, request.url))
+    if (pathname.startsWith('/api/')) return NextResponse.next()
+    const main = process.env.NEXT_PUBLIC_SITE_URL || 'https://asikko.com'
+    return NextResponse.redirect(new URL(pathname + request.nextUrl.search, main))
+  }
+
+  // Embeds: only the websites an organizer listed may show the form.
+  const embed = pathname.match(/^\/embed\/([0-9a-f-]{36})$/i)
+  if (embed) {
+    const res = NextResponse.next()
+    const allowed = ["'self'", ...(await embedOrigins(embed[1]))].join(' ')
+    res.headers.set('Content-Security-Policy', `frame-ancestors ${allowed}`)
+    return res
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -17,7 +62,7 @@ export async function middleware(request: NextRequest) {
 
   const supabase = createServerClient(
     getValidUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-key',
+    getSupabasePublishableKey(),
     {
       cookies: {
         getAll() {
@@ -114,6 +159,6 @@ export const config = {
     // Exclude Next internals, common static assets, and PWA endpoints that must
     // be reachable without an auth/session round-trip: the service worker
     // (sw.js), the web manifest, and the offline fallback page.
-    '/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|offline|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|embed/v1.js|sw.js|manifest.webmanifest|offline|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

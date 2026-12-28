@@ -1,5 +1,8 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { loadFeePercent } from "@/lib/checkout/quote";
 
 /**
  * Pay a group member's share via the standard Transactpay checkout.
@@ -30,7 +33,7 @@ export async function POST(
 
   const admin = createAdminSupabase(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    getSupabaseSecretKey(),
   );
 
   const { data: group } = await admin
@@ -60,7 +63,7 @@ export async function POST(
   // Capacity sanity check before charging.
   const { data: event } = await admin
     .from("events")
-    .select("ticket_types")
+    .select("ticket_types, commission_percent, absorb_fees")
     .eq("id", group.event_id)
     .maybeSingle();
   const tier = (event?.ticket_types ?? []).find(
@@ -80,13 +83,20 @@ export async function POST(
 
   const reference = `GRP-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
   const amount = Number(member.share_amount);
+  // The share already includes our fee unless the organizer absorbs it.
+  const percent = await loadFeePercent(admin, event ?? {});
+  const platformFee =
+    Math.round((event?.absorb_fees ? (amount * percent) / 100 : amount - amount / (1 + percent / 100)) * 100) / 100;
+  const {
+    data: { user },
+  } = await (await createClient()).auth.getUser();
 
   const metadata = {
     email,
     ticket_type_name: group.ticket_type,
     quantity: 1,
     guest_name: body.guest_name || null,
-    user_id: body.user_id || null,
+    user_id: user?.id ?? null,
     group_order_id: group.id,
     group_order_member_id: member.id,
     is_group_payment: true,
@@ -96,11 +106,11 @@ export async function POST(
     .from("transactions")
     .insert({
       reference,
-      buyer_id: body.user_id || null,
+      buyer_id: user?.id ?? null,
       event_id: group.event_id,
       amount,
-      platform_fee: 0,
-      vendor_net: amount,
+      platform_fee: platformFee,
+      vendor_net: Math.round((amount - platformFee) * 100) / 100,
       status: "pending",
       payment_channel: JSON.stringify(metadata),
     });

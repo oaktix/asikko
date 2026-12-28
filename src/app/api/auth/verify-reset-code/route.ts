@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     );
   }
 
-  if (!/^\d{6}$/.test(code) || !verifyOtpSignature(email, code, signature)) {
+  if (!/^\d{6}$/.test(code) || !verifyOtpSignature(email, code, signature, "reset")) {
     return NextResponse.json({ error: "That code is invalid or has expired. Request a new one." }, { status: 400 });
   }
 

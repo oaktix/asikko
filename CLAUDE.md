@@ -25,7 +25,7 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 ## Supabase access patterns (important)
 - **Server components / actions:** `import { createClient } from "@/lib/supabase/server"` → `const supabase = await createClient()`. Respects the user's session + RLS.
 - **Client components:** `import { createClient } from "@/lib/supabase/client"` (`"use client"` only).
-- **Service role (bypasses RLS):** `import { adminSupabase } from "@/lib/supabase/admin"`, or inline `createClient(URL, SUPABASE_SERVICE_ROLE_KEY)`. Use **only** in trusted server contexts (webhooks, cron, admin/privileged routes). Never expose the service key to the client.
+- **Service role (bypasses RLS):** `import { adminSupabase } from "@/lib/supabase/admin"`, or inline `createClient(URL, SUPABASE_SECRET_KEY)`. Use **only** in trusted server contexts (webhooks, cron, admin/privileged routes). Never expose the service key to the client.
 - Get the user: `const { data: { user } } = await supabase.auth.getUser()`.
 
 ## Auth & roles
@@ -50,6 +50,14 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 - **Idempotency:** webhooks may redeliver. Installments are unique on `reference`; first-payment plan creation is unique on `payment_plans.origin_reference`. The webhook FlexPay branch must `return` (never fall through to full-payment ticket issuance).
 - QR tickets are issued **only** when a plan is fully paid (`ticket_issued`). At the event start, incomplete plans expire (cancelled, money forfeited → released to organizer).
 
+## Checkout, embeds, sponsorships, websites
+- **Price only in `src/lib/checkout/quote.ts`**, and hold stock with `reserveInventory`. Never trust a client amount or `user_id`.
+- **Webhook:** `claim_transaction_fulfillment` lets one worker fulfil a payment and lets a retry resume it. Every branch must be safe to run twice. Payment kinds are told apart by metadata (`is_flexpay`, `is_group_payment`, `is_sponsorship`, `is_site_purchase`).
+- **`/pay/[reference]`** is the hosted payment page for embeds, sponsorships and websites.
+- **Embeds:** `public/embed/v1.js` frames `/embed/[id]`. Middleware sets `frame-ancestors` from `event_embeds.origins`.
+- **Websites:** `<name>.asikko.com` is rewritten to `/sites/<name>` in middleware. `event_sites.paid_at` is the entitlement and only the server may set it.
+- Pages with `data-bare-page` hide the app's tab bar and prompts.
+
 ## Email — `src/lib/email.ts`
 - Send via `sendEmail(to, subject, html)`; compose layout with `registrationShell({ emoji, tagline, title, bodyHtml })`. KKo mascot footer is built in.
 - **Brand voice:** warm, encouraging, premium. Never debt-collection. Wordmark: `ASI`(cream)`KK`(orange `#FF3D1F`)`O`(cream).
@@ -62,7 +70,8 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 
 ## Secrets & safety
 - All keys live in `.env.local` (gitignored). **Never commit secrets** or `run-migrations.mjs`. `.env*` is gitignored — keep it that way.
-- Required env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_TRANSACTPAY_PUBLIC_KEY`, `NEXT_PUBLIC_TRANSACTPAY_ENCRYPTION_KEY`, `TRANSACTPAY_SECRET_KEY`, `CRON_SECRET`.
+- Required env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_TRANSACTPAY_PUBLIC_KEY`, `NEXT_PUBLIC_TRANSACTPAY_ENCRYPTION_KEY`, `TRANSACTPAY_SECRET_KEY`, `CRON_SECRET`, `OTP_SECRET`, `MOBILE_KEY_SECRET`.
+- Feature env: `ANTHROPIC_API_KEY`, optional `ANTHROPIC_MODEL` (flyer import); `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`, `NEXT_PUBLIC_SITES_ROOT_DOMAIN` (event websites).
 - Web Push (PWA Phase 3, optional — everything degrades gracefully when absent): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (e.g. `mailto:hello@asikko.com`), and `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (same value as `VAPID_PUBLIC_KEY`, exposed to the client for subscription). Generate a keypair with `npx web-push generate-vapid-keys`.
 - Process management: never `pkill`/`killall`. Never touch ports 65534/65535/7878.
 

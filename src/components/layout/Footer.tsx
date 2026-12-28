@@ -113,6 +113,18 @@ export default function Footer({ theme = "dark" }: FooterProps = {}) {
                 Ticket Transfers
               </Link>
             </li>
+            {[
+              ["/features/sponsored-tickets", "Sponsored Tickets"],
+              ["/features/event-websites", "Event Websites"],
+              ["/features/website-embed", "Website Embed"],
+              ["/features/ai-flyer", "AI Flyer Import"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="hover:text-white transition-colors">
+                  {label}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link href="/professionals" className="hover:text-white transition-colors">
                 Event Pros Hub

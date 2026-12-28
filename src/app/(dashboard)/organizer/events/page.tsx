@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Calendar, Plus, MapPin, Eye, Radio } from "lucide-react";
+import { Calendar, Code2, Globe, Plus, MapPin, Eye, Radio } from "lucide-react";
 import Image from "next/image";
 import ShareButton from "@/components/organizer/ShareButton";
 import ManageTiersButton from "@/components/organizer/ManageTiersButton";
@@ -166,6 +166,19 @@ export default async function VendorEventsPage() {
                       className="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
                     >
                       <Radio className="w-3.5 h-3.5 text-[#FF3D1F]" /> Live
+                    </Link>
+
+                    <Link
+                      href={`/organizer/events/${event.id}/website`}
+                      className="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                    >
+                      <Globe className="w-3.5 h-3.5 text-[#FF3D1F]" /> Website
+                    </Link>
+                    <Link
+                      href={`/organizer/events/${event.id}/embed`}
+                      className="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                    >
+                      <Code2 className="w-3.5 h-3.5 text-[#FF3D1F]" /> Embed
                     </Link>
 
                     <DuplicateEventButton eventId={event.id} eventTitle={event.title} />

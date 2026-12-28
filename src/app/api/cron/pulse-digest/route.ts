@@ -15,6 +15,8 @@
  * run. Individual failures never return a 500.
  */
 
+import { isCronAuthorized } from "@/lib/cron-auth";
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { computeDiscoveryForUser } from "@/lib/pulse/discovery";
@@ -29,13 +31,13 @@ const COOLDOWN_DAYS = 6;               // skip if emailed within this window
 export async function GET(req: Request) {
   // Verify Vercel cron secret
   const authHeader = req.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(authHeader)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const admin = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asikko.com";
@@ -92,7 +94,7 @@ export async function GET(req: Request) {
       const events = scored.map((s) => {
         const ev = s.event ?? {};
         const dateStr = ev.start_date
-          ? new Date(ev.start_date).toLocaleDateString("en-NG", {
+          ? new Date(ev.start_date).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos",
               weekday: "short",
               day: "numeric",
               month: "long",

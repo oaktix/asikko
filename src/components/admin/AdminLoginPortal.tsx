@@ -40,7 +40,7 @@ export default function AdminLoginPortal() {
         .eq("id", data.user.id)
         .maybeSingle();
 
-      const userRole = profile?.role || data.user.user_metadata?.role;
+      const userRole = profile?.role;
 
       if (userRole !== "admin" && userRole !== "super_admin") {
         // Sign them out immediately since they are unauthorized

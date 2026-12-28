@@ -203,7 +203,7 @@ export default function ProfessionalPortfolioGallery({
 
           {/* ── Media area ─────────────────────────────────────────── */}
           <div
-            className="flex flex-col items-center gap-4 max-h-[90vh]"
+            className="flex flex-col items-center gap-4 max-h-[90dvh]"
             onClick={(e) => e.stopPropagation()}
           >
             {currentItem.media_type === "video" && currentItem.video_url ? (
@@ -213,7 +213,7 @@ export default function ProfessionalPortfolioGallery({
               <img
                 src={currentItem.image_url}
                 alt={currentItem.title ?? "Portfolio"}
-                className="max-h-[80vh] max-w-full rounded-xl object-contain"
+                className="max-h-[80dvh] max-w-full rounded-xl object-contain"
               />
             ) : null}
 

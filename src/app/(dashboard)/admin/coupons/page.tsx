@@ -283,7 +283,7 @@ export default function AdminCouponsPage() {
       {/* Create Global Coupon Modal */}
       {openModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-6 max-h-[90dvh] overflow-y-auto">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
                 <Tag className="w-5 h-5 text-[#FF3D1F]" />

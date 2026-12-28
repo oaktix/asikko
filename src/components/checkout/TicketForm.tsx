@@ -1,0 +1,300 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CheckCircle2, ExternalLink, Loader2, Minus, Plus } from "lucide-react";
+import { useOrderStatus } from "./useOrderStatus";
+
+export interface TicketFormTier {
+  name: string;
+  description: string | null;
+  price: number;
+  soldOut: boolean;
+}
+export interface TicketFormField {
+  key: string;
+  label: string;
+  type: "text" | "tel" | "email" | "select" | "number";
+  required: boolean;
+  options?: string[];
+}
+export interface TicketFormProps {
+  eventId: string;
+  tiers: TicketFormTier[];
+  fields: TicketFormField[];
+  orderMin: number;
+  orderMax: number;
+  /** Set when tickets can't be bought right now; shown instead of the form. */
+  closedMessage: string | null;
+  embedId?: string;
+  /** Absolute site origin, because event websites run on their own subdomain. */
+  siteUrl: string;
+}
+
+const inputClass =
+  "mt-1 w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-base text-zinc-900 outline-none focus-visible:border-[#FF3D1F] focus-visible:ring-2 focus-visible:ring-[#FF3D1F]/30";
+const HOLD_MS = 15 * 60_000;
+
+/** Compact guest checkout used by website embeds and event websites. */
+export default function TicketForm(p: TicketFormProps) {
+  const [tier, setTier] = useState<string | null>(() => p.tiers.find((t) => !t.soldOut)?.name ?? null);
+  const [quantity, setQuantity] = useState(p.orderMin);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  // One id per attempt: retrying after a dropped connection returns the same order.
+  const [requestId, setRequestId] = useState<string | null>(null);
+  const [order, setOrder] = useState<{ reference: string; amount: number; at: number } | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const [now, setNow] = useState(0);
+  const status = useOrderStatus(order?.reference ?? null, Boolean(order));
+
+  useEffect(() => {
+    if (!order) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [order]);
+
+  if (p.closedMessage) return <Notice title={p.closedMessage} />;
+  if (!tier) return <Notice title="Sold out" />;
+  if (done || status === "paid") {
+    return (
+      <Notice
+        success
+        title={done === "pending" ? "Request received" : done === "waitlist" ? "You're on the waitlist" : "You're registered"}
+        text={
+          done === "pending"
+            ? "The organizer will review it and you'll hear back by email."
+            : done === "waitlist"
+              ? "We'll email you if a place opens up."
+              : `Your ticket is on its way to ${email}.`
+        }
+      />
+    );
+  }
+
+  const change = (fn: () => void) => {
+    fn();
+    setRequestId(null);
+    setError(null);
+  };
+  const setAnswer = (i: number, key: string, value: string) =>
+    change(() =>
+      setAnswers((prev) => {
+        const next = [...prev];
+        next[i] = { ...next[i], [key]: value };
+        return next;
+      }),
+    );
+
+  if (order) {
+    const left = Math.max(0, Math.floor((order.at + HOLD_MS - (now || order.at)) / 1000));
+    const href = `${p.siteUrl}/pay/${order.reference}`;
+    return (
+      <div className="text-center" aria-live="polite">
+        <h2 className="text-xl font-extrabold">Pay to get your ticket</h2>
+        <p className="mt-1 text-3xl font-extrabold">₦{order.amount.toLocaleString()}</p>
+        {left > 0 ? (
+          <>
+            <p className="mt-2 text-sm text-zinc-600">
+              Held for {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
+            </p>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener"
+              className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#FF3D1F] font-bold text-white"
+            >
+              Pay now <ExternalLink className="h-4 w-4" aria-hidden />
+            </a>
+            <a href={href} target="_top" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-zinc-700 underline">
+              Pay in this window instead
+            </a>
+            <p className="mt-2 text-xs text-zinc-500">This page updates by itself once you&apos;ve paid.</p>
+          </>
+        ) : (
+          <p className="mt-4 text-sm font-semibold text-amber-800">Your hold ran out. If you&apos;ve already paid, check your email.</p>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setOrder(null);
+            setRequestId(null);
+          }}
+          className="mt-3 min-h-11 text-sm font-semibold text-zinc-600 underline"
+        >
+          Start again
+        </button>
+      </div>
+    );
+  }
+
+  const selected = p.tiers.find((t) => t.name === tier)!;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const id = requestId ?? crypto.randomUUID();
+    setRequestId(id);
+    const body = JSON.stringify({
+      event_id: p.eventId,
+      ticket_type_name: tier,
+      quantity,
+      email,
+      guest_name: name,
+      request_id: id,
+      embed_id: p.embedId,
+      assignments: Array.from({ length: quantity }, (_, i) => ({ self: true, registration: answers[i] ?? {} })),
+    });
+    const post = (path: string) =>
+      fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    try {
+      const res = await post(selected.price > 0 ? "/api/checkout/initialize" : "/api/checkout/free");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      if (selected.price > 0) {
+        setOrder({ reference: data.reference, amount: data.amount, at: Date.now() });
+      } else {
+        setDone(data.registration_status ?? "approved");
+      }
+    } catch (err) {
+      setError(
+        err instanceof TypeError ? "Connection problem. Try again: you won't be registered or charged twice." : (err as Error).message,
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="space-y-5 text-left">
+      <fieldset>
+        <legend className="text-sm font-bold">Choose a ticket</legend>
+        <div className="mt-2 space-y-2">
+          {p.tiers.map((t) => (
+            <label
+              key={t.name}
+              className={`flex min-h-14 items-center gap-3 rounded-xl border p-3 ${
+                t.soldOut ? "opacity-50" : "cursor-pointer"
+              } ${tier === t.name ? "border-[#FF3D1F] bg-[#FF3D1F]/5" : "border-zinc-300 bg-white"}`}
+            >
+              <input
+                type="radio"
+                name="tier"
+                checked={tier === t.name}
+                disabled={t.soldOut}
+                onChange={() => change(() => setTier(t.name))}
+                className="h-5 w-5 accent-[#FF3D1F]"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold">{t.name}</span>
+                {t.description && <span className="block text-xs text-zinc-600">{t.description}</span>}
+              </span>
+              <span className="shrink-0 font-bold">
+                {t.soldOut ? "Sold out" : t.price > 0 ? `₦${t.price.toLocaleString()}` : "Free"}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {p.orderMax > p.orderMin && (
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-bold">How many?</span>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Fewer tickets"
+              disabled={quantity <= p.orderMin}
+              onClick={() => change(() => setQuantity(quantity - 1))}
+              className="grid h-11 w-11 place-items-center rounded-xl border border-zinc-300 bg-white disabled:opacity-40"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+            <output className="w-6 text-center font-bold">{quantity}</output>
+            <button
+              type="button"
+              aria-label="More tickets"
+              disabled={quantity >= p.orderMax}
+              onClick={() => change(() => setQuantity(quantity + 1))}
+              className="grid h-11 w-11 place-items-center rounded-xl border border-zinc-300 bg-white disabled:opacity-40"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <label className="block text-sm font-bold">
+        Full name
+        <input required autoComplete="name" value={name} onChange={(e) => change(() => setName(e.target.value))} className={inputClass} />
+      </label>
+      <label className="block text-sm font-bold">
+        Email
+        <input
+          required
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => change(() => setEmail(e.target.value.trim()))}
+          className={inputClass}
+        />
+        <span className="mt-1 block text-xs font-normal text-zinc-500">Your ticket is sent here.</span>
+      </label>
+
+      {p.fields.length > 0 &&
+        Array.from({ length: quantity }, (_, i) => (
+          <fieldset key={i} className="space-y-3 rounded-xl border border-zinc-200 p-3">
+            <legend className="px-1 text-xs font-bold text-zinc-600">{quantity > 1 ? `Ticket ${i + 1}` : "A few questions"}</legend>
+            {p.fields.map((f) => (
+              <label key={f.key} className="block text-sm font-bold">
+                {f.label}
+                {f.required && <span className="text-[#E02C10]"> *</span>}
+                {f.type === "select" ? (
+                  <select
+                    required={f.required}
+                    value={answers[i]?.[f.key] ?? ""}
+                    onChange={(e) => setAnswer(i, f.key, e.target.value)}
+                    className={inputClass}
+                  >
+                    <option value="">Choose</option>
+                    {f.options?.map((o) => <option key={o}>{o}</option>)}
+                  </select>
+                ) : (
+                  <input
+                    type={f.type}
+                    required={f.required}
+                    value={answers[i]?.[f.key] ?? ""}
+                    onChange={(e) => setAnswer(i, f.key, e.target.value)}
+                    className={inputClass}
+                  />
+                )}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+
+      {error && <p role="alert" className="text-sm font-semibold text-[#E02C10]">{error}</p>}
+      <button
+        type="submit"
+        disabled={busy}
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF3D1F] font-bold text-white disabled:opacity-60"
+      >
+        {busy && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
+        {selected.price > 0 ? "Continue to payment" : "Register"}
+      </button>
+    </form>
+  );
+}
+
+function Notice({ title, text, success }: { title: string; text?: string; success?: boolean }) {
+  return (
+    <div className="py-8 text-center" role="status">
+      {success && <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-[#3D6B4A]" aria-hidden />}
+      <h2 className="text-xl font-extrabold">{title}</h2>
+      {text && <p className="mt-2 text-sm text-zinc-600">{text}</p>}
+    </div>
+  );
+}

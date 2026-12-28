@@ -16,6 +16,10 @@ import {
   HiSquares2X2,
   HiArrowRightOnRectangle,
   HiTicket,
+  HiGift,
+  HiGlobeAlt,
+  HiCodeBracket,
+  HiSparkles,
 } from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/mobile/security/wipe";
@@ -36,6 +40,10 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
     { href: "/amplify", label: "Amplify", desc: "Promote events & earn direct commissions.", Icon: HiRocketLaunch },
     { href: "/features/group-orders", label: "Group Orders", desc: "One order. Split tickets with your whole crew.", Icon: HiUserGroup },
     { href: "/features/ticket-transfers", label: "Ticket Transfers", desc: "Instant secure attendee transfers.", Icon: HiPaperAirplane },
+    { href: "/features/sponsored-tickets", label: "Sponsored Tickets", desc: "Pay for a block. Share one free link.", Icon: HiGift },
+    { href: "/features/event-websites", label: "Event Websites", desc: "A website for your event, no code.", Icon: HiGlobeAlt },
+    { href: "/features/website-embed", label: "Website Embed", desc: "Sell tickets on your own site.", Icon: HiCodeBracket },
+    { href: "/features/ai-flyer", label: "AI Flyer Import", desc: "Turn a flyer into an event page.", Icon: HiSparkles },
     { href: "/tickets/recover", label: "Recover Tickets", desc: "Lost your ticket? Instant verification resend.", Icon: HiTicket },
     { href: "/professionals", label: "Professionals Hub", desc: "Hire vetted staging, sound & event pros.", Icon: HiBriefcase },
   ];

@@ -1,4 +1,5 @@
 /** Admin: cancel a FlexPay plan. Releases any held funds to the organizer. */
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     const { plan_id } = await req.json();
     if (!plan_id) return NextResponse.json({ error: "Missing plan_id" }, { status: 400 });
 
-    const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+    const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
     const res = await expirePlan(plan_id, svc);
     if (res.alreadyTerminal) {
       return NextResponse.json({ error: "This plan is already completed or cancelled." }, { status: 400 });

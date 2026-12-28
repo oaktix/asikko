@@ -169,6 +169,8 @@ export interface RecordInstallmentResult {
   duplicate: boolean;
   /** True when this was the plan's first installment (prior amount_paid was 0). */
   wasFirst: boolean;
+  /** Payment landed on a cancelled or finished plan: recorded, but not applied. */
+  inactive: boolean;
 }
 
 export async function recordInstallment(
@@ -177,80 +179,29 @@ export async function recordInstallment(
 ): Promise<RecordInstallmentResult> {
   const supabase = db(client);
 
+  // Locks the plan row, so simultaneous payments can't overwrite each other.
+  const { data, error } = await supabase.rpc("flexpay_record_installment", {
+    p_plan_id: input.planId,
+    p_amount: round2(input.amount),
+    p_reference: input.reference,
+    p_transaction_id: input.transactionId ?? null,
+    p_gateway_response: input.gatewayResponse ?? {},
+  });
+  if (error) throw new Error(`recordInstallment failed: ${error.message}`);
+  const result = data as { duplicate: boolean; was_first: boolean; inactive: boolean };
+
   const plan = await getPlan(input.planId, supabase);
   if (!plan) throw new Error(`recordInstallment: plan ${input.planId} not found`);
 
-  // Idempotency: if an installment with this reference already exists, no-op.
-  const { data: existing } = await supabase
-    .from(INSTALLMENTS)
-    .select("id")
-    .eq("reference", input.reference)
-    .maybeSingle();
-  if (existing) {
-    return { plan, justCompleted: false, duplicate: true, wasFirst: false };
-  }
-
-  const amount = round2(input.amount);
-  const total = round2(Number(plan.total_amount));
-  const priorPaid = round2(Number(plan.amount_paid));
-  const wasFirst = priorPaid <= 0.001;
-  const newPaid = round2(priorPaid + amount);
-  const willComplete = newPaid + 0.001 >= total;
-
-  // Proportional fee split. On the final installment, reconcile against the
-  // plan totals so the sum of all portions exactly equals the plan figures.
-  let platformPortion: number;
-  if (willComplete) {
-    const { data: priorRows } = await supabase
-      .from(INSTALLMENTS)
-      .select("platform_fee_portion")
-      .eq("plan_id", plan.id);
-    const priorFee = round2(
-      (priorRows ?? []).reduce((s, r) => s + Number(r.platform_fee_portion || 0), 0),
-    );
-    platformPortion = round2(Number(plan.platform_fee_total) - priorFee);
-  } else {
-    const ratio = total > 0 ? Number(plan.platform_fee_total) / total : 0;
-    platformPortion = round2(amount * ratio);
-  }
-  if (platformPortion < 0) platformPortion = 0;
-  if (platformPortion > amount) platformPortion = amount;
-  const organizerPortion = round2(amount - platformPortion);
-
-  const { error: insErr } = await supabase.from(INSTALLMENTS).insert({
-    plan_id: plan.id,
-    amount,
-    platform_fee_portion: platformPortion,
-    organizer_portion: organizerPortion,
-    transaction_id: input.transactionId ?? null,
-    reference: input.reference,
-    gateway_response: input.gatewayResponse ?? {},
-    settlement_status: "held",
-    paid_at: new Date().toISOString(),
-  });
-  if (insErr) throw new Error(`recordInstallment insert failed: ${insErr.message}`);
-
-  // Advance plan status. 'fully_paid' is a transient state before the ticket
-  // adapter issues the ticket and flips it to 'ticket_issued'.
-  const nextStatus = willComplete
-    ? "fully_paid"
-    : priorPaid > 0
-    ? "active_installment"
-    : "reserved";
-
-  const { data: updated, error: updErr } = await supabase
-    .from(PLANS)
-    .update({
-      amount_paid: newPaid,
-      status: nextStatus,
-      completed_at: willComplete ? new Date().toISOString() : plan.completed_at,
-    })
-    .eq("id", plan.id)
-    .select("*")
-    .single();
-  if (updErr) throw new Error(`recordInstallment plan update failed: ${updErr.message}`);
-
-  return { plan: updated as PaymentPlan, justCompleted: willComplete, duplicate: false, wasFirst };
+  return {
+    plan,
+    // 'fully_paid' lasts only until tickets are issued, so a retry after a crash
+    // still completes the plan.
+    justCompleted: plan.status === "fully_paid",
+    duplicate: result.duplicate,
+    wasFirst: result.was_first,
+    inactive: result.inactive,
+  };
 }
 
 // ---------------------------------------------------------------------------

@@ -9,6 +9,7 @@
  *  - Must be submitted at least 48h before the event starts.
  * Creates a 'pending' request; an admin processes it manually.
  */
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
     } = await userClient.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+    const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
 
     const { data: plan } = await admin.from("payment_plans").select("*").eq("id", plan_id).maybeSingle();
     if (!plan || plan.user_id !== user.id) {

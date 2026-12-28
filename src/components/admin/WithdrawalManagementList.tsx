@@ -440,7 +440,7 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           data-lenis-prevent="true"
         >
-          <div className="rounded-[24px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 p-6 sm:p-8 max-w-lg w-full shadow-2xl relative space-y-6 animate-in fade-in zoom-in-95 duration-150">
+          <div className="modal-panel rounded-[24px] bg-white dark:bg-[#16181A] border border-black/[0.08] dark:border-white/10 p-6 sm:p-8 max-w-lg w-full shadow-2xl relative space-y-6 animate-in fade-in zoom-in-95 duration-150">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/10 pb-4">
               <div className="flex items-center gap-3">

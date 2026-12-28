@@ -15,7 +15,7 @@
  *     now linked to an order.
  */
 import QRCode from "qrcode";
-import { randomInt } from "crypto";
+import { randomInt, randomUUID } from "crypto";
 import { findUserIdByEmail } from "@/lib/admin/users";
 
 /**
@@ -92,6 +92,26 @@ export function genUniqueCode(): string {
   return `ASK-${randomCode(14)}`;
 }
 
+/** Generate a door code and store its QR image under an unguessable name. */
+export async function createTicketCode(
+  admin: AdminClient,
+  eventId: string,
+  bucket: string = QR_BUCKET,
+): Promise<{ uniqueCode: string; qrCodeUrl: string }> {
+  const uniqueCode = genUniqueCode();
+  const qrBuffer = await QRCode.toBuffer(JSON.stringify({ code: uniqueCode, event_id: eventId }), { width: 400 });
+  // The file name must never reveal the door code.
+  const fileName = `${randomUUID()}.png`;
+  const { error } = await admin.storage
+    .from(bucket)
+    .upload(fileName, qrBuffer, { contentType: "image/png" });
+  if (error) {
+    console.warn("QR upload failed, falling back to a data URL:", error.message);
+    return { uniqueCode, qrCodeUrl: `data:image/png;base64,${qrBuffer.toString("base64")}` };
+  }
+  return { uniqueCode, qrCodeUrl: admin.storage.from(bucket).getPublicUrl(fileName).data.publicUrl };
+}
+
 /**
  * Issue ONE ticket row with collision-safe codes. Generates unique_code +
  * ticket_ref, builds + uploads the QR image, then inserts the row — retrying
@@ -110,23 +130,9 @@ export async function issueTicket(
   const bucket = params.bucket ?? QR_BUCKET;
   const maxAttempts = Math.max(1, params.maxAttempts ?? 5);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const uniqueCode = genUniqueCode();
     const ticketRef = genTicketRef();
     try {
-      const qrData = JSON.stringify({ code: uniqueCode, event_id: params.eventId });
-      const qrBuffer = await QRCode.toBuffer(qrData, { width: 400 });
-
-      let qrCodeUrl = "";
-      const { error: upErr } = await admin.storage
-        .from(bucket)
-        .upload(`${uniqueCode}.png`, qrBuffer, { contentType: "image/png", upsert: true });
-
-      if (upErr) {
-        console.warn("issueTicket: Storage upload failed, falling back to data URL:", upErr.message);
-        qrCodeUrl = `data:image/png;base64,${qrBuffer.toString("base64")}`;
-      } else {
-        qrCodeUrl = admin.storage.from(bucket).getPublicUrl(`${uniqueCode}.png`).data.publicUrl;
-      }
+      const { uniqueCode, qrCodeUrl } = await createTicketCode(admin, params.eventId, bucket);
 
       const { error: insErr } = await admin
         .from("tickets")

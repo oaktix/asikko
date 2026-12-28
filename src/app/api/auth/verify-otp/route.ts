@@ -9,7 +9,7 @@ import { adminSupabase } from "@/lib/supabase/admin";
  */
 export async function POST(req: Request) {
   try {
-    const { email: rawEmail, otp, signature, userId } = await req.json();
+    const { email: rawEmail, otp, signature } = await req.json();
     const email = String(rawEmail ?? "").trim().toLowerCase();
 
     if (!email || !otp || !signature) {
@@ -21,11 +21,13 @@ export async function POST(req: Request) {
     }
 
     // Verify the HMAC signature
-    if (!/^\d{6}$/.test(String(otp)) || !verifyOtpSignature(email, otp, signature)) {
+    if (!/^\d{6}$/.test(String(otp)) || !verifyOtpSignature(email, String(otp), String(signature), "verify")) {
       return NextResponse.json({ error: "Invalid or expired code" }, { status: 400 });
     }
 
-    const resolvedUserId = userId || (await findAuthUserIdByEmail(email));
+    // Always resolve from the proven email. A caller-supplied id would let anyone
+    // confirm somebody else's account with a code sent to their own inbox.
+    const resolvedUserId = await findAuthUserIdByEmail(email);
     if (!resolvedUserId) {
       return NextResponse.json({ error: "Invalid or expired code" }, { status: 400 });
     }
