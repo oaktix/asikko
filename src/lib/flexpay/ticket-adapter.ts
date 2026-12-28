@@ -236,7 +236,7 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
     if (plan.subject_id) {
       const { data: ev } = await supabase
         .from("events")
-        .select("start_date, venue_details, location, custom_message")
+        .select("start_date, venue_details, custom_message")
         .eq("id", plan.subject_id)
         .maybeSingle();
       if (ev?.start_date) {
@@ -251,7 +251,6 @@ export async function onPlanComplete(plan: PaymentPlan): Promise<void> {
       }
       eventVenueText =
         (ev?.venue_details as { name?: string } | null)?.name ??
-        (ev?.location as string | null) ??
         null;
       organizerCustomMessage = (ev?.custom_message as string | null) ?? null;
     }

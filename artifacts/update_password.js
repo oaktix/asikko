@@ -19,8 +19,9 @@ async function main() {
   }
 
   const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
-  const email = "gahdejtheprince@gmail.com";
-  const newPassword = "Admin123Password!";
+  const email = process.env.ADMIN_EMAIL;
+  const newPassword = process.env.ADMIN_PASSWORD;
+  if (!email || !newPassword) throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD first.");
   const fullName = "Gahdej The Prince";
 
   console.log(`\nConnecting as Supabase Admin to manage account: ${email}...`);
@@ -112,7 +113,6 @@ async function main() {
   console.log("\n🎉 SUCCESS!");
   console.log(`You can now log in using:`);
   console.log(`Email: ${email}`);
-  console.log(`Password: ${newPassword}`);
   console.log("This account has full admin permissions.\n");
 }
 

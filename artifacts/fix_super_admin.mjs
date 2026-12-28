@@ -13,8 +13,9 @@ async function main() {
     process.exit(1);
   }
 
-  const email = "hello@asikko.com";
-  const password = "ASIKKOSuperAdmin2026!";
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD first.");
   const fullName = "ASIKKO Super Admin";
 
   // ------------------------------------------------------------------
@@ -115,7 +116,6 @@ async function main() {
   if (metaRoleAfter === "super_admin") {
     console.log("\n🎉 SUCCESS! The account is correctly configured as super_admin.");
     console.log(`   Email:    ${email}`);
-    console.log(`   Password: ${password}`);
     console.log("   Visit /admin to log in to the Super Admin dashboard.\n");
   } else {
     console.log("\n⚠️  user_metadata.role is not yet 'super_admin'.");

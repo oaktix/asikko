@@ -11,8 +11,9 @@ async function main() {
   }
 
   const supabase = createClient(supabaseUrl, supabaseKey);
-  const email = "gahdejtheprince@gmail.com";
-  const password = "Admin123Password!";
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD first.");
   const fullName = "Gahdej The Prince";
 
   console.log(`Starting Admin creation process for ${email}...`);
@@ -42,7 +43,7 @@ async function main() {
       });
 
       if (logInError) {
-        console.error("Login failed with Admin123Password! password.", logInError.message);
+        console.error("Login failed.", logInError.message);
         console.log("Please sign in manually with your password on the app and we will upgrade your profile role.");
         // Try to proceed anyway if there's an active profile we can update
       } else {
@@ -121,7 +122,6 @@ async function main() {
 
   console.log("\nFinished! You can now log in with:");
   console.log(`Email: ${email}`);
-  console.log(`Password: ${password}`);
   console.log("This account has full admin permissions.");
 }
 

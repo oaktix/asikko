@@ -12,8 +12,9 @@ async function main() {
   }
 
   const supabase = createClient(supabaseUrl, supabaseKey);
-  const email = "hello@asikko.com";
-  const password = "ASIKKOSuperAdmin2026!";
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD first.");
   const fullName = "ASIKKO Super Admin";
 
   console.log(`Starting Super Admin creation process for ${email}...`);
@@ -119,7 +120,6 @@ async function main() {
 
   console.log("\nFinished! You can now log in with:");
   console.log(`Email: ${email}`);
-  console.log(`Password: ${password}`);
   console.log("This account has full super_admin permissions.");
 }
 

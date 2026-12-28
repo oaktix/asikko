@@ -1,7 +1,7 @@
 import { Search, MapPin, SlidersHorizontal, Grid, List as ListIcon, Calendar, Ticket } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { format } from "date-fns";
+import { eventDate, eventTime } from "@/lib/event-time";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
@@ -44,7 +44,7 @@ export default async function DiscoverEvents({
   let query = supabase
     .from("events")
     .select(
-      "id, title, slug, description, category, start_date, end_date, image_url, featured_image, location, venue_details, allow_flexpay, ticket_types, price_naira"
+      "id, title, slug, description, category, start_date, end_date, featured_image, venue_details, allow_flexpay, ticket_types"
     )
     .eq("status", "published")
     .or(`end_date.gte.${nowIso},and(end_date.is.null,start_date.gte.${nowIso})`)
@@ -56,24 +56,15 @@ export default async function DiscoverEvents({
   }
 
   if (searchFilter) {
-    const cleanSearch = searchFilter.trim();
-    query = query.or(`title.ilike.%${cleanSearch}%,description.ilike.%${cleanSearch}%,location.ilike.%${cleanSearch}%`);
+    // These characters have special meaning inside a PostgREST filter.
+    const q = searchFilter.replace(/[,()%*"\\]/g, " ").trim();
+    query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%,venue_details->>name.ilike.%${q}%`);
   }
 
-  const { data: dbEvents } = await query;
-  const allEventsCombined = dbEvents || [];
-
-  // Fine-grained fallback filter (e.g. for JSONB venue_details)
-  const filteredEvents = allEventsCombined.filter((event) => {
-    if (searchFilter) {
-      const q = searchFilter.toLowerCase();
-      const titleMatches = event.title?.toLowerCase().includes(q);
-      const descMatches = event.description?.toLowerCase().includes(q);
-      const locMatches = (event.location || event.venue_details?.name)?.toLowerCase().includes(q);
-      return titleMatches || descMatches || locMatches;
-    }
-    return true;
-  });
+  const { data: dbEvents, error } = await query;
+  // Without this, a failed query looks the same as having no events.
+  if (error) console.error("Events listing query failed:", error);
+  const filteredEvents = dbEvents ?? [];
 
   const categories = [
     "All",
@@ -227,7 +218,7 @@ export default async function DiscoverEvents({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               {filteredEvents.map((event) => {
                 const date = event.start_date ? new Date(event.start_date) : null;
-                const formattedDate = date ? format(date, "MMM d • h:mm a") : "Coming Soon";
+                const formattedDate = date ? `${eventDate(date)} • ${eventTime(date)}` : "Coming Soon";
 
                 const hasFlexPay =
                   event.allow_flexpay !== false &&
@@ -246,10 +237,10 @@ export default async function DiscoverEvents({
                       <div>
                         {/* Event Cover Banner */}
                         <div className="h-52 relative overflow-hidden bg-black border-b border-white/10">
-                          {event.image_url || event.featured_image ? (
+                          {event.featured_image ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={event.image_url || event.featured_image}
+                              src={event.featured_image}
                               alt={event.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />
@@ -285,7 +276,7 @@ export default async function DiscoverEvents({
                           <div className="flex items-center gap-1.5 text-[#8D969E] text-xs mb-3">
                             <MapPin className="w-3.5 h-3.5 text-zinc-500" />
                             <span className="line-clamp-1">
-                              {event.location || event.venue_details?.name || "Virtual Venue"}
+                              {event.venue_details?.name || "Virtual Venue"}
                             </span>
                           </div>
                           <p className="text-zinc-400 text-xs line-clamp-2 leading-relaxed">
@@ -302,9 +293,10 @@ export default async function DiscoverEvents({
                           </span>
                           <span className="text-lg font-black text-white font-heading">
                             {(() => {
-                              const price = Number(
-                                event.price_naira || event.ticket_types?.[0]?.price || 0
+                              const prices = (event.ticket_types || []).map(
+                                (tier: { price?: number | string | null }) => Number(tier.price) || 0
                               );
+                              const price = prices.length ? Math.min(...prices) : 0;
                               return price === 0 ? "Free" : `₦${price.toLocaleString()}`;
                             })()}
                           </span>
