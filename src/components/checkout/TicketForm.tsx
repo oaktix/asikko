@@ -8,6 +8,8 @@ export interface TicketFormTier {
   name: string;
   description: string | null;
   price: number;
+  /** Price before fees; coupons are worked out on this. */
+  base?: number;
   soldOut: boolean;
 }
 export interface TicketFormField {
@@ -28,10 +30,12 @@ export interface TicketFormProps {
   embedId?: string;
   /** Absolute site origin, because event websites run on their own subdomain. */
   siteUrl: string;
+  /** Previews only: the form works but never sends anything. */
+  demo?: boolean;
 }
 
 const inputClass =
-  "mt-1 w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-base text-zinc-900 outline-none focus-visible:border-[#FF3D1F] focus-visible:ring-2 focus-visible:ring-[#FF3D1F]/30";
+  "mt-1 w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-base text-zinc-900 outline-none focus-visible:border-zinc-900 focus-visible:ring-2 focus-visible:ring-[var(--form-accent,#FF3D1F)]";
 const HOLD_MS = 15 * 60_000;
 
 /** Compact guest checkout used by website embeds and event websites. */
@@ -46,6 +50,10 @@ export default function TicketForm(p: TicketFormProps) {
   // One id per attempt: retrying after a dropped connection returns the same order.
   const [requestId, setRequestId] = useState<string | null>(null);
   const [order, setOrder] = useState<{ reference: string; amount: number; at: number } | null>(null);
+  const [couponCode, setCouponCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; type: string; value: number } | null>(null);
+  const [couponOpen, setCouponOpen] = useState(false);
+  const [couponError, setCouponError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [now, setNow] = useState(0);
   const status = useOrderStatus(order?.reference ?? null, Boolean(order));
@@ -104,7 +112,7 @@ export default function TicketForm(p: TicketFormProps) {
               href={href}
               target="_blank"
               rel="noopener"
-              className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#FF3D1F] font-bold text-white"
+              className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--form-accent,#FF3D1F)] font-bold text-[var(--form-on-accent,#fff)]"
             >
               Pay now <ExternalLink className="h-4 w-4" aria-hidden />
             </a>
@@ -132,8 +140,39 @@ export default function TicketForm(p: TicketFormProps) {
 
   const selected = p.tiers.find((t) => t.name === tier)!;
 
+  const base = selected.base ?? selected.price;
+  const subtotal = base * quantity;
+  const discount = coupon
+    ? Math.min(subtotal, coupon.type === "percentage" ? (subtotal * coupon.value) / 100 : coupon.value)
+    : 0;
+  const isFree = selected.price <= 0 || discount >= subtotal;
+  // The server prices the order again; this is what the buyer should expect to see.
+  const total = isFree ? 0 : Math.round((subtotal - discount) * (selected.price / base) * 100) / 100;
+
+  const applyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    setCouponError(null);
+    if (p.demo) return setCouponError("Coupons don't work in this preview.");
+    setBusy(true);
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: couponCode, event_id: p.eventId, subtotal }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      change(() => setCoupon({ code: data.coupon.code, type: data.coupon.discount_type, value: data.coupon.discount_value }));
+    } catch (err) {
+      setCouponError((err as Error).message || "Couldn't check that code. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (p.demo) return setError("This is a preview, so nothing was sent.");
     setBusy(true);
     setError(null);
     const id = requestId ?? crypto.randomUUID();
@@ -146,15 +185,16 @@ export default function TicketForm(p: TicketFormProps) {
       guest_name: name,
       request_id: id,
       embed_id: p.embedId,
+      coupon_code: coupon?.code,
       assignments: Array.from({ length: quantity }, (_, i) => ({ self: true, registration: answers[i] ?? {} })),
     });
     const post = (path: string) =>
       fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body });
     try {
-      const res = await post(selected.price > 0 ? "/api/checkout/initialize" : "/api/checkout/free");
+      const res = await post(isFree ? "/api/checkout/free" : "/api/checkout/initialize");
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
-      if (selected.price > 0) {
+      if (!isFree) {
         setOrder({ reference: data.reference, amount: data.amount, at: Date.now() });
       } else {
         setDone(data.registration_status ?? "approved");
@@ -178,7 +218,7 @@ export default function TicketForm(p: TicketFormProps) {
               key={t.name}
               className={`flex min-h-14 items-center gap-3 rounded-xl border p-3 ${
                 t.soldOut ? "opacity-50" : "cursor-pointer"
-              } ${tier === t.name ? "border-[#FF3D1F] bg-[#FF3D1F]/5" : "border-zinc-300 bg-white"}`}
+              } ${tier === t.name ? "border-[var(--form-accent,#FF3D1F)] bg-[color-mix(in_srgb,var(--form-accent,#FF3D1F)_7%,white)]" : "border-zinc-300 bg-white"}`}
             >
               <input
                 type="radio"
@@ -186,7 +226,7 @@ export default function TicketForm(p: TicketFormProps) {
                 checked={tier === t.name}
                 disabled={t.soldOut}
                 onChange={() => change(() => setTier(t.name))}
-                className="h-5 w-5 accent-[#FF3D1F]"
+                className="h-5 w-5 accent-[var(--form-accent,#FF3D1F)]"
               />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">{t.name}</span>
@@ -276,14 +316,48 @@ export default function TicketForm(p: TicketFormProps) {
           </fieldset>
         ))}
 
+      {selected.price > 0 && (
+        <div>
+          {coupon ? (
+            <p className="flex min-h-11 items-center justify-between text-sm">
+              <span><strong>{coupon.code}</strong> applied</span>
+              <button type="button" onClick={() => change(() => { setCoupon(null); setCouponCode(""); })} className="min-h-11 px-2 font-semibold underline">Remove</button>
+            </p>
+          ) : couponOpen ? (
+            <>
+              <label className="block text-sm font-bold">
+                Coupon code
+                <span className="flex gap-2">
+                  <input
+                    value={couponCode}
+                    autoCapitalize="characters"
+                    onChange={(e) => { setCouponCode(e.target.value); setCouponError(null); }}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void applyCoupon(); } }}
+                    className={`${inputClass} min-w-0 uppercase`}
+                  />
+                  <button type="button" disabled={busy} onClick={() => void applyCoupon()} className="mt-1 min-h-12 shrink-0 rounded-xl border border-zinc-300 bg-white px-5 font-bold">Apply</button>
+                </span>
+              </label>
+              {couponError && <p role="alert" className="mt-1 text-sm font-semibold text-[#C2250C]">{couponError}</p>}
+            </>
+          ) : (
+            <button type="button" onClick={() => setCouponOpen(true)} className="min-h-11 text-sm font-semibold underline">Have a coupon?</button>
+          )}
+          <p className="mt-2 flex items-baseline justify-between border-t border-zinc-200 pt-3 font-bold">
+            <span>Total</span>
+            <span className="text-xl">{isFree ? "Free" : `₦${total.toLocaleString()}`}</span>
+          </p>
+        </div>
+      )}
+
       {error && <p role="alert" className="text-sm font-semibold text-[#E02C10]">{error}</p>}
       <button
         type="submit"
         disabled={busy}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF3D1F] font-bold text-white disabled:opacity-60"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--form-accent,#FF3D1F)] font-bold text-[var(--form-on-accent,#fff)] disabled:opacity-60"
       >
         {busy && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
-        {selected.price > 0 ? "Continue to payment" : "Register"}
+        {isFree ? "Register" : "Continue to payment"}
       </button>
     </form>
   );

@@ -28,14 +28,14 @@ export async function fulfilSitePurchase(supabase: SupabaseClient, tx: any, meta
   const link = `${siteUrl()}/organizer/events/${unlocked[0].event_id}/website`;
   await sendEmail(
     metadata.email,
-    "Your event website is ready to build",
+    "Your event website is ready to publish",
     registrationShell({
       emoji: "🌍",
       tagline: "Event websites",
       title: "Your website is unlocked",
       bodyHtml: `
-        <h2 style="font-size:22px;color:#111111;margin:0 0 8px;">Let's build it</h2>
-        <p style="font-size:14px;color:#7A7570;line-height:1.6;">Payment received. The website for <strong>${esc(metadata.event_title)}</strong> is unlocked. Pick a template, add your content and publish when you're happy.</p>
+        <h2 style="font-size:22px;color:#111111;margin:0 0 8px;">One click to go</h2>
+        <p style="font-size:14px;color:#7A7570;line-height:1.6;">Payment received. The website for <strong>${esc(metadata.event_title)}</strong> is paid for. Open the editor and click Publish to put it online. You can keep editing it any time.</p>
         <p style="margin:20px 0;"><a href="${link}" style="display:inline-block;padding:14px 28px;background:#FF3D1F;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;">Open the editor</a></p>`,
     }),
   );

@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, ExternalLink, ImagePlus, Loader2, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
-import SiteRenderer, { type SiteEventInfo } from "./SiteRenderer";
+import { Modal } from "@/components/ui/Modal";
+import TicketForm, { type TicketFormProps } from "@/components/checkout/TicketForm";
+import type { SiteEventInfo } from "@/lib/sites/info";
+import { parseVideo } from "@/lib/sites/video";
+import BuyWebsite from "./BuyWebsite";
+import SiteRenderer from "./SiteRenderer";
+import ThemeControls from "./ThemeControls";
 import {
   SECTION_LABELS,
   TEMPLATES,
@@ -16,49 +22,75 @@ import {
 } from "@/lib/sites/content";
 
 type Item = Record<string, string>;
-interface FieldDef { key: string; label: string; kind?: "long" | "image" | "url" }
+interface FieldDef { key: string; label: string; kind?: "long" | "image" | "url" | "video"; hint?: string }
 
 /** What the editor shows for each kind of section. */
 const FIELDS: Record<SectionType, { fields: FieldDef[]; item?: { label: string; fields: FieldDef[] } }> = {
-  hero: { fields: [{ key: "title", label: "Headline" }, { key: "text", label: "Tagline", kind: "long" }, { key: "image", label: "Background image", kind: "image" }, { key: "button", label: "Button text" }] },
+  hero: { fields: [{ key: "title", label: "Headline", hint: "Leave blank to use your event title." }, { key: "text", label: "Tagline", kind: "long" }, { key: "image", label: "Main image", kind: "image", hint: "Leave empty to use your event banner." }, { key: "button", label: "Button text", hint: "Leave blank for Get tickets, or RSVP when tickets are free." }] },
+  countdown: { fields: [{ key: "title", label: "Heading" }] },
+  video: { fields: [{ key: "title", label: "Heading" }], item: { label: "video", fields: [{ key: "url", label: "Video link", kind: "video", hint: "Public YouTube, Vimeo, TikTok, Instagram or Facebook links." }, { key: "caption", label: "Caption" }, { key: "image", label: "Cover image", kind: "image" }] } },
   about: { fields: [{ key: "title", label: "Heading" }, { key: "text", label: "Text", kind: "long" }] },
   schedule: { fields: [{ key: "title", label: "Heading" }], item: { label: "session", fields: [{ key: "time", label: "Time" }, { key: "title", label: "Title" }, { key: "text", label: "Details", kind: "long" }] } },
   speakers: { fields: [{ key: "title", label: "Heading" }], item: { label: "person", fields: [{ key: "name", label: "Name" }, { key: "role", label: "Role" }, { key: "image", label: "Photo", kind: "image" }] } },
   gallery: { fields: [{ key: "title", label: "Heading" }], item: { label: "photo", fields: [{ key: "image", label: "Photo", kind: "image" }, { key: "alt", label: "Describe the photo" }] } },
   sponsors: { fields: [{ key: "title", label: "Heading" }], item: { label: "sponsor", fields: [{ key: "name", label: "Name" }, { key: "image", label: "Logo", kind: "image" }, { key: "url", label: "Website", kind: "url" }] } },
+  lineup: { fields: [{ key: "title", label: "Heading" }], item: { label: "act", fields: [{ key: "name", label: "Name" }, { key: "day", label: "Day", hint: "Acts with the same day are grouped, like Friday." }, { key: "stage", label: "Stage" }, { key: "time", label: "Time" }] } },
+  highlights: { fields: [{ key: "title", label: "Heading" }], item: { label: "fact", fields: [{ key: "value", label: "Big number or word", hint: "Like 21 km, ₦500,000 or 3." }, { key: "label", label: "What it is" }, { key: "text", label: "Details", kind: "long" }] } },
+  reviews: { fields: [{ key: "title", label: "Heading" }], item: { label: "review", fields: [{ key: "quote", label: "Quote", kind: "long" }, { key: "name", label: "Who said it" }] } },
   faq: { fields: [{ key: "title", label: "Heading" }], item: { label: "question", fields: [{ key: "q", label: "Question" }, { key: "a", label: "Answer", kind: "long" }] } },
   venue: { fields: [{ key: "title", label: "Heading" }, { key: "text", label: "Directions or parking", kind: "long" }] },
   tickets: { fields: [{ key: "title", label: "Heading" }, { key: "text", label: "Text", kind: "long" }] },
 };
 
+const CONTACT: (FieldDef & { key: keyof SiteContent["contact"] })[] = [
+  { key: "email", label: "Email" },
+  { key: "phone", label: "Phone" },
+  { key: "whatsapp", label: "WhatsApp number" },
+  { key: "instagram", label: "Instagram link", kind: "url" },
+  { key: "facebook", label: "Facebook link", kind: "url" },
+  { key: "x", label: "X link", kind: "url" },
+  { key: "tiktok", label: "TikTok link", kind: "url" },
+  { key: "youtube", label: "YouTube link", kind: "url" },
+];
+
 const input = "mt-1 w-full rounded-lg border border-white/15 bg-black px-3 py-2.5 text-sm text-white outline-none focus-visible:border-[#FF3D1F]";
 const icon = "grid h-11 w-11 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white disabled:opacity-30";
 
 export default function SiteEditor(p: {
-  event: { id: string; title: string; description: string | null; featured_image: string | null };
+  event: { id: string; slug: string; description: string | null };
   info: SiteEventInfo;
   initial: SiteContent;
-  subdomain: string;
+  form: TicketFormProps;
+  isNew: boolean;
+  paid: boolean;
+  price: number;
+  subdomain: string | null;
   rootDomain: string;
   publishedAt: string | null;
+  /** The event ended more than 60 days ago, so its site can't go online. */
+  ended: boolean;
 }) {
   const [content, setContent] = useState(p.initial);
-  const [saved, setSaved] = useState(p.initial);
+  const [saved, setSaved] = useState<SiteContent | null>(p.isNew ? null : p.initial);
+  const [buying, setBuying] = useState(false);
+  const ready = p.paid && Boolean(p.subdomain);
   const [live, setLive] = useState(Boolean(p.publishedAt));
   const [busy, setBusy] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(p.initial.sections[0]?.id ?? null);
   const [tab, setTab] = useState<"edit" | "preview">("edit");
   const dirty = content !== saved;
+  // An untouched new site has nothing worth warning about.
+  const unsaved = dirty && !(p.isNew && content === p.initial);
   const address = `${p.subdomain}.${p.rootDomain}`;
 
   useEffect(() => {
-    if (!dirty) return;
+    if (!unsaved) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  }, [unsaved]);
 
-  const send = async (action: "save" | "publish" | "unpublish") => {
+  const send = async (action: "save" | "publish" | "unpublish"): Promise<boolean> => {
     setBusy(action);
     const sent = content;
     try {
@@ -73,11 +105,19 @@ export default function SiteEditor(p: {
       if (action !== "save") setLive(action === "publish");
       if (data.domain && !data.domain.ok) toast.warning("Published, but the address isn't connected", { description: data.domain.message });
       else toast.success(action === "save" ? "Draft saved" : action === "publish" ? "Your website is live" : "Website taken offline");
+      return true;
     } catch (err) {
       toast.error((err as Error).message || "Couldn't save. Please try again.");
+      return false;
     } finally {
       setBusy(null);
     }
+  };
+
+  const publish = async () => {
+    if (ready) return void send("publish");
+    // Save first, so nothing is lost while they're away paying.
+    if (!dirty || (await send("save"))) setBuying(true);
   };
 
   const setSections = (fn: (s: SiteSection[]) => SiteSection[]) => setContent((c) => ({ ...c, sections: fn(c.sections) }));
@@ -94,8 +134,11 @@ export default function SiteEditor(p: {
     <div className="space-y-4">
       <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b border-white/10 bg-black/95 px-4 py-3 backdrop-blur md:mx-0 md:rounded-2xl md:border">
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
-          <p className="truncate text-sm font-bold text-white">{address}</p>
-          <p className="text-xs text-zinc-400">{live ? "Live" : "Not published"}{dirty ? ", unsaved changes" : ""}</p>
+          <p className="truncate text-sm font-bold text-white">{ready ? address : p.paid ? "Paid. Choose an address to publish" : "Free to build"}</p>
+          <p className="text-xs text-zinc-400">
+            {p.ended ? "Offline. Websites stay up for 60 days after the event" : live ? "Live" : ready ? "Paid and ready to publish" : p.paid ? "Not published" : `₦${p.price.toLocaleString()} once, when you publish`}
+            {unsaved ? ", unsaved changes" : ""}
+          </p>
         </div>
         {live && (
           <a href={`https://${address}`} target="_blank" rel="noopener" className="flex min-h-11 items-center gap-1.5 px-3 text-xs font-bold text-white">
@@ -106,7 +149,7 @@ export default function SiteEditor(p: {
         <button type="button" disabled={!!busy || !dirty} onClick={() => void send("save")} className="min-h-11 rounded-full border border-white/15 px-5 text-xs font-bold text-white disabled:opacity-40">
           {busy === "save" ? "Saving..." : "Save draft"}
         </button>
-        <button type="button" disabled={!!busy} onClick={() => void send("publish")} className="min-h-11 rounded-full bg-[#FF3D1F] px-6 text-xs font-bold text-white disabled:opacity-60">
+        <button type="button" disabled={!!busy || p.ended} onClick={() => void publish()} className="min-h-11 rounded-full bg-[#FF3D1F] px-6 text-xs font-bold text-white disabled:opacity-60">
           {busy === "publish" ? "Publishing..." : live ? "Publish changes" : "Publish"}
         </button>
       </div>
@@ -123,29 +166,20 @@ export default function SiteEditor(p: {
         <div className={`space-y-4 ${tab === "edit" ? "" : "hidden xl:block"}`}>
           <Panel title="Look">
             <p className="text-xs font-bold text-zinc-300">Start from a template</p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {TEMPLATES.map((t) => (
-                <button key={t.key} type="button" onClick={() => setContent(applyTemplate(t.key, p.event, content))} className="min-h-11 rounded-lg border border-white/15 text-xs font-bold text-white hover:bg-white/10">
+                <button key={t.key} type="button" aria-pressed={content.theme.layout === t.key} onClick={() => setContent(applyTemplate(t.key, p.event, content))} className={`min-h-11 rounded-lg border px-2 text-xs font-bold ${content.theme.layout === t.key ? "border-white bg-white text-black" : "border-white/15 text-white hover:bg-white/10"}`}>
                   {t.name}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-zinc-500">Switching keeps the text you&apos;ve written.</p>
-            <div className="grid grid-cols-3 gap-3">
-              <label className="text-xs font-bold text-zinc-300">Style
-                <select value={content.theme.mode} onChange={(e) => setContent({ ...content, theme: { ...content.theme, mode: e.target.value as "light" | "dark" } })} className={input}>
-                  <option value="light">Light</option><option value="dark">Dark</option>
-                </select>
-              </label>
-              <label className="text-xs font-bold text-zinc-300">Font
-                <select value={content.theme.font} onChange={(e) => setContent({ ...content, theme: { ...content.theme, font: e.target.value as SiteContent["theme"]["font"] } })} className={input}>
-                  <option value="modern">Modern</option><option value="classic">Classic</option><option value="mono">Technical</option>
-                </select>
-              </label>
-              <label className="text-xs font-bold text-zinc-300">Colour
-                <input type="color" value={content.theme.accent} onChange={(e) => setContent({ ...content, theme: { ...content.theme, accent: e.target.value } })} className="mt-1 h-11 w-full rounded-lg border border-white/15 bg-black p-1" />
-              </label>
-            </div>
+            <p className="text-xs text-zinc-400">
+              Switching keeps what you&apos;ve written.{" "}
+              <a href="/templates" target="_blank" className="font-bold text-white underline">See finished examples</a>
+            </p>
+            <ThemeControls theme={content.theme} onChange={(theme) => setContent({ ...content, theme })} />
+            <Field def={{ key: "name", label: "Name in the menu", hint: "Leave blank to use your event title." }} value={content.brand.name} max={60} onChange={(name) => setContent({ ...content, brand: { ...content.brand, name } })} />
+            <Field def={{ key: "logo", label: "Logo", kind: "image" }} value={content.brand.logo} onChange={(logo) => setContent({ ...content, brand: { ...content.brand, logo } })} />
           </Panel>
 
           {content.sections.map((s, i) => {
@@ -158,7 +192,7 @@ export default function SiteEditor(p: {
                 <div className="flex items-center p-1.5">
                   <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : s.id)} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-2.5 text-left text-sm font-bold text-white">
                     <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${expanded ? "" : "-rotate-90"}`} aria-hidden />
-                    <span className="truncate">{SECTION_LABELS[s.type]}</span>
+                    <span className="truncate">{(s.type !== "hero" && s.title) || SECTION_LABELS[s.type]}</span>
                   </button>
                   <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className={icon}><ArrowUp className="h-4 w-4" /></button>
                   <button type="button" aria-label="Move down" disabled={i === content.sections.length - 1} onClick={() => move(i, 1)} className={icon}><ArrowDown className="h-4 w-4" /></button>
@@ -205,8 +239,14 @@ export default function SiteEditor(p: {
             </select>
           </label>
 
+          <Panel title="Contact and social links">
+            {CONTACT.map((f) => (
+              <Field key={f.key} def={f} value={content.contact[f.key]} onChange={(v) => setContent({ ...content, contact: { ...content.contact, [f.key]: v } })} />
+            ))}
+          </Panel>
+
           <Panel title="Search and sharing">
-            <Field def={{ key: "t", label: "Page title" }} value={content.seo.title} max={70} onChange={(v) => setContent({ ...content, seo: { ...content.seo, title: v } })} />
+            <Field def={{ key: "t", label: "Page title", hint: "Leave blank to use your event title." }} value={content.seo.title} max={70} onChange={(v) => setContent({ ...content, seo: { ...content.seo, title: v } })} />
             <Field def={{ key: "d", label: "Description", kind: "long" }} value={content.seo.description} max={170} onChange={(v) => setContent({ ...content, seo: { ...content.seo, description: v } })} />
           </Panel>
         </div>
@@ -216,11 +256,15 @@ export default function SiteEditor(p: {
             <SiteRenderer
               content={content}
               info={p.info}
-              tickets={<p className="py-8 text-center text-sm font-semibold text-zinc-600">Your live ticket form appears here.</p>}
+              preview
+              tickets={<TicketForm {...p.form} demo />}
             />
           </div>
         </div>
       </div>
+      <Modal open={buying} onClose={() => setBuying(false)} title={p.paid ? "Choose your address" : "Publish your website"}>
+        <BuyWebsite eventId={p.event.id} suggested={p.subdomain ?? p.event.slug} rootDomain={p.rootDomain} price={p.paid ? null : p.price} />
+      </Modal>
     </div>
   );
 }
@@ -264,6 +308,7 @@ function Field({ def, value, onChange, max }: { def: FieldDef; value: string; on
           </label>
           {value && <button type="button" aria-label={`Remove ${def.label}`} onClick={() => onChange("")} className={icon}><Trash2 className="h-4 w-4" /></button>}
         </div>
+        {def.hint && <span className="mt-1 block font-normal text-zinc-400">{def.hint}</span>}
       </div>
     );
   }
@@ -273,7 +318,12 @@ function Field({ def, value, onChange, max }: { def: FieldDef; value: string; on
       {def.kind === "long" ? (
         <textarea rows={4} maxLength={max} value={value} onChange={(e) => onChange(e.target.value)} className={input} />
       ) : (
-        <input type={def.kind === "url" ? "url" : "text"} placeholder={def.kind === "url" ? "https://" : undefined} maxLength={max} value={value} onChange={(e) => onChange(e.target.value)} className={input} />
+        <input type={def.kind ? "url" : "text"} placeholder={def.kind ? "https://" : undefined} maxLength={max} value={value} onChange={(e) => onChange(def.kind ? e.target.value.trim() : e.target.value)} className={input} />
+      )}
+      {def.kind === "video" && value && !parseVideo(value) ? (
+        <span role="alert" className="mt-1 block font-semibold text-[#FF7A63]">That link won&apos;t work. Open the video, then copy its full link.</span>
+      ) : (
+        def.hint && <span className="mt-1 block font-normal text-zinc-400">{def.hint}</span>
       )}
     </label>
   );

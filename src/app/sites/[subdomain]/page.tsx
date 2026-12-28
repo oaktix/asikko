@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subdomain
   const site = await load(subdomain);
   if (!site) return { title: "Website not found", robots: { index: false } };
   const title = site.content.seo.title || site.event.title;
-  const description = site.content.seo.description || undefined;
+  const description = site.content.seo.description || site.event.description?.replace(/\s+/g, " ").slice(0, 170) || undefined;
   const hero = site.content.sections.find((s) => s.type === "hero");
   const image = (hero?.type === "hero" && hero.image) || site.event.featured_image;
   const url = `https://${subdomain}.${sitesRootDomain()}`;
