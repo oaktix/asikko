@@ -453,7 +453,7 @@ export default function AdminProfessionalEditClient({
       {/* Delete confirm modal */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
+          <div className="modal-panel bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
             <h3 className="font-bold text-zinc-900 dark:text-white mb-2 flex items-center gap-2">
               <Trash2 className="w-5 h-5 text-EE3D5A" /> Delete Professional?
             </h3>
@@ -483,7 +483,7 @@ export default function AdminProfessionalEditClient({
       {/* Reject modal */}
       {rejectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
+          <div className="modal-panel bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-[#E0DAD0] dark:border-white/10">
             <h3 className="font-bold text-zinc-900 dark:text-white mb-1">Reject Application</h3>
             <p className="text-sm text-zinc-500 mb-4">
               Rejecting <strong>{initial.professional_name}</strong>. Please provide a reason.

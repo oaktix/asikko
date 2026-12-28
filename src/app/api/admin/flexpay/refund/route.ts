@@ -1,4 +1,5 @@
 /** Admin: approve or reject a FlexPay refund request. */
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     }
 
-    const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+    const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
     const { data: reqRow } = await svc.from("flexpay_refund_requests").select("*").eq("id", request_id).maybeSingle();
     if (!reqRow) return NextResponse.json({ error: "Refund request not found" }, { status: 404 });
     if (reqRow.status !== "pending") {

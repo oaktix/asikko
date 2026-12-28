@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { isQuietRoute } from "./quietRoutes";
 import { Download, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useInstallPrompt } from "./hooks/useInstallPrompt";
@@ -28,9 +30,10 @@ export default function InstallPrompt() {
     useInstallPrompt();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const pathname = usePathname();
 
   // Only hide when already installed or dismissed for this session.
-  if (isStandalone || dismissed) return null;
+  if (isStandalone || dismissed || isQuietRoute(pathname)) return null;
 
   const platform = detectInstallPlatform(isIOS);
 

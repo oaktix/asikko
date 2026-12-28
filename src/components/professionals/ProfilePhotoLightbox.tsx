@@ -93,7 +93,7 @@ export default function ProfilePhotoLightbox({ src, alt, fallbackIcon }: Profile
                 <img
                   src={src}
                   alt={alt}
-                  className="max-h-[85vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl"
+                  className="max-h-[85dvh] max-w-[90vw] object-contain rounded-2xl shadow-2xl"
                 />
                 <p className="text-white/70 text-sm font-medium">{alt}</p>
               </div>

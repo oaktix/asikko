@@ -17,7 +17,7 @@ export default async function AdminUsersPage() {
     .eq("id", user.id)
     .maybeSingle();
 
-  const userRole = profile?.role || user.user_metadata?.role;
+  const userRole = profile?.role;
 
   if (userRole !== "super_admin") {
     return (

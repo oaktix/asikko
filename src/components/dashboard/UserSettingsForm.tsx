@@ -492,7 +492,7 @@ export default function UserSettingsForm({ profile, user }: UserSettingsFormProp
       {/* Delete Account Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-[#16181A] rounded-2xl max-w-md w-full p-6 border border-zinc-200 dark:border-white/10 shadow-2xl relative animate-in fade-in zoom-in duration-200 text-zinc-900 dark:text-white">
+          <div className="modal-panel bg-white dark:bg-[#16181A] rounded-2xl max-w-md w-full p-6 border border-zinc-200 dark:border-white/10 shadow-2xl relative animate-in fade-in zoom-in duration-200 text-zinc-900 dark:text-white">
             <h3 className="text-xl font-bold text-[#FF3D1F] mb-2">Delete ASIKKO Account?</h3>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4">
               This action is permanent and irreversible. Please type your account email <strong className="text-zinc-900 dark:text-white">{user.email || ""}</strong> below to confirm.

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useDialogBehavior } from "./useDialogBehavior";
 
 /**
  * Centered modal dialog. Scales from center (correct for modals — they are not
@@ -28,16 +29,8 @@ export function Modal({
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
 
-  React.useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, onClose]);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  useDialogBehavior(open, onClose, panelRef);
 
   if (!mounted) return null;
 
@@ -54,10 +47,13 @@ export function Modal({
             transition={{ duration: 0.2 }}
           />
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
+            data-lenis-prevent="true"
             className={cn(
-              "relative w-full max-w-md rounded-2xl border border-[#E0DAD0] bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-zinc-950",
+              "modal-panel relative w-full max-w-md outline-none rounded-2xl border border-[#E0DAD0] bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-zinc-950",
               className
             )}
             initial={{ opacity: 0, scale: 0.96 }}
@@ -69,7 +65,7 @@ export function Modal({
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="press absolute right-4 top-4 rounded-lg p-1.5 text-zinc-400 hover:bg-black/[0.04] hover:text-zinc-700 dark:hover:bg-white/[0.06]"
+                className="press absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-lg text-zinc-400 hover:bg-black/[0.04] hover:text-zinc-700 dark:hover:bg-white/[0.06]"
               >
                 <X className="h-5 w-5" />
               </button>

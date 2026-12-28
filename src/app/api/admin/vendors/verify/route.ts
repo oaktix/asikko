@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
       .eq("id", user.id)
       .maybeSingle();
 
-    const userRole = profile?.role || user.user_metadata?.role;
+    const userRole = profile?.role;
     if (userRole !== "admin" && userRole !== "super_admin") {
       return NextResponse.json({ error: "Access Denied: Administrative privileges required." }, { status: 403 });
     }
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
     // 2. Load and bypass RLS with service_role to update profile metadata
     const supabaseAdmin = createAdminSupabase(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
+      getSupabaseSecretKey()
     );
 
     // Fetch existing vendor_details first to merge

@@ -1,27 +1,19 @@
 import { NextResponse } from "next/server";
-import { findUserIdByEmail } from "@/lib/admin/users";
+import { EMAIL_RE } from "@/lib/checkout/quote";
 
+/**
+ * Accept guest details. Deliberately doesn't reveal whether the email already has
+ * an account; the account is resolved or created when the ticket is issued.
+ */
 export async function POST(req: Request) {
   try {
     const { email, fullName } = await req.json();
-
-    if (!email || !fullName) {
-      return NextResponse.json({ error: "Email and Full Name are required" }, { status: 400 });
+    const cleanEmail = String(email ?? "").trim().toLowerCase();
+    if (!EMAIL_RE.test(cleanEmail) || !String(fullName ?? "").trim()) {
+      return NextResponse.json({ error: "Enter your full name and a valid email." }, { status: 400 });
     }
-
-    // profiles has NO email column — match accounts through auth.users
-    // (paginated), not the profiles table.
-    const existingId = await findUserIdByEmail(String(email));
-
-    const user = existingId
-      ? { id: existingId, email: String(email).toLowerCase() }
-      // It's a new guest! Return a pending status so the Transactpay payment webhook
-      // securely handles account creation, secure temporary password generation, and auto-email delivery.
-      : { id: "guest_pending", email: String(email).toLowerCase() };
-
-    return NextResponse.json({ user });
-  } catch (err: unknown) {
-    console.error("Guest checkout API error:", err);
-    return NextResponse.json({ error: (err as Error).message || "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ user: { id: "guest_pending", email: cleanEmail } });
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 }

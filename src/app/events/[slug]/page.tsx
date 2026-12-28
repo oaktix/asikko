@@ -3,7 +3,7 @@ import { adminSupabase } from "@/lib/supabase/admin";
 import { notFound } from "next/navigation";
 import { Calendar, MapPin, ShieldCheck, Info, Users, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { format } from "date-fns";
+import { eventDate, eventTime } from "@/lib/event-time";
 import EventDetailsClient from "@/components/events/EventDetailsClient";
 import EventLikeShare from "@/components/events/EventLikeShare";
 import FollowButton from "@/components/pulse/FollowButton";
@@ -132,7 +132,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   const startDate = new Date(event.start_date);
 
   // Query ticket sales count for each tier of the event
-  const { data: tickets } = await supabase
+  const { data: tickets } = await adminSupabase()
     .from("tickets")
     .select("ticket_type")
     .eq("event_id", event.id)
@@ -255,7 +255,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 </Link>
                 <div className="flex items-center gap-2 text-[#FF3D1F] font-bold text-xs uppercase tracking-widest">
                   <Calendar className="w-4 h-4" />
-                  {format(startDate, "EEEE, MMMM do, yyyy")}
+                  {eventDate(startDate, "full")}
                 </div>
                 <h1 className="text-4xl md:text-6xl font-black font-heading tracking-tight text-white leading-[1.05]">{event.title}</h1>
                 <div className="flex flex-wrap items-center gap-6 text-[#8D969E]">
@@ -334,6 +334,23 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 </div>
               )}
             </section>
+
+            {!eventSoldOut && startDate > new Date() && ticketTypes.some((t: { price: number }) => Number(t.price) > 0) && (
+              <section className="flex flex-col gap-4 rounded-[20px] border border-white/10 bg-[#16181A] p-6 sm:flex-row sm:items-center">
+                <div className="flex-1">
+                  <h3 className="font-heading text-lg font-bold text-white">Buying for a crowd?</h3>
+                  <p className="mt-1 text-sm text-[#8D969E]">
+                    Sponsor a block of tickets and share your own link so people can claim them free.
+                  </p>
+                </div>
+                <Link
+                  href={`/events/${event.slug}/sponsor`}
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 text-xs font-bold text-white hover:bg-white/10"
+                >
+                  Sponsor tickets
+                </Link>
+              </section>
+            )}
 
             {/* Organizer Info — avatar/name/bio link to the organizer's profile */}
             <section className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 border border-white/10 bg-[#16181A] rounded-[20px]">
@@ -431,8 +448,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     </div>
                     <div>
                       <p className="font-bold text-sm text-white">Date & Time</p>
-                      <p className="text-[#8D969E] text-xs mt-0.5">{format(startDate, "PPP")}</p>
-                      <p className="text-[#8D969E] text-xs">{format(startDate, "p")} (WAT)</p>
+                      <p className="text-[#8D969E] text-xs mt-0.5">{eventDate(startDate)}</p>
+                      <p className="text-[#8D969E] text-xs">{eventTime(startDate)} (WAT)</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3.5">

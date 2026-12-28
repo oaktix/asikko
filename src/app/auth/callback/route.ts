@@ -7,7 +7,9 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const next = searchParams.get("next") ?? "/dashboard";
+  // Same-site paths only: "@evil.com" or "//evil.com" would leave the site.
+  const requested = searchParams.get("next") ?? "";
+  const next = /^\/(?![\/\\])/.test(requested) ? requested : "/dashboard";
 
   // Password recovery always lands on the reset-password form regardless of
   // what "next" was set to.  This avoids problems where the redirectTo URL

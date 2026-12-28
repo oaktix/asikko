@@ -132,7 +132,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
       <div className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity" onClick={onClose} />
 
       {/* Apple-style Drawer / Dialog Sheet */}
-      <div className="w-full max-w-lg max-h-[88vh] sm:max-h-[90vh] overflow-y-auto relative z-10 bg-[#F5F0E8] dark:bg-[#1A1A1A] border-t sm:border border-[#E0DAD0] dark:border-white/10 rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 sm:p-7 text-[#0D0D0D] dark:text-[#F5F0E8] pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-7 transition-transform">
+      <div className="w-full max-w-lg max-h-[88dvh] sm:max-h-[90dvh] overflow-y-auto relative z-10 bg-[#F5F0E8] dark:bg-[#1A1A1A] border-t sm:border border-[#E0DAD0] dark:border-white/10 rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 sm:p-7 text-[#0D0D0D] dark:text-[#F5F0E8] pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-7 transition-transform">
         
         {/* Mobile Drag Pill Handle */}
         <div className="w-12 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto mb-4 sm:hidden" />

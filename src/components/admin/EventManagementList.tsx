@@ -387,7 +387,7 @@ export default function EventManagementList({ initialEvents }: EventManagementPr
           onClick={() => !commissionBusy && setEditingCommission(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl p-6 space-y-4"
+            className="modal-panel w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2">

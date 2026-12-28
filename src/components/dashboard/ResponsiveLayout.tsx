@@ -17,7 +17,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-[#000000] text-white overflow-hidden relative selection:bg-[#FF3D1F] selection:text-white">
+    <div className="flex h-dvh bg-[#000000] text-white overflow-hidden relative selection:bg-[#FF3D1F] selection:text-white">
       {/* Desktop Sidebar (hidden on mobile, visible on lg) */}
       <div className="hidden lg:block h-full shrink-0">
         <Sidebar role={role} />
@@ -59,7 +59,7 @@ export default function ResponsiveLayout({ role, children }: ResponsiveLayoutPro
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Mobile Header Bar (hidden on desktop) */}
-        <header className="lg:hidden w-full h-16 bg-[#000000] border-b border-white/10 flex items-center justify-between px-6 shrink-0 z-30 relative">
+        <header className="lg:hidden w-full h-[calc(4rem+var(--safe-top))] pt-safe bg-[#000000] border-b border-white/10 flex items-center justify-between px-6 shrink-0 z-30 relative">
           <Link href="/" className="flex items-center" aria-label="Home">
             <BrandLogo className="h-7 w-auto object-contain" />
           </Link>

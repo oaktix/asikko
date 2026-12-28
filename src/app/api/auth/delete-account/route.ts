@@ -1,5 +1,5 @@
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
-import { createClient as createAdminSupabase } from "@supabase/supabase-js";
+import { adminSupabase } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 
 export async function POST() {
@@ -11,32 +11,47 @@ export async function POST() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    // Use service role key if available, otherwise fallback to anon key for safety
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-    const supabaseAdmin = createAdminSupabase(supabaseUrl, supabaseServiceKey);
+    const admin = adminSupabase();
 
-    // Delete user profile first
-    await supabaseAdmin.from("profiles").delete().eq("id", user.id);
+    // Deleting a profile cascades to its events and every ticket sold for them.
+    // Never let an organizer erase tickets that belong to other people.
+    const { data: events, error: eventsError } = await admin
+      .from("events")
+      .select("id")
+      .eq("organizer_id", user.id);
+    if (eventsError) throw new Error(eventsError.message);
 
-    // Delete user from auth
-    const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(user.id);
-
-    if (deleteError) {
-      console.error("Auth delete error:", deleteError.message);
-      // Fallback: If service role key was the Anon key, admin.deleteUser fails.
-      // In that case, we at least sign them out and let them know.
-      await supabase.auth.signOut();
-      return NextResponse.json({ success: true, message: "Signed out successfully." });
+    const eventIds = (events ?? []).map((e) => e.id as string);
+    if (eventIds.length > 0) {
+      const { count, error: ticketsError } = await admin
+        .from("tickets")
+        .select("id", { count: "exact", head: true })
+        .in("event_id", eventIds)
+        .neq("buyer_id", user.id);
+      if (ticketsError) throw new Error(ticketsError.message);
+      if ((count ?? 0) > 0) {
+        return NextResponse.json(
+          { error: "Your events have tickets held by other people, so this account can't be deleted automatically. Please contact support." },
+          { status: 409 }
+        );
+      }
     }
 
-    // Sign out completely
-    await supabase.auth.signOut();
+    // Delete the auth user first; profiles.id cascades from auth.users. Deleting
+    // the profile first would leave a signed-in user with no authoritative role.
+    const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
+    if (deleteError) {
+      console.error("Auth delete error:", deleteError.message);
+      return NextResponse.json(
+        { error: "We couldn't delete your account. Please try again or contact support." },
+        { status: 500 }
+      );
+    }
 
+    await supabase.auth.signOut();
     return NextResponse.json({ success: true });
   } catch (error) {
-    const errMessage = error instanceof Error ? error.message : "Unknown error";
-    console.error("Delete account failed:", errMessage);
-    return NextResponse.json({ error: errMessage }, { status: 500 });
+    console.error("Delete account failed:", error instanceof Error ? error.message : error);
+    return NextResponse.json({ error: "We couldn't delete your account. Please try again." }, { status: 500 });
   }
 }

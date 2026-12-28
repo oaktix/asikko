@@ -1,3 +1,4 @@
+import { getSupabasePublishableKey } from "@/lib/supabase/keys";
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
@@ -13,7 +14,7 @@ export async function createClient() {
 
   return createServerClient(
     getValidUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-key',
+    getSupabasePublishableKey(),
     {
       cookies: {
         getAll() {

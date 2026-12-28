@@ -36,7 +36,7 @@ export default async function PricingPage() {
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal="scale" className="text-center mb-16 space-y-3 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF3D1F] tracking-tight">Simple, transparent fees</h1>
-          <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">No setup fees, no monthly costs. We only make money when you do.</p>
+          <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">No setup fees and no monthly costs to sell tickets. Event websites are an optional one-time extra.</p>
         </div>
 
         <div data-reveal className="stagger grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">

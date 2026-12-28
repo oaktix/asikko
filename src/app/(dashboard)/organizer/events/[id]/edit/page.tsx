@@ -36,7 +36,7 @@ export default async function EditEventPage({ params }: EditEventPageProps) {
     .eq("id", user.id)
     .maybeSingle();
 
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   const isAuthorized = event.organizer_id === user.id || role === "admin" || role === "super_admin";
 
   if (!isAuthorized) {

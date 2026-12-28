@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { isQuietRoute } from "./quietRoutes";
 import { BellRing, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import {
@@ -27,6 +29,7 @@ export default function EnableNotificationsPrompt() {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     let cancelled = false;
@@ -45,7 +48,7 @@ export default function EnableNotificationsPrompt() {
     };
   }, []);
 
-  if (!show || dismissed) return null;
+  if (!show || dismissed || isQuietRoute(pathname)) return null;
 
   const handleEnable = async () => {
     setBusy(true);

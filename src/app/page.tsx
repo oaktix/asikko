@@ -454,6 +454,24 @@ export default async function Home() {
               </SpotlightCard>
             </div>
 
+            {/* Newer features, each with its own explainer page */}
+            <div className="mb-24 grid w-full gap-x-10 md:grid-cols-2">
+              {[
+                ["/features/sponsored-tickets", "Sponsored Tickets", "Pay for a block of tickets, then share one link so people can claim them free."],
+                ["/features/event-websites", "Event Websites", "Build a website for your event without code, with tickets built in."],
+                ["/features/website-embed", "Website Embed", "Sell tickets on the site you already have with two lines of HTML."],
+                ["/features/ai-flyer", "AI Flyer Import", "Upload your flyer and let AI fill in the event form."],
+              ].map(([href, title, text]) => (
+                <Link key={href} href={href} className="group flex items-center gap-5 border-t border-white/10 py-6">
+                  <span className="flex-1">
+                    <span className="block font-heading text-lg font-bold text-white group-hover:text-[#FF3D1F]">{title}</span>
+                    <span className="mt-1 block text-sm text-zinc-300">{text}</span>
+                  </span>
+                  <HiArrowRight className="h-5 w-5 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
+            </div>
+
             {/* Asikko Amplify Marketplace Section (Earn by Sharing) */}
             {amplifyCampaigns.length > 0 && (
               <div className="w-full">

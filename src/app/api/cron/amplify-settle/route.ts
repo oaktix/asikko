@@ -8,6 +8,8 @@
  * Auth + service-role pattern mirrors src/app/api/cron/abandoned-checkout.
  * Every notification is best-effort; the settle call never throws.
  */
+import { isCronAuthorized } from "@/lib/cron-auth";
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { settleEndedCampaignConversions, commissionWithdrawableEmail } from "@/lib/referrals";
@@ -15,7 +17,7 @@ import { dispatchNotification } from "@/lib/notifications";
 
 export async function GET(req: Request) {
   // Verify the Vercel cron secret.
-  if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(req.headers.get("authorization"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -33,7 +35,7 @@ export async function GET(req: Request) {
     try {
       const admin = createClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.SUPABASE_SERVICE_ROLE_KEY!,
+        getSupabaseSecretKey(),
       );
 
       const since = new Date(now.getTime() - 15 * 60 * 1000).toISOString(); // last 15 min

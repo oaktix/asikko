@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { X, Minus, Plus, Loader2, ArrowLeft, Mail, User as UserIcon, Phone } from "lucide-react";
 import { createPortal } from "react-dom";
 import TransactpayButton from "../checkout/TransactpayButton";
@@ -8,6 +8,7 @@ import FlexPayPanel from "../checkout/FlexPayPanel";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { resolvePlatformFeePercent } from "@/lib/fees";
+import { useDialogBehavior } from "@/components/ui/useDialogBehavior";
 
 /** A single per-attendee registration question configured on the event. */
 interface RegistrationField {
@@ -74,6 +75,9 @@ interface TicketSelectionModalProps {
 }
 
 export default function TicketSelectionModal({ event, ticketType, user, onClose }: TicketSelectionModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogBehavior(true, onClose, panelRef);
+
   // Per-order min/max. Fall back to [1, 10] when the columns are absent/null.
   const orderMin = Math.max(1, Number(event.order_min) > 0 ? Number(event.order_min) : 1);
   const orderMaxRaw = Number(event.order_max) > 0 ? Number(event.order_max) : 10;
@@ -392,8 +396,8 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           event_id: event.id,
           ticket_type_name: ticketType.name,
           quantity,
-          user_id: checkoutUser.id,
           guest_name: !user ? guestName : undefined,
+          coupon_code: appliedCoupon?.code,
           assignments: buildAssignments(),
         }),
       });
@@ -408,7 +412,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     } finally {
       setFreeLoading(false);
     }
-  }, [user, guestUser, event.id, ticketType.name, quantity, guestName, handleSuccess, buildAssignments]);
+  }, [user, guestUser, event.id, ticketType.name, quantity, guestName, appliedCoupon, handleSuccess, buildAssignments]);
 
   const activeUser = user || guestUser;
 
@@ -420,9 +424,14 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div 
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Checkout for ${event.title}`}
         data-lenis-prevent="true"
-        className="w-full max-w-md p-5 sm:p-7 max-h-[92dvh] overflow-y-auto overflow-x-hidden relative z-10 bg-white dark:bg-[#16181A] border border-zinc-200 dark:border-white/10 rounded-[24px] shadow-2xl text-zinc-800 dark:text-zinc-100"
+        className="overscroll-contain outline-none w-full max-w-md p-5 sm:p-7 max-h-[92dvh] overflow-y-auto overflow-x-hidden relative z-10 bg-white dark:bg-[#16181A] border border-zinc-200 dark:border-white/10 rounded-[24px] shadow-2xl text-zinc-800 dark:text-zinc-100"
       >
         <button aria-label="Close modal" onClick={onClose} className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-white transition-colors cursor-pointer">
           <X className="w-5 h-5" />
@@ -582,7 +591,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   </div>
 
                   {/* Assign toggle */}
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => updateAttendee(i, { assignToSelf: true })}
@@ -686,7 +695,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   <div className="space-y-3">
                     <p className="text-zinc-500 dark:text-zinc-400 text-xs text-center mb-1">Log in or continue as a guest to claim your free ticket.</p>
                     <Link
-                      href={`/login?redirect=/events/${event.slug}`}
+                      href={`/login?next=/events/${event.slug}`}
                       className="w-full block text-center py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-flame-600/10 min-h-[44px] flex items-center justify-center"
                     >
                       Log In / Create Account
@@ -767,7 +776,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   )}
 
                   {flexPayEligible && (
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setPayMethod("full")}
@@ -851,7 +860,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                   {!isGuestMode ? (
                     <div className="space-y-3">
                       <p className="text-zinc-500 dark:text-zinc-400 text-xs text-center mb-1">Log in to track orders or proceed directly as a guest.</p>
-                      <Link href={`/login?redirect=/events/${event.slug}`} className="w-full block text-center py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-flame-600/10 min-h-[44px] flex items-center justify-center">
+                      <Link href={`/login?next=/events/${event.slug}`} className="w-full block text-center py-3.5 rounded-xl bg-flame-600 hover:bg-flame-700 text-white font-bold transition-all cursor-pointer shadow-md shadow-flame-600/10 min-h-[44px] flex items-center justify-center">
                         Log In / Create Account
                       </Link>
                       <button onClick={() => setIsGuestMode(true)} className="w-full text-center py-3.5 rounded-xl bg-zinc-50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-200 font-bold transition-all border border-zinc-200 dark:border-white/10 cursor-pointer min-h-[44px] flex items-center justify-center">

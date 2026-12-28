@@ -14,24 +14,37 @@ import { adminSupabase } from "@/lib/supabase/admin";
  * it server-side. No DB table required.
  */
 
-const OTP_SECRET = process.env.OTP_SECRET || "asikko-otp-secret-fallback";
 const BUCKET_MS = 600000; // 10-minute windows
 
-export function generateOtp(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+/** Never fall back to a known value: anyone could then forge reset codes. */
+function otpSecret(): string {
+  const secret = process.env.OTP_SECRET;
+  if (!secret) throw new Error("OTP_SECRET is not set.");
+  return secret;
 }
 
-export function signOtp(email: string, otp: string): string {
-  const bucket = Math.floor(Date.now() / BUCKET_MS);
-  return crypto.createHmac("sha256", OTP_SECRET).update(`${email}:${otp}:${bucket}`).digest("hex");
+export function generateOtp(): string {
+  return crypto.randomInt(100000, 1000000).toString();
+}
+
+/** A code is bound to its purpose: a signup code can never reset a password. */
+export type OtpPurpose = "verify" | "reset";
+
+export function signOtp(email: string, otp: string, purpose: OtpPurpose): string {
+  return signOtpWithBucket(email, otp, purpose, Math.floor(Date.now() / BUCKET_MS));
 }
 
 /** Valid for the current or immediately previous 10-minute window. */
-export function verifyOtpSignature(email: string, otp: string, signature: string): boolean {
+export function verifyOtpSignature(
+  email: string,
+  otp: string,
+  signature: string,
+  purpose: OtpPurpose,
+): boolean {
   const now = Math.floor(Date.now() / BUCKET_MS);
   const signatureBuf = Buffer.from(signature);
   for (const bucket of [now, now - 1]) {
-    const expected = Buffer.from(signOtpWithBucket(email, otp, bucket));
+    const expected = Buffer.from(signOtpWithBucket(email, otp, purpose, bucket));
     if (expected.length === signatureBuf.length && crypto.timingSafeEqual(expected, signatureBuf)) {
       return true;
     }
@@ -39,8 +52,11 @@ export function verifyOtpSignature(email: string, otp: string, signature: string
   return false;
 }
 
-function signOtpWithBucket(email: string, otp: string, bucket: number): string {
-  return crypto.createHmac("sha256", OTP_SECRET).update(`${email}:${otp}:${bucket}`).digest("hex");
+function signOtpWithBucket(email: string, otp: string, purpose: OtpPurpose, bucket: number): string {
+  return crypto
+    .createHmac("sha256", otpSecret())
+    .update(`${purpose}:${email}:${otp}:${bucket}`)
+    .digest("hex");
 }
 
 function buildOtpEmailHtml(otp: string, purpose: "verify" | "reset"): string {
@@ -154,7 +170,7 @@ export async function sendOtpEmail(opts: {
   );
   if (!sent) return null;
 
-  return { otp, signature: signOtp(email, otp) };
+  return { otp, signature: signOtp(email, otp, purpose) };
 }
 
 /** Simple in-memory sliding-window limiter shared by the auth routes (with heap pruning). */
@@ -193,7 +209,7 @@ export async function findAuthUserIdByEmail(email: string): Promise<string | nul
     const { data: profile } = await adminSupabase()
       .from("profiles")
       .select("id")
-      .ilike("email", target)
+      .eq("email", target)
       .maybeSingle();
 
     if (profile?.id) return profile.id;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 
@@ -73,6 +73,10 @@ export interface WizardProps {
   nextLabel?: React.ReactNode;
   /** Initial step index. Defaults to 0. */
   initialStep?: number;
+  /** Optional second action on the final step, e.g. "Save as draft". */
+  secondaryAction?: { label: React.ReactNode; onClick: () => Promise<void> | void };
+  /** Error from the parent (e.g. a failed save), shown beside the buttons. */
+  externalError?: string | null;
   /** Notified whenever the active step changes. */
   onStepChange?: (index: number) => void;
   /** Extra classes on the outer wrapper. */
@@ -99,14 +103,25 @@ export default function Wizard({
   nextLabel = "Continue",
   initialStep = 0,
   onStepChange,
+  secondaryAction,
+  externalError,
   className,
 }: WizardProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [current, setCurrent] = useState(() =>
     Math.min(Math.max(initialStep, 0), Math.max(steps.length - 1, 0)),
   );
   const [direction, setDirection] = useState(1);
   const [error, setError] = useState<string | null>(null);
+
+  // Dashboards scroll inside <main>, so scroll the wizard itself into view.
+  const shownStep = useRef(current);
+  useEffect(() => {
+    if (shownStep.current === current) return;
+    shownStep.current = current;
+    rootRef.current?.scrollIntoView({ block: "start" });
+  }, [current]);
 
   const step = steps[current];
   const total = steps.length;
@@ -127,6 +142,19 @@ export default function Wizard({
     if (current > 0) goTo(current - 1, -1);
   }, [current, goTo]);
 
+  // Before saving, jump to the first step that still has a problem.
+  const stepsValid = useCallback(() => {
+    for (let i = 0; i < steps.length; i++) {
+      const problem = steps[i].validate?.();
+      if (problem) {
+        if (i !== current) goTo(i, -1);
+        setError(problem);
+        return false;
+      }
+    }
+    return true;
+  }, [steps, current, goTo]);
+
   const next = useCallback(async () => {
     if (submitting) return;
     const err = step?.validate?.();
@@ -138,8 +166,9 @@ export default function Wizard({
       goTo(current + 1, 1);
       return;
     }
+    if (!stepsValid()) return;
     await onComplete();
-  }, [submitting, step, isLast, goTo, current, onComplete]);
+  }, [submitting, step, isLast, goTo, current, onComplete, stepsValid]);
 
   const onFormSubmit = useCallback(
     (e: React.FormEvent) => {
@@ -161,7 +190,7 @@ export default function Wizard({
   };
 
   return (
-    <div className={className}>
+    <div ref={rootRef} className={`scroll-mt-4 ${className ?? ""}`}>
       {/* Progress */}
       <div className="mb-6 flex items-center gap-3">
         {current > 0 && (
@@ -170,7 +199,7 @@ export default function Wizard({
             onClick={back}
             disabled={submitting}
             aria-label="Go back to previous step"
-            className="press grid h-8 w-8 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-50"
+            className="press -ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-50"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -234,9 +263,9 @@ export default function Wizard({
 
       {/* Error region — always present so screen readers announce changes. */}
       <div aria-live="assertive" className="min-h-[1.25rem]">
-        {error && (
-          <p className="mt-3 text-center text-xs font-bold text-flame-500" role="alert">
-            {error}
+        {(error || externalError) && (
+          <p className="mt-3 text-center text-sm font-bold text-flame-500" role="alert">
+            {error || externalError}
           </p>
         )}
       </div>
@@ -260,6 +289,18 @@ export default function Wizard({
           </>
         )}
       </button>
+      {isLast && secondaryAction && (
+        <button
+          type="button"
+          onClick={() => {
+            if (stepsValid()) void secondaryAction.onClick();
+          }}
+          disabled={submitting}
+          className="press mt-3 w-full rounded-xl border border-zinc-300 py-3.5 font-bold text-zinc-700 disabled:opacity-60 dark:border-white/15 dark:text-zinc-200"
+        >
+          {secondaryAction.label}
+        </button>
+      )}
     </div>
   );
 }

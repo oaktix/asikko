@@ -509,7 +509,7 @@ Single Supabase Postgres + Next.js Serverless (Monolith)
 All Phase 1 critical architecture fixes have been implemented directly in the native stack without external Cloudflare dependencies:
 
 - [x] **Step 1 (Critical Financial Fix):**  
-  Created `supabase/migrations/20261021_system_architecture_upgrades.sql` with `ticket_reservations` and `reserve_ticket_inventory` + `claim_ticket_reservation` RPCs. Wired atomic inventory checks into [`checkout/initialize`](file:///c:/Users/Baale%20Cruise/Documents/Asikko/src/app/api/checkout/initialize/route.ts), [`checkout/bachs/initialize`](file:///c:/Users/Baale%20Cruise/Documents/Asikko/src/app/api/checkout/bachs/initialize/route.ts), and the payment webhooks.
+  Created `supabase/migrations/20261021_system_architecture_upgrades.sql` with `ticket_reservations` and `reserve_ticket_inventory` + `claim_ticket_reservation` RPCs. Wired atomic inventory checks into [`checkout/initialize`](file:///c:/Users/Baale%20Cruise/Documents/Asikko/src/app/api/checkout/initialize/route.ts) and the Transactpay webhook.
 - [x] **Step 2 (Scan Concurrency Bug):**  
   Updated [`src/app/api/scan/sync/route.ts`](file:///c:/Users/Baale%20Cruise/Documents/Asikko/src/app/api/scan/sync/route.ts) with `.select("id")` and `updatedRows.length === 0` optimistic lock verification, and added optimistic lock guards to [`src/app/api/tickets/verify/route.ts`](file:///c:/Users/Baale%20Cruise/Documents/Asikko/src/app/api/tickets/verify/route.ts).
 - [x] **Step 3 (Performance & Latency):**  

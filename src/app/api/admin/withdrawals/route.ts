@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -15,13 +16,13 @@ export async function GET(request: Request) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   if (role !== "admin" && role !== "super_admin") {
     return NextResponse.json({ error: "Access denied" }, { status: 403 });
   }
 
   // Use service role to bypass RLS
-  const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
   const query = admin.from("withdrawals").select("id, vendor_id, amount, requested_at, status, processed_at, kind");
   if (status) query.eq("status", status);
   const { data: withdrawals, error } = await query.order("requested_at", { ascending: false });
@@ -83,12 +84,12 @@ export async function POST(request: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   if (role !== "admin" && role !== "super_admin") {
     return NextResponse.json({ error: "Access denied" }, { status: 403 });
   }
 
-  const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
 
   const newStatus = action === "approve" ? "approved" : "rejected";
   const { error } = await admin

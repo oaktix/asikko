@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     // that mismatch made valid scans 404 online ("not found") while the same
     // ticket validated fine OFFLINE against the service-role dataset. We still
     // authorize this specific user for THIS event before returning any data.
-    if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    if (!process.env.SUPABASE_SECRET_KEY) {
       return NextResponse.json(
         { error: "Scanner backend not configured", code: "NO_SERVICE_KEY" },
         { status: 500 }
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
     }
     const admin = createAdminSupabase(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
+      getSupabaseSecretKey()
     );
 
     // 2. Authorize: organizer of this event OR an assigned scanner.
@@ -76,6 +77,7 @@ export async function POST(req: Request) {
         ticket_ref,
         ticket_type,
         status,
+        registration_status,
         scanned_at,
         scanned_by,
         event_id,
@@ -113,6 +115,14 @@ export async function POST(req: Request) {
         error: `This ticket is invalid (${ticket.status})`, 
         code: "INVALID_STATUS",
         ticket 
+      }, { status: 400 });
+    }
+
+    if (ticket.registration_status && ticket.registration_status !== "approved") {
+      return NextResponse.json({
+        error: "This registration hasn't been approved",
+        code: "NOT_APPROVED",
+        ticket
       }, { status: 400 });
     }
 

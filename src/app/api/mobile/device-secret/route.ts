@@ -10,11 +10,10 @@
  *   - rotatable by rotating MOBILE_KEY_SECRET server-side.
  *
  * Env:
- *   MOBILE_KEY_SECRET — preferred server secret for the HMAC. If absent, falls
- *   back to SUPABASE_SERVICE_ROLE_KEY (always present in trusted server runtime)
- *   so the endpoint still issues a stable secret without extra config. If
- *   neither is available the route 503s and the client keeps its local random
- *   secret (graceful — encryption still works, just device-local).
+ *   MOBILE_KEY_SECRET — server secret for the HMAC. Deliberately independent of
+ *   the Supabase keys, so rotating those never invalidates offline data. If it
+ *   is absent the route 503s and the client keeps its local random secret
+ *   (graceful — encryption still works, just device-local).
  *
  * Never cached (no-store) and never logged.
  */
@@ -34,8 +33,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const serverSecret =
-    process.env.MOBILE_KEY_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serverSecret = process.env.MOBILE_KEY_SECRET;
 
   if (!serverSecret) {
     // No server secret configured — client falls back to its local secret.

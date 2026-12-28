@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -26,7 +27,7 @@ export async function GET(req: Request) {
     .select("role")
     .eq("id", user.id)
     .maybeSingle();
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   if (role !== "admin" && role !== "super_admin") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
@@ -36,7 +37,7 @@ export async function GET(req: Request) {
 
   const admin = createAdminSupabase(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   // Build the email map once so vendor/organizer rows carry real addresses.

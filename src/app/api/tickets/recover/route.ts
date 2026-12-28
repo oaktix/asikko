@@ -130,7 +130,7 @@ export async function POST(req: Request) {
 
   const eventTitle = rows[0].events?.title ?? "your event";
   const eventDate = rows[0].events?.start_date
-    ? new Date(rows[0].events.start_date).toLocaleString("en-NG", {
+    ? new Date(rows[0].events.start_date).toLocaleString("en-NG", { timeZone: "Africa/Lagos",
         weekday: "long",
         day: "numeric",
         month: "long",

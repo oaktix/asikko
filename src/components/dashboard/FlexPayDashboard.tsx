@@ -294,7 +294,7 @@ export default function FlexPayDashboard({
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setContinuePlan(null)} />
           <div 
             data-lenis-prevent="true"
-            className="w-full max-w-md p-6 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
+            className="w-full max-w-md p-6 sm:p-8 max-h-[90dvh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
           >
             <button aria-label="Close" onClick={() => setContinuePlan(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
               <X className="w-6 h-6" />
@@ -330,7 +330,7 @@ export default function FlexPayDashboard({
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setRefundPlan(null)} />
           <div 
             data-lenis-prevent="true"
-            className="w-full max-w-md p-6 sm:p-8 max-h-[90vh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
+            className="w-full max-w-md p-6 sm:p-8 max-h-[90dvh] overflow-y-auto overflow-x-hidden relative z-10 bg-white border border-zinc-200 rounded-[24px] shadow-2xl text-zinc-800"
           >
             <button aria-label="Close" onClick={() => setRefundPlan(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600">
               <X className="w-6 h-6" />

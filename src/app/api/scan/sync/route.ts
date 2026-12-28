@@ -82,7 +82,7 @@ export async function POST(req: Request) {
       // ticketId from another event can't be checked in here.
       const { data: ticket } = await admin
         .from("tickets")
-        .select("id, status, scanned_at, scanned_by, event_id")
+        .select("id, status, registration_status, unique_code, scanned_at, scanned_by, event_id")
         .eq("id", ci.ticketId)
         .eq("event_id", eventId)
         .single();
@@ -92,8 +92,14 @@ export async function POST(req: Request) {
         continue;
       }
 
-      // Cancelled / refunded tickets are never valid check-ins.
-      if (ticket.status === "cancelled" || ticket.status === "refunded") {
+      // Cancelled, refunded or unapproved tickets are never valid check-ins, and
+      // neither is a code replaced when the ticket was transferred.
+      if (
+        ticket.status === "cancelled" ||
+        ticket.status === "refunded" ||
+        (ticket.registration_status && ticket.registration_status !== "approved") ||
+        (ci.unique_code && ci.unique_code !== ticket.unique_code)
+      ) {
         results.push({ idempotencyKey: ci.idempotencyKey, status: "invalid" });
         continue;
       }

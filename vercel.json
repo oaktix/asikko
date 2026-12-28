@@ -3,7 +3,12 @@
     {
       "source": "/(.*)",
       "destination": "https://asikko.com/$1",
-      "has": [{ "type": "host", "value": "asikko\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "asikko\\.vercel\\.app"
+        }
+      ],
       "permanent": true
     }
   ],
@@ -23,6 +28,14 @@
     {
       "path": "/api/cron/amplify-settle",
       "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/group-orders",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/waitlist-cleanup",
+      "schedule": "0 4 * * *"
     }
   ]
 }

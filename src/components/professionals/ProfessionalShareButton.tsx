@@ -73,7 +73,7 @@ export default function ProfessionalShareButton({ slug, name }: ProfessionalShar
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="fixed inset-0" onClick={() => setIsOpen(false)} aria-hidden="true" />
-          <div className="relative bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 md:p-8 w-full max-w-md shadow-2xl text-center z-10 animate-in zoom-in-95 duration-200">
+          <div className="modal-panel relative bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 md:p-8 w-full max-w-md shadow-2xl text-center z-10 animate-in zoom-in-95 duration-200">
             {/* Close */}
             <button
               onClick={() => setIsOpen(false)}

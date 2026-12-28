@@ -1,3 +1,4 @@
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -17,7 +18,7 @@ async function authorizeAdmin() {
     .eq("id", user.id)
     .maybeSingle();
 
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   const allowed = role === "admin" || role === "super_admin";
   return { user, allowed, supabase };
 }
@@ -39,7 +40,7 @@ export async function GET() {
 
   const admin = createAdminSupabase(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   // profiles has NO email column — merge emails in from auth.users.
@@ -99,7 +100,7 @@ export async function POST(req: Request) {
 
   const admin = createAdminSupabase(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    getSupabaseSecretKey()
   );
 
   // Fetch current vendor_details (email comes from auth — profiles has none).

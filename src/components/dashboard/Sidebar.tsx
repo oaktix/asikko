@@ -27,6 +27,7 @@ import {
   HiRocketLaunch,
   HiReceiptPercent,
   HiMagnifyingGlass,
+  HiGift,
 } from "react-icons/hi2";
 import { createClient } from "@/lib/supabase/client";
 import { clearAllLocalData } from "@/lib/mobile/security/wipe";
@@ -56,6 +57,7 @@ export function Sidebar({ role }: SidebarProps) {
       { name: "My Tickets", href: "/dashboard/tickets", icon: HiTicket },
       { name: "Orders", href: "/dashboard/orders", icon: HiReceiptPercent },
       { name: "FlexPay", href: "/dashboard/flexpay", icon: HiCreditCard },
+      { name: "Sponsored Tickets", href: "/dashboard/sponsorships", icon: HiGift },
       { name: "Amplify", href: "/dashboard/amplify", icon: HiRocketLaunch },
       { name: "Saved Events", href: "/dashboard/saved", icon: HiHeart },
       { name: "Settings", href: "/dashboard/settings", icon: HiCog6Tooth },

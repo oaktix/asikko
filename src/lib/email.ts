@@ -162,7 +162,7 @@ export async function sendProfessionalInquiryEmail(opts: {
                 </td></tr>` : ""}
                 ${eventDate ? `<tr><td style="padding-bottom:12px;border-top:1px solid #E0DAD0;padding-top:12px;">
                   <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Event Date</p>
-                  <p style="margin:4px 0 0;font-size:14px;color:#1A1A1A;">${new Date(eventDate).toLocaleDateString("en-NG", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
+                  <p style="margin:4px 0 0;font-size:14px;color:#1A1A1A;">${new Date(eventDate).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos", weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
                 </td></tr>` : ""}
                 <tr><td style="border-top:1px solid #E0DAD0;padding-top:12px;">
                   <p style="margin:0;font-size:11px;font-weight:700;color:#7A7570;letter-spacing:1.5px;text-transform:uppercase;">Message</p>
@@ -989,7 +989,7 @@ export async function sendAbandonedCheckoutEmail(opts: {
   } = opts;
 
   const checkoutUrl = `${siteUrl}/events/${eventSlug}`;
-  const formattedDate = new Date(eventDate).toLocaleDateString("en-NG", {
+  const formattedDate = new Date(eventDate).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos",
     weekday: "long", year: "numeric", month: "long", day: "numeric",
   });
   const formattedAmount = amount > 0 ? `₦${amount.toLocaleString()}` : "Free";
@@ -1459,7 +1459,7 @@ export async function sendFlexPayFirstPaymentEmail(opts: {
 }) {
   const { to, recipientName, eventTitle, percent, paid, remaining, deadline, eventBanner } = opts;
   const deadlineText = deadline
-    ? new Date(deadline).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })
+    ? new Date(deadline).toLocaleString("en-NG", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" })
     : "the event start";
   const subject = `You're in! ${eventTitle} is reserved 🎟️`;
   const body = `
@@ -1567,7 +1567,7 @@ export async function sendFlexPayReminderEmail(opts: {
 }) {
   const { to, recipientName, eventTitle, percent, remaining, deadline, windowLabel = "general" } = opts;
   const deadlineText = deadline
-    ? new Date(deadline).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })
+    ? new Date(deadline).toLocaleString("en-NG", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" })
     : "the event start";
   const subject =
     windowLabel === "72h"

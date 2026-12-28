@@ -17,7 +17,7 @@ export default async function NewEventPage() {
     .eq("id", user.id)
     .maybeSingle();
 
-  const role = profile?.role || user.user_metadata?.role;
+  const role = profile?.role;
   if (role !== "vendor" && role !== "admin" && role !== "super_admin") {
     redirect("/dashboard");
   }

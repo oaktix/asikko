@@ -11,6 +11,8 @@
  * Expiry is also enforced lazily on read (the dashboard/continue routes check
  * the deadline), so a daily cron is sufficient.
  */
+import { isCronAuthorized } from "@/lib/cron-auth";
+import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -62,13 +64,13 @@ async function notifyOrganizerReleased(admin: SupabaseClient, plan: PaymentPlan,
 
 export async function GET(req: Request) {
   const authHeader = req.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(authHeader)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const admin = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    getSupabaseSecretKey(),
   );
   const now = new Date();
 
