@@ -5,7 +5,8 @@ import { orderReference } from "@/lib/checkout/quote";
 import { subdomainProblem } from "@/lib/sites/domain";
 import { applyTemplate, siteSchema } from "@/lib/sites/content";
 import { getSitePrice } from "@/lib/sites/price";
-import { registerSubdomain } from "@/lib/sites/vercel";
+import { registerSubdomain, releaseSubdomain } from "@/lib/sites/vercel";
+import { getSlotUsage, siteHasExpired } from "@/lib/sites/slots";
 
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
@@ -19,14 +20,24 @@ export async function POST(req: Request) {
   if (problem) return fail(problem);
 
   const admin = adminSupabase();
-  const { data: site } = await admin.from("event_sites").select("id, paid_at").eq("event_id", owned.event.id).maybeSingle();
-  if (site?.paid_at) return fail("This event's website is already paid for.");
+  const { data: site } = await admin.from("event_sites").select("id, paid_at, subdomain").eq("event_id", owned.event.id).maybeSingle();
+  if (site?.paid_at && site.subdomain) return fail("This event's website is already paid for.");
+
+  if (siteHasExpired(owned.event)) return fail("This event ended more than 60 days ago, so its website can't go online.");
+
+  // Never take payment for a website that couldn't go online.
+  if (!site?.paid_at) {
+    const usage = await getSlotUsage(admin, owned.userId);
+    if (!usage) return fail("Publishing isn't available right now. Your draft is saved, and you haven't been charged.", 503);
+    if (usage.free === 0) return fail("All website places are taken right now. Your draft is saved, and you haven't been charged. Please try again later.", 409);
+  }
 
   // An address someone chose but never paid for shouldn't be blocked for good.
+  // They keep their draft and simply choose again.
   const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
   await admin
     .from("event_sites")
-    .delete()
+    .update({ subdomain: null })
     .eq("subdomain", subdomain)
     .is("paid_at", null)
     .neq("event_id", owned.event.id)
@@ -49,6 +60,9 @@ export async function POST(req: Request) {
     console.error("Site save failed:", error);
     return fail("Couldn't start your website. Please try again.", 500);
   }
+
+  // Paid, but the address was released while the payment was still going through.
+  if (site?.paid_at) return NextResponse.json({ success: true });
 
   const amount = await getSitePrice(admin);
   const reference = orderReference("WEB");
@@ -79,7 +93,7 @@ export async function POST(req: Request) {
   return NextResponse.json({ reference });
 }
 
-/** Save, publish or unpublish. Only for paid websites. */
+/** Save a draft (free), or publish and unpublish (paid websites only). */
 export async function PATCH(req: Request) {
   const body = await req.json().catch(() => ({}));
   const owned = await getOwnedEvent(String(body.event_id ?? ""));
@@ -90,25 +104,30 @@ export async function PATCH(req: Request) {
     .select("id, subdomain, paid_at")
     .eq("event_id", owned.event.id)
     .maybeSingle();
-  if (!site?.paid_at) return fail("Pay for this website to edit it.", 402);
+  const publish = body.action === "publish";
+  if (publish && !(site?.paid_at && site.subdomain)) return fail("Pay for this website to publish it.", 402);
+
+  if (publish && siteHasExpired(owned.event)) return fail("This event ended more than 60 days ago, so its website can't go online.");
 
   const now = new Date().toISOString();
   if (body.action === "unpublish") {
+    if (!site) return fail("There's nothing to unpublish.");
     const { error } = await admin.from("event_sites").update({ published: null, published_at: null, updated_at: now }).eq("id", site.id);
-    return error ? fail("Couldn't unpublish. Please try again.", 500) : NextResponse.json({ success: true });
+    if (error) return fail("Couldn't unpublish. Please try again.", 500);
+    if (site.subdomain) await releaseSubdomain(site.subdomain);
+    return NextResponse.json({ success: true });
   }
 
   const parsed = siteSchema.safeParse(body.content);
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Check your content and try again.");
-  const publish = body.action === "publish";
-  const { error } = await admin
-    .from("event_sites")
-    .update({ draft: parsed.data, updated_at: now, ...(publish ? { published: parsed.data, published_at: now } : {}) })
-    .eq("id", site.id);
+  const values = { draft: parsed.data, updated_at: now, ...(publish ? { published: parsed.data, published_at: now } : {}) };
+  const { error } = site
+    ? await admin.from("event_sites").update(values).eq("id", site.id)
+    : await admin.from("event_sites").insert({ event_id: owned.event.id, ...values });
   if (error) {
     console.error("Site update failed:", error);
     return fail("Couldn't save. Please try again.", 500);
   }
-  const domain = publish ? await registerSubdomain(site.subdomain) : null;
+  const domain = publish && site?.subdomain ? await registerSubdomain(site.subdomain) : null;
   return NextResponse.json({ success: true, domain });
 }

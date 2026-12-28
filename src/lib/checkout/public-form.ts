@@ -12,10 +12,12 @@ export async function loadTicketForm(event: EventRow, embedId?: string): Promise
     ((event.ticket_types ?? []) as (Tier & { description?: string })[]).map(async (t) => {
       const sold = await countSold(admin, event.id, t.name);
       const cap = Number(t.capacity) || 0;
+      const base = unitPrice(t, sold, 1);
       return {
         name: t.name,
         description: t.description || null,
-        price: splitFees(unitPrice(t, sold, 1), percent, event.absorb_fees === true).total,
+        base,
+        price: splitFees(base, percent, event.absorb_fees === true).total,
         soldOut: Boolean(t.is_closed) || (cap > 0 && sold >= cap && !event.enable_waitlist),
       };
     }),

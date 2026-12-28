@@ -55,7 +55,7 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 - **Webhook:** `claim_transaction_fulfillment` lets one worker fulfil a payment and lets a retry resume it. Every branch must be safe to run twice. Payment kinds are told apart by metadata (`is_flexpay`, `is_group_payment`, `is_sponsorship`, `is_site_purchase`).
 - **`/pay/[reference]`** is the hosted payment page for embeds, sponsorships and websites.
 - **Embeds:** `public/embed/v1.js` frames `/embed/[id]`. Middleware sets `frame-ancestors` from `event_embeds.origins`.
-- **Websites:** `<name>.asikko.com` is rewritten to `/sites/<name>` in middleware. `event_sites.paid_at` is the entitlement and only the server may set it.
+- **Websites:** `<name>.asikko.com` is rewritten to `/sites/<name>` in middleware. `event_sites.paid_at` is the entitlement and only the server may set it. Each published site uses one Vercel domain (Hobby allows 50; `VERCEL_DOMAIN_LIMIT=0` means no limit). `api/cron/site-expiry` takes sites offline 60 days after the event.
 - Pages with `data-bare-page` hide the app's tab bar and prompts.
 
 ## Email — `src/lib/email.ts`
