@@ -40,7 +40,7 @@ export default function Page() {
           { q: "Why does only the link show?", a: "Usually the address doesn't match. www and non-www are different websites, and so are http and https. List every version people use. Changes take about a minute." },
           { q: "Does it work with WordPress, Webflow or Squarespace?", a: "It needs a builder that lets you paste HTML with a script tag, which some plans don't allow. If yours removes the script, visitors still see the link. We haven't tested every builder." },
           { q: "Where does payment happen?", a: "On Asikko's payment page in a new tab, or the same window if they prefer. Your website never handles card details." },
-          { q: "My site has a Content Security Policy. What do I add?", a: "Allow https://asikko.com in both script-src and frame-src." },
+          { q: "My site has a Content Security Policy. What do I add?", a: "Allow https://asikko.com and https://www.asikko.com in both script-src and frame-src." },
           { q: "Do guests need an Asikko account?", a: "No. The ticket goes to the email address they enter." },
         ],
         closing: "Your client gets the site they asked for. You skip the ticketing build.",

@@ -6,6 +6,9 @@
   var script = document.currentScript;
   var ORIGIN = script && script.src ? new URL(script.src).origin : "https://asikko.com";
   var READY_TIMEOUT = 10000;
+  // The site may redirect between example.com and www.example.com, so the form can
+  // answer from either. Both are ours; any other origin is ignored.
+  function bare(origin) { return origin.replace("://www.", "://"); }
 
   function mount(box) {
     var id = box.getAttribute("data-asikko-embed");
@@ -24,7 +27,7 @@
     }, READY_TIMEOUT);
 
     function onMessage(e) {
-      if (e.origin !== ORIGIN || e.source !== frame.contentWindow || !e.data) return;
+      if (bare(e.origin) !== bare(ORIGIN) || e.source !== frame.contentWindow || !e.data) return;
       if (e.data.type === "asikko:ready" && !ready) {
         ready = true;
         clearTimeout(timer);
