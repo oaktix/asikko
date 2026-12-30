@@ -106,3 +106,12 @@ Last updated: 2026-12-30.
 - [ ] Check Open Graph and Twitter cards on a real preview (the images are the existing logo).
 - [ ] Event-level JSON-LD `offers` uses the listed tier prices, not the fee-inclusive price a buyer pays (fees are added at checkout unless the organizer absorbs them). Confirm the Google rich-results test accepts the output and decide whether to publish fee-inclusive prices.
 - [ ] The review form for a past trip now sits in the boarding pass footer. Check it on a concluded trip.
+
+## 12. Transport copy and explainer pages (third pass)
+- [x] Event websites explainer (src/app/features/event-websites/page.tsx): intro mentions routes; new "Also on ASIKKO" transport teaser leading to the transport page.
+- [x] Transport explainer (src/app/features/transport-routes/page.tsx): full transport theme section (route line, departure board, boarding pass) via src/components/transport/TransportTheme.tsx. Sample data only, not live departures.
+- [x] Homepage: hero, bands, category rail, "On sale now", "Explore all listings", empty state, Amplify copy, organizer band and archive heading now cover events and routes. Transport added to the features list.
+- [x] Navbar features list: Transport Routes added. Footer: Transport Routes added. Navbar CTA renamed to "Start Selling".
+- [x] Pricing, about page (narrative, pillars, closing CTA), events listing metadata, signup role blurb, ticket recovery intro.
+- [ ] Not yet reviewed: organizer-only pages (intentionally left event-centric), email bodies that say "your event" (generic fallback, fine), and the homepage Event Professionals section.
+- [ ] Browser review of the transport theme on both explainer pages at mobile and desktop widths.

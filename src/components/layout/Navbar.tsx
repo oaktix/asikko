@@ -18,6 +18,7 @@ import {
   HiTicket,
   HiGift,
   HiGlobeAlt,
+  HiTruck,
   HiCodeBracket,
   HiSparkles,
 } from "react-icons/hi2";
@@ -41,7 +42,8 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
     { href: "/features/group-orders", label: "Group Orders", desc: "One order. Split tickets with your whole crew.", Icon: HiUserGroup },
     { href: "/features/ticket-transfers", label: "Ticket Transfers", desc: "Instant secure attendee transfers.", Icon: HiPaperAirplane },
     { href: "/features/sponsored-tickets", label: "Sponsored Tickets", desc: "Pay for a block. Share one free link.", Icon: HiGift },
-    { href: "/features/event-websites", label: "Event Websites", desc: "A website for your event, no code.", Icon: HiGlobeAlt },
+    { href: "/features/transport-routes", label: "Transport Routes", desc: "Daily routes, fares and boarding passes.", Icon: HiTruck },
+  { href: "/features/event-websites", label: "Event Websites", desc: "A website for your event or route, no code.", Icon: HiGlobeAlt },
     { href: "/features/website-embed", label: "Website Embed", desc: "Sell tickets on your own site.", Icon: HiCodeBracket },
     { href: "/features/ai-flyer", label: "AI Flyer Import", desc: "Turn a flyer into an event page.", Icon: HiSparkles },
     { href: "/tickets/recover", label: "Recover Tickets", desc: "Lost your ticket? Instant verification resend.", Icon: HiTicket },
@@ -198,7 +200,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                     : "bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
                 }`}
               >
-                List Your Event
+                Start Selling
               </Link>
             </>
           )}
@@ -320,7 +322,7 @@ export default function Navbar({ theme = "light", user = null }: NavbarProps) {
                   onClick={() => setIsOpen(false)}
                   className="w-full h-12 rounded-full bg-white text-black font-semibold flex items-center justify-center text-sm"
                 >
-                  List Your Event
+                  Start Selling
                 </Link>
                 <Link
                   href="/login"

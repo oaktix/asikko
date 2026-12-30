@@ -7,10 +7,10 @@ import type { Metadata } from 'next';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
   title: "Pricing – ASIKKO",
-  description: "Transparent pricing plans for event organizers.",
+  description: "Transparent pricing for event and transport organizers.",
   openGraph: {
     title: "Pricing – ASIKKO",
-    description: "Transparent pricing plans for event organizers.",
+    description: "Transparent pricing for event and transport organizers.",
     images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
     type: "website",
     url: process.env.NEXT_PUBLIC_SITE_URL
@@ -18,7 +18,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({
   twitter: {
     card: "summary_large_image",
     title: "Pricing – ASIKKO",
-    description: "Transparent pricing plans for event organizers.",
+    description: "Transparent pricing for event and transport organizers.",
     images: ["/logo-header.png"]
   }
 });
@@ -36,14 +36,14 @@ export default async function PricingPage() {
       <main className="flex-1 max-w-5xl mx-auto w-full pt-32 pb-24 px-6 relative">
         <div data-reveal="scale" className="text-center mb-16 space-y-3 animate-fade-up">
           <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-[#FF3D1F] tracking-tight">Simple, transparent fees</h1>
-          <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">No setup fees and no monthly costs to sell tickets. Event websites are an optional one-time extra.</p>
+          <p className="text-zinc-500 text-sm max-w-md mx-auto font-medium">No setup fees and no monthly costs to sell tickets for events or transport routes. Websites are an optional extra.</p>
         </div>
 
         <div data-reveal className="stagger grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {/* Free */}
           <div className="apple-card-glow p-8 flex flex-col justify-between">
             <div>
-              <span className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">For free events</span>
+              <span className="text-[11px] uppercase font-bold text-zinc-400 tracking-wider">For free tickets</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Free</h3>
               <div className="mt-4 mb-6">
                 <span className="text-4xl font-extrabold text-[#FF3D1F]">₦0</span>
@@ -51,7 +51,7 @@ export default async function PricingPage() {
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
               <ul className="space-y-3.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Free events only</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Free tickets only</li>
                 <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Unlimited tickets</li>
                 <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Instant QR delivery</li>
                 <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Basic analytics</li>
@@ -73,7 +73,7 @@ export default async function PricingPage() {
               Most Popular
             </span>
             <div>
-              <span className="text-[11px] uppercase font-bold text-[#FF3D1F] tracking-wider">For paid events</span>
+              <span className="text-[11px] uppercase font-bold text-[#FF3D1F] tracking-wider">For events and routes</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Standard</h3>
               <div className="mt-4 mb-6">
                 <span className="text-4xl font-extrabold text-[#FF3D1F]">4%</span>
@@ -93,7 +93,7 @@ export default async function PricingPage() {
               href="/signup"
               className="press mt-8 w-full py-3.5 rounded-full bg-[#FF3D1F] hover:bg-[#FF3D1F]/90 text-white text-center font-semibold text-sm transition-all shadow-lg shadow-[#FF3D1F]/20"
             >
-              List your event
+              Start selling
             </Link>
           </div>
 

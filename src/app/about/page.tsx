@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const generateMetadata = async (): Promise<Metadata> => ({
   title: "About ASIKKO — The ticketing OS for Africa",
   description:
-    "From Yoruba, asiko means 'the right time.' ASIKKO is the operating system for Africa's events — discovery, ticketing, commerce and marketplace in one.",
+    "From Yoruba, asiko means 'the right time.' ASIKKO is the ticketing operating system for Africa: events, transport routes, websites, payments and check-in in one platform.",
   openGraph: {
     title: "About ASIKKO — The ticketing OS for Africa",
     description: "Every ticket, one operating system. Built from Ibadan for the continent.",
@@ -27,12 +27,12 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 });
 
 const PILLARS = [
-  { emoji: "⏱", name: "Timely", desc: "Every feature exists to help events happen at the right time, with the right people, flawlessly." },
+  { emoji: "⏱", name: "Timely", desc: "Every feature gets people to the right place at the right time, whether that's a gig, a conference or a 6am bus." },
   { emoji: "🌍", name: "African-born", desc: "Built from Ibadan for the continent. Our roots are our superpower, not a limitation." },
   { emoji: "🐼", name: "Community", desc: "Pandas are social, memorable and beloved everywhere. So is ASIKKO — the platform your city can't stop talking about." },
-  { emoji: "⚡", name: "Electric", desc: "We power the charged energy between a crowd and a stage, a vendor and a brief, a professional and an opportunity." },
-  { emoji: "🏗", name: "Infrastructure", desc: "Not just a ticketing app. The operating system — discovery, management, commerce, CRM and marketplace, all in one." },
-  { emoji: "🎯", name: "Precision", desc: "Sharp tools for professionals. Smooth flows for attendees. No friction between a great idea and a great event." },
+  { emoji: "⚡", name: "Electric", desc: "We power the charged energy between a crowd and a stage, a passenger and a departure, a vendor and a brief." },
+  { emoji: "🏗", name: "Infrastructure", desc: "The operating system for every kind of ticket: events, transport, websites, payments and check-in, all in one." },
+  { emoji: "🎯", name: "Precision", desc: "Sharp tools for organizers and operators. Smooth flows for buyers. No friction between a great idea and a sold seat." },
 ];
 
 const VOICE = [
@@ -59,7 +59,7 @@ export default async function AboutPage() {
               The ticketing OS for Africa
             </span>
             <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#F5F0E8] md:text-6xl">
-              The right time for <span className="text-[#FF3D1F]">every event.</span>
+              The right time for <span className="text-[#FF3D1F]">every ticket.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#F5F0E8]/70 md:text-lg">
               From Yoruba, <em className="not-italic font-semibold text-[#F5F0E8]">asiko</em> means{" "}
@@ -75,10 +75,11 @@ export default async function AboutPage() {
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF3D1F]">Origin</h2>
             <h3 className="mt-2 font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Why ASIKKO.</h3>
             <p className="mt-6 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 md:text-lg">
-              Every great event is an <em className="not-italic font-semibold text-zinc-900 dark:text-zinc-100">asiko</em> —
+              Every great gathering, and every journey, is an <em className="not-italic font-semibold text-zinc-900 dark:text-zinc-100">asiko</em>:
               a window of time that brings people, culture and energy together. ASIKKO is the platform that makes that
-              possible, at scale, across Africa and beyond. Not just a ticketing app — the operating system for the
-              continent&apos;s events: discovery, management, commerce, CRM and marketplace, all in one.
+              possible, at scale, across Africa. It started with events and now sells every kind of ticket: concerts and
+              conferences, daily transport routes, your own website and the check-in at the door. One operating system for the
+              continent&apos;s tickets.
             </p>
           </Reveal>
 
@@ -116,7 +117,7 @@ export default async function AboutPage() {
                 <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 md:text-base">
                   Our panda isn&apos;t cute for cute&apos;s sake. KKo — named from the double-KK — is calm, confident and
                   always in the right place at the right time. KKo&apos;s eyes burn flame-red: a panda who&apos;s seen a
-                  thousand incredible events and is ready to run the next one.
+                  thousand incredible events and journeys and is ready to run the next one.
                 </p>
               </div>
             </div>
@@ -138,22 +139,22 @@ export default async function AboutPage() {
 
           {/* CTA */}
           <Reveal as="section" className="rounded-3xl bg-[#FF3D1F] p-8 text-center text-white md:p-12">
-            <h2 className="font-heading text-3xl font-extrabold">Ready to host your next event?</h2>
+            <h2 className="font-heading text-3xl font-extrabold">Ready to sell your next ticket?</h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/80">
-              Join the organisers using ASIKKO to fill rooms, stadiums and everything in between.
+              Join the organizers and operators using ASIKKO to fill rooms, stadiums and every seat on the timetable.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-4">
               <Link
                 href="/signup"
                 className="press rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0D0D0D] transition-colors hover:bg-zinc-100"
               >
-                List your event
+                Start selling
               </Link>
               <Link
                 href="/events"
                 className="press flex items-center gap-1.5 rounded-xl border border-white/30 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
               >
-                Browse events <ArrowRight className="h-4 w-4" />
+                Browse listings <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </Reveal>

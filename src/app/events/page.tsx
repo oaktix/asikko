@@ -9,10 +9,10 @@ import type { Metadata } from "next";
 
 export const generateMetadata = async (): Promise<Metadata> => ({
   title: "Discover Events – ASIKKO",
-  description: "Explore live events, concerts, festivals, and more across Nigeria.",
+  description: "Find live events and daily transport routes across Nigeria, with tickets in seconds.",
   openGraph: {
     title: "Discover Events – ASIKKO",
-    description: "Explore live events, concerts, festivals, and more across Nigeria.",
+    description: "Find live events and daily transport routes across Nigeria, with tickets in seconds.",
     images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
     type: "website",
     url: process.env.NEXT_PUBLIC_SITE_URL,
@@ -20,7 +20,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({
   twitter: {
     card: "summary_large_image",
     title: "Discover Events – ASIKKO",
-    description: "Explore live events, concerts, festivals, and more across Nigeria.",
+    description: "Find live events and daily transport routes across Nigeria, with tickets in seconds.",
     images: ["/logo-header.png"],
   },
 });
@@ -96,7 +96,7 @@ export default async function DiscoverEvents({
                 Discover Events
               </h1>
               <p className="text-[#8D969E] text-base max-w-xl">
-                Explore concerts, festivals, conferences, and culture happening across Nigeria.
+                Concerts, festivals, conferences and culture, plus scheduled routes, all in one place.
               </p>
             </div>
 

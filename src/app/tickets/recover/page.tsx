@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Recover Tickets – ASIKKO",
   description:
-    "Lost your ASIKKO tickets? Pick your event, enter the email you paid with, and we'll resend them.",
+    "Lost your ASIKKO tickets? Pick your event or route, enter the email you paid with, and we'll resend them.",
 };
 
 export default async function TicketRecoveryPage() {

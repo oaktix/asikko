@@ -357,14 +357,14 @@ export default async function Home() {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
                 <div>
                   <span className="text-xs font-bold font-heading uppercase tracking-wider text-[#FF3D1F] mb-1.5 block">
-                    Curated Lineups
+                    Find your ticket
                   </span>
                   <h2 className="text-3xl sm:text-4xl font-black font-heading text-black tracking-tight">
-                    Browse by category
+                    Browse events by category
                   </h2>
                 </div>
                 <p className="text-zinc-500 text-sm mt-2 sm:mt-0 font-medium">
-                  Whatever moves you, it&apos;s here.
+                  Whatever moves you, it&apos;s here. Looking for a ride? See transport routes too.
                 </p>
               </div>
 
@@ -394,10 +394,10 @@ export default async function Home() {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                 <div>
                   <span className="text-xs font-bold font-heading uppercase tracking-wider text-[#FF3D1F] mb-1.5 block">
-                    Happening Soon
+                    Coming up
                   </span>
                   <h2 className="text-3xl sm:text-4xl font-black font-heading text-black tracking-tight">
-                    Trending now
+                    On sale now
                   </h2>
                 </div>
                 <Link
@@ -418,16 +418,16 @@ export default async function Home() {
                     href="/events"
                     className="px-8 py-3.5 rounded-full bg-black hover:bg-zinc-800 text-white font-bold text-sm transition-all active:scale-[0.98] flex items-center gap-2 group cursor-pointer shadow-lg"
                   >
-                    Explore All Events
+                    Explore all listings
                     <HiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               ) : (
                 <div className="w-full text-center py-20 px-6 bg-white border border-black/[0.08] rounded-[20px] shadow-sm">
                   <HiTicket className="w-12 h-12 text-zinc-300 mx-auto mb-3" />
-                  <h3 className="text-lg font-bold text-zinc-900">Nothing on the calendar yet.</h3>
+                  <h3 className="text-lg font-bold text-zinc-900">Nothing on sale yet.</h3>
                   <p className="text-zinc-500 text-sm mt-1 max-w-sm mx-auto">
-                    Check back soon, or become an organizer and be the first to light up the lineup.
+                    Check back soon, or become an organizer and put your first event or route on sale.
                   </p>
                 </div>
               )}
@@ -526,7 +526,8 @@ export default async function Home() {
             <div className="mb-24 grid w-full gap-x-10 md:grid-cols-2">
               {[
                 ["/features/sponsored-tickets", "Sponsored Tickets", "Pay for a block of tickets, then share one link so people can claim them free."],
-                ["/features/event-websites", "Event Websites", "Build a website for your event without code, with tickets built in."],
+                ["/features/transport-routes", "Transport Routes", "Daily coaches, shuttles and ferries. Fares and seats per trip, with a boarding pass for every passenger."],
+                ["/features/event-websites", "Event Websites", "Build a website for your event or route without code, with tickets built in."],
                 ["/features/website-embed", "Website Embed", "Sell tickets on the site you already have with two lines of HTML."],
                 ["/features/ai-flyer", "AI Flyer Import", "Upload your flyer and let AI fill in the event form."],
               ].map(([href, title, text]) => (
@@ -552,7 +553,7 @@ export default async function Home() {
                       Earn with every ticket you inspire.
                     </h2>
                     <p className="text-[#8D969E] text-sm mt-1.5">
-                      Share the events you love and earn real cash on every attendee you bring through the door.
+                      Share the events and routes you love and earn real cash on every ticket holder you bring through the door.
                     </p>
                   </div>
                   <Link
@@ -590,13 +591,13 @@ export default async function Home() {
               <div className="rounded-[20px] bg-white border border-black/[0.08] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-5 gap-10 items-center shadow-sm">
                 <div className="lg:col-span-3 space-y-6">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-bold text-zinc-800 uppercase tracking-wide">
-                    For Event Organisers
-                  </span>
+                  For organizers
+                </span>
                   <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-black tracking-tight leading-tight">
                     Sell tickets in minutes. Get paid in hours.
                   </h2>
                   <p className="text-zinc-600 text-base leading-relaxed max-w-lg">
-                    List your event, configure custom tiers, and start selling across Nigeria in minutes. Rapid settlements, cryptographically verified QR scanning at the gate, and full financial telemetry from one workspace.
+                    Sell event tickets or transport seats in minutes. Set up an event or a daily route, configure tiers or fares, and start selling across Nigeria. Rapid settlements, QR scanning at the gate, and full financial telemetry from one workspace.
                   </p>
 
                   <div className="flex flex-wrap gap-4 pt-2">
@@ -604,7 +605,7 @@ export default async function Home() {
                       href="/signup"
                       className="px-8 py-3.5 rounded-full bg-black hover:bg-zinc-800 text-white font-bold text-sm transition-all active:scale-[0.98] shadow-md cursor-pointer"
                     >
-                      List your event
+                      Start selling
                     </Link>
                     <Link
                       href="/login"
@@ -662,10 +663,10 @@ export default async function Home() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                   <div>
                     <h2 className="text-2xl font-bold font-heading text-zinc-500 tracking-tight">
-                      Past Events Archive
+                      Past listings
                     </h2>
                     <p className="text-zinc-400 text-sm mt-1">
-                      Relive the moments that brought everyone together.
+                      Relive the events that brought everyone together, and the routes that got them there.
                     </p>
                   </div>
                   <Link

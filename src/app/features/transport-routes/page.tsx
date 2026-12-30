@@ -1,5 +1,6 @@
 import { BadgeCheck, Bus, CalendarClock, Clock, Lock, QrCode, Ticket, Undo2, Users } from "lucide-react";
 import FeaturePage, { featureMetadata } from "../FeaturePage";
+import { TransportThemeFull } from "@/components/transport/TransportTheme";
 
 export const metadata = featureMetadata(
   "Transport tickets: daily departures and boarding passes | ASIKKO",
@@ -44,6 +45,10 @@ export default function Page() {
         ],
         closing: "Your timetable, your fares, your seats. Passengers board with a pass on their phone.",
       }}
-    />
+    >
+      <section className="scroll-mt-28">
+        <TransportThemeFull />
+      </section>
+    </FeaturePage>
   );
 }

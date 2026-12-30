@@ -11,7 +11,7 @@ import {
 type RoleKey = "user" | "vendor" | "professional";
 
 const ROLES: { key: RoleKey; icon: React.ElementType; label: string; blurb: string }[] = [
-  { key: "user", icon: User, label: "Attendee", blurb: "Discover events & buy tickets" },
+  { key: "user", icon: User, label: "Attendee", blurb: "Find events and routes, buy tickets" },
   { key: "vendor", icon: Store, label: "Organizer", blurb: "Sell tickets & run events" },
   { key: "professional", icon: Briefcase, label: "Professional", blurb: "Get hired for events" },
 ];

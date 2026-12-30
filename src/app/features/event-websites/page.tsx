@@ -5,11 +5,12 @@ import FeaturePage, { featureMetadata } from "../FeaturePage";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { DEFAULT_SITE_PRICE, getSitePrice } from "@/lib/sites/price";
 import { sitesRootDomain } from "@/lib/sites/domain";
+import { TransportThemeTeaser } from "@/components/transport/TransportTheme";
 
 export const dynamic = "force-dynamic";
 export const metadata = featureMetadata(
   "Event Websites — A website for your event | ASIKKO",
-  "Build a website for your event without code, with its own web address and ticket sales built in.",
+  "Build a website for your event or transport route without code, with its own web address and ticket sales built in.",
 );
 
 export default async function Page() {
@@ -28,7 +29,7 @@ export default async function Page() {
         icon: Globe,
         headline: "Your event deserves",
         highlight: "its own website.",
-        intro: `Build it without code, sell tickets on it, and share an address like your-event.${root}.`,
+        intro: `Build it without code, sell tickets on it, and share an address like your-event.${root}. Running a daily route? It works for transport too.`,
         badge: `${price} per event`,
         cta: { href: "/organizer/events", label: "Build yours free" },
         steps: [
@@ -70,6 +71,9 @@ export default async function Page() {
         <p className="mt-10 text-center">
           <Link href="/templates" className="inline-flex min-h-11 items-center font-bold underline">See all templates</Link>
         </p>
+      </section>
+      <section className="scroll-mt-28">
+        <TransportThemeTeaser />
       </section>
     </FeaturePage>
   );
