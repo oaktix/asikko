@@ -72,9 +72,11 @@ interface TicketSelectionModalProps {
     email: string;
   } | null;
   onClose: () => void;
+  /** The chosen departure for route events. Null for ordinary events. */
+  departure?: { id: string; label: string } | null;
 }
 
-export default function TicketSelectionModal({ event, ticketType, user, onClose }: TicketSelectionModalProps) {
+export default function TicketSelectionModal({ event, ticketType, user, onClose, departure = null }: TicketSelectionModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(true, onClose, panelRef);
 
@@ -212,8 +214,10 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
   const flexTotal = Math.round((flexBase + flexFee) * 100) / 100;
   const flexMin = Math.round(flexTotal * 0.3 * 100) / 100;
   const eventNotStarted = event.start_date ? new Date(event.start_date) > new Date() : true;
+  // FlexPay and departures don't mix yet: the server refuses route installments.
   const flexPayEligible =
     Boolean(user) &&
+    !departure &&
     event.allow_flexpay !== false &&
     ticketType.flexpay_available !== false &&
     flexTotal > 0 &&
@@ -382,6 +386,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     }
   }, [guestEmail, guestName, guestPhone]);
 
+  const departureId = departure?.id ?? null;
   const handleClaimFree = useCallback(async () => {
     const checkoutUser = user || guestUser;
     if (!checkoutUser) return;
@@ -399,6 +404,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
           guest_name: !user ? guestName : undefined,
           coupon_code: appliedCoupon?.code,
           assignments: buildAssignments(),
+          departure_id: departureId ?? undefined,
         }),
       });
       const data = await res.json();
@@ -412,7 +418,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
     } finally {
       setFreeLoading(false);
     }
-  }, [user, guestUser, event.id, ticketType.name, quantity, guestName, appliedCoupon, handleSuccess, buildAssignments]);
+  }, [user, guestUser, event.id, ticketType.name, quantity, guestName, appliedCoupon, handleSuccess, buildAssignments, departureId]);
 
   const activeUser = user || guestUser;
 
@@ -438,7 +444,10 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
         </button>
  
         <div className="mb-6">
-          <p className="text-xs text-flame-600 font-bold uppercase tracking-widest mb-1">{event.title}</p>
+            <p className="text-xs text-flame-600 font-bold uppercase tracking-widest mb-1">{event.title}</p>
+            {departure && (
+              <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1">Departure: {departure.label}</p>
+            )}
           <h2 className="text-2xl font-bold font-heading text-zinc-900 dark:text-white">Checkout</h2>
         </div>
 
@@ -849,6 +858,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose 
                         user_id: activeUser.id,
                         guest_name: !user ? guestName : undefined,
                         assignments: buildAssignments(),
+                        departure_id: departure?.id ?? null,
                       }}
                       onSuccess={handleSuccess}
                       onClose={() => console.log('Payment closed')}

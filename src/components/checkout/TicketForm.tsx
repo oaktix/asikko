@@ -19,9 +19,18 @@ export interface TicketFormField {
   required: boolean;
   options?: string[];
 }
+/** A route departure the buyer can pick. Null closedMessage means it can be bought. */
+export interface TicketFormDeparture {
+  id: string;
+  label: string;
+  closedMessage: string | null;
+  tiers: TicketFormTier[];
+}
 export interface TicketFormProps {
   eventId: string;
   tiers: TicketFormTier[];
+  /** Route events: pick a departure first, then a fare on it. */
+  departures?: TicketFormDeparture[] | null;
   fields: TicketFormField[];
   orderMin: number;
   orderMax: number;
@@ -40,7 +49,14 @@ const HOLD_MS = 15 * 60_000;
 
 /** Compact guest checkout used by website embeds and event websites. */
 export default function TicketForm(p: TicketFormProps) {
-  const [tier, setTier] = useState<string | null>(() => p.tiers.find((t) => !t.soldOut)?.name ?? null);
+  const firstOpenDeparture = p.departures?.find((d) => !d.closedMessage) ?? p.departures?.[0] ?? null;
+  const [departureId, setDepartureId] = useState<string | null>(() => firstOpenDeparture?.id ?? null);
+  const departure = p.departures ? (p.departures.find((d) => d.id === departureId) ?? null) : null;
+  const tiers = p.departures ? (departure?.tiers ?? []) : p.tiers;
+  const [tier, setTier] = useState<string | null>(() => {
+    const start = p.departures ? (firstOpenDeparture?.tiers ?? []) : p.tiers;
+    return start.find((t) => !t.soldOut)?.name ?? null;
+  });
   const [quantity, setQuantity] = useState(p.orderMin);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -65,6 +81,7 @@ export default function TicketForm(p: TicketFormProps) {
   }, [order]);
 
   if (p.closedMessage) return <Notice title={p.closedMessage} />;
+  if (p.departures && p.departures.length === 0) return <Notice title="No departures on sale right now" />;
   if (!tier) return <Notice title="Sold out" />;
   if (done || status === "paid") {
     return (
@@ -138,7 +155,7 @@ export default function TicketForm(p: TicketFormProps) {
     );
   }
 
-  const selected = p.tiers.find((t) => t.name === tier)!;
+  const selected = tiers.find((t) => t.name === tier)!;
 
   const base = selected.base ?? selected.price;
   const subtotal = base * quantity;
@@ -173,6 +190,7 @@ export default function TicketForm(p: TicketFormProps) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (p.demo) return setError("This is a preview, so nothing was sent.");
+    if (p.departures && !departure) return setError("Choose a departure to continue.");
     setBusy(true);
     setError(null);
     const id = requestId ?? crypto.randomUUID();
@@ -185,6 +203,7 @@ export default function TicketForm(p: TicketFormProps) {
       guest_name: name,
       request_id: id,
       embed_id: p.embedId,
+      departure_id: departure?.id,
       coupon_code: coupon?.code,
       assignments: Array.from({ length: quantity }, (_, i) => ({ self: true, registration: answers[i] ?? {} })),
     });
@@ -210,10 +229,43 @@ export default function TicketForm(p: TicketFormProps) {
 
   return (
     <form onSubmit={submit} className="space-y-5 text-left">
+      {p.departures && (
+        <fieldset>
+          <legend className="text-sm font-bold">Choose a departure</legend>
+          <div className="mt-2 space-y-2">
+            {p.departures.map((d) => (
+              <label
+                key={d.id}
+                className={`flex min-h-14 items-center gap-3 rounded-xl border p-3 ${
+                  d.closedMessage ? "opacity-50" : "cursor-pointer"
+                } ${departureId === d.id ? "border-[var(--form-accent,#FF3D1F)] bg-[color-mix(in_srgb,var(--form-accent,#FF3D1F)_7%,white)]" : "border-zinc-300 bg-white"}`}
+              >
+                <input
+                  type="radio"
+                  name="departure"
+                  checked={departureId === d.id}
+                  disabled={Boolean(d.closedMessage)}
+                  onChange={() =>
+                    change(() => {
+                      setDepartureId(d.id);
+                      setTier(d.tiers.find((t) => !t.soldOut)?.name ?? null);
+                    })
+                  }
+                  className="h-5 w-5 accent-[var(--form-accent,#FF3D1F)]"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold">{d.label}</span>
+                  {d.closedMessage && <span className="block text-xs text-zinc-600">{d.closedMessage}</span>}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <fieldset>
         <legend className="text-sm font-bold">Choose a ticket</legend>
         <div className="mt-2 space-y-2">
-          {p.tiers.map((t) => (
+          {tiers.map((t) => (
             <label
               key={t.name}
               className={`flex min-h-14 items-center gap-3 rounded-xl border p-3 ${

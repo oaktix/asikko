@@ -4,9 +4,9 @@ import { getOwnedEvent } from "@/lib/organizer/access";
 import { orderReference } from "@/lib/checkout/quote";
 import { subdomainProblem } from "@/lib/sites/domain";
 import { applyTemplate, siteSchema } from "@/lib/sites/content";
-import { getSitePrice } from "@/lib/sites/price";
+import { getRecurringSitePrice, getSitePrice } from "@/lib/sites/price";
 import { registerSubdomain, releaseSubdomain } from "@/lib/sites/vercel";
-import { getSlotUsage, siteHasExpired } from "@/lib/sites/slots";
+import { getSlotUsage, siteHasExpired, siteIsExpired } from "@/lib/sites/slots";
 
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
@@ -64,7 +64,9 @@ export async function POST(req: Request) {
   // Paid, but the address was released while the payment was still going through.
   if (site?.paid_at) return NextResponse.json({ success: true });
 
-  const amount = await getSitePrice(admin);
+  // Route events (with departures) buy the one-year plan. The client never picks it.
+  const recurring = owned.event.has_departures === true;
+  const amount = recurring ? await getRecurringSitePrice(admin) : await getSitePrice(admin);
   const reference = orderReference("WEB");
   const { error: txError } = await admin.from("transactions").insert({
     reference,
@@ -77,11 +79,12 @@ export async function POST(req: Request) {
     status: "pending",
     payment_channel: JSON.stringify({
       is_site_purchase: true,
+      plan: recurring ? "recurring" : "event",
       site_id: saved.id,
       email: owned.email,
       user_id: owned.userId,
       event_title: owned.event.title,
-      title: "Event website",
+      title: recurring ? "Route website (1 year)" : "Event website",
       detail: owned.event.title,
       return_path: `/organizer/events/${owned.event.id}/website`,
     }),
@@ -101,13 +104,19 @@ export async function PATCH(req: Request) {
   const admin = adminSupabase();
   const { data: site } = await admin
     .from("event_sites")
-    .select("id, subdomain, paid_at")
+    .select("id, subdomain, paid_at, plan, entitlement_until")
     .eq("event_id", owned.event.id)
     .maybeSingle();
   const publish = body.action === "publish";
   if (publish && !(site?.paid_at && site.subdomain)) return fail("Pay for this website to publish it.", 402);
 
-  if (publish && siteHasExpired(owned.event)) return fail("This event ended more than 60 days ago, so its website can't go online.");
+  if (publish && site && siteIsExpired(site, owned.event)) {
+    return fail(
+      site.plan === "recurring"
+        ? "Your route website's year has run out. Renew it to put it back online."
+        : "This event ended more than 60 days ago, so its website can't go online.",
+    );
+  }
 
   const now = new Date().toISOString();
   if (body.action === "unpublish") {

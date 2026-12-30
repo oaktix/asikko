@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import TicketSelectionModal from "./TicketSelectionModal";
 import GroupTicketFlow from "./GroupTicketFlow";
 import Celebrate from "@/components/ui/Celebrate";
+import DepartureBoard, { type BoardDeparture } from "@/components/transport/DepartureBoard";
 import PostPurchaseRecModal, {
   type PostPurchaseRec,
 } from "@/components/pulse/PostPurchaseRecModal";
@@ -53,10 +54,13 @@ interface EventDetailsClientProps {
     id: string;
     email: string;
   } | null;
+  /** Route events: the scheduled departures to pick from. Replaces the ticket cards. */
+  departures?: BoardDeparture[] | null;
 }
 
-export default function EventDetailsClient({ event, user }: EventDetailsClientProps) {
+export default function EventDetailsClient({ event, user, departures = null }: EventDetailsClientProps) {
   const [selectedTicket, setSelectedTicket] = useState<TicketType | null>(null);
+  const [selectedDeparture, setSelectedDeparture] = useState<BoardDeparture | null>(null);
   const [groupTicket, setGroupTicket] = useState<TicketType | null>(null);
   const searchParams = useSearchParams();
 
@@ -132,6 +136,15 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
         </div>
       )}
 
+      {departures ? (
+        <DepartureBoard
+          departures={departures}
+          onSelect={(departure, tier) => {
+            setSelectedDeparture(departure);
+            setSelectedTicket(tier as TicketType);
+          }}
+        />
+      ) : (
       <div className="grid grid-cols-1 gap-4">
         {ticketTypes.map((ticket: TicketType, idx: number) => {
           const isClosed = ticket.is_closed === true;
@@ -310,13 +323,18 @@ export default function EventDetailsClient({ event, user }: EventDetailsClientPr
           );
         })}
       </div>
+      )}
 
       {selectedTicket && (
         <TicketSelectionModal 
           event={event}
           ticketType={selectedTicket}
           user={user}
-          onClose={() => setSelectedTicket(null)}
+          departure={selectedDeparture ? { id: selectedDeparture.id, label: `${new Date(selectedDeparture.departs_at).toLocaleString("en-GB", { timeZone: "Africa/Lagos", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} (WAT)` } : null}
+          onClose={() => {
+            setSelectedTicket(null);
+            setSelectedDeparture(null);
+          }}
         />
       )}
 

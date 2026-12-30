@@ -26,7 +26,17 @@ export default async function MyTicketsPage() {
         end_date,
         venue_details,
         slug,
-        featured_image
+        featured_image,
+        has_departures,
+        cancellation_policy,
+        cancel_until_minutes,
+        route_origin,
+        route_destination
+      ),
+      event_departures:departure_id (
+        departs_at,
+        boards_at,
+        status
       )
     `)
     .or(`buyer_id.eq.${user.id},holder_id.eq.${user.id}`)
@@ -74,11 +84,26 @@ export default async function MyTicketsPage() {
     }
   }
 
+  // Latest cancellation request per ticket, so the card shows where it stands.
+  const refundByTicket: Record<string, string> = {};
+  if (ticketIds.length > 0) {
+    const { data: refunds } = await supabase
+      .from("ticket_refund_requests")
+      .select("ticket_id, status, created_at")
+      .in("ticket_id", ticketIds)
+      .eq("source", "buyer")
+      .order("created_at", { ascending: false });
+    for (const r of refunds ?? []) {
+      if (r.ticket_id && !(r.ticket_id in refundByTicket)) refundByTicket[r.ticket_id] = r.status;
+    }
+  }
+
   const initialRecord = {
     id: `tickets:${user.id}`,
     items: heldTickets,
     orders,
     pendingByTicket,
+    refundByTicket,
   };
 
   return (

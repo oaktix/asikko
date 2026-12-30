@@ -68,6 +68,10 @@ export async function POST(req: Request) {
     .eq("id", eventId)
     .maybeSingle();
   if (!event) return NextResponse.json({ error: "Event not found" }, { status: 404 });
+  // Group orders price from the event's own tiers, which routes don't use.
+  if (event.has_departures) {
+    return NextResponse.json({ error: "Group buying isn't available for departures yet." }, { status: 400 });
+  }
 
   const tier = (event.ticket_types ?? []).find((t: { name?: string }) => t.name === ticketType);
   if (!tier) return NextResponse.json({ error: "Ticket tier not found" }, { status: 404 });

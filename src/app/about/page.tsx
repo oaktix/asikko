@@ -8,20 +8,20 @@ import Reveal from "@/components/ui/Reveal";
 import type { Metadata } from "next";
 
 export const generateMetadata = async (): Promise<Metadata> => ({
-  title: "About ASIKKO — Africa's Event Operating System",
+  title: "About ASIKKO — The ticketing OS for Africa",
   description:
     "From Yoruba, asiko means 'the right time.' ASIKKO is the operating system for Africa's events — discovery, ticketing, commerce and marketplace in one.",
   openGraph: {
-    title: "About ASIKKO — Africa's Event Operating System",
-    description: "The right time for every event. Built from Ibadan for the continent.",
+    title: "About ASIKKO — The ticketing OS for Africa",
+    description: "Every ticket, one operating system. Built from Ibadan for the continent.",
     images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
     type: "website",
     url: process.env.NEXT_PUBLIC_SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "About ASIKKO — Africa's Event Operating System",
-    description: "The right time for every event. Built from Ibadan for the continent.",
+    title: "About ASIKKO — The ticketing OS for Africa",
+    description: "Every ticket, one operating system. Built from Ibadan for the continent.",
     images: ["/logo-header.png"],
   },
 });
@@ -56,7 +56,7 @@ export default async function AboutPage() {
           <div className="absolute left-1/2 top-1/3 -z-0 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF3D1F]/15 blur-[120px]" />
           <div className="relative z-10 mx-auto max-w-3xl stagger">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF3D1F]/30 bg-[#FF3D1F]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#FF3D1F]">
-              Africa&apos;s Event Operating System
+              The ticketing OS for Africa
             </span>
             <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-[#F5F0E8] md:text-6xl">
               The right time for <span className="text-[#FF3D1F]">every event.</span>

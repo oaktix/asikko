@@ -25,6 +25,7 @@ import {
   issueTicket,
 } from "@/lib/orders/issue";
 import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
+import { formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 import { dispatchNotification } from "@/lib/notifications";
 import { resolveGuestAccount } from "@/lib/admin/users";
 import { fulfilSponsorship } from "@/lib/sponsorships/fulfil";
@@ -590,7 +591,12 @@ async function fulfilTransaction(
     dbEvent = eventData;
     if (dbEvent) {
       eventTitle = dbEvent.title || eventTitle;
-      if (dbEvent.start_date) {
+      const { data: departure } = dbTx.departure_id
+        ? await supabase.from("event_departures").select("departs_at").eq("id", dbTx.departure_id).maybeSingle()
+        : { data: null };
+      if (departure?.departs_at) {
+        eventDateText = `${formatDepartureDay(departure.departs_at)}, departs ${formatDepartureTime(departure.departs_at)} (WAT)`;
+      } else if (dbEvent.start_date) {
         eventDateText = new Date(dbEvent.start_date).toLocaleString("en-US", { timeZone: "Africa/Lagos",
           weekday: "long",
           year: "numeric",
@@ -726,6 +732,7 @@ async function fulfilTransaction(
         holder_name: holder.holder_name,
         holder_email: holder.holder_email,
         registration: assignments[i]?.registration ?? {},
+        departure_id: dbTx.departure_id ?? metadata.departure_id ?? null,
       },
     });
     if (!issuedTicket) continue;
@@ -967,7 +974,7 @@ async function fulfilTransaction(
           <tr>
             <td style="padding:24px 40px; text-align:center;">
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
-                ASIKKO Partner Hub · Nigeria's Favourite Event Marketplace
+                ASIKKO Partner Hub · Nigeria's ticketing OS
               </p>
               ${socialLinksEmailHtml()}
             </td>

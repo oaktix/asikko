@@ -4,6 +4,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { resolvePlatformFeePercent, type PlatformMarkupConfig } from "@/lib/fees";
+import { departureSalesProblem, type DepartureRecord } from "@/lib/transport/departures";
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** How long tickets are held while someone pays. */
@@ -72,20 +73,40 @@ export async function loadPurchasableEvent(admin: SupabaseClient, eventId: strin
   return event;
 }
 
-export function findTier(event: EventRow, name: string): Tier {
-  const tier = ((event.ticket_types ?? []) as Tier[]).find((t) => t.name === name);
+export function findTier(tiers: Tier[], name: string): Tier {
+  const tier = tiers.find((t) => t.name === name);
   if (!tier) throw new CheckoutError("Selected ticket type does not exist for this event.");
   if (tier.is_closed) throw new CheckoutError("This ticket type is sold out.");
   return tier;
 }
 
-export async function countSold(admin: SupabaseClient, eventId: string, tierName: string): Promise<number> {
-  const { count, error } = await admin
+/** Load one departure of a route. Never trust a departure id from the client without this. */
+export async function loadDeparture(admin: SupabaseClient, eventId: string, departureId: string): Promise<DepartureRecord> {
+  const { data, error } = await admin
+    .from("event_departures")
+    .select("id, event_id, departs_at, boards_at, status, tiers")
+    .eq("id", departureId)
+    .eq("event_id", eventId)
+    .maybeSingle();
+  if (error || !data) throw new CheckoutError("That departure doesn't exist.", 404);
+  return data as DepartureRecord;
+}
+
+/** Tickets sold for one tier. On a route, counted per departure. */
+export async function countSold(
+  admin: SupabaseClient,
+  eventId: string,
+  tierName: string,
+  departureId: string | null = null,
+): Promise<number> {
+  let query = admin
     .from("tickets")
     .select("id", { count: "exact", head: true })
     .eq("event_id", eventId)
     .in("status", ["active", "used"])
     .filter("ticket_type->>name", "eq", tierName);
+  query = departureId ? query.eq("departure_id", departureId) : query.is("departure_id", null);
+  const { count, error } = await query;
   if (error) throw new CheckoutError("Couldn't check availability. Please try again.", 503);
   return count ?? 0;
 }
@@ -167,6 +188,8 @@ export function couponDiscount(coupon: CouponRow, subtotal: number): number {
 
 export interface Quote {
   event: EventRow;
+  /** The departure bought, for routes. Null for events. */
+  departureId: string | null;
   tier: Tier;
   quantity: number;
   subtotal: number;
@@ -181,11 +204,34 @@ export interface Quote {
 
 export async function quoteTickets(
   admin: SupabaseClient,
-  input: { eventId: string; tierName: string; quantity: unknown; couponCode?: string | null; maxQuantity?: number },
+  input: {
+    eventId: string;
+    tierName: string;
+    quantity: unknown;
+    couponCode?: string | null;
+    maxQuantity?: number;
+    departureId?: unknown;
+  },
 ): Promise<Quote> {
   const quantity = parseQuantity(input.quantity);
   const event = await loadPurchasableEvent(admin, input.eventId);
-  const tier = findTier(event, input.tierName);
+
+  // Routes sell per departure: the departure, its cutoff and its fares decide.
+  // Events keep their own tiers. Each side refuses the other's input.
+  let departure: DepartureRecord | null = null;
+  if (event.has_departures) {
+    if (typeof input.departureId !== "string" || !UUID_RE.test(input.departureId)) {
+      throw new CheckoutError("Choose a departure to continue.");
+    }
+    departure = await loadDeparture(admin, event.id, input.departureId);
+    const problem = departureSalesProblem(event, departure);
+    if (problem) throw new CheckoutError(problem, 409);
+  } else if (input.departureId) {
+    throw new CheckoutError("This event doesn't have departures.");
+  }
+
+  const tiers = (departure ? departure.tiers : event.ticket_types ?? []) as Tier[];
+  const tier = findTier(tiers, input.tierName);
 
   const min = Number(event.order_min) > 0 ? Number(event.order_min) : 1;
   const max = input.maxQuantity ?? Math.max(min, Number(event.order_max) > 0 ? Number(event.order_max) : 10);
@@ -193,7 +239,8 @@ export async function quoteTickets(
     throw new CheckoutError(`Choose between ${input.maxQuantity ? 1 : min} and ${max} tickets.`);
   }
 
-  const sold = await countSold(admin, event.id, tier.name);
+  const departureId = departure?.id ?? null;
+  const sold = await countSold(admin, event.id, tier.name, departureId);
   const subtotal = round2(unitPrice(tier, sold, quantity) * quantity);
   if (!Number.isFinite(subtotal) || subtotal < 0) throw new CheckoutError("This ticket has no valid price.");
 
@@ -204,6 +251,7 @@ export async function quoteTickets(
 
   return {
     event,
+    departureId,
     tier,
     quantity,
     subtotal,
@@ -217,7 +265,7 @@ export async function quoteTickets(
 /** Hold stock atomically. Fails closed: no hold means no payment. */
 export async function reserveInventory(
   admin: SupabaseClient,
-  input: { eventId: string; tierName: string; quantity: number; reference: string },
+  input: { eventId: string; tierName: string; quantity: number; reference: string; departureId?: string | null },
 ): Promise<void> {
   const { data, error } = await admin.rpc("reserve_ticket_inventory", {
     p_event_id: input.eventId,
@@ -225,6 +273,7 @@ export async function reserveInventory(
     p_quantity: input.quantity,
     p_reference: input.reference,
     p_ttl_minutes: HOLD_MINUTES,
+    p_departure_id: input.departureId ?? null,
   });
   if (error) {
     console.error("reserve_ticket_inventory failed:", error);

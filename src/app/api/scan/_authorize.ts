@@ -1,5 +1,5 @@
-/**
- * Shared scan authorization — mirrors `src/app/api/tickets/verify/route.ts`
+﻿/**
+ * Shared scan authorization â€” mirrors `src/app/api/tickets/verify/route.ts`
  * EXACTLY: authenticate via the server (session) Supabase client, then allow
  * the event organizer OR a `scanners` row (event_id + staff_id === user.id).
  *
@@ -16,6 +16,7 @@ export interface ScanAuthEvent {
   organizer_id: string;
   start_date: string | null;
   end_date: string | null;
+  has_departures: boolean | null;
 }
 
 export type ScanAuthResult =
@@ -37,7 +38,7 @@ export async function authorizeScan(eventId: string): Promise<ScanAuthResult> {
 
   const { data: event, error: eventError } = await supabase
     .from("events")
-    .select("id, title, organizer_id, start_date, end_date")
+    .select("id, title, organizer_id, start_date, end_date, has_departures")
     .eq("id", eventId)
     .single();
 

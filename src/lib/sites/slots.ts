@@ -14,9 +14,37 @@ export const slotLimit = () => {
   return Number.isFinite(n) && n >= 0 ? n : 50;
 };
 
+/** Route websites are paid for one year at a time. */
+export const RECURRING_SITE_DAYS = 365;
+/** Organizers of route websites hear about a renewal this long before it ends. */
+export const RECURRING_WARNING_DAYS = 14;
+
 export const siteCutoff = () => new Date(Date.now() - SITE_DAYS_AFTER_EVENT * DAY_MS);
 export const siteHasExpired = (event: { end_date?: string | null; start_date: string }) =>
   new Date(event.end_date ?? event.start_date) < siteCutoff();
+
+export interface SiteEntitlement {
+  plan?: string | null;
+  entitlement_until?: string | null;
+}
+
+/**
+ * When a website goes offline. Route websites follow their paid year. Event
+ * websites keep the 60-day rule after the event ends. Null means "not yet paid".
+ */
+export function siteExpiresAt(site: SiteEntitlement, event: { end_date?: string | null; start_date: string }): Date | null {
+  if (site.plan === "recurring") return site.entitlement_until ? new Date(site.entitlement_until) : null;
+  return new Date(new Date(event.end_date ?? event.start_date).getTime() + SITE_DAYS_AFTER_EVENT * DAY_MS);
+}
+
+/** True when the website may no longer be published. */
+export function siteIsExpired(site: SiteEntitlement, event: { end_date?: string | null; start_date: string }, now = Date.now()): boolean {
+  if (site.plan === "recurring") {
+    const until = site.entitlement_until ? new Date(site.entitlement_until).getTime() : null;
+    return until !== null && until < now;
+  }
+  return siteHasExpired(event);
+}
 
 export interface SlotUsage {
   /** Domains on the Vercel project now, including asikko.com and www. */

@@ -137,7 +137,7 @@ export async function sendProfessionalInquiryEmail(opts: {
                   <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
-              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
+              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">Every ticket, one operating system.</p>
             </td>
           </tr>
 
@@ -199,7 +199,7 @@ export async function sendProfessionalInquiryEmail(opts: {
             <td style="padding:24px 40px;text-align:center;">
               <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa
               </p>
               <p style="font-size:11px;color:#E0DAD0;margin:0;">hello@asikko.com</p>
             </td>
@@ -264,7 +264,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
                   <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
-              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
+              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">Every ticket, one operating system.</p>
             </td>
           </tr>
 
@@ -325,7 +325,7 @@ export async function sendProfessionalRegistrationAdminEmail(opts: {
             <td style="padding:24px 40px;text-align:center;">
               <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa
               </p>
               <p style="font-size:11px;color:#E0DAD0;margin:0;">hello@asikko.com</p>
             </td>
@@ -386,7 +386,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
                   <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
-              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
+              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">Every ticket, one operating system.</p>
             </td>
           </tr>
 
@@ -424,7 +424,7 @@ export async function sendProfessionalRegistrationConfirmationEmail(opts: {
             <td style="padding:24px 40px;text-align:center;">
               <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa
               </p>
               <p style="font-size:11px;color:#E0DAD0;margin:0;">hello@asikko.com</p>
             </td>
@@ -486,7 +486,7 @@ export async function sendProfessionalApprovalEmail(opts: {
                   <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
-              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
+              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">Every ticket, one operating system.</p>
             </td>
           </tr>
 
@@ -527,7 +527,7 @@ export async function sendProfessionalApprovalEmail(opts: {
             <td style="padding:24px 40px;text-align:center;">
               <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa
               </p>
               <p style="font-size:11px;color:#E0DAD0;margin:0;">hello@asikko.com</p>
             </td>
@@ -563,7 +563,7 @@ export async function sendWithdrawalRequestedEmail(
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">Your money's moving.</h1>
@@ -575,7 +575,7 @@ export async function sendWithdrawalRequestedEmail(
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -592,7 +592,7 @@ export async function sendWithdrawalRequestedEmail(
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New withdrawal request.</h1>
@@ -604,7 +604,7 @@ export async function sendWithdrawalRequestedEmail(
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>alerts@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>alerts@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
     await sendEmail(ADMIN_ALERT_RECIPIENT, `Withdrawal requested: ₦${amount.toLocaleString()}`, alertHtml, undefined, { from: ALERTS_EMAIL });
@@ -633,7 +633,7 @@ export async function sendWithdrawalStatusEmail(
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">${isApproved ? 'Paid. ✅' : "Held — let's fix it."}</h1>
@@ -652,7 +652,7 @@ ${isApproved
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -705,7 +705,7 @@ export async function sendCampaignEmail(opts: {
     <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
   </span>
 </a>
-<p style="color:rgba(255,255,255,0.70);font-size:12px;margin:10px 0 0;letter-spacing:0.5px;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,0.70);font-size:12px;margin:10px 0 0;letter-spacing:0.5px;">Every ticket, one operating system.</p>
 </td></tr>
 
 <!-- Subject banner -->
@@ -740,7 +740,7 @@ ${inlineImagesHtml}
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
 <img src="${logoUrl}" alt="ASIKKO" style="height:24px;width:auto;display:block;margin:0 auto 10px;"
      onerror="this.style.display='none';" />
-<p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System</p>
+<p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa</p>
 <p style="font-size:11px;color:#E0DAD0;margin:0;">hello@asikko.com</p>
 </td></tr>
 
@@ -772,7 +772,7 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">New ID to verify.</h1>
@@ -796,7 +796,7 @@ export async function sendKYCSubmittedAdminEmail(opts: {
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -824,7 +824,7 @@ export async function sendKYCApprovedEmail(opts: {
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Verified. ✅</h1>
@@ -841,7 +841,7 @@ export async function sendKYCApprovedEmail(opts: {
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -870,7 +870,7 @@ export async function sendKYCPendingOrganizerEmail(opts: {
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">ID received. KKo's checking it.</h1>
@@ -897,7 +897,7 @@ export async function sendKYCPendingOrganizerEmail(opts: {
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -926,7 +926,7 @@ export async function sendKYCRejectedEmail(opts: {
 <table width="100%" style="max-width:520px;background:#fff;border-radius:20px;border:1px solid #E0DAD0;box-shadow:0 4px 24px rgba(0,0,0,.05);overflow:hidden;">
 <tr><td style="background:linear-gradient(135deg,#0D0D0D,#1A1A1A);padding:32px 40px;text-align:center;">
 <div style="margin-bottom:8px;font-size:28px;font-weight:800;"><span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span></div>
-<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,.75);font-size:13px;margin:0;">Every ticket, one operating system.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">We couldn't verify it — yet.</h1>
@@ -955,7 +955,7 @@ ${rejectionReason ? `
 </td></tr>
 <tr><td style="padding:24px 40px;text-align:center;border-top:1px solid #E0DAD0;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
   try {
@@ -1021,7 +1021,7 @@ export async function sendAbandonedCheckoutEmail(opts: {
 <div style="font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;">
   <span style="color:#F5F0E8;">ASI</span><span style="color:#FF3D1F;">KK</span><span style="color:#F5F0E8;">O</span>
 </div>
-<p style="color:rgba(255,255,255,0.70);font-size:12px;margin:0;letter-spacing:0.5px;">The right time for every event.</p>
+<p style="color:rgba(255,255,255,0.70);font-size:12px;margin:0;letter-spacing:0.5px;">Every ticket, one operating system.</p>
 </td></tr>
 
 ${eventImageUrl ? `
@@ -1086,7 +1086,7 @@ ${is24h ? `<div style="background:#FDF8E8;border:1px solid #F7E098;border-radius
 <!-- Footer -->
 <tr><td style="padding:20px 40px;text-align:center;">
 <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
-<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System<br/>hello@asikko.com</p>
+<p style="font-size:11px;color:#E0DAD0;margin:0;">Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa<br/>hello@asikko.com</p>
 </td></tr>
 
 </table>
@@ -1195,7 +1195,7 @@ export function registrationShell(opts: {
             <td style="padding:24px 40px; text-align:center;">
               <img src="${KKO_WAVE_URL}" alt="KKo waving" width="44" height="44" style="display:block;margin:0 auto 10px;border-radius:10px;" />
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Africa's Event Operating System
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · the ticketing OS for Africa
               </p>
               <p style="font-size:11px; color:#7A7570; margin:0 0 8px;">
                 hello@asikko.com

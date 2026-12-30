@@ -19,7 +19,7 @@ export default function Footer({ theme = "dark" }: FooterProps = {}) {
             </span>
           </Link>
           <p className="text-sm text-[#8D969E] max-w-sm leading-relaxed">
-            Africa&apos;s Event Operating System. Discover experiences, reserve with flexible payments, and enter effortlessly with cryptographic digital passes.
+            The ticketing OS for Africa. Sell and buy tickets for events and transport routes, reserve with flexible payments, and board with a cryptographic digital pass.
           </p>
           <div className="pt-2 text-xs font-semibold text-zinc-500">
             Direct Support:{" "}
@@ -165,7 +165,7 @@ export default function Footer({ theme = "dark" }: FooterProps = {}) {
 
       {/* Bottom Bar — Hairline Divider + Copyright & Socials */}
       <div className="max-w-6xl mx-auto pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium text-zinc-500">
-        <p>© 2026 ASIKKO. All rights reserved. Africa&apos;s Event Operating System.</p>
+        <p>© 2026 ASIKKO. All rights reserved. The ticketing OS for Africa.</p>
         <div className="flex items-center gap-6">
           <a
             href={SOCIAL_LINKS.instagram}

@@ -33,6 +33,7 @@ interface DatasetResponse {
     title: string;
     starts_at: string | null;
     ends_at: string | null;
+    expires_at?: string | null;
   };
   tickets: Array<{
     ticket_id: string;
@@ -42,6 +43,9 @@ interface DatasetResponse {
     holder_name: string | null;
     status: string;
     registration_status: string | null;
+    departure_id?: string | null;
+    departs_at?: string | null;
+    departure_status?: string | null;
   }>;
 }
 
@@ -53,6 +57,9 @@ function toScanDataset(resp: DatasetResponse): ScanDataset {
     ticket_type: t.ticket_type,
     holder_name: t.holder_name,
     status: (t.status as ScanDatasetTicket["status"]) ?? "active",
+    departure_id: t.departure_id ?? null,
+    departs_at: t.departs_at ?? null,
+    departure_status: (t.departure_status as ScanDatasetTicket["departure_status"]) ?? null,
   }));
   return {
     event_id: resp.event.id,
@@ -60,6 +67,7 @@ function toScanDataset(resp: DatasetResponse): ScanDataset {
     generated_at: resp.generated_at,
     window_start: resp.event.starts_at,
     window_end: resp.event.ends_at,
+    expires_at: resp.event.expires_at ?? resp.event.ends_at ?? null,
     tickets,
   };
 }
@@ -103,7 +111,8 @@ export async function downloadDataset(
     generatedAt: dataset.generated_at,
     lastSyncedAt: Date.now(),
     sizeBytes,
-    expiresAt: resp.event.ends_at,
+    // Route data stays until its last boarding window has closed, not just the last departure.
+    expiresAt: resp.event.expires_at ?? resp.event.ends_at,
   };
 
   await saveDataset(meta, encrypted);
@@ -151,7 +160,7 @@ export async function persistDataset(
       downloadedAt: stored?.downloadedAt,
       lastSyncedAt: stored?.lastSyncedAt ?? null,
       sizeBytes: encrypted.ct.length + encrypted.iv.length,
-      expiresAt: dataset.window_end ?? stored?.expiresAt ?? null,
+      expiresAt: dataset.expires_at ?? dataset.window_end ?? stored?.expiresAt ?? null,
     },
     encrypted
   );

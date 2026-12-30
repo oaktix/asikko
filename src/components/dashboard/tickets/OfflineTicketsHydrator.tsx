@@ -35,7 +35,14 @@ export interface HeldTicket {
     featured_image?: string;
     slug?: string;
     venue_details?: { name?: string; address?: string };
+    has_departures?: boolean | null;
+    cancellation_policy?: string | null;
+    cancel_until_minutes?: number | null;
+    route_origin?: string | null;
+    route_destination?: string | null;
   };
+  /** Route tickets: the departure this ticket is for. */
+  event_departures?: { departs_at?: string; boards_at?: string | null; status?: string } | null;
 }
 
 /** The single cache record we store under `tickets:${userId}`. */
@@ -44,6 +51,8 @@ interface TicketsRecord extends Record<string, unknown> {
   items: HeldTicket[];
   orders: Record<string, { order_number: string }>;
   pendingByTicket: Record<string, string>;
+  /** Latest buyer cancellation request status per ticket. */
+  refundByTicket?: Record<string, string>;
 }
 
 /** Fetch a `qr_code_url` and inline it as a data URL for offline rendering. */
@@ -82,7 +91,7 @@ export default function OfflineTicketsHydrator({
       const { data: tickets } = await supabase
         .from("tickets")
         .select(
-          `*, events:event_id ( id, title, start_date, venue_details, slug, featured_image )`
+          `*, events:event_id ( id, title, start_date, venue_details, slug, featured_image, has_departures, cancellation_policy, cancel_until_minutes, route_origin, route_destination ), event_departures:departure_id ( departs_at, boards_at, status )`
         )
         .or(`buyer_id.eq.${userId},holder_id.eq.${userId}`)
         .order("created_at", { ascending: false });
@@ -114,6 +123,19 @@ export default function OfflineTicketsHydrator({
         }
       }
 
+      const refundByTicket: Record<string, string> = {};
+      if (ticketIds.length > 0) {
+        const { data: refunds } = await supabase
+          .from("ticket_refund_requests")
+          .select("ticket_id, status, created_at")
+          .in("ticket_id", ticketIds)
+          .eq("source", "buyer")
+          .order("created_at", { ascending: false });
+        for (const r of (refunds ?? []) as any[]) {
+          if (r.ticket_id && !(r.ticket_id in refundByTicket)) refundByTicket[r.ticket_id] = r.status;
+        }
+      }
+
       const orderIds = Array.from(
         new Set(held.map((t) => t.order_id).filter(Boolean) as string[])
       );
@@ -128,7 +150,7 @@ export default function OfflineTicketsHydrator({
         }
       }
 
-      return { id: cacheKey, items: held, orders, pendingByTicket };
+      return { id: cacheKey, items: held, orders, pendingByTicket, refundByTicket };
     },
     // Tickets/QR must always be readable offline → never expire.
     { ttlMs: 0 }
@@ -161,6 +183,7 @@ export default function OfflineTicketsHydrator({
       pendingTransferEmail={
         ticket.id ? record.pendingByTicket[ticket.id] ?? null : null
       }
+      refundStatus={ticket.id ? record.refundByTicket?.[ticket.id] ?? null : null}
     />
   );
 

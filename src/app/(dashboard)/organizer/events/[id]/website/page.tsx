@@ -6,9 +6,10 @@ import { loadTicketForm } from "@/lib/checkout/public-form";
 import { applyTemplate, siteSchema } from "@/lib/sites/content";
 import { sitesRootDomain } from "@/lib/sites/domain";
 import { siteEventInfo } from "@/lib/sites/info";
-import { siteHasExpired } from "@/lib/sites/slots";
-import { getSitePrice } from "@/lib/sites/price";
+import { siteIsExpired, siteHasExpired } from "@/lib/sites/slots";
+import { getRecurringSitePrice, getSitePrice } from "@/lib/sites/price";
 import SiteEditor from "@/components/sites/SiteEditor";
+import RouteWebsiteStatus from "@/components/sites/RouteWebsiteStatus";
 
 export const dynamic = "force-dynamic";
 
@@ -18,12 +19,18 @@ export default async function EventWebsitePage({ params }: { params: Promise<{ i
   if (!owned) notFound();
   const { event } = owned;
   const admin = adminSupabase();
-  const [{ data: site }, price, form] = await Promise.all([
+  const route = event.has_departures === true;
+  const [{ data: site }, eventPrice, routePrice, form] = await Promise.all([
     admin.from("event_sites").select("*").eq("event_id", id).maybeSingle(),
     getSitePrice(admin),
+    getRecurringSitePrice(admin),
     loadTicketForm(event),
   ]);
   const saved = siteSchema.safeParse(site?.draft).data;
+  // Routes buy the one-year plan. The plan on an existing site is what counts.
+  const price = route ? routePrice : eventPrice;
+  const isRouteSite = site?.plan === "recurring";
+  const ended = site ? siteIsExpired(site, event) : siteHasExpired(event);
 
   return (
     <div className="space-y-6 pb-12">
@@ -39,6 +46,14 @@ export default async function EventWebsitePage({ params }: { params: Promise<{ i
           </Link>
         </p>
       </div>
+      {isRouteSite && site?.paid_at && (
+        <RouteWebsiteStatus
+          eventId={id}
+          entitlementUntil={site.entitlement_until ?? null}
+          renewPrice={routePrice}
+          renewalOpen={!siteHasExpired(event)}
+        />
+      )}
       <SiteEditor
         event={{ id, slug: event.slug, description: event.description }}
         info={siteEventInfo(event)}
@@ -50,7 +65,7 @@ export default async function EventWebsitePage({ params }: { params: Promise<{ i
         subdomain={site?.subdomain ?? null}
         rootDomain={sitesRootDomain()}
         publishedAt={site?.published_at ?? null}
-        ended={siteHasExpired(event)}
+        ended={ended}
       />
     </div>
   );

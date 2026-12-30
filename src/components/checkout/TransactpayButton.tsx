@@ -16,6 +16,8 @@ interface TransactpayButtonProps {
     quantity: number;
     user_id: string;
     guest_name?: string;
+    /** Chosen departure for route events. Required by the server for routes. */
+    departure_id?: string | null;
     /**
      * Per-ticket holder assignments (issue #8). Forwarded to
      * /api/checkout/initialize, which persists them into the pending
@@ -122,6 +124,7 @@ export default function TransactpayButton({
           guest_name: metadata.guest_name,
           coupon_code: couponCode,
           assignments: metadata.assignments,
+          departure_id: metadata.departure_id ?? undefined,
           ref,
         }),
       });

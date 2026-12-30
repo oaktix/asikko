@@ -31,6 +31,7 @@ import {
 } from "@/lib/orders/issue";
 import { sendPurchaserReceipt, sendHolderTickets, groupTicketsByHolder } from "@/lib/orders/emails";
 import { resolveGuestAccount } from "@/lib/admin/users";
+import { formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 
 export async function POST(req: Request) {
   let body: {
@@ -45,6 +46,7 @@ export async function POST(req: Request) {
     assignments?: Assignment[];
     request_id?: string;
     embed_id?: string;
+    departure_id?: string;
   };
 
   try {
@@ -80,6 +82,7 @@ export async function POST(req: Request) {
       tierName: ticket_type_name,
       quantity: body.quantity,
       couponCode: body.coupon_code,
+      departureId: body.departure_id,
     });
   } catch (err) {
     const { error, status } = checkoutErrorResponse(err);
@@ -88,7 +91,7 @@ export async function POST(req: Request) {
   if (quote.total !== 0) {
     return NextResponse.json({ error: "This order needs payment." }, { status: 400 });
   }
-  const { event: eventData, tier, quantity } = quote;
+  const { event: eventData, tier, quantity, departureId } = quote;
   const reference = orderReference("FREE", body.request_id);
   if (body.request_id) {
     const { data: existing } = await supabase
@@ -119,17 +122,24 @@ export async function POST(req: Request) {
   // enforced by the atomic hold below, which also counts paid checkouts.
   let capacityFull = false;
   if (effectiveCapacity !== null && !Number(tier.capacity)) {
-    const { count } = await supabase
+    const base = supabase
       .from("tickets")
       .select("id", { count: "exact", head: true })
       .eq("event_id", event_id)
       .in("status", ["active", "used"])
       .eq("registration_status", "approved");
+    const { count } = await (departureId ? base.eq("departure_id", departureId) : base.is("departure_id", null));
     capacityFull = (count ?? 0) + quantity > effectiveCapacity;
   }
   if (!capacityFull) {
     try {
-      await reserveInventory(supabase, { eventId: event_id, tierName: ticket_type_name, quantity, reference });
+      await reserveInventory(supabase, {
+        eventId: event_id,
+        tierName: ticket_type_name,
+        quantity,
+        reference,
+        departureId,
+      });
     } catch (err) {
       const { error, status } = checkoutErrorResponse(err);
       if (status !== 409 || !enableWaitlist) return NextResponse.json({ error }, { status });
@@ -188,6 +198,7 @@ export async function POST(req: Request) {
       fulfilled_at: new Date().toISOString(),
       coupon_code: quote.couponCode,
       discount_amount: quote.discount,
+      departure_id: departureId,
     })
     .select("id")
     .maybeSingle();
@@ -214,6 +225,12 @@ export async function POST(req: Request) {
       hour: "2-digit",
       minute: "2-digit",
     });
+  }
+  if (departureId) {
+    const { data: dep } = await supabase.from("event_departures").select("departs_at").eq("id", departureId).maybeSingle();
+    if (dep?.departs_at) {
+      eventDateText = `${formatDepartureDay(dep.departs_at)}, departs ${formatDepartureTime(dep.departs_at)} (WAT)`;
+    }
   }
   eventLocationText = eventData.venue_details?.name || eventData.location || eventLocationText;
   eventBannerUrl = eventData.featured_image || eventData.image_url || "";
@@ -287,6 +304,7 @@ export async function POST(req: Request) {
         holder_name: holder.holder_name,
         holder_email: holder.holder_email,
         registration: assignments[i]?.registration ?? {},
+        departure_id: departureId,
       },
     });
     if (!issuedTicket) continue;
@@ -530,7 +548,7 @@ export async function POST(req: Request) {
           <tr>
             <td style="padding:24px 40px; text-align:center;">
               <p style="font-size:12px; color:#C9C1B4; margin:0 0 4px 0;">
-                ASIKKO Partner Hub · Nigeria's Favourite Event Marketplace
+                ASIKKO Partner Hub · Nigeria's ticketing OS
               </p>
               ${socialLinksEmailHtml()}
             </td>

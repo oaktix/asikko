@@ -2,6 +2,7 @@ import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { boardingWindowOpen, formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 
 export async function POST(req: Request) {
   try {
@@ -13,7 +14,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { eventId, ticketCode } = await req.json();
+    const { eventId, ticketCode, departureId } = await req.json();
     if (!eventId || !ticketCode) {
       return NextResponse.json({ error: "Missing eventId or ticketCode" }, { status: 400 });
     }
@@ -81,6 +82,7 @@ export async function POST(req: Request) {
         scanned_at,
         scanned_by,
         event_id,
+        departure_id,
         holder_id,
         holder_name,
         holder_email,
@@ -124,6 +126,36 @@ export async function POST(req: Request) {
         code: "NOT_APPROVED",
         ticket
       }, { status: 400 });
+    }
+
+    // 4b. Departures: the ticket's own trip must be running and boarding now.
+    if (ticket.departure_id) {
+      if (departureId && departureId !== ticket.departure_id) {
+        return NextResponse.json({
+          error: "This ticket is for a different departure",
+          code: "WRONG_DEPARTURE",
+          ticket,
+        }, { status: 400 });
+      }
+      const { data: departure } = await admin
+        .from("event_departures")
+        .select("departs_at, status")
+        .eq("id", ticket.departure_id)
+        .maybeSingle();
+      if (!departure || departure.status !== "scheduled") {
+        return NextResponse.json({
+          error: "This departure has been cancelled",
+          code: "DEPARTURE_CANCELLED",
+          ticket,
+        }, { status: 400 });
+      }
+      if (!boardingWindowOpen(departure.departs_at)) {
+        return NextResponse.json({
+          error: `This ticket is for ${formatDepartureDay(departure.departs_at)}, departing ${formatDepartureTime(departure.departs_at)} (WAT). Boarding opens 12 hours before departure.`,
+          code: "OUTSIDE_BOARDING_WINDOW",
+          ticket,
+        }, { status: 400 });
+      }
     }
 
     // 5. Mark as scanned using the same service-role client (atomic optimistic lock guard).

@@ -38,8 +38,9 @@ export const metadata: Metadata = {
     title: "ASIKKO",
     statusBarStyle: "black-translucent",
   },
-  title: "ASIKKO — Africa's Event Operating System",
-  description: "The right time for every event. Discover concerts, conferences, festivals, and more. Buy tickets in seconds, walk in with a QR code.",
+  title: "ASIKKO — The ticketing OS for Africa",
+  description: "Sell tickets for events, transport routes and more. Checkout, QR passes, check-in and websites, all on one platform.",
+  keywords: ["ticketing", "event tickets", "bus tickets", "transport tickets", "QR tickets", "Nigeria", "Africa", "check-in"],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -49,8 +50,8 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "ASIKKO — Africa's Event Operating System",
-    description: "The right time for every event. Discover concerts, conferences, festivals, and more. Buy tickets in seconds, walk in with a QR code.",
+    title: "ASIKKO — The ticketing OS for Africa",
+    description: "Sell tickets for events, transport routes and more. Checkout, QR passes, check-in and websites, all on one platform.",
     url: "https://asikko.com",
     siteName: "ASIKKO",
     images: [
@@ -66,8 +67,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ASIKKO — Africa's Event Operating System",
-    description: "The right time for every event. Discover concerts, conferences, festivals, and more. Buy tickets in seconds, walk in with a QR code.",
+    title: "ASIKKO — The ticketing OS for Africa",
+    description: "Sell tickets for events, transport routes and more. Checkout, QR passes, check-in and websites, all on one platform.",
     images: ["/logo-header.png"],
     site: SOCIAL_HANDLE,
     creator: SOCIAL_HANDLE,

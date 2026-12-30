@@ -30,26 +30,58 @@ import ShimmerBadge from "@/components/ui/ShimmerBadge";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import type { Metadata } from "next";
 
+const HOME_TITLE = "ASIKKO — The ticketing OS for Africa";
+const HOME_DESCRIPTION =
+  "Sell and buy tickets for concerts, festivals, conferences, daily transport routes and more. Checkout, QR passes, check-in and websites, all on one platform.";
+
 export const generateMetadata = async (): Promise<Metadata> => ({
-  title: "ASIKKO — Live events, elevated.",
-  description:
-    "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "ASIKKO — Live events, elevated.",
-    description:
-      "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [{ url: "/logo-header.png", width: 1200, height: 630, alt: "ASIKKO" }],
     type: "website",
-    url: process.env.NEXT_PUBLIC_SITE_URL,
+    url: "/",
+    siteName: "ASIKKO",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ASIKKO — Live events, elevated.",
-    description:
-      "Discover concerts, conferences, festivals, and culture. Reserve in seconds, walk in effortlessly.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["/logo-header.png"],
   },
 });
+
+/** Structured data: who ASIKKO is, and that people can search the catalogue. */
+const HOME_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://asikko.com/#organization",
+      name: "ASIKKO",
+      url: "https://asikko.com",
+      logo: "https://asikko.com/logo-header.png",
+      description: HOME_DESCRIPTION,
+      areaServed: "Africa",
+      email: "hello@asikko.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://asikko.com/#website",
+      url: "https://asikko.com",
+      name: "ASIKKO",
+      publisher: { "@id": "https://asikko.com/#organization" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: "https://asikko.com/events?q={search_term_string}" },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
 
 export default async function Home() {
   const supabase = await createClient();
@@ -152,6 +184,10 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#000000] text-zinc-900 antialiased selection:bg-[#FF3D1F] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       {/* 1. Global Floating Pill Header */}
       <Navbar user={user} theme="dark" />
 
@@ -170,21 +206,21 @@ export default async function Home() {
               <ShimmerBadge variant="flame" size="md">
                 <span className="flex items-center gap-1.5">
                   <HiSparkles className="w-3.5 h-3.5 text-[#F0C040]" />
-                  <span>Africa&apos;s Next-Gen Event Operating System</span>
+                  <span>The ticketing OS for Africa</span>
                 </span>
               </ShimmerBadge>
             </div>
 
             {/* Revolut Display Flagship Headline */}
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black font-heading tracking-tight leading-[0.96] mb-8 text-white max-w-4xl">
-              Live events,
+              Every ticket,
               <br />
-              <span className="text-[#FF3D1F]">elevated.</span>
+              <span className="text-[#FF3D1F]">one operating system.</span>
             </h1>
 
             {/* Editorial Subtitle with Muted Revolut Luminance */}
             <p className="text-base sm:text-xl text-[#8D969E] max-w-2xl mb-12 font-normal leading-relaxed">
-              Discover concerts, festivals, conferences, and culture. Reserve in seconds, walk in effortlessly.
+              Sell tickets for events, sell seats on daily transport routes, and put it all on your own website. Checkout, QR passes and check-in in one place.
             </p>
 
             {/* Revolut Floating Search Pill Dock */}
@@ -198,7 +234,7 @@ export default async function Home() {
                 <input
                   type="text"
                   name="q"
-                  placeholder="Search events, artists, venues..."
+                  placeholder="Search events, routes, venues..."
                   className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/50 text-sm font-medium focus:ring-0"
                 />
               </div>
@@ -240,6 +276,38 @@ export default async function Home() {
         {/* ========================================================================= */}
         {/* BAND 2: Panda Ivory Catalogue (#F5F0E8)                                   */}
         {/* ========================================================================= */}
+        {/* ONE OS: the three kinds of ticket Asikko sells, each with its own door. */}
+        <section className="w-full bg-[#0B0C0D] text-white border-t border-white/10 py-20 px-6 md:px-12">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-12 max-w-2xl">
+              <span className="text-xs font-bold font-heading uppercase tracking-wider text-[#F0C040] mb-2 block">
+                One platform
+              </span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-white">
+                Built for every kind of ticket.
+              </h2>
+              <p className="text-[#8D969E] text-base mt-3 leading-relaxed">
+                Events, scheduled transport and your own website share one checkout, one QR pass and one check-in.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                ["/events", "Events", "Concerts, festivals, conferences and workshops. Tiers, early bird, group orders and FlexPay installments."],
+                ["/features/transport-routes", "Transport routes", "Daily departures on one listing. Fares and seats per trip, a boarding pass for every passenger, and cancellations you control."],
+                ["/features/event-websites", "Your own website", "Sell on your site with two lines of HTML, or publish a full event or route website. Checkout stays on ASIKKO."],
+              ].map(([href, title, text]) => (
+                <Link key={href} href={href} className="group rounded-[20px] border border-white/10 bg-[#16181A] p-7 transition-colors hover:border-[#F0C040]/40">
+                  <span className="block font-heading text-xl font-extrabold text-white group-hover:text-[#F0C040]">{title}</span>
+                  <span className="mt-3 block text-sm leading-relaxed text-zinc-300">{text}</span>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-white">
+                    Explore <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="w-full bg-[#F5F0E8] text-zinc-900 border-t border-black/[0.08] py-20 px-6 md:px-12">
           <div className="max-w-6xl mx-auto flex flex-col items-center">
             {/* FlexPay Hero Banner Card */}
@@ -378,10 +446,10 @@ export default async function Home() {
                 <HiSparkles className="w-3.5 h-3.5" /> High-Utility Engine
               </span>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-white mb-4">
-                Engineered to keep you in the room.
+                Engineered to keep you moving.
               </h2>
               <p className="text-zinc-300 text-base sm:text-lg">
-                Three modern ways Asikko removes ticket friction and empowers your entire circle.
+                Three modern ways Asikko removes ticket friction for you and everyone travelling or attending with you.
               </p>
             </div>
 

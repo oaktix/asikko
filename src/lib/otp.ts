@@ -95,7 +95,7 @@ function buildOtpEmailHtml(otp: string, purpose: "verify" | "reset"): string {
                   <span style="color:#F5F0E8;">ASI</span><span style="color:#F0C040;">KK</span><span style="color:#F5F0E8;">O</span>
                 </span>
               </div>
-              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">Africa's Event Operating System</p>
+              <p style="color:rgba(255,255,255,0.75);font-size:13px;margin:4px 0 0;letter-spacing:0.5px;">The ticketing OS for Africa</p>
             </td>
           </tr>
 
@@ -137,7 +137,7 @@ function buildOtpEmailHtml(otp: string, purpose: "verify" | "reset"): string {
           <tr>
             <td style="padding:24px 40px;text-align:center;">
               <p style="font-size:12px;color:#C9C1B4;margin:0 0 4px;">
-                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Nigeria's Favourite Ticketing Platform
+                Sent by <strong style="color:#7A7570;">ASIKKO</strong> · Nigeria's ticketing OS
               </p>
               <p style="font-size:11px;color:#7A7570;margin:0;">hello@asikko.com</p>
             </td>

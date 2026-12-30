@@ -18,6 +18,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import EventReviews from "@/components/events/EventReviews";
 import WaitlistButton from "@/components/events/WaitlistButton";
+import RouteLine from "@/components/transport/RouteLine";
+import SmoothAnchor from "@/components/transport/SmoothAnchor";
+import type { BoardDeparture } from "@/components/transport/DepartureBoard";
+import { departureSalesProblem } from "@/lib/transport/departures";
 import type { Metadata } from 'next';
 
 export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
@@ -212,13 +216,117 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
     console.error("⚠ amplify: event CTA campaign lookup failed:", err);
   }
 
+  // ── Route departures: scheduled trips, each with its own seats and fares ──
+  // Aggregated server-side. Seat counts are per departure, never per person.
+  const isRoute = event.has_departures === true;
+  let boardDepartures: BoardDeparture[] | null = null;
+  if (isRoute) {
+    const admin = adminSupabase();
+    const nowDate = new Date();
+    const { data: deps } = await admin
+      .from("event_departures")
+      .select("id, departs_at, boards_at, status, tiers")
+      .eq("event_id", event.id)
+      .eq("status", "scheduled")
+      .gte("departs_at", nowDate.toISOString())
+      .order("departs_at", { ascending: true })
+      .limit(120);
+    const depIds = (deps ?? []).map((d) => d.id as string);
+    const soldByKey = new Map<string, number>();
+    if (depIds.length > 0) {
+      const { data: sold } = await admin
+        .from("tickets")
+        .select("departure_id, ticket_type")
+        .in("departure_id", depIds)
+        .in("status", ["active", "used"]);
+      for (const t of sold ?? []) {
+        const name = (t.ticket_type as { name?: string } | null)?.name ?? "";
+        const key = `${t.departure_id}|${name}`;
+        soldByKey.set(key, (soldByKey.get(key) ?? 0) + 1);
+      }
+    }
+    boardDepartures = (deps ?? []).map((d) => {
+      const tiers = ((d.tiers ?? []) as Array<Record<string, unknown>>).map((t) => ({
+        name: String(t.name),
+        description: typeof t.description === "string" ? t.description : null,
+        price: Number(t.price) || 0,
+        capacity: t.capacity === null || t.capacity === undefined ? null : Number(t.capacity),
+        sold_count: soldByKey.get(`${d.id}|${String(t.name)}`) ?? 0,
+        is_closed: t.is_closed === true,
+        early_bird_price: t.early_bird_price === undefined ? null : (t.early_bird_price as number | null),
+        early_bird_capacity: t.early_bird_capacity === undefined ? null : (t.early_bird_capacity as number | null),
+        early_bird_until: typeof t.early_bird_until === "string" ? t.early_bird_until : null,
+        flexpay_available: false,
+      }));
+      return {
+        id: d.id as string,
+        departs_at: d.departs_at as string,
+        boards_at: (d.boards_at as string | null) ?? null,
+        closed_reason: departureSalesProblem(event, { status: "scheduled", departs_at: d.departs_at as string }, nowDate),
+        tiers,
+      };
+    });
+  }
+
   // ── Waitlist: sold-out state for the whole event ──────────────────────
-  const eventSoldOut = ticketTypes.every(
-    (t: any) => (t.is_closed || (Number(t.capacity) > 0 && t.sold_count >= Number(t.capacity))),
-  );
+  // Routes show their departures instead, so the event-level sold-out check doesn't apply.
+  const eventSoldOut = isRoute
+    ? false
+    : ticketTypes.every(
+        (t: any) => (t.is_closed || (Number(t.capacity) > 0 && t.sold_count >= Number(t.capacity))),
+      );
+  const routeBookable = (boardDepartures ?? []).some((d) => !d.closed_reason);
+  const barPrices: number[] = isRoute
+    ? (boardDepartures ?? []).flatMap((d) => d.tiers.map((t) => t.price))
+    : ticketTypes.map((t: { price: number | string }) => Number(t.price));
+
+  // Structured data so search engines can show the date, place and price.
+  const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://asikko.com").replace(/\/$/, "");
+  const priced = barPrices.filter((n) => Number.isFinite(n));
+  const hasVenue = Boolean(event.venue_details?.name && event.venue_details?.name !== "Virtual");
+  const image = event.featured_image || event.image_url || null;
+  const eventJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    description: event.description ? String(event.description).slice(0, 500) : undefined,
+    url: `${siteOrigin}/events/${event.slug}`,
+    startDate: isRoute ? (boardDepartures?.[0]?.departs_at ?? event.start_date) : event.start_date,
+    endDate: event.end_date ?? undefined,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: hasVenue
+      ? "https://schema.org/OfflineEventAttendanceMode"
+      : "https://schema.org/OnlineEventAttendanceMode",
+    location: hasVenue
+      ? {
+          "@type": "Place",
+          name: event.venue_details?.name,
+          address: event.venue_details?.address || undefined,
+        }
+      : { "@type": "VirtualLocation", url: `${siteOrigin}/events/${event.slug}` },
+    image: image ? [image.startsWith("http") ? image : `${siteOrigin}${image.startsWith("/") ? "" : "/"}${image}`] : undefined,
+    organizer: event.organizer?.vendor_details?.business_name || event.organizer?.full_name
+      ? { "@type": "Organization", name: event.organizer?.vendor_details?.business_name || event.organizer?.full_name }
+      : undefined,
+    offers: priced.length
+      ? {
+          "@type": "AggregateOffer",
+          priceCurrency: "NGN",
+          lowPrice: Math.min(...priced),
+          highPrice: Math.max(...priced),
+          offerCount: priced.length,
+          availability: "https://schema.org/InStock",
+          url: `${siteOrigin}/events/${event.slug}`,
+        }
+      : undefined,
+  };
 
   return (
     <div className="min-h-screen bg-[#000000] text-white flex flex-col justify-between selection:bg-[#FF3D1F] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd).replace(/</g, "\\u003c") }}
+      />
 
       {/* Pulse: record a recently-viewed impression (skip the organizer's own view). */}
       {user?.id !== event.organizer_id && <RecordView eventId={event.id} />}
@@ -295,6 +403,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               </p>
             </section>
 
+            {isRoute && event.route_origin && event.route_destination && (
+              <RouteLine origin={event.route_origin} destination={event.route_destination} />
+            )}
+
             {/* Ticket Tiers */}
             <section data-reveal className="space-y-6">
               <h2 id="tickets-section" className="text-2xl font-bold font-heading text-white scroll-mt-24">Select Tickets</h2>
@@ -310,8 +422,9 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 />
               )}
 
-              {ticketTypes.length > 0 ? (
+              {(isRoute ? boardDepartures !== null : ticketTypes.length > 0) ? (
                 <EventDetailsClient 
+                  departures={boardDepartures}
                   event={{
                     id: event.id,
                     title: event.title,
@@ -484,7 +597,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 </div>
                 <div className="flex items-center gap-2 text-xs text-[#8D969E] font-medium">
                   <Info className="w-4 h-4 text-[#FF3D1F]" />
-                  Refundable up to 48 hours before doors open
+                  {isRoute
+                    ? event.cancellation_policy === "allowed"
+                      ? "Cancellations allowed until the cut-off set by the operator"
+                      : "This operator doesn't offer cancellations"
+                    : "Refundable up to 48 hours before doors open"}
                 </div>
               </div>
             </div>
@@ -493,7 +610,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
       </div>
 
       {/* Mobile Sticky Booking Bar */}
-      {!eventSoldOut && ticketTypes.length > 0 && (
+      {!eventSoldOut && (isRoute ? routeBookable : ticketTypes.length > 0) && (
         <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#16181A]/95 backdrop-blur-xl border-t border-white/10 px-5 py-3.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] flex items-center justify-between shadow-2xl">
           <div>
             <span className="text-[10px] uppercase font-bold text-[#8D969E] tracking-wider block">
@@ -501,18 +618,18 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             </span>
             <p className="text-xl font-black font-heading text-white">
               {(() => {
-                const prices = ticketTypes.map((t: any) => Number(t.price));
+                const prices = barPrices;
                 const minPrice = Math.min(...prices);
                 return minPrice === 0 ? "Free" : `₦${minPrice.toLocaleString()}`;
               })()}
             </p>
           </div>
-          <a
-            href="#tickets-section"
+          <SmoothAnchor
+            targetId="tickets-section"
             className="px-6 py-3 rounded-full bg-[#FF3D1F] hover:bg-[#E02C10] text-white font-bold text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md shadow-[#FF3D1F]/25 cursor-pointer touch-target"
           >
             Get Tickets
-          </a>
+          </SmoothAnchor>
         </div>
       )}
 

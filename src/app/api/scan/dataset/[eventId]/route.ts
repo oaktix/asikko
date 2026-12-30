@@ -22,6 +22,7 @@
 import { NextResponse } from "next/server";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { authorizeScan } from "../../_authorize";
+import { BOARDING_CLOSES_AFTER_MS, HOUR_MS } from "@/lib/transport/departures";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,7 @@ interface RawTicket {
   holder_name: string | null;
   status: string;
   registration_status: string | null;
+  departure_id: string | null;
 }
 
 export async function GET(
@@ -50,7 +52,7 @@ export async function GET(
     const { data: tickets, error } = await admin
       .from("tickets")
       .select(
-        "id, unique_code, ticket_ref, ticket_type, holder_name, status, registration_status"
+        "id, unique_code, ticket_ref, ticket_type, holder_name, status, registration_status, departure_id"
       )
       .eq("event_id", eventId);
 
@@ -61,17 +63,38 @@ export async function GET(
       );
     }
 
+    // Route departures: each ticket carries its own departure time and status, so
+    // the device can enforce the boarding window without a network call.
+    const { data: departures } = await admin
+      .from("event_departures")
+      .select("id, departs_at, status")
+      .eq("event_id", eventId);
+    const departureById = new Map((departures ?? []).map((d) => [d.id as string, d]));
+
     const generatedAtMs = Date.now();
-    const datasetTickets = (tickets as RawTicket[] | null ?? []).map((t) => ({
-      ticket_id: t.id,
-      unique_code: t.unique_code,
-      ticket_ref: t.ticket_ref ?? null,
-      // Validation engine expects a string label; flatten the jsonb type.
-      ticket_type: t.ticket_type?.name ?? null,
-      holder_name: t.holder_name ?? null,
-      status: t.status,
-      registration_status: t.registration_status ?? null,
-    }));
+    const datasetTickets = (tickets as RawTicket[] | null ?? []).map((t) => {
+      const departure = t.departure_id ? departureById.get(t.departure_id) : undefined;
+      return {
+        ticket_id: t.id,
+        unique_code: t.unique_code,
+        ticket_ref: t.ticket_ref ?? null,
+        // Validation engine expects a string label; flatten the jsonb type.
+        ticket_type: t.ticket_type?.name ?? null,
+        holder_name: t.holder_name ?? null,
+        status: t.status,
+        registration_status: t.registration_status ?? null,
+        departure_id: t.departure_id ?? null,
+        departs_at: departure ? String(departure.departs_at) : null,
+        departure_status: departure ? String(departure.status) : null,
+      };
+    });
+
+    // Routes keep their data through the boarding window of the last departure.
+    const endsMs = auth.event.end_date ? new Date(auth.event.end_date).getTime() : null;
+    const expiresAt =
+      auth.event.has_departures && endsMs !== null
+        ? new Date(endsMs + BOARDING_CLOSES_AFTER_MS + 24 * HOUR_MS).toISOString()
+        : auth.event.end_date;
 
     const body = {
       version: generatedAtMs,
@@ -81,6 +104,7 @@ export async function GET(
         title: auth.event.title,
         starts_at: auth.event.start_date,
         ends_at: auth.event.end_date,
+        expires_at: expiresAt,
       },
       tickets: datasetTickets,
     };

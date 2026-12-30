@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ASIKKO — Africa's Event Operating System",
+    name: "ASIKKO — The ticketing OS for Africa",
     short_name: "ASIKKO",
-    description: "The right time for every event. Discover events, buy tickets in seconds, walk in with a QR code.",
+    description: "Every ticket, one operating system. Discover events, buy tickets in seconds, walk in with a QR code.",
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",

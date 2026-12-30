@@ -6,6 +6,7 @@ import { loadTicketForm } from "@/lib/checkout/public-form";
 import { siteSchema } from "@/lib/sites/content";
 import { sitesRootDomain } from "@/lib/sites/domain";
 import { siteEventInfo } from "@/lib/sites/info";
+import { siteIsExpired } from "@/lib/sites/slots";
 import SiteRenderer from "@/components/sites/SiteRenderer";
 import TicketForm from "@/components/checkout/TicketForm";
 
@@ -14,12 +15,14 @@ export const dynamic = "force-dynamic";
 const load = cache(async (subdomain: string) => {
   const { data } = await adminSupabase()
     .from("event_sites")
-    .select("published, paid_at, events(*)")
+    .select("published, paid_at, plan, entitlement_until, events(*)")
     .eq("subdomain", subdomain)
     .maybeSingle();
   const event = data && (Array.isArray(data.events) ? data.events[0] : data.events);
   const content = siteSchema.safeParse(data?.published);
   if (!data?.paid_at || !event || event.deleted_at || !content.success) return null;
+  // A route website whose paid year has run out goes dark, even before the cron runs.
+  if (siteIsExpired(data, event)) return null;
   return { event, content: content.data };
 });
 

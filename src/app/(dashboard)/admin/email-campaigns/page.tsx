@@ -463,7 +463,7 @@ export default function EmailCampaignsPage() {
               <div className="rounded-xl border border-[#FF3D1F] overflow-hidden bg-[#F5F0E8] p-3 text-center">
                 <div className="bg-[#0D0D0D] rounded-lg p-4 mb-2 text-center">
                   <BrandLogo variant="light" className="h-8 w-auto mx-auto object-contain" />
-                  <p className="text-[10px] text-white/60 mt-1.5">The right time for every event.</p>
+                  <p className="text-[10px] text-white/60 mt-1.5">Every ticket, one operating system.</p>
                 </div>
                 <div className="bg-white rounded-lg p-3 text-left space-y-2">
                   <p className="text-xs font-bold text-zinc-800">{subject || "Your subject line here"}</p>

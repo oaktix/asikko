@@ -138,6 +138,11 @@ export async function POST(req: Request) {
     if (event.allow_flexpay === false) {
       return NextResponse.json({ error: "FlexPay isn't available for this event." }, { status: 400 });
     }
+    // Installments reserve stock on the event's own tiers. Route departures are
+    // sold per departure, so they can't use this path yet.
+    if (event.has_departures) {
+      return NextResponse.json({ error: "Pay-in-installments isn't available for departures yet." }, { status: 400 });
+    }
     if (new Date(event.start_date) <= new Date()) {
       return NextResponse.json({ error: "This event has already started." }, { status: 400 });
     }

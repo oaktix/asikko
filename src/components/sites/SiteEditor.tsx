@@ -136,7 +136,7 @@ export default function SiteEditor(p: {
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
           <p className="truncate text-sm font-bold text-white">{ready ? address : p.paid ? "Paid. Choose an address to publish" : "Free to build"}</p>
           <p className="text-xs text-zinc-400">
-            {p.ended ? "Offline. Websites stay up for 60 days after the event" : live ? "Live" : ready ? "Paid and ready to publish" : p.paid ? "Not published" : `₦${p.price.toLocaleString()} once, when you publish`}
+            {p.ended ? "Offline. This website's online time has ended" : live ? "Live" : ready ? "Paid and ready to publish" : p.paid ? "Not published" : `₦${p.price.toLocaleString()} once, when you publish`}
             {unsaved ? ", unsaved changes" : ""}
           </p>
         </div>

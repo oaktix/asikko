@@ -13,6 +13,8 @@
  * from `GET /api/scan/dataset/[eventId]` without changing this engine.
  */
 
+import { boardingWindowOpen } from "@/lib/transport/departures";
+
 export type TicketStatus = "active" | "used" | "refunded" | "cancelled";
 
 /** One ticket entry in a downloaded validation dataset. */
@@ -26,6 +28,10 @@ export interface ScanDatasetTicket {
   status: TicketStatus;
   /** Local check-in flag — set true after an offline scan marks it used. */
   checked_in?: boolean;
+  /** Route tickets: the departure this ticket is for, and its time and status. */
+  departure_id?: string | null;
+  departs_at?: string | null;
+  departure_status?: "scheduled" | "cancelled" | null;
 }
 
 /** A downloaded, per-event validation dataset. */
@@ -37,6 +43,8 @@ export interface ScanDataset {
   /** Event check-in window (ISO). Optional in this phase. */
   window_start?: string | null;
   window_end?: string | null;
+  /** When the device should delete this dataset. */
+  expires_at?: string | null;
   tickets: ScanDatasetTicket[];
 }
 
@@ -46,7 +54,9 @@ export type ValidationReason =
   | "CANCELLED"
   | "REFUNDED"
   | "ALREADY_SCANNED"
-  | "INVALID_STATUS";
+  | "INVALID_STATUS"
+  | "DEPARTURE_CANCELLED"
+  | "OUTSIDE_WINDOW";
 
 export interface ValidatedAttendee {
   name: string;
@@ -91,6 +101,10 @@ export function validateTicket(
   if (ticket.status !== "active") {
     return { ok: false, reason: "INVALID_STATUS" };
   }
+
+  // Route tickets: the trip must still run, and boarding must be open now.
+  if (ticket.departure_status === "cancelled") return { ok: false, reason: "DEPARTURE_CANCELLED" };
+  if (ticket.departs_at && !boardingWindowOpen(ticket.departs_at)) return { ok: false, reason: "OUTSIDE_WINDOW" };
 
   return {
     ok: true,

@@ -75,6 +75,8 @@ const REASON_MESSAGES: Record<ValidationReason, string> = {
   REFUNDED: "This ticket was refunded",
   ALREADY_SCANNED: "Ticket already scanned!",
   INVALID_STATUS: "This ticket is invalid",
+  DEPARTURE_CANCELLED: "This departure has been cancelled",
+  OUTSIDE_WINDOW: "Not boarding now. Check the departure date and time",
 };
 
 export default function OrganizerScanClient({ eventId, eventTitle }: Props) {
