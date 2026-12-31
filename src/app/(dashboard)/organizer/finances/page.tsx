@@ -40,6 +40,7 @@ export default async function OrganizerFinances() {
     .from("withdrawals")
     .select("*")
     .eq("vendor_id", user.id)
+    .eq("kind", "organizer_sale")
     .order("requested_at", { ascending: false });
 
   const totalWithdrawnApproved = (withdrawals || [])
