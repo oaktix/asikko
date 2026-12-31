@@ -34,40 +34,37 @@ export default async function AdminSystemPage() {
     );
   }
 
-  // Attempt to fetch current configuration, with safe fallback if table does not exist yet
+  // Defaults for keys that have never been saved. Not used when the lookup fails.
   const currentSettings = {
     platform_markup_fee: 4.0,
     zero_fee_mode: false,
-    global_announcement: "Enjoy zero platform charges on selected events this season!",
+    global_announcement: "",
     enable_guest_checkout: true,
     enable_qr_sound: true,
     event_site_price: 30000,
   };
 
-  try {
-    const { data: configData } = await supabase
-      .from("system_configurations")
-      .select("*");
+  const { data: configData, error: configError } = await supabase
+    .from("system_configurations")
+    .select("*");
+  if (configError) console.error("System settings lookup failed:", configError.message);
 
-    if (configData && configData.length > 0) {
-      const markupData = configData.find((c) => c.key === "platform_markup");
-      const generalData = configData.find((c) => c.key === "general_configs");
+  if (configData && configData.length > 0) {
+    const markupData = configData.find((c) => c.key === "platform_markup");
+    const generalData = configData.find((c) => c.key === "general_configs");
 
-      const sitePrice = Number(configData.find((c) => c.key === "event_site_price")?.value?.amount);
-      if (sitePrice > 0) currentSettings.event_site_price = sitePrice;
+    const sitePrice = Number(configData.find((c) => c.key === "event_site_price")?.value?.amount);
+    if (sitePrice > 0) currentSettings.event_site_price = sitePrice;
 
-      if (markupData?.value) {
-        currentSettings.platform_markup_fee = markupData.value.percentage ?? 4.0;
-        currentSettings.zero_fee_mode = markupData.value.zero_fee_mode ?? false;
-      }
-      if (generalData?.value) {
-        currentSettings.global_announcement = generalData.value.global_announcement ?? currentSettings.global_announcement;
-        currentSettings.enable_guest_checkout = generalData.value.enable_guest_checkout ?? true;
-        currentSettings.enable_qr_sound = generalData.value.enable_qr_sound ?? true;
-      }
+    if (markupData?.value) {
+      currentSettings.platform_markup_fee = markupData.value.percentage ?? 4.0;
+      currentSettings.zero_fee_mode = markupData.value.zero_fee_mode ?? false;
     }
-  } catch {
-    // Graceful fallback to default mock object on schema absence
+    if (generalData?.value) {
+      currentSettings.global_announcement = generalData.value.global_announcement ?? currentSettings.global_announcement;
+      currentSettings.enable_guest_checkout = generalData.value.enable_guest_checkout ?? true;
+      currentSettings.enable_qr_sound = generalData.value.enable_qr_sound ?? true;
+    }
   }
 
   const slots = await getSlotUsage(adminSupabase());
@@ -110,7 +107,13 @@ export default async function AdminSystemPage() {
         )}
       </section>
 
-      <SystemSettingsForm initialSettings={currentSettings} />
+      {configError ? (
+        <p role="alert" className="rounded-[20px] border border-[#FF3D1F] bg-[#FF3D1F]/10 p-6 text-sm font-semibold text-[#C2250C] dark:text-[#FF7A63]">
+          Your saved settings couldn&apos;t be loaded, so editing is off to avoid overwriting them. Refresh to try again.
+        </p>
+      ) : (
+        <SystemSettingsForm initialSettings={currentSettings} />
+      )}
     </div>
   );
 }

@@ -14,6 +14,17 @@ interface SavedEvent {
   slug: string;
 }
 
+interface SavedEventRow {
+  id: string;
+  title: string;
+  description: string;
+  start_date: string;
+  slug: string;
+  featured_image: string | null;
+  venue_details: { name?: string; address?: string } | null;
+  ticket_types: { price?: number | string }[] | null;
+}
+
 export default async function SavedEventsPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -21,8 +32,7 @@ export default async function SavedEventsPage() {
   if (!user) redirect("/login");
 
   // Fetch saved/liked events for this user
-  // Let's check if there is a likes or bookmarks table, otherwise fetch empty list with a premium placeholder
-  const { data: savedEvents } = await supabase
+  const { data: savedEvents, error } = await supabase
     .from("saved_events")
     .select(`
       *,
@@ -31,15 +41,25 @@ export default async function SavedEventsPage() {
         title,
         description,
         start_date,
-        location,
-        image_url,
-        price,
+        venue_details,
+        featured_image,
+        ticket_types,
         slug
       )
     `)
     .eq("user_id", user.id);
+  if (error) throw new Error(`Saved events lookup failed: ${error.message}`);
 
-  const events = (savedEvents?.map(s => s.events).filter(Boolean) || []) as unknown as SavedEvent[];
+  const rows = savedEvents.map((s) => s.events).filter(Boolean) as unknown as SavedEventRow[];
+  const events: SavedEvent[] = rows.map((e) => {
+    const prices = (e.ticket_types ?? []).map((t) => Number(t.price)).filter(Number.isFinite);
+    return {
+      ...e,
+      location: e.venue_details?.name || e.venue_details?.address || "Online",
+      image_url: e.featured_image,
+      price: prices.length ? Math.min(...prices) : 0,
+    };
+  });
 
   return (
     <div className="space-y-8 pb-12">

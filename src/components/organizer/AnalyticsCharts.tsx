@@ -71,7 +71,7 @@ export default function AnalyticsCharts({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="glass-card p-6 flex items-center justify-between">
           <div>
-            <p className="text-sm text-zinc-500 mb-1">Total Sales Value</p>
+            <p className="text-sm text-zinc-500 mb-1">Total Sales Value (All Time)</p>
             <p className="text-3xl font-bold font-heading text-flame-400">₦{totalRevenue.toLocaleString()}</p>
           </div>
           <div className="w-12 h-12 rounded-xl bg-flame-600/10 flex items-center justify-center">
@@ -81,7 +81,7 @@ export default function AnalyticsCharts({
 
         <div className="glass-card p-6 flex items-center justify-between">
           <div>
-            <p className="text-sm text-zinc-500 mb-1">Tickets Sold</p>
+            <p className="text-sm text-zinc-500 mb-1">Tickets Sold (All Time)</p>
             <p className="text-3xl font-bold font-heading text-bamboo-400">{totalTickets}</p>
           </div>
           <div className="w-12 h-12 rounded-xl bg-bamboo-600/10 flex items-center justify-center">
@@ -107,7 +107,11 @@ export default function AnalyticsCharts({
         <div className="glass-card p-6 space-y-6">
           <div>
             <h3 className="text-lg font-bold font-heading">Sales Trend (Last 7 Days)</h3>
-            <p className="text-zinc-500 text-xs">Number of tickets sold per day.</p>
+            <p className="text-zinc-500 text-xs">
+              {dailySalesData.some((d) => d.count > 0)
+                ? "Number of tickets sold per day."
+                : "No tickets sold in the last 7 days."}
+            </p>
           </div>
 
           <div className="h-64 flex items-end justify-between gap-2 pt-8 px-4 border-b border-white/10 relative">

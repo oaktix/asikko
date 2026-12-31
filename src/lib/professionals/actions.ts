@@ -60,10 +60,7 @@ async function assertAdmin(supabase: Awaited<ReturnType<typeof createClient>>) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { user: null, allowed: false };
 
-  const role = user.user_metadata?.role as string | undefined;
-  if (role === "admin" || role === "super_admin") return { user, allowed: true };
-
-  // Fall back to profiles table
+  // profiles.role only: user_metadata can be set by the user.
   const { data: profile } = await supabase
     .from("profiles")
     .select("role")

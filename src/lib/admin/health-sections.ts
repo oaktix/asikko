@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export type StatItem = {
   label: string;
@@ -16,6 +17,25 @@ export type HealthSection = {
   fetchStats: (supabase: SupabaseClient) => Promise<StatItem[]>;
 };
 
+const MINUTE = 60_000;
+const DAY = 86_400_000;
+const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+const ahead = (ms: number) => new Date(Date.now() + ms).toISOString();
+
+const naira = (n: number) =>
+  `₦${n.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const sum = <K extends string>(rows: Record<K, number | null>[], key: K) =>
+  rows.reduce((total, row) => total + (Number(row[key]) || 0), 0);
+
+/** Throws on a failed query, so the card says so instead of showing a false zero. */
+async function countOf(query: PromiseLike<{ count: number | null; error: { message: string } | null }>): Promise<number> {
+  const { count, error } = await query;
+  // HEAD requests carry no error body, so a missing count is a failure too.
+  if (error || count === null) throw new Error(error?.message || "Count unavailable");
+  return count;
+}
+
 export const ADMIN_SECTIONS: HealthSection[] = [
   {
     id: "transactions",
@@ -23,26 +43,150 @@ export const ADMIN_SECTIONS: HealthSection[] = [
     href: "/admin/transactions",
     icon: "💳",
     fetchStats: async (supabase) => {
-      // Query transactions table directly — avoids dependency on the dashboard_stats() RPC
-      const { data: txRows } = await supabase
-        .from("transactions")
-        .select("amount, platform_fee, vendor_net")
-        .eq("status", "success");
-
-      const fmt = (n: number) =>
-        `₦${n.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      const rows = txRows ?? [];
-      const gmv = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const platformFee = rows.reduce((s, r) => s + (Number(r.platform_fee) || 0), 0);
-      const vendorNet = rows.reduce((s, r) => s + (Number(r.vendor_net) || 0), 0);
-      const paidCount = rows.length;
+      const rows = await fetchAll<{ amount: number; platform_fee: number; vendor_net: number; settlement_status: string | null }>((from, to) =>
+        supabase
+          .from("transactions")
+          .select("amount, platform_fee, vendor_net, settlement_status")
+          .eq("status", "success")
+          .order("id")
+          .range(from, to)
+      );
+      const held = rows.filter((r) => r.settlement_status === "held");
+      const settled = rows.filter((r) => r.settlement_status !== "held");
 
       return [
-        { label: "GROSS SALES (GMV)", value: fmt(gmv) },
-        { label: "PLATFORM REVENUE", value: fmt(platformFee) },
-        { label: "VENDOR SHARE", value: fmt(vendorNet) },
-        { label: "PAID BOOKINGS", value: `${paidCount} order${paidCount !== 1 ? "s" : ""}` },
+        { label: "GROSS SALES (GMV)", value: naira(sum(rows, "amount")) },
+        { label: "PLATFORM REVENUE", value: naira(sum(rows, "platform_fee")) },
+        { label: "VENDOR SHARE (SETTLED)", value: naira(sum(settled, "vendor_net")) },
+        { label: "VENDOR SHARE (HELD)", value: naira(sum(held, "vendor_net")) },
+        { label: "SUCCESSFUL PAYMENTS", value: rows.length },
+      ];
+    },
+  },
+  {
+    id: "payments",
+    title: "Payment Health (7 days)",
+    href: "/admin/transactions",
+    icon: "🚦",
+    fetchStats: async (supabase) => {
+      const weekAgo = ago(7 * DAY);
+      const tx = () => supabase.from("transactions").select("id", { count: "exact", head: true }).gte("created_at", weekAgo);
+      const [paid, stale, failed] = await Promise.all([
+        countOf(tx().eq("status", "success")),
+        countOf(tx().eq("status", "pending").lt("created_at", ago(30 * MINUTE))),
+        countOf(tx().eq("status", "failed")),
+      ]);
+      return [
+        { label: "Paid", value: paid },
+        // Mostly abandoned checkouts. More of these than paid orders suggests a gateway or webhook fault.
+        { label: "Unpaid after 30 min", value: stale, status: stale > paid && stale >= 5 ? "warning" : undefined },
+        { label: "Failed", value: failed, status: failed > 0 ? "warning" : undefined },
+      ];
+    },
+  },
+  {
+    id: "flexpay",
+    title: "FlexPay",
+    href: "/admin/flexpay",
+    icon: "🧾",
+    fetchStats: async (supabase) => {
+      const plans = () => supabase.from("payment_plans").select("id", { count: "exact", head: true });
+      const open = ["reserved", "active_installment"];
+      const [heldRows, active, dueSoon, expired, refunds] = await Promise.all([
+        fetchAll<{ vendor_net: number }>((from, to) =>
+          supabase
+            .from("transactions")
+            .select("vendor_net")
+            .eq("status", "success")
+            .eq("settlement_status", "held")
+            .order("id")
+            .range(from, to)
+        ),
+        countOf(plans().in("status", open)),
+        countOf(plans().in("status", open).gte("deadline", ago(0)).lt("deadline", ahead(3 * DAY))),
+        countOf(plans().eq("status", "cancelled_incomplete")),
+        countOf(supabase.from("flexpay_refund_requests").select("id", { count: "exact", head: true }).eq("status", "pending")),
+      ]);
+      return [
+        { label: "Held for Organizers", value: naira(sum(heldRows, "vendor_net")) },
+        { label: "Open Plans", value: active },
+        { label: "Due in 72 Hours", value: dueSoon, status: dueSoon > 0 ? "warning" : undefined },
+        { label: "Expired Unpaid", value: expired },
+        { label: "Refund Requests", value: refunds, status: refunds > 0 ? "alert" : undefined },
+      ];
+    },
+  },
+  {
+    id: "websites",
+    title: "Event Websites",
+    href: "/admin/features#websites",
+    icon: "🌐",
+    fetchStats: async (supabase) => {
+      const sites = () => supabase.from("event_sites").select("id", { count: "exact", head: true });
+      const [live, unpublished, drafts, renewals, expired, sales] = await Promise.all([
+        countOf(sites().not("published_at", "is", null)),
+        countOf(sites().not("paid_at", "is", null).is("published_at", null).is("expired_at", null)),
+        countOf(sites().is("paid_at", null)),
+        countOf(sites().eq("plan", "recurring").not("published_at", "is", null).lt("entitlement_until", ahead(14 * DAY))),
+        countOf(sites().not("expired_at", "is", null)),
+        fetchAll<{ amount: number }>((from, to) =>
+          supabase.from("transactions").select("amount").like("reference", "WEB-%").eq("status", "success").order("id").range(from, to)
+        ),
+      ]);
+      return [
+        { label: "Live", value: live },
+        { label: "Paid, Not Published", value: unpublished, status: unpublished > 0 ? "warning" : undefined },
+        { label: "Unpaid Drafts", value: drafts },
+        { label: "Renewals Due (14 Days)", value: renewals, status: renewals > 0 ? "warning" : undefined },
+        { label: "Expired", value: expired },
+        { label: "Website Sales", value: naira(sum(sales, "amount")) },
+      ];
+    },
+  },
+  {
+    id: "embeds",
+    title: "Website Embeds",
+    href: "/admin/features#embeds",
+    icon: "🧩",
+    fetchStats: async (supabase) => {
+      const [active, paused, sales] = await Promise.all([
+        countOf(supabase.from("event_embeds").select("id", { count: "exact", head: true }).eq("active", true)),
+        countOf(supabase.from("event_embeds").select("id", { count: "exact", head: true }).eq("active", false)),
+        fetchAll<{ amount: number }>((from, to) =>
+          supabase.from("transactions").select("amount").not("source_embed_id", "is", null).eq("status", "success").order("id").range(from, to)
+        ),
+      ]);
+      return [
+        { label: "Active Embeds", value: active },
+        { label: "Paused", value: paused },
+        { label: "Orders From Embeds", value: sales.length },
+        { label: "Embed Sales", value: naira(sum(sales, "amount")) },
+      ];
+    },
+  },
+  {
+    id: "transport",
+    title: "Transport Routes",
+    href: "/admin/features#transport",
+    icon: "🚌",
+    fetchStats: async (supabase) => {
+      const [routes, upcoming, cancelled, seats, refunds, sales] = await Promise.all([
+        countOf(supabase.from("events").select("id", { count: "exact", head: true }).eq("has_departures", true).eq("status", "published").is("deleted_at", null)),
+        countOf(supabase.from("event_departures").select("id", { count: "exact", head: true }).eq("status", "scheduled").gte("departs_at", ago(0))),
+        countOf(supabase.from("event_departures").select("id", { count: "exact", head: true }).eq("status", "cancelled")),
+        countOf(supabase.from("tickets").select("id", { count: "exact", head: true }).not("departure_id", "is", null).in("status", ["active", "used"])),
+        countOf(supabase.from("ticket_refund_requests").select("id", { count: "exact", head: true }).eq("status", "requested")),
+        fetchAll<{ amount: number }>((from, to) =>
+          supabase.from("transactions").select("amount").not("departure_id", "is", null).eq("status", "success").order("id").range(from, to)
+        ),
+      ]);
+      return [
+        { label: "Published Routes", value: routes },
+        { label: "Upcoming Departures", value: upcoming },
+        { label: "Cancelled Departures", value: cancelled },
+        { label: "Seats Sold", value: seats },
+        { label: "Refund Requests", value: refunds, status: refunds > 0 ? "warning" : undefined },
+        { label: "Transport Sales", value: naira(sum(sales, "amount")) },
       ];
     },
   },
@@ -93,12 +237,12 @@ export const ADMIN_SECTIONS: HealthSection[] = [
     icon: "📅",
     fetchStats: async (supabase) => {
       const { count: total } = await supabase.from("events").select("id", { count: "exact", head: true });
-      const { count: live } = await supabase.from("events").select("id", { count: "exact", head: true }).eq("status", "published");
+      const { count: live } = await supabase.from("events").select("id", { count: "exact", head: true }).eq("status", "published").is("deleted_at", null).or(`end_date.gte.${ago(0)},has_departures.eq.true`);
       const { count: draft } = await supabase.from("events").select("id", { count: "exact", head: true }).eq("status", "draft");
       const l = live ?? 0;
       return [
         { label: "Total Events", value: total ?? 0 },
-        { label: "Live Now", value: l, status: l > 0 ? "ok" : "warning" },
+        { label: "On Sale or Running", value: l, status: l > 0 ? "ok" : "warning" },
         { label: "Draft", value: draft ?? 0 },
       ];
     },

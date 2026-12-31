@@ -26,6 +26,7 @@ export default async function UserDashboard() {
         id,
         title,
         start_date,
+        end_date,
         venue_details,
         slug,
         featured_image
@@ -39,10 +40,26 @@ export default async function UserDashboard() {
     const effectiveHolderId = t.holder_id ?? t.buyer_id;
     return effectiveHolderId === user.id;
   });
-  const upcomingCount = activeTickets.filter((t) => t.status === "active").length;
-  const attendedCount = activeTickets.filter(
-    (t) => t.status === "used" || t.status === "checked_in"
-  ).length;
+  // Transport tickets follow their own departure, not the route's dates.
+  const departureIds = [...new Set(activeTickets.map((t) => t.departure_id).filter(Boolean))];
+  const { data: departures } = departureIds.length
+    ? await supabase.from("event_departures").select("id, departs_at").in("id", departureIds)
+    : { data: [] };
+  const departsAt = new Map((departures ?? []).map((d) => [d.id, d.departs_at]));
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
+  const now = Date.now();
+  const upcomingTickets = activeTickets.filter((t) => {
+    const ends = t.departure_id ? departsAt.get(t.departure_id) : t.events?.end_date ?? t.events?.start_date;
+    return t.status === "active" && Boolean(ends) && new Date(ends).getTime() >= now;
+  });
+  const upcomingCount = upcomingTickets.length;
+  const attendedCount = new Set(
+    activeTickets.filter((t) => t.status === "used").map((t) => t.departure_id ?? t.event_id)
+  ).size;
+  const { count: savedCount } = await supabase
+    .from("saved_events")
+    .select("event_id", { count: "exact", head: true })
+    .eq("user_id", user.id);
 
   return (
     <div className="space-y-10 pb-12">
@@ -94,7 +111,7 @@ export default async function UserDashboard() {
             <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
               Saved Lineups
             </span>
-            <p className="text-3xl font-black font-heading text-white mt-0.5">0</p>
+            <p className="text-3xl font-black font-heading text-white mt-0.5">{savedCount ?? "–"}</p>
           </div>
         </SpotlightCard>
 
@@ -129,9 +146,9 @@ export default async function UserDashboard() {
             </Link>
           </div>
 
-          {activeTickets.length > 0 ? (
+          {upcomingTickets.length > 0 ? (
             <div className="grid grid-cols-1 gap-5">
-              {activeTickets.slice(0, 3).map((ticket) => (
+              {upcomingTickets.slice(0, 3).map((ticket) => (
                 <TicketCard
                   key={ticket.id || ticket.unique_code}
                   ticket={ticket}

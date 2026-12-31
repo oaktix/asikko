@@ -17,9 +17,9 @@ export default async function AdminProfessionalDetailPage({ params }: PageProps)
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const role =
-    (user.user_metadata?.role as string | undefined) ??
-    (await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle().then((r) => r.data?.role));
+  // profiles.role only: user_metadata can be set by the user.
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const role = profile?.role;
   if (role !== "admin" && role !== "super_admin") redirect("/dashboard");
 
   const professional = await getProfessionalById(id);

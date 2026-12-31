@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import AnalyticsCharts from "@/components/organizer/AnalyticsCharts";
+import { fetchAll } from "@/lib/supabase/fetch-all";
+import { dailySales } from "@/lib/organizer/daily-sales";
 import { BarChart3 } from "lucide-react";
 
 interface TicketRecord {
@@ -18,80 +20,38 @@ export default async function AnalyticsPage() {
   if (!user) redirect("/login");
 
   // Fetch organizer's events
-  const { data: events } = await supabase
+  const { data: events, error: eventsError } = await supabase
     .from("events")
     .select("id, title, start_date")
     .eq("organizer_id", user.id);
+  if (eventsError) throw new Error(`Analytics events lookup failed: ${eventsError.message}`);
 
-  const eventIds = events?.map(e => e.id) || [];
+  const eventIds = events.map((e) => e.id);
 
-  // Fetch tickets sold for organizer's events
-  let tickets: TicketRecord[] = [];
-  if (eventIds.length > 0) {
-    const { data: tk } = await supabase
+  // Sold means approved and not refunded or cancelled.
+  const tickets = eventIds.length === 0 ? [] : await fetchAll<TicketRecord>((from, to) =>
+    supabase
       .from("tickets")
-      .select(`
-        id,
-        price_paid,
-        created_at,
-        ticket_type,
-        event_id
-      `)
-      .in("event_id", eventIds);
-    tickets = (tk as unknown as TicketRecord[]) || [];
+      .select("id, price_paid, created_at, ticket_type, event_id")
+      .in("event_id", eventIds)
+      .in("status", ["active", "used"])
+      .or("registration_status.is.null,registration_status.eq.approved")
+      .order("id")
+      .range(from, to)
+  );
+
+  const paid = (t: TicketRecord) => Number(t.price_paid) || 0;
+
+  const byEvent = new Map<string, { count: number; revenue: number }>();
+  const byTier = new Map<string, { count: number; revenue: number }>();
+  const add = (map: typeof byEvent, key: string, amount: number) => {
+    const row = map.get(key) ?? { count: 0, revenue: 0 };
+    map.set(key, { count: row.count + 1, revenue: row.revenue + amount });
+  };
+  for (const t of tickets) {
+    add(byEvent, t.event_id, paid(t));
+    add(byTier, t.ticket_type?.name || "General Admission", paid(t));
   }
-
-  // Pre-process Data: Tickets Sold per Event
-  const ticketsByEvent = events?.map(event => {
-    const count = tickets.filter(t => t.event_id === event.id).length;
-    const revenue = tickets.filter(t => t.event_id === event.id).reduce((sum, t) => sum + (t.price_paid || 0), 0);
-    return {
-      title: event.title,
-      count,
-      revenue
-    };
-  }) || [];
-
-  // Pre-process Data: Tickets Sold per Tier (VIP, General, etc.)
-  const tierBreakdown: Record<string, { count: number; revenue: number }> = {};
-  tickets.forEach(t => {
-    const name = t.ticket_type?.name || "General Admission";
-    if (!tierBreakdown[name]) {
-      tierBreakdown[name] = { count: 0, revenue: 0 };
-    }
-    tierBreakdown[name].count += 1;
-    tierBreakdown[name].revenue += (t.price_paid || 0);
-  });
-
-  const tierData = Object.entries(tierBreakdown).map(([name, data]) => ({
-    name,
-    count: data.count,
-    revenue: data.revenue
-  }));
-
-  // Pre-process Data: Daily Sales (last 7 days)
-  const salesByDay: Record<string, number> = {};
-  // Initialize last 7 days
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const dateStr = d.toLocaleDateString('en-US', { weekday: 'short' });
-    salesByDay[dateStr] = 0;
-  }
-
-  tickets.forEach(t => {
-    if (t.created_at) {
-      const dateStr = new Date(t.created_at).toLocaleDateString('en-US', { weekday: 'short' });
-      if (dateStr in salesByDay) {
-        salesByDay[dateStr] += 1;
-      }
-    }
-  });
-
-  const dailySalesData = Object.entries(salesByDay).map(([day, count]) => ({
-    day,
-    count
-  }));
 
   return (
     <div className="space-y-8 pb-12">
@@ -105,12 +65,12 @@ export default async function AnalyticsPage() {
         </div>
       </div>
 
-      <AnalyticsCharts 
-        ticketsByEvent={ticketsByEvent}
-        tierData={tierData}
-        dailySalesData={dailySalesData}
+      <AnalyticsCharts
+        ticketsByEvent={events.map((e) => ({ title: e.title, ...(byEvent.get(e.id) ?? { count: 0, revenue: 0 }) }))}
+        tierData={[...byTier].map(([name, row]) => ({ name, ...row }))}
+        dailySalesData={dailySales(tickets.map((t) => t.created_at))}
         totalTickets={tickets.length}
-        totalRevenue={tickets.reduce((sum, t) => sum + (t.price_paid || 0), 0)}
+        totalRevenue={tickets.reduce((total, t) => total + paid(t), 0)}
       />
     </div>
   );
