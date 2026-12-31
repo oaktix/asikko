@@ -31,9 +31,9 @@ export default async function Page() {
         highlight: "its own website.",
         intro: `Build it without code, sell tickets on it, and share an address like your-event.${root}. Running a daily route? It works for transport too.`,
         badge: `${price} per event`,
-        cta: { href: "/organizer/events", label: "Build yours free" },
+        cta: { href: "/organizer/websites", label: "Build yours free" },
         steps: [
-          { icon: LayoutTemplate, title: "Start from a template", desc: "In My Events, choose Website and pick one of nine designs. Your event details are added for you." },
+          { icon: LayoutTemplate, title: "Start from a template", desc: "Pick one of ten designs while you create your event, or later from Websites & Embeds. Your event details are added for you." },
           { icon: Palette, title: "Make it yours", desc: "Change colours, fonts, text, photos and videos, and see it all as you go. Building is free." },
           { icon: Globe, title: "Choose your address", desc: `When you're ready to publish, pick your name on ${root}.` },
           { icon: CreditCard, title: "Pay once", desc: `${price} for the event. There's no monthly fee.` },
@@ -63,7 +63,7 @@ export default async function Page() {
       }}
     >
       <section id="templates" className="scroll-mt-28">
-        <h2 className="text-center font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Nine templates, any colour</h2>
+        <h2 className="text-center font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Ten templates, any colour</h2>
         <p className="mx-auto mb-10 mt-3 max-w-xl text-center text-zinc-600 dark:text-zinc-400">
           Open one to see a finished sample site, then try your own colours and fonts on it.
         </p>

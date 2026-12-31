@@ -8,7 +8,7 @@ import { subdomainProblem } from "@/lib/sites/domain";
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 50);
 
 /** Choose the address, then pay. `price` is null when it's already paid for. */
-export default function BuyWebsite(p: { eventId: string; suggested: string; rootDomain: string; price: number | null }) {
+export default function BuyWebsite(p: { eventId: string; suggested: string; rootDomain: string; price: number | null; yearly: boolean }) {
   const router = useRouter();
   const [sub, setSub] = useState(() => clean(p.suggested).replace(/-+$/, ""));
   const [busy, setBusy] = useState(false);
@@ -40,7 +40,9 @@ export default function BuyWebsite(p: { eventId: string; suggested: string; root
     <form onSubmit={submit} className="space-y-5 text-zinc-900 dark:text-white">
       {p.price !== null && (
         <p className="text-sm text-zinc-600 dark:text-zinc-300">
-          Pay once to put this website online. It stays up until 60 days after your event, and you can keep editing it for free.
+          {p.yearly
+            ? "This puts your route website online for one year. You can keep editing it for free, and we'll email you before it needs renewing."
+            : "Pay once to put this website online. It stays up until 60 days after your event, and you can keep editing it for free."}
         </p>
       )}
       <label className="block text-sm font-bold">

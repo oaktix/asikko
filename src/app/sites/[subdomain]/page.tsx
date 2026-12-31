@@ -50,7 +50,7 @@ export default async function EventSitePage({ params }: { params: Promise<{ subd
   const form = await loadTicketForm(site.event);
   return (
     <main data-bare-page className="min-h-dvh">
-      <SiteRenderer content={site.content} info={siteEventInfo(site.event)} tickets={<TicketForm {...form} />} />
+      <SiteRenderer content={site.content} info={siteEventInfo(site.event, form.departures)} tickets={<TicketForm {...form} />} />
     </main>
   );
 }

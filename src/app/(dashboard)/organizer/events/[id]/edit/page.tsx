@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import EventCreationWizard from "@/components/organizer/EventCreationWizard";
 import { Calendar } from "lucide-react";
+import Link from "next/link";
 
 interface EditEventPageProps {
   params: Promise<{ id: string }>;
@@ -54,6 +55,12 @@ export default async function EditEventPage({ params }: EditEventPageProps) {
           <p className="text-zinc-400">Update details for &quot;{event.title}&quot;</p>
         </div>
       </div>
+
+      <nav aria-label="More for this event" className="flex flex-wrap gap-2">
+        {[["website", "Website"], ["embed", "Embed on your site"], ["departures", "Departures"]].map(([path, label]) => (
+          <Link key={path} href={`/organizer/events/${id}/${path}`} className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10">{label}</Link>
+        ))}
+      </nav>
 
       <EventCreationWizard event={event} />
     </div>

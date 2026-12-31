@@ -67,6 +67,7 @@ export function Sidebar({ role }: SidebarProps) {
     vendor: [
       { name: "Overview", href: "/organizer", icon: HiSquares2X2 },
       { name: "My Events", href: "/organizer/events", icon: HiCalendarDays },
+      { name: "Websites & Embeds", href: "/organizer/websites", icon: HiGlobeAlt },
       { name: "Scan Tickets", href: "/scan", icon: HiTicket },
       { name: "Attendees", href: "/organizer/attendees", icon: HiUsers },
       { name: "Team Access", href: "/organizer/team", icon: HiUsers },

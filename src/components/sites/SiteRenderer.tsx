@@ -3,6 +3,7 @@ import { isEmptySection, type SiteContent, type SiteSection } from "@/lib/sites/
 import { themeColors } from "@/lib/sites/theme";
 import type { SiteEventInfo } from "@/lib/sites/info";
 import Countdown from "./Countdown";
+import SiteDepartures from "./SiteDepartures";
 import SiteMotion from "./SiteMotion";
 import VideoPlayer from "./VideoPlayer";
 
@@ -11,7 +12,7 @@ const FONTS = {
   classic: { heading: "Georgia, 'Times New Roman', serif", body: "var(--font-sans), sans-serif" },
   mono: { heading: "var(--font-mono), monospace", body: "var(--font-sans), sans-serif" },
 };
-const RADIUS = { concert: "4px", conference: "12px", celebration: "2px", faith: "18px", party: "0px", festival: "20px", art: "0px", sports: "6px", stage: "3px" };
+const RADIUS = { concert: "4px", conference: "12px", celebration: "2px", faith: "18px", party: "0px", festival: "20px", art: "0px", sports: "6px", stage: "3px", transport: "14px" };
 
 type Layout = SiteContent["theme"]["layout"];
 type Hero = Extract<SiteSection, { type: "hero" }>;
@@ -52,7 +53,8 @@ export default function SiteRenderer({
     fontFamily: FONTS[theme.font].body,
   } as CSSProperties;
 
-  const shown = content.sections.filter((s) => preview || !isEmptySection(s));
+  // Only transport routes have trips to list.
+  const shown = content.sections.filter((s) => preview || !(isEmptySection(s) || (s.type === "departures" && !info.departures)));
   const firstTickets = shown.find((s) => s.type === "tickets")?.id;
   const buttonLabel = info.free ? "RSVP" : "Get tickets";
   const menu = shown.filter((s) => s.title && !["hero", "countdown", "tickets"].includes(s.type) && !isEmptySection(s)).slice(0, 5);
@@ -114,11 +116,12 @@ function sectionStyle(s: SiteSection, layout: Layout): CSSProperties | undefined
       ? { background: "var(--accent)", color: "var(--on-accent)" }
       : { background: "var(--panel)" };
   }
+  if (layout === "transport") return ["highlights", "tickets", "venue"].includes(s.type) ? { background: "var(--panel)" } : undefined;
   return s.type === "tickets" || s.type === "schedule" || s.type === "sponsors" ? { background: "var(--panel)" } : undefined;
 }
 
 /* eslint-disable @next/next/no-img-element -- organizer images come from any https host */
-const HEADLINE_MAX: Record<Layout, number> = {conference: 3.75, celebration: 3.75, faith: 3, party: 6, festival: 6, art: 4.5, sports: 3.75, stage: 6, concert: 4.5};
+const HEADLINE_MAX: Record<Layout, number> = {conference: 3.75, celebration: 3.75, faith: 3, party: 6, festival: 6, art: 4.5, sports: 3.75, stage: 6, concert: 4.5, transport: 4.5};
 /** Rough width of one letter, in ems, for each heading font. */
 const LETTER = { modern: 1.02, classic: 0.66, mono: 0.66 };
 /** Word length in average letters: m and w are wide, i and l are narrow. */
@@ -263,6 +266,54 @@ function HeroSection({ s, layout, font, info, button }: { s: Hero; layout: Layou
     );
   }
 
+  if (layout === "transport") {
+    const next = info.departures?.find((d) => d.status === "open");
+    const facts = next
+      ? [["Next departure", next.day], ["Leaves", next.time], ["Fares from", next.from ? `₦${next.from.toLocaleString()}` : "Free"]]
+      : info.departures
+        ? [["Next departure", "Coming soon"]]
+        : [["Date", info.date], ["Starts", info.time]];
+    // Both names share a row, so size them to the longest word in either.
+    const longest = Math.max(4, ...(info.route ? `${info.route.origin} ${info.route.destination}` : "").split(/[\s-]+/).map(wordWidth));
+    const cityFont = { ...headingFont, fontSize: `min(1.875rem, ${(40 / (longest * LETTER[font])).toFixed(2)}cqw)` };
+    return (
+      <header className="relative isolate flex min-h-[34rem] flex-col justify-between gap-16 overflow-hidden px-5 pb-8 pt-12 @3xl:min-h-[45rem] @3xl:px-10 @3xl:pb-10 @3xl:pt-20">
+        <Backdrop src={image} shade="linear-gradient(100deg, rgba(0,0,0,.82), rgba(0,0,0,.55) 45%, rgba(0,0,0,.08) 80%)" />
+        <div className="mx-auto w-full max-w-6xl text-white">
+          <Headline text={title} fit={fit} className="site-rise text-balance font-extrabold leading-none" wrap="max-w-3xl" />
+          {s.text && <p className="site-rise site-late mt-5 max-w-lg text-lg leading-relaxed @3xl:text-xl">{s.text}</p>}
+          {button && <div className="mt-8">{button}</div>}
+        </div>
+        {/* A boarding pass: two rounded halves meeting on a dashed tear line. */}
+        <div className="site-rise site-late mx-auto grid w-full max-w-6xl grid-cols-1 @4xl:grid-cols-[1.2fr_1fr]" style={{ color: "var(--ink)" }}>
+          <div className="flex items-center rounded-2xl p-6 @3xl:px-8" style={{ background: "var(--panel)" }}>
+            {info.route ? (
+              <div className="w-full [container-type:inline-size]"><div className="flex items-center gap-4 @3xl:gap-6">
+                <p className="min-w-0"><span className="block text-sm" style={soft}>From</span><strong className="block font-extrabold leading-tight" style={cityFont}>{info.route.origin}</strong></p>
+                <span aria-hidden className="flex min-w-10 flex-1 items-center">
+                  <span className="h-3 w-3 rounded-full border-2" style={{ borderColor: "var(--accent)" }} />
+                  <span className="flex-1 border-t-2 border-dashed" style={{ borderColor: "var(--accent)" }} />
+                  <span className="h-3 w-3 rounded-full" style={{ background: "var(--accent)" }} />
+                </span>
+                <p className="min-w-0 text-right"><span className="block text-sm" style={soft}>To</span><strong className="block font-extrabold leading-tight" style={cityFont}>{info.route.destination}</strong></p>
+              </div></div>
+            ) : (
+              <p className="text-2xl font-extrabold" style={headingFont}>{info.venue}</p>
+            )}
+          </div>
+          <dl className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl border-t-2 border-dashed p-6 @3xl:px-8 @4xl:border-l-2 @4xl:border-t-0" style={{ background: "var(--panel)", borderColor: "var(--accent)" }}>
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-sm" style={soft}>{k}</dt>
+                <dd className="mt-0.5 text-lg font-bold tabular-nums">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
+    );
+  }
+
   if (layout === "stage") {
     return (
       <header className="relative isolate grid min-h-[34rem] place-items-center overflow-hidden px-5 py-20 text-center text-white @3xl:min-h-[42rem]">
@@ -336,13 +387,21 @@ function SectionBody({ s, layout, info, tickets, preview }: { s: Exclude<SiteSec
       </div>
     );
   }
+  if (s.type === "departures" && !info.departures) {
+    return (
+      <div className="rounded-[var(--radius)] border border-dashed p-6" style={{ borderColor: "var(--soft)" }}>
+        {heading}
+        <p className="mt-2 text-sm" style={soft}>Your trips show here once you add them under Departures. Until then this section stays hidden.</p>
+      </div>
+    );
+  }
   if (s.type === "tickets" && !centered(layout)) {
     return (
       <div className="grid gap-x-12 @4xl:grid-cols-[1fr_1.25fr]">
         <div>
           {heading}
-          <p className="mt-4 font-bold">{info.date}, {info.time}</p>
-          <p style={soft}>{info.venue}</p>
+          {!info.departures && <p className="mt-4 font-bold">{info.date}, {info.time}</p>}
+          <p className={info.departures ? "mt-4" : ""} style={soft}>{info.venue}</p>
         </div>
         <div className="@4xl:-mt-8"><Content s={s} layout={layout} info={info} tickets={tickets} /></div>
       </div>
@@ -546,6 +605,13 @@ function Content({ s, layout, info, tickets }: { s: Exclude<SiteSection, Hero | 
             <iframe title="Venue map" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(info.address)}&z=14&output=embed`} className="h-72 w-full rounded-[var(--radius)] border-0" />
           )}
         </div>
+      );
+    case "departures":
+      return (
+        <>
+          {s.text && <p className={`mt-3 max-w-2xl ${mid}`} style={soft}>{s.text}</p>}
+          <SiteDepartures departures={info.departures ?? []} />
+        </>
       );
     case "tickets":
       return (

@@ -40,6 +40,7 @@ const FIELDS: Record<SectionType, { fields: FieldDef[]; item?: { label: string; 
   faq: { fields: [{ key: "title", label: "Heading" }], item: { label: "question", fields: [{ key: "q", label: "Question" }, { key: "a", label: "Answer", kind: "long" }] } },
   venue: { fields: [{ key: "title", label: "Heading" }, { key: "text", label: "Directions or parking", kind: "long" }] },
   tickets: { fields: [{ key: "title", label: "Heading" }, { key: "text", label: "Text", kind: "long" }] },
+  departures: { fields: [{ key: "title", label: "Heading" }, { key: "text", label: "Text", kind: "long", hint: "Times, prices and sold-out trips update by themselves from your Departures page." }] },
 };
 
 const CONTACT: (FieldDef & { key: keyof SiteContent["contact"] })[] = [
@@ -64,6 +65,8 @@ export default function SiteEditor(p: {
   isNew: boolean;
   paid: boolean;
   price: number;
+  /** Route websites are paid for by the year. */
+  yearly: boolean;
   subdomain: string | null;
   rootDomain: string;
   publishedAt: string | null;
@@ -136,7 +139,7 @@ export default function SiteEditor(p: {
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
           <p className="truncate text-sm font-bold text-white">{ready ? address : p.paid ? "Paid. Choose an address to publish" : "Free to build"}</p>
           <p className="text-xs text-zinc-400">
-            {p.ended ? "Offline. This website's online time has ended" : live ? "Live" : ready ? "Paid and ready to publish" : p.paid ? "Not published" : `₦${p.price.toLocaleString()} once, when you publish`}
+            {p.ended ? "Offline. This website's online time has ended" : live ? "Live" : ready ? "Paid and ready to publish" : p.paid ? "Not published" : `₦${p.price.toLocaleString()} ${p.yearly ? "a year" : "once"}, when you publish`}
             {unsaved ? ", unsaved changes" : ""}
           </p>
         </div>
@@ -263,7 +266,7 @@ export default function SiteEditor(p: {
         </div>
       </div>
       <Modal open={buying} onClose={() => setBuying(false)} title={p.paid ? "Choose your address" : "Publish your website"}>
-        <BuyWebsite eventId={p.event.id} suggested={p.subdomain ?? p.event.slug} rootDomain={p.rootDomain} price={p.paid ? null : p.price} />
+        <BuyWebsite eventId={p.event.id} suggested={p.subdomain ?? p.event.slug} rootDomain={p.rootDomain} price={p.paid ? null : p.price} yearly={p.yearly} />
       </Modal>
     </div>
   );

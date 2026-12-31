@@ -22,6 +22,7 @@ export interface TicketFormField {
 /** A route departure the buyer can pick. Null closedMessage means it can be bought. */
 export interface TicketFormDeparture {
   id: string;
+  departsAt: string;
   label: string;
   closedMessage: string | null;
   tiers: TicketFormTier[];
@@ -46,6 +47,8 @@ export interface TicketFormProps {
 const inputClass =
   "mt-1 w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-base text-zinc-900 outline-none focus-visible:border-zinc-900 focus-visible:ring-2 focus-visible:ring-[var(--form-accent,#FF3D1F)]";
 const HOLD_MS = 15 * 60_000;
+/** Sent by the departure board on route websites when a visitor picks a trip. */
+export const PICK_DEPARTURE = "asikko:pick-departure";
 
 /** Compact guest checkout used by website embeds and event websites. */
 export default function TicketForm(p: TicketFormProps) {
@@ -79,6 +82,20 @@ export default function TicketForm(p: TicketFormProps) {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [order]);
+
+  const departures = p.departures;
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const next = departures?.find((d) => d.id === (e as CustomEvent<string>).detail && !d.closedMessage);
+      if (!next) return;
+      setDepartureId(next.id);
+      setTier(next.tiers.find((t) => !t.soldOut)?.name ?? null);
+      setRequestId(null);
+      setError(null);
+    };
+    window.addEventListener(PICK_DEPARTURE, pick);
+    return () => window.removeEventListener(PICK_DEPARTURE, pick);
+  }, [departures]);
 
   if (p.closedMessage) return <Notice title={p.closedMessage} />;
   if (p.departures && p.departures.length === 0) return <Notice title="No departures on sale right now" />;

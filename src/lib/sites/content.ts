@@ -61,9 +61,11 @@ export const sectionSchema = z.discriminatedUnion("type", [
   z.object({ id, type: z.literal("faq"), title: str(100), items: z.array(z.object({ q: str(200), a: str(1500) })).max(40) }),
   z.object({ id, type: z.literal("venue"), title: str(100), text: str(1000) }),
   z.object({ id, type: z.literal("tickets"), title: str(100), text: str(500) }),
+  // The trips themselves always come from the route, never from the website.
+  z.object({ id, type: z.literal("departures"), title: str(100), text: str(500) }),
 ]);
 
-export const LAYOUTS = ["concert", "conference", "celebration", "faith", "party", "festival", "art", "sports", "stage"] as const;
+export const LAYOUTS = ["concert", "conference", "celebration", "faith", "party", "festival", "art", "sports", "stage", "transport"] as const;
 
 export const siteSchema = z.object({
   theme: z.object({
@@ -110,6 +112,7 @@ export const SECTION_LABELS: Record<SectionType, string> = {
   faq: "Questions",
   venue: "Venue",
   tickets: "Tickets",
+  departures: "Departure board",
 };
 
 const DEFAULT_TITLES: Record<SectionType, string> = {
@@ -127,6 +130,7 @@ const DEFAULT_TITLES: Record<SectionType, string> = {
   faq: "Questions",
   venue: "Venue",
   tickets: "Tickets",
+  departures: "Next departures",
 };
 
 export function newSection(type: SectionType, uid: string, title = DEFAULT_TITLES[type]): SiteSection {
@@ -139,6 +143,7 @@ export function newSection(type: SectionType, uid: string, title = DEFAULT_TITLE
     case "about":
     case "venue":
     case "tickets":
+    case "departures":
       return { ...base, type, text: "" };
     default:
       return { ...base, type, items: [] } as SiteSection;
@@ -246,9 +251,21 @@ export const TEMPLATES: Template[] = [
     theme: { layout: "stage", mode: "dark", accent: "#9F1239", font: "classic" },
     sections: [["hero"], ["about", "The show"], ["speakers", "Cast"], ["schedule", "Showtimes"], ["reviews", "What people say"], ["tickets"], ["video"], ["venue"], ["faq"]],
   },
+  {
+    key: "transport",
+    name: "Transport & travel",
+    blurb: "A boarding pass header and a live departure board for coaches, shuttles and ferries.",
+    theme: { layout: "transport", mode: "dark", accent: "#F2A900", font: "modern" },
+    sections: [["hero"], ["departures"], ["highlights", "On board"], ["schedule", "Stops on the way"], ["tickets", "Book your seat"], ["about", "About the route"], ["about", "Luggage & boarding", "luggage"], ["venue", "Where to board"], ["faq"]],
+  },
 ];
 
 const KNOWN_TITLES = new Set([...Object.values(DEFAULT_TITLES), ...TEMPLATES.flatMap((t) => t.sections.map((s) => s[1] ?? ""))]);
+
+/** The template a new website starts with. */
+export function startingTemplate(event: { has_departures?: boolean | null }, chosen?: string | null): TemplateKey {
+  return TEMPLATES.find((t) => t.key === chosen)?.key ?? (event.has_departures ? "transport" : "concert");
+}
 
 export function applyTemplate(
   key: string,
@@ -258,7 +275,7 @@ export function applyTemplate(
   const t = TEMPLATES.find((x) => x.key === key) ?? TEMPLATES[0];
   const kept = current?.sections ?? [];
   const used = new Set<string>();
-  const special = (sid: string) => ["dress", "rules", "prizes"].includes(sid);
+  const special = (sid: string) => ["dress", "rules", "prizes", "luggage"].includes(sid);
 
   const sections = t.sections.map(([type, title = DEFAULT_TITLES[type], sid = type]) => {
     const existing = kept.find((s) => !used.has(s.id) && s.type === type && (s.id === sid || (!special(sid) && !special(s.id))));

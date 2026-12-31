@@ -20,7 +20,7 @@ export default function Page() {
         highlight: "With two lines of HTML.",
         intro: "Guests register on your page. Asikko handles payment, ticket emails, QR codes and check-in.",
         badge: "No backend to build",
-        cta: { href: "/organizer/events", label: "Get your code" },
+        cta: { href: "/organizer/websites", label: "Get your code" },
         steps: [
           { icon: Globe, title: "Add your website", desc: "In My Events, choose Embed and list the exact addresses where the form will appear." },
           { icon: Copy, title: "Copy two lines", desc: "Each website gets its own code, so you can see which one brings in orders." },

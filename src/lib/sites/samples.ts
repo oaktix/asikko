@@ -1,7 +1,8 @@
 import { eventDate, eventTime } from "@/lib/event-time";
 import type { TicketFormProps, TicketFormTier } from "@/components/checkout/TicketForm";
 import { applyTemplate, type SiteContent, type SiteSection, type TemplateKey } from "./content";
-import type { SiteEventInfo } from "./info";
+import { siteDepartures, type SiteEventInfo } from "./info";
+import { formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 
 /** Made-up events that show organizers a finished site for each template. */
 interface Sample {
@@ -12,6 +13,8 @@ interface Sample {
   hour: number;
   inDays: number;
   tiers: [string, string, number][];
+  /** Transport only: the route and its trips as [days from now, Lagos hour, minute]. */
+  route?: { origin: string; destination: string; trips: [number, number, number][] };
   sections: Record<string, Partial<Record<"text" | "button", string>> & { items?: Record<string, string>[] }>;
 }
 
@@ -173,6 +176,25 @@ const SAMPLES: Record<TemplateKey, Sample> = {
       faq: { items: [{ q: "Is it suitable for children?", a: "We suggest ages 12 and over." }, { q: "Is there an interval?", a: "Yes, 20 minutes." }] },
     },
   },
+  transport: {
+    title: "Ibadan Express",
+    venue: "Ojota Terminal, Bay 4",
+    address: "Ojota, Lagos",
+    hour: 6,
+    inDays: 1,
+    tiers: [["Standard", "Reclining seat and one bag", 6500], ["Front row", "Extra legroom and two bags", 9000]],
+    route: { origin: "Lagos", destination: "Ibadan", trips: [[1, 6, 0], [1, 9, 30], [1, 14, 0], [1, 17, 45], [2, 6, 0], [2, 9, 30]] },
+    sections: {
+      hero: { text: "Four coaches a day, a seat with your name on it, and a boarding pass on your phone." },
+      highlights: { items: [{ value: "4", label: "Trips a day", text: "Morning to early evening" }, { value: "2 hrs", label: "Usual journey", text: "Longer when traffic is heavy" }, { value: "20 kg", label: "Bag included", text: "One bag with every ticket" }, { value: "36", label: "Seats a coach", text: "Air conditioning and charging points" }] },
+      schedule: { items: [{ time: "Start", title: "Ojota Terminal, Lagos", text: "Boarding opens 30 minutes before" }, { time: "35 min", title: "Berger", text: "Pick-up only, by the pedestrian bridge" }, { time: "1 hr 15 min", title: "Rest stop", text: "Ten minutes for toilets and snacks" }, { time: "2 hrs", title: "Iwo Road, Ibadan", text: "Taxis wait at the gate" }] },
+      tickets: { text: "Pick a trip and a seat type. Your boarding pass arrives by email." },
+      about: { text: "Ibadan Express runs the same four departures every day. Coaches leave on time, even with empty seats, so you can plan the rest of your day." },
+      luggage: { text: "One 20 kg bag is included. Label it with your name and phone number.\nBe at the bay 20 minutes before departure with your boarding pass open.\nChildren under 3 travel free on an adult's lap." },
+      venue: { text: "Bay 4 is past the ticket hall, on the left. There is a covered waiting area." },
+      faq: { items: [{ q: "What if I miss my coach?", a: "Call us before departure and we will try to move you to a later trip that day." }, { q: "Can I travel with a pet?", a: "Small pets in a carrier are welcome on the front row." }, { q: "Do I need to print my pass?", a: "No. Show the code on your phone at the door." }] },
+    },
+  },
 };
 
 export function sampleSite(key: TemplateKey): { content: SiteContent; info: SiteEventInfo; form: TicketFormProps } {
@@ -185,7 +207,27 @@ export function sampleSite(key: TemplateKey): { content: SiteContent; info: Site
   content.sections = content.sections.map((s) => ({ ...s, ...sample.sections[s.id] }) as SiteSection);
   content.contact = { ...content.contact, email: "hello@example.com", instagram: "https://www.instagram.com/" };
 
+  const lagos = (days: number, hour: number, minute: number) => {
+    const d = new Date();
+    d.setUTCDate(d.getUTCDate() + days);
+    d.setUTCHours(hour - 1, minute, 0, 0);
+    return d.toISOString();
+  };
   const tiers: TicketFormTier[] = sample.tiers.map(([name, description, price]) => ({ name, description, price, soldOut: false }));
+  const departures = sample.route
+    ? sample.route.trips.map(([days, hour, minute], i) => {
+        const departsAt = lagos(days, hour, minute);
+        // One full trip, so organizers can see how that looks.
+        const full = i === 3;
+        return {
+          id: `sample-${i}`,
+          departsAt,
+          label: `${formatDepartureDay(departsAt)}, ${formatDepartureTime(departsAt)} (WAT)`,
+          closedMessage: full ? "Sold out" : null,
+          tiers: tiers.map((t) => ({ ...t, soldOut: full })),
+        };
+      })
+    : null;
   return {
     content,
     info: {
@@ -197,7 +239,9 @@ export function sampleSite(key: TemplateKey): { content: SiteContent; info: Site
       venue: sample.venue,
       address: sample.address,
       free: sample.tiers.every((t) => t[2] === 0),
+      route: sample.route ? { origin: sample.route.origin, destination: sample.route.destination } : null,
+      departures: departures ? siteDepartures(departures) : null,
     },
-    form: { eventId: "", tiers, fields: [], orderMin: 1, orderMax: 6, closedMessage: null, siteUrl: "", demo: true },
+    form: { eventId: "", tiers, departures, fields: [], orderMin: 1, orderMax: 6, closedMessage: null, siteUrl: "", demo: true },
   };
 }

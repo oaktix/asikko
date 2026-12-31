@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import EventCreationWizard from "@/components/organizer/EventCreationWizard";
 import { Calendar } from "lucide-react";
+import { getSitePrice } from "@/lib/sites/price";
 
 export default async function NewEventPage() {
   const supabase = await createClient();
@@ -34,7 +35,7 @@ export default async function NewEventPage() {
         </div>
       </div>
 
-      <EventCreationWizard />
+      <EventCreationWizard sitePrice={await getSitePrice(supabase)} />
     </div>
   );
 }

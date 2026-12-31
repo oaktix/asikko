@@ -29,7 +29,7 @@ export default function TemplatePreview(p: { current: TemplateKey; content: Site
           <button type="button" aria-expanded={open} aria-label="Colours and fonts" onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-lg border border-white/15 xl:hidden">
             <SlidersHorizontal className="h-4 w-4" />
           </button>
-          <Link href="/organizer/events" className="ml-auto flex min-h-11 shrink-0 items-center rounded-lg bg-[#FF3D1F] px-5 text-sm font-bold">Use this</Link>
+          <Link href={`/organizer/websites?template=${p.current}`} className="ml-auto flex min-h-11 shrink-0 items-center rounded-lg bg-[#FF3D1F] px-5 text-sm font-bold">Use this</Link>
         </div>
         <div className={`${open ? "flex" : "hidden"} flex-wrap items-end gap-x-6 gap-y-3 pb-2 pt-3 xl:flex`}>
           <ThemeControls theme={theme} onChange={setTheme} />

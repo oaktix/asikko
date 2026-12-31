@@ -293,7 +293,7 @@ export default async function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
                 ["/events", "Events", "Concerts, festivals, conferences and workshops. Tiers, early bird, group orders and FlexPay installments."],
-                ["/features/transport-routes", "Transport routes", "Daily departures on one listing. Fares and seats per trip, a boarding pass for every passenger, and cancellations you control."],
+                ["/features/transport-routes", "Transport websites", "Put your route online with a live departure board, seats and fares per trip, and a boarding pass for every passenger."],
                 ["/features/event-websites", "Your own website", "Sell on your site with two lines of HTML, or publish a full event or route website. Checkout stays on ASIKKO."],
               ].map(([href, title, text]) => (
                 <Link key={href} href={href} className="group rounded-[20px] border border-white/10 bg-[#16181A] p-7 transition-colors hover:border-[#F0C040]/40">
@@ -526,7 +526,7 @@ export default async function Home() {
             <div className="mb-24 grid w-full gap-x-10 md:grid-cols-2">
               {[
                 ["/features/sponsored-tickets", "Sponsored Tickets", "Pay for a block of tickets, then share one link so people can claim them free."],
-                ["/features/transport-routes", "Transport Routes", "Daily coaches, shuttles and ferries. Fares and seats per trip, with a boarding pass for every passenger."],
+                ["/features/transport-routes", "Transport Websites", "A website for your coach, shuttle or ferry, with live departures and a boarding pass for every passenger."],
                 ["/features/event-websites", "Event Websites", "Build a website for your event or route without code, with tickets built in."],
                 ["/features/website-embed", "Website Embed", "Sell tickets on the site you already have with two lines of HTML."],
                 ["/features/ai-flyer", "AI Flyer Import", "Upload your flyer and let AI fill in the event form."],

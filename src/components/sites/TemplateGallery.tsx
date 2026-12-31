@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { TEMPLATES } from "@/lib/sites/content";
+import { TEMPLATES, type TemplateKey } from "@/lib/sites/content";
 
 /** Screenshots of every template, each opening the full interactive preview. */
-export default function TemplateGallery() {
+export default function TemplateGallery({ only }: { only?: TemplateKey }) {
+  const shown = only ? TEMPLATES.filter((t) => t.key === only) : TEMPLATES;
   return (
     <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-      {TEMPLATES.map((t, i) => (
-        <li key={t.key} className={i === 0 ? "sm:col-span-2" : ""}>
+      {shown.map((t, i) => (
+        <li key={t.key} className={i === 0 || (i === shown.length - 1 && shown.length % 2 === 0) ? "sm:col-span-2" : ""}>
           <Link href={`/templates/${t.key}`} className="group block">
             <div className="relative overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10">
               <Image src={`/templates/shots/${t.key}.webp`} alt={`${t.name} template on a computer`} width={1280} height={800} sizes="(min-width: 640px) 50vw, 100vw" className="h-auto w-full" />

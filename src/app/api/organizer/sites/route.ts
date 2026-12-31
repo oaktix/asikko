@@ -3,7 +3,7 @@ import { adminSupabase } from "@/lib/supabase/admin";
 import { getOwnedEvent } from "@/lib/organizer/access";
 import { orderReference } from "@/lib/checkout/quote";
 import { subdomainProblem } from "@/lib/sites/domain";
-import { applyTemplate, siteSchema } from "@/lib/sites/content";
+import { applyTemplate, siteSchema, startingTemplate } from "@/lib/sites/content";
 import { getRecurringSitePrice, getSitePrice } from "@/lib/sites/price";
 import { registerSubdomain, releaseSubdomain } from "@/lib/sites/vercel";
 import { getSlotUsage, siteHasExpired, siteIsExpired } from "@/lib/sites/slots";
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
         .single()
     : await admin
         .from("event_sites")
-        .insert({ event_id: owned.event.id, subdomain, draft: applyTemplate("concert", owned.event) })
+        .insert({ event_id: owned.event.id, subdomain, draft: applyTemplate(startingTemplate(owned.event), owned.event) })
         .select("id")
         .single();
   if (error?.code === "23505") return fail("That address is taken. Try another.", 409);
@@ -94,6 +94,37 @@ export async function POST(req: Request) {
     return fail("Couldn't start the payment. Please try again.", 500);
   }
   return NextResponse.json({ reference });
+}
+
+/**
+ * Delete a website's content and take it offline. The row stays, with its
+ * payment and paid address, so a payment that lands late still unlocks it.
+ */
+export async function DELETE(req: Request) {
+  const body = await req.json().catch(() => ({}));
+  const owned = await getOwnedEvent(String(body.event_id ?? ""));
+  if (!owned) return fail("Event not found", 404);
+  const admin = adminSupabase();
+  const { data: site, error: lookupError } = await admin
+    .from("event_sites")
+    .select("id, subdomain, published_at")
+    .eq("event_id", owned.event.id)
+    .maybeSingle();
+  if (lookupError) return fail("Couldn't delete. Please try again.", 500);
+  if (!site) return fail("There's no website to delete.", 404);
+
+  const { error } = await admin
+    .from("event_sites")
+    .update({ draft: {}, published: null, published_at: null, updated_at: new Date().toISOString() })
+    .eq("id", site.id);
+  if (error) {
+    console.error("Site delete failed:", error);
+    return fail("Couldn't delete. Please try again.", 500);
+  }
+  // Free an address nobody has paid for. Checked in the update, in case a payment just landed.
+  await admin.from("event_sites").update({ subdomain: null }).eq("id", site.id).is("paid_at", null);
+  if (site.published_at && site.subdomain) await releaseSubdomain(site.subdomain);
+  return NextResponse.json({ success: true });
 }
 
 /** Save a draft (free), or publish and unpublish (paid websites only). */

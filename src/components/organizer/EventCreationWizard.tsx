@@ -8,6 +8,8 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Wizard, type WizardStep } from "@/components/ui/wizard";
 import FlyerImport from "./FlyerImport";
+import WebsiteStep from "./WebsiteStep";
+import { applyTemplate, type TemplateKey } from "@/lib/sites/content";
 import type { FlyerDetails } from "@/lib/ai/flyer";
 
 /** ISO timestamp to the value a datetime-local input expects, in local time. */
@@ -113,12 +115,15 @@ interface EventCreationWizardProps {
    * Defaults to /organizer/events.  Admin pages pass /admin/events.
    */
   returnPath?: string;
+  /** New organizer events only: adds the optional website step. */
+  sitePrice?: number;
 }
 
 export default function EventCreationWizard({
   event,
   isAdminMode = false,
   returnPath,
+  sitePrice,
 }: EventCreationWizardProps) {
   const router = useRouter();
   const supabase = createClient();
@@ -126,6 +131,7 @@ export default function EventCreationWizard({
   const [error, setError] = useState<string | null>(null);
   // Kept here so skipping the flyer import survives moving between steps.
   const [flyerSkipped, setFlyerSkipped] = useState(false);
+  const [websiteTemplate, setWebsiteTemplate] = useState<TemplateKey | null>(null);
   // Track whether the organiser has manually customised the slug so we don't
   // overwrite it when the title changes.
   const [slugManuallySet, setSlugManuallySet] = useState(!!(event?.slug));
@@ -319,6 +325,7 @@ export default function EventCreationWizard({
   const handleSubmit = async (asDraft = false) => {
   setLoading(true);
   setError(null);
+  let destination = returnPath ?? "/organizer/events";
   try {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error("Not authenticated");
@@ -486,17 +493,26 @@ export default function EventCreationWizard({
     } else {
       // ── Organiser insert path ─────────────────────────────────────────────
       const insert = (slug: string) =>
-        supabase.from("events").insert({ ...eventPayload, slug, organizer_id: user.id });
-      let { error: insertError } = await insert(resolvedSlug);
+        supabase.from("events").insert({ ...eventPayload, slug, organizer_id: user.id }).select("id").single();
+      let { data: created, error: insertError } = await insert(resolvedSlug);
       if (insertError?.code === "23505") {
         // Another event already uses this link.
-        ({ error: insertError } = await insert(`${resolvedSlug}-${Math.random().toString(36).slice(2, 6)}`));
+        ({ data: created, error: insertError } = await insert(`${resolvedSlug}-${Math.random().toString(36).slice(2, 6)}`));
       }
 
       if (insertError) throw new Error(insertError.message);
+
+      if (websiteTemplate && created) {
+        destination = `/organizer/events/${created.id}/website?template=${websiteTemplate}`;
+        // The event is already saved. If this fails, the editor opens on the same template unsaved.
+        await fetch("/api/organizer/sites", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ event_id: created.id, action: "save", content: applyTemplate(websiteTemplate, { description: formData.description }) }),
+        }).catch((err) => console.error("Website draft save failed:", err));
+      }
     }
 
-    const destination = returnPath ?? "/organizer/events";
     router.push(destination);
     router.refresh();
   } catch (err: unknown) {
@@ -1205,7 +1221,17 @@ export default function EventCreationWizard({
         </div>
       ),
     },
-    // Step 7: Review
+    ...(sitePrice !== undefined && !event?.id && !isAdminMode
+      ? [
+          {
+            key: "website",
+            title: "Website",
+            subtitle: "Give this event its own website, if you want one.",
+            render: () => <WebsiteStep value={websiteTemplate} onChange={setWebsiteTemplate} price={sitePrice} />,
+          },
+        ]
+      : []),
+    // Last step: Review
     {
       key: "review",
       title: "Review & Publish",
@@ -1279,7 +1305,7 @@ export default function EventCreationWizard({
       ),
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  ], [formData, slugManuallySet, usedByTier, flyerSkipped]);
+  ], [formData, slugManuallySet, usedByTier, flyerSkipped, websiteTemplate, sitePrice]);
 
   return (
     <div className="max-w-3xl mx-auto mt-8">

@@ -50,6 +50,7 @@ export async function loadTicketForm(event: EventRow, embedId?: string): Promise
     departures = await Promise.all(
       (deps ?? []).map(async (d) => ({
         id: d.id as string,
+        departsAt: d.departs_at as string,
         label: `${formatDepartureDay(d.departs_at as string)}, ${formatDepartureTime(d.departs_at as string)} (WAT)`,
         closedMessage: departureSalesProblem(event, { status: "scheduled", departs_at: d.departs_at as string }, nowDate),
         tiers: await priceTiers(event, (d.tiers ?? []) as Tier[], percent, d.id as string),

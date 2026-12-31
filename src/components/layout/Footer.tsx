@@ -114,7 +114,7 @@ export default function Footer({ theme = "dark" }: FooterProps = {}) {
               </Link>
             </li>
             {[
-              ["/features/transport-routes", "Transport Routes"],
+              ["/features/transport-routes", "Transport Websites"],
               ["/features/sponsored-tickets", "Sponsored Tickets"],
               ["/features/event-websites", "Event Websites"],
               ["/features/website-embed", "Website Embed"],

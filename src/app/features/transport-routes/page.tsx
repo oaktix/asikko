@@ -1,53 +1,87 @@
-import { BadgeCheck, Bus, CalendarClock, Clock, Lock, QrCode, Ticket, Undo2, Users } from "lucide-react";
+import Link from "next/link";
+import { Bus, CalendarClock, CreditCard, Globe, LayoutTemplate, MousePointerClick, Palette, QrCode, RefreshCw, Rocket, Smartphone, Undo2 } from "lucide-react";
 import FeaturePage, { featureMetadata } from "../FeaturePage";
-import { TransportThemeFull } from "@/components/transport/TransportTheme";
+import TemplateGallery from "@/components/sites/TemplateGallery";
+import { BoardingPassPreview } from "@/components/transport/TransportTheme";
+import { adminSupabase } from "@/lib/supabase/admin";
+import { sitesRootDomain } from "@/lib/sites/domain";
+import { DEFAULT_RECURRING_SITE_PRICE, getRecurringSitePrice } from "@/lib/sites/price";
+import { RECURRING_WARNING_DAYS } from "@/lib/sites/slots";
 
+export const dynamic = "force-dynamic";
 export const metadata = featureMetadata(
-  "Transport tickets: daily departures and boarding passes | ASIKKO",
-  "Sell seats on scheduled bus, shuttle and ferry routes. Fares and seats per departure, a boarding pass for every passenger, and cancellations you control.",
+  "Transport websites: sell seats on your own site | ASIKKO",
+  "A website for your coach, shuttle or ferry route, with a live departure board, seat sales and boarding passes built in.",
 );
 
-export default function Page() {
+export default async function Page() {
+  let amount = DEFAULT_RECURRING_SITE_PRICE;
+  try {
+    amount = await getRecurringSitePrice(adminSupabase());
+  } catch {
+    // Show the standard price if settings can't be read.
+  }
+  const price = `₦${amount.toLocaleString()}`;
+  const root = sitesRootDomain();
   return (
     <FeaturePage
       content={{
-        name: "Transport Routes",
+        name: "Transport Websites",
         icon: Bus,
-        headline: "Sell every seat on the timetable.",
-        highlight: "One route, every departure.",
-        intro: "Run a daily coach, shuttle or ferry on one listing. Each trip has its own date, fares, seats and sales cut-off, and every passenger gets a boarding pass.",
-        badge: "Boarding passes",
-        cta: { href: "/organizer/events", label: "Set up a route" },
+        headline: "Put your route online.",
+        highlight: "Sell every seat.",
+        intro: `A website for your coach, shuttle or ferry, with a live departure board and an address like your-route.${root}.`,
+        badge: `${price} a year`,
+        cta: { href: "/organizer/websites?template=transport", label: "Build yours free" },
         steps: [
-          { icon: Bus, title: "Create the route", desc: "Name where it starts and ends, set how long before departure sales close, and decide whether passengers can cancel." },
-          { icon: CalendarClock, title: "Add departures in one go", desc: "Pick a date range and the times the route runs each day. Each trip is created in Lagos time, with its own fares and seats." },
-          { icon: Ticket, title: "Passengers pick a trip", desc: "The departure board shows every upcoming trip, its status and seats left. Passengers choose a departure and a fare, then pay or claim." },
-          { icon: QrCode, title: "Every passenger gets a boarding pass", desc: "The pass shows the route, departure time, fare and a QR code. It is valid on the day of travel and stops working if the trip is cancelled." },
-          { icon: BadgeCheck, title: "Check in at the door", desc: "Scanners accept a passenger from 12 hours before departure until 2 hours after. Early or late scans are refused with the right date." },
+          { icon: Bus, title: "Create your route", desc: "Add it as an event, then open Departures to say where it starts and ends and when sales close." },
+          { icon: CalendarClock, title: "Add your trips", desc: "Pick a date range and daily times. Every trip gets its own fares and seats." },
+          { icon: LayoutTemplate, title: "Open the transport template", desc: "Your route, next departure and trips are filled in for you." },
+          { icon: Palette, title: "Make it yours", desc: "Change the colours, fonts, photos, stops, luggage rules and questions. Building is free." },
+          { icon: CreditCard, title: "Choose an address and pay", desc: `${price} keeps the website online for a year.` },
+          { icon: Rocket, title: "Publish", desc: "Passengers pick a trip, pay, and get a boarding pass by email." },
         ],
-        benefitsTitle: "Built for how transport actually runs",
+        benefitsTitle: "A website that keeps up with your timetable",
         benefits: [
-          { icon: Clock, title: "Per-trip fares and seats.", desc: "Change the price or seats on one departure without touching the others." },
-          { icon: Users, title: "Seats counted per trip.", desc: "A seat sold for Monday's 6am trip never reduces Tuesday's seats." },
-          { icon: Undo2, title: "Cancellations you control.", desc: "Allow passengers to request a cancellation before your deadline. You approve it before any refund is recorded." },
-          { icon: Lock, title: "Cancel a whole trip safely.", desc: "Confirm once, and every passenger on that trip is refunded and emailed. Nothing is refunded by accident." },
-          { icon: QrCode, title: "Works offline at the gate.", desc: "Scanners keep the day's passengers on the device, so boarding continues when the network drops." },
-          { icon: CalendarClock, title: "A year-long website.", desc: "Route websites can stay online for a year for NGN 150,000, with a renewal reminder 14 days before it ends." },
+          { icon: CalendarClock, title: "The board updates itself.", desc: "New trips, prices and sold-out coaches show without editing the website." },
+          { icon: MousePointerClick, title: "Tap a trip to book it.", desc: "Choosing a departure on the board selects it in the booking form." },
+          { icon: QrCode, title: "Boarding passes included.", desc: "Each passenger gets a pass with the route, time, fare and a code to scan at the door." },
+          { icon: Undo2, title: "Your cancellation rules.", desc: "Set a deadline and approve each request, or don't allow cancellations at all." },
+          { icon: Smartphone, title: "Made for phones.", desc: "Passengers can book from the bus stop." },
+          { icon: RefreshCw, title: "Renew from your dashboard.", desc: `See how long you have left. We email you ${RECURRING_WARNING_DAYS} days before the year ends.` },
         ],
         faqs: [
-          { q: "Can passengers choose a seat number?", a: "Not yet. Passengers choose a fare and a quantity on a trip, and seats are counted per trip. Seat maps are not part of this release." },
-          { q: "When can a boarding pass be used?", a: "From 12 hours before departure until 2 hours after it. A pass for another trip is refused and shows the correct date and time." },
-          { q: "What happens if I cancel a trip?", a: "You confirm the cancellation. Each active ticket on the trip is refunded, and the passengers are emailed. Refunds are recorded for you to settle." },
-          { q: "Can passengers cancel on their own?", a: "Only if you allow it. You choose the deadline, for example 2 hours before departure. Each request needs your approval." },
-          { q: "Do I need a separate listing for each trip?", a: "No. One route has many departures. Add them by date range and times, and each trip is created with its own fares and seats." },
-          { q: "Can my passengers book on my own website?", a: "Yes. Use the website embed, or a route website, and the departure board appears there too." },
-          { q: "Is the time shown in Lagos time?", a: "Yes. Every departure and boarding time is shown in Lagos time (WAT)." },
+          { q: "How much does it cost?", a: `${price} a year for the website. The usual ticket fees still apply to sales.` },
+          { q: "Can I try it before I pay?", a: "Yes. Build and preview the whole website for free. You only pay when you publish it." },
+          { q: "Do I have to update the website when my timetable changes?", a: "No. Add or cancel trips under Departures and the website follows." },
+          { q: "Can passengers choose a seat number?", a: "Not yet. They choose a trip, a fare and how many seats." },
+          { q: "When does a boarding pass work?", a: "From 12 hours before departure until 2 hours after. A pass for another trip is refused." },
+          { q: "What happens if I cancel a trip?", a: "You confirm it once. Passengers on that trip are emailed, and their refunds are recorded for you to settle." },
+          { q: "What happens when the year ends?", a: "The website goes offline until you renew. Your content stays saved, and passengers can still book on your Asikko page." },
+          { q: "I already have a website. Do I need this?", a: "No. Use Website Embed to show your trips and sell seats on the site you have." },
         ],
-        closing: "Your timetable, your fares, your seats. Passengers board with a pass on their phone.",
+        closing: "One address for your timetable, your fares and every booking.",
       }}
     >
-      <section className="scroll-mt-28">
-        <TransportThemeFull />
+      <section id="template" className="scroll-mt-28">
+        <h2 className="text-center font-heading text-3xl font-extrabold tracking-tight md:text-4xl">See the full transport template</h2>
+        <p className="mx-auto mb-10 mt-3 max-w-xl text-center text-zinc-600 dark:text-zinc-400">
+          Open the finished sample site, pick a trip on the board, and try your own colours and fonts.
+        </p>
+        <TemplateGallery only="transport" />
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center">
+          <Link href="/templates/transport" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FF3D1F] px-6 text-sm font-bold text-white">
+            <Globe className="h-4 w-4" aria-hidden /> Open the full template
+          </Link>
+          <Link href="/templates" className="inline-flex min-h-11 items-center font-bold underline">See all templates</Link>
+        </p>
+      </section>
+      <section>
+        <h2 className="text-center font-heading text-3xl font-extrabold tracking-tight md:text-4xl">What passengers travel with</h2>
+        <p className="mx-auto mb-10 mt-3 max-w-xl text-center text-zinc-600 dark:text-zinc-400">
+          The boarding pass arrives by email and opens on any phone.
+        </p>
+        <BoardingPassPreview />
       </section>
     </FeaturePage>
   );
