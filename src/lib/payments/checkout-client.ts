@@ -7,7 +7,7 @@ interface BachsEvent {
   data?: { message?: string };
 }
 interface BachsSdk {
-  Initialize(options: { onEvent?: (event: BachsEvent) => void }): unknown;
+  Initialize(options: { baseUrl?: string; onEvent?: (event: BachsEvent) => void }): unknown;
   Checkout: {
     open(args: { checkoutUrl: string; onEvent?: (event: BachsEvent) => void }): Promise<unknown>;
   };
@@ -24,7 +24,6 @@ function loadSdk(): Promise<BachsSdk> {
   loading ??= new Promise<BachsSdk>((resolve, reject) => {
     const ready = () => {
       if (!window.Bachs) return reject(new Error("Bachs didn't load"));
-      window.Bachs.Initialize({});
       resolve(window.Bachs);
     };
     if (window.Bachs) return ready();
@@ -67,7 +66,10 @@ export async function openCheckout(opts: {
     else if (event.type === "checkout.expired") opts.onError("This payment has expired. Please start again.");
   };
   try {
-    await (await loadSdk()).Checkout.open({ checkoutUrl: data.checkout_url, onEvent });
+    const bachs = await loadSdk();
+    // The script only accepts the live checkout unless told otherwise, so sandbox needs this.
+    bachs.Initialize({ baseUrl: new URL(data.checkout_url).origin });
+    await bachs.Checkout.open({ checkoutUrl: data.checkout_url, onEvent });
   } catch (err) {
     console.error("Payment overlay unavailable, using the full page:", err);
     window.location.assign(data.checkout_url);
