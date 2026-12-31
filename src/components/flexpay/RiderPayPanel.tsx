@@ -4,20 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Loader2, HeartHandshake, CheckCircle2 } from "lucide-react";
 import Progress from "@/components/ui/Progress";
 import Button from "@/components/ui/Button";
+import { chargeFor } from "@/lib/fees";
+import { openCheckout } from "@/lib/payments/checkout-client";
 
 const NGN = (n: number) =>
   `₦${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-
-const loadTransactpayScript = (): Promise<boolean> =>
-  new Promise((resolve) => {
-    const w = window as unknown as { CheckoutNS?: unknown };
-    if (w.CheckoutNS) return resolve(true);
-    const script = document.createElement("script");
-    script.src = "https://payment-web-sdk.transactpay.ai/v1/checkout";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
 
 interface Preview {
   holderName: string | null;
@@ -66,9 +57,6 @@ export default function RiderPayPanel({ token }: { token: string }) {
     }
     setLoading(true);
     try {
-      const ok = await loadTransactpayScript();
-      if (!ok) throw new Error("Couldn't load the secure payment window. Please retry.");
-
       const res = await fetch(`/api/flexpay/rider/${token}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -77,33 +65,7 @@ export default function RiderPayPanel({ token }: { token: string }) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not start payment.");
 
-      const reference: string = data.reference;
-      const parts = riderName.trim().split(/\s+/);
-
-      const w = window as unknown as {
-        CheckoutNS: { PaymentCheckout: new (o: Record<string, unknown>) => { init: () => void } };
-      };
-      const checkout = new w.CheckoutNS.PaymentCheckout({
-        firstName: parts[0] || "Rider",
-        lastName: parts.slice(1).join(" ") || "",
-        mobile: "09000000000",
-        country: "NG",
-        email: riderEmail.trim().toLowerCase(),
-        currency: "NGN",
-        amount: data.amount,
-        reference,
-        merchantReference: reference,
-        description: `Contribution to ${preview.eventTitle}`,
-        apiKey: process.env.NEXT_PUBLIC_TRANSACTPAY_PUBLIC_KEY || "",
-        encryptionKey: process.env.NEXT_PUBLIC_TRANSACTPAY_ENCRYPTION_KEY || "",
-        onCompleted: (d: { status?: string }) => {
-          if (d?.status?.toLowerCase() === "successful") setDone(true);
-          else setError("Payment status: " + (d?.status || "Failed"));
-        },
-        onClose: () => setLoading(false),
-        onError: () => setError("Payment error occurred. Please try again."),
-      });
-      checkout.init();
+      await openCheckout({ reference: data.reference, onPaid: () => setDone(true), onError: setError });
     } catch (err) {
       setError((err as Error).message || "Something went wrong.");
     } finally {
@@ -196,9 +158,9 @@ export default function RiderPayPanel({ token }: { token: string }) {
       {error && <p className="text-flame-500 text-xs font-bold text-center">{error}</p>}
 
       <Button onClick={pay} loading={loading} disabled={!validAmount} className="w-full" size="lg">
-        <HeartHandshake className="w-5 h-5" /> Contribute {NGN(amount || 0)}
+        <HeartHandshake className="w-5 h-5" /> Pay {NGN(chargeFor(amount || 0))}
       </Button>
-      <p className="text-center text-[11px] text-zinc-400">Paid securely via Transactpay. No Asikko account needed.</p>
+      <p className="text-center text-[11px] text-zinc-400">{amount > 0 && `${NGN(amount)} goes to the ticket, plus ${NGN(chargeFor(amount) - amount)} payment fee. `}Pay by bank transfer or OPay. No Asikko account needed.</p>
     </div>
   );
 }

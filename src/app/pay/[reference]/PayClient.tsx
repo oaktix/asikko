@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, Lock } from "lucide-react";
-import { openTransactpay } from "@/lib/payments/transactpay-client";
+import { openCheckout } from "@/lib/payments/checkout-client";
 import { useOrderStatus } from "@/components/checkout/useOrderStatus";
 
 export default function PayClient(props: {
   reference: string;
   amount: number;
+  /** Fees already inside `amount`. */
+  fees: number;
   status: string;
-  email: string;
-  name: string | null;
   title: string;
   detail: string;
   holdEnds: number | null;
@@ -34,22 +34,13 @@ export default function PayClient(props: {
   }, []);
 
   const left = props.holdEnds && now ? Math.max(0, Math.floor((props.holdEnds - now) / 1000)) : null;
-  const expired = left === 0;
+  const expired = left === 0 || props.status === "failed";
 
   const pay = async () => {
     setBusy(true);
     setError(null);
     try {
-      await openTransactpay({
-        reference: props.reference,
-        amount: props.amount,
-        email: props.email,
-        name: props.name,
-        description: `${props.title} ${props.detail}`.trim().slice(0, 120),
-        onSuccess: () => setPaid(true),
-        onClose: () => setBusy(false),
-        onError: setError,
-      });
+      await openCheckout({ reference: props.reference, onPaid: () => setPaid(true), onError: setError });
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -90,6 +81,7 @@ export default function PayClient(props: {
           <h1 className="mt-6 font-heading text-2xl font-extrabold">{props.title}</h1>
           {props.detail && <p className="mt-1 text-sm text-zinc-600">{props.detail}</p>}
           <p className="mt-6 font-heading text-4xl font-extrabold">₦{props.amount.toLocaleString()}</p>
+          {props.fees > 0 && <p className="mt-1 text-sm text-zinc-600">Includes ₦{props.fees.toLocaleString()} in fees</p>}
           {left !== null && !expired && (
             <p className="mt-2 text-sm font-semibold text-zinc-600">
               Held for you for {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
@@ -97,7 +89,7 @@ export default function PayClient(props: {
           )}
           {expired ? (
             <p className="mt-6 rounded-xl bg-amber-50 p-4 text-sm font-semibold text-amber-800">
-              Your hold ran out, so these tickets are back on sale. Go back and start again.
+              This payment has expired. Go back and start again. If you've already sent the money, check your email.
             </p>
           ) : (
             <button
@@ -111,7 +103,7 @@ export default function PayClient(props: {
             </button>
           )}
           {error && <p className="mt-3 text-center text-sm font-semibold text-[#E02C10]">{error}</p>}
-          <p className="mt-4 text-center text-xs text-zinc-500">Paid securely through Transactpay.</p>
+          <p className="mt-4 text-center text-xs text-zinc-500">Pay by bank transfer or OPay. Secured by Bachs.</p>
         </>
       )}
     </section>

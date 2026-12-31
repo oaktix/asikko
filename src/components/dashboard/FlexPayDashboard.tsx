@@ -308,12 +308,6 @@ export default function FlexPayDashboard({
               alreadyPaid={continuePlan.paid}
               minNow={continuePlan.remaining <= 100 ? continuePlan.remaining : 100}
               deadline={continuePlan.deadline}
-              email={buyer.email}
-              firstName={firstName}
-              lastName={lastName}
-              phone={buyer.phone ?? undefined}
-              description={`Installment for ${continuePlan.quantity}x ${continuePlan.ticketTypeName}`}
-              eventTitle={continuePlan.eventTitle}
               buildInitBody={(amt) => ({ plan_id: continuePlan.id, amount: amt })}
               onSuccess={() => {
                 window.location.href = "/dashboard/flexpay?paid=1";

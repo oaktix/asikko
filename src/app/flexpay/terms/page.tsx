@@ -124,7 +124,7 @@ const SECTIONS: { id: string; heading: string; body: React.ReactNode }[] = [
         <p>
           Held funds are released to the organizer&apos;s wallet only when{" "}
           <strong>(a)</strong> the plan is fully paid, or <strong>(b)</strong> the event has started.
-          Until then the funds remain in escrow.
+          Until then the funds remain in escrow. Released funds can be withdrawn once the event ends.
         </p>
         <p>
           Organizers can see their pending (held) installment balances on their dashboard, and receive

@@ -9,13 +9,16 @@
  * Every notification is best-effort; the settle call never throws.
  */
 import { isCronAuthorized } from "@/lib/cron-auth";
+import { monitored } from "@/lib/cron-monitor";
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { settleEndedCampaignConversions, commissionWithdrawableEmail } from "@/lib/referrals";
 import { dispatchNotification } from "@/lib/notifications";
 
-export async function GET(req: Request) {
+export const GET = monitored("amplify-settle", run);
+
+async function run(req: Request) {
   // Verify the Vercel cron secret.
   if (!isCronAuthorized(req.headers.get("authorization"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

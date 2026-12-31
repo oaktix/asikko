@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { fetchAll } from "@/lib/supabase/fetch-all";
+import { jobIsLate } from "@/lib/cron-schedule";
+import { DEFAULT_PLATFORM_FEE_PERCENT } from "@/lib/fees";
 
 export type StatItem = {
   label: string;
@@ -66,21 +68,43 @@ export const ADMIN_SECTIONS: HealthSection[] = [
   {
     id: "payments",
     title: "Payment Health (7 days)",
-    href: "/admin/transactions",
+    href: "/admin/features#payments",
     icon: "🚦",
     fetchStats: async (supabase) => {
       const weekAgo = ago(7 * DAY);
       const tx = () => supabase.from("transactions").select("id", { count: "exact", head: true }).gte("created_at", weekAgo);
-      const [paid, stale, failed] = await Promise.all([
+      const events = () => supabase.from("payment_webhook_events").select("id", { count: "exact", head: true });
+      const [paid, stale, expired, review, failing] = await Promise.all([
         countOf(tx().eq("status", "success")),
         countOf(tx().eq("status", "pending").lt("created_at", ago(30 * MINUTE))),
         countOf(tx().eq("status", "failed")),
+        countOf(events().eq("status", "needs_review")),
+        countOf(events().in("status", ["failed", "received"]).lt("updated_at", ago(5 * MINUTE))),
       ]);
       return [
         { label: "Paid", value: paid },
-        // Mostly abandoned checkouts. More of these than paid orders suggests a gateway or webhook fault.
-        { label: "Unpaid after 30 min", value: stale, status: stale > paid && stale >= 5 ? "warning" : undefined },
-        { label: "Failed", value: failed, status: failed > 0 ? "warning" : undefined },
+        { label: "Not Completed", value: expired },
+        // Bachs closes unpaid checkouts, so a pile-up here means its messages aren't arriving.
+        { label: "Stuck Over 30 Min", value: stale, status: stale >= 5 ? "warning" : undefined },
+        { label: "Paid, Needs Review", value: review, status: review > 0 ? "alert" : undefined },
+        { label: "Payment Messages Failing", value: failing, status: failing > 0 ? "alert" : undefined },
+      ];
+    },
+  },
+  {
+    id: "jobs",
+    title: "Scheduled Jobs",
+    href: "/admin/features#jobs",
+    icon: "⏰",
+    fetchStats: async (supabase) => {
+      const { data, error } = await supabase.from("cron_jobs").select("name, last_run_at, ok");
+      if (error) throw new Error(error.message);
+      const failed = data.filter((j) => !j.ok).length;
+      const late = data.filter((j) => jobIsLate(j)).length;
+      return [
+        { label: "Jobs Seen", value: data.length },
+        { label: "Last Run Failed", value: failed, status: failed > 0 ? "alert" : undefined },
+        { label: "Overdue", value: late, status: late > 0 ? "warning" : undefined },
       ];
     },
   },
@@ -318,7 +342,7 @@ export const ADMIN_SECTIONS: HealthSection[] = [
       const pm = (data?.find((d: { key: string; value: ConfigValue }) => d.key === "platform_markup")?.value ?? {}) as ConfigValue;
       const gc = (data?.find((d: { key: string; value: ConfigValue }) => d.key === "general_configs")?.value ?? {}) as ConfigValue;
       return [
-        { label: "Platform Fee", value: `${pm?.percentage ?? 4}%` },
+        { label: "Platform Fee", value: `${pm?.percentage ?? DEFAULT_PLATFORM_FEE_PERCENT}%` },
         { label: "Zero-Fee Mode", value: pm?.zero_fee_mode ? "ON ⚠️" : "OFF", status: pm?.zero_fee_mode ? "warning" : "ok" },
         { label: "Guest Checkout", value: gc?.enable_guest_checkout !== false ? "Enabled" : "Disabled" },
       ];

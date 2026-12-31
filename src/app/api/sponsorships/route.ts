@@ -67,6 +67,8 @@ export async function POST(req: Request) {
       event_id: quote.event.id,
       amount: quote.total,
       platform_fee: quote.platformFee,
+      processing_fee: quote.processingFee,
+      provider: "bachs",
       vendor_net: quote.vendorNet,
       status: "pending",
       payment_channel: JSON.stringify({

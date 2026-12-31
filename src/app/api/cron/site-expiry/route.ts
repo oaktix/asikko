@@ -1,11 +1,12 @@
 /**
  * Event website expiry, daily. Two plans, two rules:
- *  - event websites go offline 60 days after the event ends (warned 7 days before);
+ *  - event websites go offline 60 days after the event ends, or later if renewed (warned 7 days before);
  *  - route websites go offline when their paid year ends (warned 14 days before).
  * Organizers are always emailed first, and their draft is kept.
  */
 import { NextResponse } from "next/server";
 import { isCronAuthorized } from "@/lib/cron-auth";
+import { monitored } from "@/lib/cron-monitor";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { registrationShell, sendEmail } from "@/lib/email";
 import { esc } from "@/lib/html";
@@ -17,6 +18,7 @@ import {
   RECURRING_WARNING_DAYS,
   SITE_DAYS_AFTER_EVENT,
   SITE_WARNING_DAYS,
+  siteExpiresAt,
 } from "@/lib/sites/slots";
 
 export const maxDuration = 60;
@@ -33,7 +35,9 @@ type SiteRow = {
   events: { title: string; end_date: string | null; start_date: string; organizer_id: string } | { title: string; end_date: string | null; start_date: string; organizer_id: string }[];
 };
 
-export async function GET(req: Request) {
+export const GET = monitored("site-expiry", run);
+
+async function run(req: Request) {
   if (!isCronAuthorized(req.headers.get("authorization"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -48,6 +52,8 @@ export async function GET(req: Request) {
     .not("published_at", "is", null)
     .neq("plan", "recurring")
     .lt("events.end_date", eventWarnFrom)
+    // Renewed websites wait for their new end date.
+    .or(`entitlement_until.is.null,entitlement_until.lt.${new Date(now + SITE_WARNING_DAYS * DAY_MS).toISOString()}`)
     .limit(100);
 
   // Route websites: their paid year is inside the warning window.
@@ -71,9 +77,7 @@ export async function GET(req: Request) {
     const event = Array.isArray(site.events) ? site.events[0] : site.events;
     const recurring = site.plan === "recurring";
     const ended = new Date(event.end_date ?? event.start_date).getTime();
-    const expiresAt = recurring
-      ? new Date(site.entitlement_until ?? 0).getTime()
-      : ended + SITE_DAYS_AFTER_EVENT * DAY_MS;
+    const expiresAt = siteExpiresAt(site, event)?.getTime() ?? 0;
     const leadDays = recurring ? RECURRING_WARNING_DAYS : SITE_WARNING_DAYS;
     const warnedAt = site.expiry_warned_at ? new Date(site.expiry_warned_at).getTime() : 0;
     // For event sites, a warning sent before the event moved to a new date doesn't count.
@@ -100,7 +104,7 @@ export async function GET(req: Request) {
               : `
               <h2 style="font-size:22px;color:#111111;margin:0 0 8px;">What a run</h2>
               <p style="font-size:14px;color:#7A7570;line-height:1.6;">Event websites stay online for ${SITE_DAYS_AFTER_EVENT} days after the event. The website for <strong>${esc(event.title)}</strong> (${esc(site.subdomain ?? "")}.${esc(sitesRootDomain())}) goes offline on <strong>${eventDate(offline)}</strong>.</p>
-              <p style="font-size:14px;color:#7A7570;line-height:1.6;">There's nothing you need to do. Your content stays saved in your dashboard. If there's anything on the page your guests still need, now is a good time to share it.</p>`,
+              <p style="font-size:14px;color:#7A7570;line-height:1.6;">Want to keep it up? Renew it for ${SITE_DAYS_AFTER_EVENT} more days from Websites &amp; Embeds. Otherwise there's nothing to do, and your content stays saved.</p>`,
           }),
         ));
       if (!sent) continue; // Try again tomorrow; never go offline without telling them.

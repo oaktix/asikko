@@ -23,7 +23,7 @@ export async function GET(request: Request) {
 
   // Use service role to bypass RLS
   const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
-  const query = admin.from("withdrawals").select("id, vendor_id, amount, requested_at, status, processed_at, kind");
+  const query = admin.from("withdrawals").select("id, vendor_id, amount, requested_at, status, processed_at, kind, transfer_reference");
   if (status) query.eq("status", status);
   const { data: withdrawals, error } = await query.order("requested_at", { ascending: false });
 
@@ -74,8 +74,8 @@ export async function GET(request: Request) {
 
 // POST: approve or reject a withdrawal
 export async function POST(request: Request) {
-  const { id, action } = await request.json(); // action: "approve" | "reject"
-  if (!id || !action) {
+  const { id, action, transfer_reference } = await request.json();
+  if (!id || !["approve", "reject"].includes(action)) {
     return NextResponse.json({ error: "Missing id or action" }, { status: 400 });
   }
 
@@ -91,13 +91,23 @@ export async function POST(request: Request) {
 
   const admin = createAdminSupabase(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
 
+  const reference = String(transfer_reference ?? "").trim().slice(0, 120);
+  if (action === "approve" && !reference) {
+    return NextResponse.json({ error: "Add the bank transfer reference first." }, { status: 400 });
+  }
+
   const newStatus = action === "approve" ? "approved" : "rejected";
-  const { error } = await admin
+  // Only a pending request can change, so two admins can't both pay it.
+  const { data: changed, error } = await admin
     .from("withdrawals")
-    .update({ status: newStatus, processed_at: new Date().toISOString() })
-    .eq("id", id);
+    .update({ status: newStatus, processed_at: new Date().toISOString(), ...(action === "approve" ? { transfer_reference: reference } : {}) })
+    .eq("id", id)
+    .eq("status", "pending")
+    .select("id");
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  if (!changed?.length) return NextResponse.json({ error: "This request has already been handled." }, { status: 409 });
 
   // Fetch withdrawal details for email with error handling
   const { data: wd, error: wdError } = await admin

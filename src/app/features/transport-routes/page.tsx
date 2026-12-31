@@ -54,6 +54,7 @@ export default async function Page() {
           { q: "How much does it cost?", a: `${price} a year for the website. The usual ticket fees still apply to sales.` },
           { q: "Can I try it before I pay?", a: "Yes. Build and preview the whole website for free. You only pay when you publish it." },
           { q: "Do I have to update the website when my timetable changes?", a: "No. Add or cancel trips under Departures and the website follows." },
+          { q: "When do I get my money?", a: "Money from each trip unlocks when that trip departs. Request it then, and it reaches your bank within 24 hours." },
           { q: "Can passengers choose a seat number?", a: "Not yet. They choose a trip, a fare and how many seats." },
           { q: "When does a boarding pass work?", a: "From 12 hours before departure until 2 hours after. A pass for another trip is refused." },
           { q: "What happens if I cancel a trip?", a: "You confirm it once. Passengers on that trip are emailed, and their refunds are recorded for you to settle." },

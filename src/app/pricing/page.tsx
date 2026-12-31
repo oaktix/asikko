@@ -1,5 +1,6 @@
 import { HiCheckCircle } from "react-icons/hi2";
 import Link from "next/link";
+import { resolvePlatformFeePercent, type PlatformMarkupConfig } from "@/lib/fees";
 import { createClient } from "@/lib/supabase/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -26,6 +27,8 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 export default async function PricingPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const { data: markup } = await supabase.from("system_configurations").select("value").eq("key", "platform_markup").maybeSingle();
+  const percent = resolvePlatformFeePercent(null, markup?.value as PlatformMarkupConfig | null);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F5F0E8] dark:bg-[#0D0D0D] text-zinc-900 dark:text-zinc-100 overflow-hidden">
@@ -76,14 +79,15 @@ export default async function PricingPage() {
               <span className="text-[11px] uppercase font-bold text-[#FF3D1F] tracking-wider">For events and routes</span>
               <h3 className="text-2xl font-bold font-heading text-zinc-800 dark:text-zinc-100 mt-2">Standard</h3>
               <div className="mt-4 mb-6">
-                <span className="text-4xl font-extrabold text-[#FF3D1F]">4%</span>
+                <span className="text-4xl font-extrabold text-[#FF3D1F]">{percent}%</span>
                 <span className="text-xs text-zinc-400 font-semibold uppercase ml-1">/ ticket sold</span>
               </div>
               <hr className="border-t border-black/[0.06] dark:border-white/[0.08] my-4" />
               <ul className="space-y-3.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Up to ₦2,000 max fee per ticket</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Transactpay checkout integration</li>
-                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> 24h automatic payouts</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Plus payment processing: 1.5%, at most ₦2,000 per payment</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Buyers pay the fees, or you can cover them</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Bank transfer and OPay payments</li>
+                <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Money in your bank within 24 hours of your request, once your event ends</li>
                 <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Advanced sales analytics</li>
                 <li className="flex items-center gap-2"><HiCheckCircle className="w-4 h-4 text-[#3D6B4A]" /> Organizer app & scanner</li>
               </ul>

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { buyerFees } from "@/lib/fees";
 import TicketSelectionModal from "./TicketSelectionModal";
 import GroupTicketFlow from "./GroupTicketFlow";
 import Celebrate from "@/components/ui/Celebrate";
@@ -36,7 +37,7 @@ interface EventDetailsClientProps {
     end_date?: string;
     ticket_types: TicketType[];
     absorb_fees?: boolean;
-    commission_percent?: number | null;
+    fee_percent: number;
     show_ticket_volume?: boolean;
     allow_flexpay?: boolean;
     pricing_type?: string;
@@ -139,6 +140,8 @@ export default function EventDetailsClient({ event, user, departures = null }: E
       {departures ? (
         <DepartureBoard
           departures={departures}
+          feePercent={event.fee_percent}
+          absorbFees={event.absorb_fees === true}
           onSelect={(departure, tier) => {
             setSelectedDeparture(departure);
             setSelectedTicket(tier as TicketType);
@@ -167,6 +170,7 @@ export default function EventDetailsClient({ event, user, departures = null }: E
 
           const isEarlyBirdActive = isEarlyBirdConfigured && !isExpiredByDate && hasCapacityLeft;
 
+          const fees = buyerFees(Number(isEarlyBirdActive ? ticket.early_bird_price : ticket.price), event.fee_percent, event.absorb_fees === true);
           const isUnavailable = isClosed || isSoldOut || isEventPast;
 
           let statusBadge = null;
@@ -282,6 +286,9 @@ export default function EventDetailsClient({ event, user, departures = null }: E
                     <p className={`text-2xl font-black font-heading ${isUnavailable ? "text-zinc-500" : "text-white"}`}>
                       {Number(ticket.price) === 0 ? "Free" : `₦${Number(ticket.price).toLocaleString()}`}
                     </p>
+                  )}
+                  {!isUnavailable && fees > 0 && (
+                    <p className="mt-1 text-xs text-zinc-300">+ ₦{fees.toLocaleString()} platform and payment fees</p>
                   )}
                   {!isUnavailable && Number(ticket.price) > 0 && event.allow_flexpay !== false && ticket.flexpay_available !== false && (
                     <div className="mt-2 max-w-[200px] sm:ml-auto text-left sm:text-right">

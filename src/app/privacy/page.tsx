@@ -52,7 +52,7 @@ export default async function PrivacyPage() {
                 <strong>Identity and Contact Data:</strong> Includes your first name, last name, email address, and phone number when you register an account, purchase tickets, or sign up as an event organizer.
               </li>
               <li>
-                <strong>Transaction Data:</strong> Details about payments to and from you, and other details of tickets and services you have purchased on our platform. Payment transactions are securely routed and processed through Transactpay. We do not store full credit card details on our servers.
+                <strong>Transaction Data:</strong> Details about payments to and from you, and other details of tickets and services you have purchased on our platform. Payment transactions are securely routed and processed through Bachs. We do not store your bank login or card details on our servers.
               </li>
               <li>
                 <strong>Technical and Usage Data:</strong> Includes internet protocol (IP) address, login data, browser type and version, time zone setting, operating system and platform, and information about how you use our website and services.
@@ -111,7 +111,7 @@ export default async function PrivacyPage() {
                 <strong>Supabase:</strong> Used for secure user authentication, database management, and media storage. All data is protected with strict Row Level Security (RLS) policies.
               </li>
               <li>
-                <strong>Transactpay:</strong> Processes all secure payment transactions. Transaction data is securely handled by Transactpay in accordance with their privacy standards.
+                <strong>Bachs:</strong> Processes all secure payment transactions. Transaction data is securely handled by Bachs in accordance with their privacy standards.
               </li>
               <li>
                 <strong>Resend:</strong> Used to dispatch ticket confirmation emails containing QR codes.

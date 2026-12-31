@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ChevronDown, Clock, Ticket } from "lucide-react";
 import { formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 import { useGsapContext } from "@/lib/motion/gsap";
+import { buyerFees } from "@/lib/fees";
 
 export interface BoardTier {
   name: string;
@@ -58,9 +59,13 @@ const TONE: Record<"live" | "warn" | "off", string> = {
 /** Departure board: each trip is a row. Expand a row to choose a fare. */
 export default function DepartureBoard({
   departures,
+  feePercent,
+  absorbFees,
   onSelect,
 }: {
   departures: BoardDeparture[];
+  feePercent: number;
+  absorbFees: boolean;
   onSelect: (departure: BoardDeparture, tier: BoardTier) => void;
 }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -138,6 +143,7 @@ export default function DepartureBoard({
                   {d.tiers.map((t) => {
                     const left = seatsLeft(t);
                     const soldOut = tierSoldOut(t);
+                    const fees = buyerFees(t.price, feePercent, absorbFees);
                     const canBuy = sellable && !soldOut && !d.closed_reason;
                     return (
                       <div
@@ -155,7 +161,10 @@ export default function DepartureBoard({
                           </p>
                         </div>
                         <div className="flex items-center justify-between gap-4 sm:justify-end">
-                          <p className="font-heading text-xl font-black text-white">{naira(t.price)}</p>
+                          <div className="sm:text-right">
+                            <p className="font-heading text-xl font-black text-white">{naira(t.price)}</p>
+                            {fees > 0 && !soldOut && <p className="text-xs text-zinc-300">+ ₦{fees.toLocaleString()} fees</p>}
+                          </div>
                           <button
                             type="button"
                             disabled={!canBuy}

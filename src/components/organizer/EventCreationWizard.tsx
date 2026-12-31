@@ -1026,7 +1026,7 @@ export default function EventCreationWizard({
           <div className="space-y-4 border-t border-zinc-200 pt-4 dark:border-white/10">
             {(
               [
-                ["absorb_fees", "I'll cover the service fee", "Buyers pay only the ticket price. The fee comes out of your earnings."],
+                ["absorb_fees", "I'll cover the service fee", "Buyers pay only the ticket price. The platform and payment fees come out of your earnings."],
                 ["allow_flexpay", "Allow Asikko FlexPay", "Buyers can reserve paid tickets with 30% and pay the rest before the event starts."],
               ] as const
             ).map(([key, label, hint]) => (
@@ -1280,8 +1280,9 @@ export default function EventCreationWizard({
               {formData.absorb_fees ? (
                 <span className="text-bamboo-600 dark:text-bamboo-400">Absorbing platform fees. Buyers will pay only the face ticket price.</span>
               ) : (
-                <span className="text-flame-600 dark:text-flame-400">Buyers pay platform fees in addition to the ticket price.</span>
+                <span className="text-flame-600 dark:text-flame-400">Buyers pay the platform and payment fees on top of the ticket price.</span>
               )}
+              <span className="mt-2 block text-zinc-600 dark:text-zinc-400">You can request your money when the event ends. It reaches your bank within 24 hours.</span>
             </div>
 
             <div className="mt-4 pt-4 border-t border-zinc-200 dark:border-white/10">

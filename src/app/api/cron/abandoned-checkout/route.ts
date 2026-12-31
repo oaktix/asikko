@@ -14,6 +14,7 @@
  */
 
 import { isCronAuthorized } from "@/lib/cron-auth";
+import { monitored } from "@/lib/cron-monitor";
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -49,7 +50,9 @@ function parseMetadata(paymentChannel: string | null): {
   }
 }
 
-export async function GET(req: Request) {
+export const GET = monitored("abandoned-checkout", run);
+
+async function run(req: Request) {
   // Verify Vercel cron secret
   const authHeader = req.headers.get("authorization");
   if (!isCronAuthorized(authHeader)) {
@@ -69,7 +72,8 @@ export async function GET(req: Request) {
   const { data: transactions, error: txError } = await admin
     .from("transactions")
     .select("id, reference, event_id, amount, payment_channel, created_at, reminder_2h_sent_at, reminder_12h_sent_at, reminder_24h_sent_at")
-    .eq("status", "pending")
+    // Unpaid checkouts turn from pending to failed when they expire.
+    .in("status", ["pending", "failed"])
     .gte("created_at", windowStart.toISOString())
     .lte("created_at", windowEnd.toISOString())
     .limit(500);

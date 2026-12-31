@@ -3,7 +3,7 @@
  *
  * Product-agnostic glue that wraps every purchase in ONE `orders` row and
  * resolves the per-ticket holder. Wired into the three ticket-issuance paths:
- *   1. the Transactpay webhook (normal, non-FlexPay purchases),
+ *   1. the payment webhook (normal, non-FlexPay purchases),
  *   2. the free-checkout route,
  *   3. the FlexPay ticket adapter (on plan completion).
  *

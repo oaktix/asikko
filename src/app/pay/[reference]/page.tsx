@@ -12,7 +12,7 @@ export default async function PayPage({ params }: { params: Promise<{ reference:
   const { reference } = await params;
   const { data: tx } = await adminSupabase()
     .from("transactions")
-    .select("reference, amount, status, created_at, payment_channel, source_embed_id, events(title)")
+    .select("reference, amount, platform_fee, processing_fee, status, created_at, payment_channel, source_embed_id, events(title, absorb_fees)")
     .eq("reference", reference)
     .maybeSingle();
   if (!tx) notFound();
@@ -34,7 +34,9 @@ export default async function PayPage({ params }: { params: Promise<{ reference:
     returnUrl = embed?.page_url ?? null;
   }
 
-  const event = (Array.isArray(tx.events) ? tx.events[0] : tx.events) as { title?: string } | null;
+  const event = (Array.isArray(tx.events) ? tx.events[0] : tx.events) as { title?: string; absorb_fees?: boolean } | null;
+  const processing = Number(tx.processing_fee ?? 0);
+  const fees = meta.is_site_purchase || meta.is_flexpay ? processing : event?.absorb_fees ? 0 : processing + Number(tx.platform_fee ?? 0);
   const holdEnds = new Date(tx.created_at).getTime() + HOLD_MINUTES * 60_000;
 
   return (
@@ -42,9 +44,8 @@ export default async function PayPage({ params }: { params: Promise<{ reference:
       <PayClient
         reference={tx.reference}
         amount={Number(tx.amount)}
+        fees={fees}
         status={tx.status}
-        email={String(meta.email ?? "")}
-        name={(meta.guest_name as string) ?? null}
         title={String(meta.title ?? event?.title ?? "Your order")}
         detail={String(meta.detail ?? (meta.ticket_type_name ? `${meta.quantity} x ${meta.ticket_type_name}` : ""))}
         holdEnds={meta.is_site_purchase ? null : holdEnds}

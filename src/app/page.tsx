@@ -594,10 +594,10 @@ export default async function Home() {
                   For organizers
                 </span>
                   <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-black tracking-tight leading-tight">
-                    Sell tickets in minutes. Get paid in hours.
+                    Sell tickets in minutes. Get paid after your event.
                   </h2>
                   <p className="text-zinc-600 text-base leading-relaxed max-w-lg">
-                    Sell event tickets or transport seats in minutes. Set up an event or a daily route, configure tiers or fares, and start selling across Nigeria. Rapid settlements, QR scanning at the gate, and full financial telemetry from one workspace.
+                    Sell event tickets or transport seats in minutes. Set up an event or a daily route, configure tiers or fares, and start selling across Nigeria. Request your money when your event ends or your trip departs, and it reaches your bank within 24 hours. QR scanning at the gate, and full financial telemetry from one workspace.
                   </p>
 
                   <div className="flex flex-wrap gap-4 pt-2">
@@ -633,7 +633,7 @@ export default async function Home() {
                       title: zeroFeeActive ? "₦0" : `${platformFeePercent}%`,
                       desc: zeroFeeActive ? "Platform fee · our gift" : "Platform fee",
                     },
-                    { title: "24h", desc: "Payout velocity" },
+                    { title: "24h", desc: "To your bank, after your event" },
                     { title: "QR", desc: "Instant gate check-in" },
                   ].map((stat, i) => (
                     <div

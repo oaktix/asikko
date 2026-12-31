@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, ExternalLink, Loader2, Minus, Plus } from "lucide-react";
+import { buyerFees, splitFees } from "@/lib/fees";
 import { useOrderStatus } from "./useOrderStatus";
 
 export interface TicketFormTier {
@@ -32,6 +33,9 @@ export interface TicketFormProps {
   tiers: TicketFormTier[];
   /** Route events: pick a departure first, then a fare on it. */
   departures?: TicketFormDeparture[] | null;
+  /** Asikko's commission, and whether the organizer covers every fee. */
+  feePercent: number;
+  absorbFees: boolean;
   fields: TicketFormField[];
   orderMin: number;
   orderMax: number;
@@ -181,7 +185,8 @@ export default function TicketForm(p: TicketFormProps) {
     : 0;
   const isFree = selected.price <= 0 || discount >= subtotal;
   // The server prices the order again; this is what the buyer should expect to see.
-  const total = isFree ? 0 : Math.round((subtotal - discount) * (selected.price / base) * 100) / 100;
+  const total = isFree ? 0 : splitFees(subtotal - discount, p.feePercent, p.absorbFees).total;
+  const fees = isFree ? 0 : buyerFees(subtotal - discount, p.feePercent, p.absorbFees);
 
   const applyCoupon = async () => {
     if (!couponCode.trim()) return;
@@ -301,8 +306,11 @@ export default function TicketForm(p: TicketFormProps) {
                 <span className="block font-bold">{t.name}</span>
                 {t.description && <span className="block text-xs text-zinc-600">{t.description}</span>}
               </span>
-              <span className="shrink-0 font-bold">
-                {t.soldOut ? "Sold out" : t.price > 0 ? `₦${t.price.toLocaleString()}` : "Free"}
+              <span className="shrink-0 text-right font-bold">
+                {t.soldOut ? "Sold out" : t.price > 0 ? `₦${(t.base ?? t.price).toLocaleString()}` : "Free"}
+                {!t.soldOut && t.base !== undefined && t.price > t.base && (
+                  <span className="block text-xs font-normal text-zinc-600">+ ₦{(t.price - t.base).toLocaleString()} fees</span>
+                )}
               </span>
             </label>
           ))}
@@ -412,7 +420,13 @@ export default function TicketForm(p: TicketFormProps) {
           ) : (
             <button type="button" onClick={() => setCouponOpen(true)} className="min-h-11 text-sm font-semibold underline">Have a coupon?</button>
           )}
-          <p className="mt-2 flex items-baseline justify-between border-t border-zinc-200 pt-3 font-bold">
+          {fees > 0 && (
+            <p className="mt-2 flex items-baseline justify-between border-t border-zinc-200 pt-3 text-sm text-zinc-600">
+              <span>Platform and payment fees</span>
+              <span>₦{fees.toLocaleString()}</span>
+            </p>
+          )}
+          <p className={`flex items-baseline justify-between font-bold ${fees > 0 ? "mt-1" : "mt-2 border-t border-zinc-200 pt-3"}`}>
             <span>Total</span>
             <span className="text-xl">{isFree ? "Free" : `₦${total.toLocaleString()}`}</span>
           </p>

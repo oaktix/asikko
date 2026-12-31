@@ -34,7 +34,7 @@ export default async function TermsPage() {
       <main className="flex-1 max-w-3xl mx-auto w-full pt-32 pb-24 px-6 relative space-y-8">
         <div data-reveal className="text-center mb-10">
           <h1 className="text-4xl font-bold font-heading text-[#FF3D1F] tracking-tight">Terms of Service</h1>
-          <p className="text-zinc-500 text-sm mt-2">Last Updated: August 2026</p>
+          <p className="text-zinc-500 text-sm mt-2">Last Updated: December 2026</p>
         </div>
 
         <div className="space-y-8 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed animate-fade-up">
@@ -59,10 +59,10 @@ export default async function TermsPage() {
           <section data-reveal className="space-y-3">
             <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">3. Ticket Purchases and Payment Processing</h2>
             <p>
-              All ticket transactions on ASIKKO are securely routed and processed through our payment gateway provider, Transactpay. By purchasing a ticket, you agree to pay the listed ticket price plus any applicable service fees. 
+              All ticket transactions on ASIKKO are securely routed and processed through our payment provider, Bachs, by bank transfer or OPay. By purchasing a ticket, you agree to pay the listed ticket price plus any applicable service fees. 
             </p>
             <p>
-              Please note that Transactpay charges a standard payment processing fee of 1.3 percent on all ticket purchase transactions. This fee is automatically calculated during the checkout process.
+              Each payment carries the ASIKKO platform fee and a payment processing fee of 1.5 percent, capped at ₦2,000 per payment. Fees are shown before you choose a ticket and again before you pay. An organizer may choose to cover these fees for you.
             </p>
           </section>
 
@@ -95,7 +95,10 @@ export default async function TermsPage() {
           <section data-reveal className="space-y-3">
             <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-100 font-heading">6. Vendor Payouts and Withdrawals</h2>
             <p>
-              Event organizers and vendors can request payouts of their cleared ticket sales earnings directly to their linked Nigerian bank accounts through the financial overview panel.
+              Ticket earnings become available when the event ends. For transport routes, the earnings from each trip become available when that trip departs. Organizers can then request a withdrawal to their linked Nigerian bank account, and the money is sent within 24 hours of the request, once identity checks are complete.
+            </p>
+            <p>
+              Earnings from FlexPay plans also need the plan to be fully paid or closed. If an event or trip is cancelled, its earnings stay locked while refunds are settled. Changing an event to an earlier end date does not make earnings from existing sales available sooner. Sales made before this rule took effect keep the terms they were sold under.
             </p>
             <p>
               For each withdrawal transaction processed on our platform, a flat fee of 50 Naira (₦50) will be charged to cover administrative and banking network costs. This withdrawal charge is deducted automatically from the payout request amount.

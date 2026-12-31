@@ -4,27 +4,18 @@
  * Asikko FlexPay payment panel. Used for BOTH the first (reservation) payment
  * at checkout and the "continue payment" flow in the dashboard. It collects the
  * amount to pay now, validates the 30% minimum on first payment, optionally
- * gates on Terms acceptance, then opens the Transactpay SDK using a reference
+ * gates on Terms acceptance, then opens the payment page using a reference
  * minted by /api/checkout/flexpay/initialize.
  */
 import { useEffect, useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import Progress from "@/components/ui/Progress";
+import { chargeFor } from "@/lib/fees";
+import { openCheckout } from "@/lib/payments/checkout-client";
 
 const NGN = (n: number) =>
   `₦${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-
-const loadTransactpayScript = (): Promise<boolean> =>
-  new Promise((resolve) => {
-    const w = window as unknown as { CheckoutNS?: unknown };
-    if (w.CheckoutNS) return resolve(true);
-    const script = document.createElement("script");
-    script.src = "https://payment-web-sdk.transactpay.ai/v1/checkout";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
 
 function useCountdown(deadline?: string): string {
   const [label, setLabel] = useState("");
@@ -54,12 +45,6 @@ export interface FlexPayPanelProps {
   /** Minimum acceptable payment now (30% of total on first payment, else a tiny epsilon). */
   minNow: number;
   deadline?: string;
-  email: string;
-  firstName?: string;
-  lastName?: string;
-  phone?: string;
-  description: string;
-  eventTitle: string;
   /** Require the Terms checkbox before paying (first payment only). */
   termsRequired?: boolean;
   /** Build the POST body for /api/checkout/flexpay/initialize given the chosen amount. */
@@ -103,9 +88,6 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
     }
     setLoading(true);
     try {
-      const ok = await loadTransactpayScript();
-      if (!ok) throw new Error("Couldn't load the secure payment window. Please retry.");
-
       const res = await fetch("/api/checkout/flexpay/initialize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -122,37 +104,7 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
       if (!res.ok) throw new Error(data.error || "Could not start FlexPay payment.");
 
       const reference: string = data.reference;
-      const confirmedAmount: number = data.amount;
-
-      const fullName = [props.firstName, props.lastName].filter(Boolean).join(" ") || "ASIKKO Buyer";
-      const parts = fullName.trim().split(/\s+/);
-
-      const w = window as unknown as {
-        CheckoutNS: {
-          PaymentCheckout: new (o: Record<string, unknown>) => { init: () => void };
-        };
-      };
-      const checkout = new w.CheckoutNS.PaymentCheckout({
-        firstName: parts[0] || "ASIKKO",
-        lastName: parts.slice(1).join(" ") || "Buyer",
-        mobile: props.phone || "09000000000",
-        country: "NG",
-        email: props.email,
-        currency: "NGN",
-        amount: confirmedAmount,
-        reference,
-        merchantReference: reference,
-        description: props.description,
-        apiKey: process.env.NEXT_PUBLIC_TRANSACTPAY_PUBLIC_KEY || "",
-        encryptionKey: process.env.NEXT_PUBLIC_TRANSACTPAY_ENCRYPTION_KEY || "",
-        onCompleted: (d: { status?: string }) => {
-          if (d?.status?.toLowerCase() === "successful") props.onSuccess(reference);
-          else setError("Payment status: " + (d?.status || "Failed"));
-        },
-        onClose: () => setLoading(false),
-        onError: () => setError("Payment error occurred. Please try again."),
-      });
-      checkout.init();
+      await openCheckout({ reference, onPaid: () => props.onSuccess(reference), onError: setError });
     } catch (err) {
       setError((err as Error).message || "Something went wrong.");
     } finally {
@@ -241,8 +193,13 @@ export default function FlexPayPanel(props: FlexPayPanelProps) {
         disabled={!canPay}
         className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF3D1F] to-[#E02C10] text-white font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-flame-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Initializing…</> : `Reserve & Pay ${NGN(amount || 0)}`}
+        {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Initializing…</> : `${alreadyPaid > 0 ? "Pay" : "Reserve & Pay"} ${NGN(chargeFor(amount || 0))}`}
       </button>
+      {amount > 0 && (
+        <p className="text-center text-xs text-zinc-600">
+          {NGN(amount)} goes to your ticket, plus {NGN(chargeFor(amount) - amount)} payment fee.
+        </p>
+      )}
       <p className="text-center text-[11px] text-zinc-400">Reserve now. Pay your way — any amount, anytime before the event.</p>
     </div>
   );

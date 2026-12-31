@@ -5,7 +5,7 @@
  * payment. Login is mandatory (no guests). The plan itself is created in the
  * webhook on first successful payment, so abandoned checkouts never reserve
  * inventory. Here we only validate, price, and create the pending transaction
- * the Transactpay SDK will charge.
+ * Bachs will charge.
  */
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
@@ -14,7 +14,7 @@ import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { validatePaymentAmount, round2 } from "@/lib/flexpay/engine";
 import { IN_PROGRESS_STATUSES, MIN_FIRST_PAYMENT_PCT } from "@/lib/flexpay/constants";
-import { resolvePlatformFeePercent } from "@/lib/fees";
+import { MIN_PAYMENT, chargeFor, resolvePlatformFeePercent } from "@/lib/fees";
 import { CheckoutError, parseQuantity, reserveInventory } from "@/lib/checkout/quote";
 
 export async function POST(req: Request) {
@@ -48,7 +48,12 @@ export async function POST(req: Request) {
     );
 
     const buyerEmail = (user.email ?? "").toLowerCase();
+    // Goes towards the ticket. Bachs's fee is added on top of each payment.
     const payingNow = round2(Number(amount));
+    const charged = chargeFor(payingNow);
+    if (payingNow > 0 && charged < MIN_PAYMENT) {
+      return NextResponse.json({ error: `The smallest payment we can take is ₦${MIN_PAYMENT}.` }, { status: 400 });
+    }
 
     // =====================================================================
     // CONTINUE PAYMENT — an existing plan
@@ -98,7 +103,9 @@ export async function POST(req: Request) {
         reference,
         buyer_id: user.id,
         event_id: plan.subject_id,
-        amount: payingNow,
+        amount: charged,
+        processing_fee: round2(charged - payingNow),
+        provider: "bachs",
         platform_fee: platformPortion,
         vendor_net: organizerPortion,
         status: "pending",
@@ -111,7 +118,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: txError.message }, { status: 500 });
       }
 
-      return NextResponse.json({ success: true, reference, amount: payingNow });
+      return NextResponse.json({ success: true, reference, amount: charged });
     }
 
     // =====================================================================
@@ -317,7 +324,9 @@ export async function POST(req: Request) {
       reference,
       buyer_id: user.id,
       event_id,
-      amount: payingNow,
+      amount: charged,
+      processing_fee: round2(charged - payingNow),
+      provider: "bachs",
       platform_fee: platformPortion,
       vendor_net: organizerPortion,
       status: "pending",
@@ -332,7 +341,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       reference,
-      amount: payingNow,
+      amount: charged,
       total: grandTotal,
       min_first_payment: round2(grandTotal * MIN_FIRST_PAYMENT_PCT),
     });

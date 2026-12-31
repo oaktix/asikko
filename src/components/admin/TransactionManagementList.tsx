@@ -163,12 +163,12 @@ export default function TransactionManagementList({ initialTransactions }: Trans
                 if (paymentChan.startsWith("{")) {
                   try {
                     const meta = JSON.parse(paymentChan);
-                    paymentChan = "Transactpay";
+                    paymentChan = "Not completed";
                     if (buyerEmail === "Guest Checkout" && meta.email) {
                       buyerEmail = meta.email;
                     }
                   } catch {
-                    paymentChan = "Transactpay";
+                    paymentChan = "Not completed";
                   }
                 }
 

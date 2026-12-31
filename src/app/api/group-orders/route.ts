@@ -218,7 +218,7 @@ export async function POST(req: Request) {
         <div style="background:#F5F0E8; border:1px solid #E0DAD0; border-radius:16px; padding:18px 20px; margin-bottom:20px;">
           <table width="100%" cellpadding="0" cellspacing="0">
             <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Event:</strong> ${event.title}</td></tr>
-            <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Your share:</strong> ₦${m.share_amount.toLocaleString()}</td></tr>
+            <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Your share:</strong> ₦${m.share_amount.toLocaleString()}${absorbFees ? "" : " plus a small payment fee"}</td></tr>
             <tr><td style="padding:4px 0; font-size:13px; color:#7A7570;"><strong>Group pays:</strong> ${quantity} × ${ticketType}</td></tr>
           </table>
         </div>

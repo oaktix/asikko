@@ -30,20 +30,18 @@ export interface SiteEntitlement {
 
 /**
  * When a website goes offline. Route websites follow their paid year. Event
- * websites keep the 60-day rule after the event ends. Null means "not yet paid".
+ * websites end 60 days after the event, or later when renewed. Null means "not yet paid".
  */
 export function siteExpiresAt(site: SiteEntitlement, event: { end_date?: string | null; start_date: string }): Date | null {
   if (site.plan === "recurring") return site.entitlement_until ? new Date(site.entitlement_until) : null;
-  return new Date(new Date(event.end_date ?? event.start_date).getTime() + SITE_DAYS_AFTER_EVENT * DAY_MS);
+  const standard = new Date(event.end_date ?? event.start_date).getTime() + SITE_DAYS_AFTER_EVENT * DAY_MS;
+  return new Date(Math.max(standard, site.entitlement_until ? new Date(site.entitlement_until).getTime() : 0));
 }
 
 /** True when the website may no longer be published. */
 export function siteIsExpired(site: SiteEntitlement, event: { end_date?: string | null; start_date: string }, now = Date.now()): boolean {
-  if (site.plan === "recurring") {
-    const until = site.entitlement_until ? new Date(site.entitlement_until).getTime() : null;
-    return until !== null && until < now;
-  }
-  return siteHasExpired(event);
+  const until = siteExpiresAt(site, event);
+  return until !== null && until.getTime() < now;
 }
 
 export interface SlotUsage {

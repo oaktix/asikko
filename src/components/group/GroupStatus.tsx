@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Clock, Copy, PartyPopper, Users } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { openCheckout as openPayment } from "@/lib/payments/checkout-client";
 
 const NGN = (n: number) => `₦${Number(n || 0).toLocaleString()}`;
 
@@ -22,6 +23,8 @@ interface GroupData {
     id: string;
     email: string;
     share_amount: number;
+    /** The share plus the payment fee. */
+    pay_amount: number;
     status: string;
   }>;
   event: {
@@ -96,46 +99,19 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "Could not start payment");
 
-      const w = window as unknown as {
-        CheckoutNS?: { PaymentCheckout: new (o: Record<string, unknown>) => { init: () => void } };
-      };
-      if (!w.CheckoutNS) {
-        await new Promise<void>((resolve, reject) => {
-          const s = document.createElement("script");
-          s.src = "https://payment-web-sdk.transactpay.ai/v1/checkout";
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error("Couldn't load the secure payment window."));
-          document.body.appendChild(s);
-        });
-      }
-      const nameParts = (myName.trim() || "Group Member").split(/\s+/);
-      const checkout = new (w as unknown as {
-        CheckoutNS: { PaymentCheckout: new (o: Record<string, unknown>) => { init: () => void } };
-      }).CheckoutNS.PaymentCheckout({
-        firstName: nameParts[0] || "Group",
-        lastName: nameParts.slice(1).join(" ") || "Member",
-        mobile: "09000000000",
-        country: "NG",
-        email: member.email,
-        currency: "NGN",
-        amount: json.amount,
+      await openPayment({
         reference: json.reference,
-        merchantReference: json.reference,
-        description: `Group share for ${data?.event?.title ?? "event"}`,
-        apiKey: process.env.NEXT_PUBLIC_TRANSACTPAY_PUBLIC_KEY || "",
-        encryptionKey: process.env.NEXT_PUBLIC_TRANSACTPAY_ENCRYPTION_KEY || "",
-        onCompleted: (d: { status?: string }) => {
-          if (d?.status?.toLowerCase() === "successful") {
-            setPayMsg("Payment successful! Your seat is confirmed.");
-            setTimeout(load, 1500);
-          } else {
-            setPayMsg("Payment status: " + (d?.status || "Failed"));
-          }
+        onPaid: () => {
+          setPayMsg("Payment successful! Your seat is confirmed.");
+          setPayingId(null);
+          setTimeout(load, 1500);
         },
         onClose: () => setPayingId(null),
-        onError: () => setPayingId(null),
+        onError: (message) => {
+          setPayMsg(message);
+          setPayingId(null);
+        },
       });
-      checkout.init();
     } catch (err) {
       setPayMsg((err as Error).message);
       setPayingId(null);
@@ -242,7 +218,7 @@ export default function GroupStatus({ groupId }: { groupId: string }) {
                   <p className="text-sm font-bold text-[#0D0D0D] dark:text-white truncate">
                     {m.email} {mine && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FF3D1F]/10 text-[#FF3D1F] ml-1">(you)</span>}
                   </p>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{NGN(m.share_amount)} share</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{NGN(m.share_amount)} share{m.pay_amount > m.share_amount && !paid && ` + ${NGN(m.pay_amount - m.share_amount)} payment fee`}</p>
                 </div>
               </div>
               {paid ? (

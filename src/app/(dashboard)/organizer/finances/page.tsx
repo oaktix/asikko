@@ -2,7 +2,9 @@ import { createClient } from "@/lib/supabase/server";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { buildEmailMap } from "@/lib/admin/users";
 import { redirect } from "next/navigation";
-import { Wallet, ArrowDownCircle, CheckCircle2, Clock, History } from "lucide-react";
+import { getOrganizerBalance } from "@/lib/organizer/balance";
+import { eventDate, eventTime } from "@/lib/event-time";
+import { Wallet, CheckCircle2, Clock, History } from "lucide-react";
 import SettlementForm from "@/components/dashboard/SettlementForm";
 import WithdrawalForm from "@/components/dashboard/WithdrawalForm";
 import KYCGate from "@/components/dashboard/KYCGate";
@@ -31,16 +33,7 @@ export default async function OrganizerFinances() {
 
   const eventIds = events?.map((e) => e.id) || [];
 
-  // Fetch successful transactions for organizer's events (incl. escrow status).
-  let transactions: { vendor_net: number; settlement_status?: string | null }[] = [];
-  if (eventIds.length > 0) {
-    const { data: txs } = await supabase
-      .from("transactions")
-      .select("vendor_net, settlement_status")
-      .in("event_id", eventIds)
-      .eq("status", "success");
-    transactions = txs || [];
-  }
+  const balance = await getOrganizerBalance(user.id);
 
   // Fetch withdrawals history
   const { data: withdrawals } = await supabase
@@ -49,24 +42,9 @@ export default async function OrganizerFinances() {
     .eq("vendor_id", user.id)
     .order("requested_at", { ascending: false });
 
-  // Stats calculation
-  const isHeld = (s?: string | null) => s === "held";
-  const totalSales = transactions
-    .filter((tx) => !isHeld(tx.settlement_status))
-    .reduce((sum, tx) => sum + (Number(tx.vendor_net) || 0), 0);
-  const heldBalance = transactions
-    .filter((tx) => isHeld(tx.settlement_status))
-    .reduce((sum, tx) => sum + (Number(tx.vendor_net) || 0), 0);
-
-  const totalWithdrawnAndPending = (withdrawals || [])
-    .filter((w) => w.status === "approved" || w.status === "pending")
-    .reduce((sum, w) => sum + Number(w.amount) + 50, 0);
-
   const totalWithdrawnApproved = (withdrawals || [])
     .filter((w) => w.status === "approved")
     .reduce((sum, w) => sum + Number(w.amount), 0);
-
-  const availableBalance = Math.max(0, totalSales - totalWithdrawnAndPending);
 
   // Recent transactions list
   let recentTransactions: {
@@ -121,7 +99,7 @@ export default async function OrganizerFinances() {
             Financial Ledger
           </h1>
           <p className="text-[#8D969E] text-base">
-            Track available balances, 24h bank withdrawals, escrow holds, and live transactions.
+            Ticket money unlocks when your event ends or your trip departs. Request it then, and it reaches your bank within 24 hours.
           </p>
         </div>
       </div>
@@ -134,7 +112,7 @@ export default async function OrganizerFinances() {
               Available to Withdraw
             </span>
             <p className="text-3xl font-black font-heading text-white">
-              ₦{availableBalance.toLocaleString()}
+              ₦{balance.available.toLocaleString()}
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-[#3D6B4A] font-semibold">
@@ -159,14 +137,14 @@ export default async function OrganizerFinances() {
         <SpotlightCard theme="dark" className="p-6 flex flex-col justify-between bg-[#16181A] border-white/10 text-white">
           <div>
             <span className="text-[10px] text-[#8D969E] font-bold uppercase tracking-wider block mb-1">
-              Total Sales (Net)
+              Unlocks After Your Events
             </span>
             <p className="text-3xl font-black font-heading text-white">
-              ₦{totalSales.toLocaleString()}
+              ₦{balance.pending.toLocaleString()}
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-[#8D969E]">
-            <ArrowDownCircle className="w-3.5 h-3.5 text-[#FF3D1F]" /> Platform fee cleared
+            <Clock className="w-3.5 h-3.5 text-zinc-500" /> {balance.nextUnlockAt ? `Next: ${eventDate(balance.nextUnlockAt)}, ${eventTime(balance.nextUnlockAt)}` : balance.pending > 0 ? "Locked: event or trip cancelled" : "Nothing waiting"}
           </div>
         </SpotlightCard>
 
@@ -181,11 +159,11 @@ export default async function OrganizerFinances() {
               </span>
             </div>
             <p className="text-3xl font-black font-heading text-[#F0C040]">
-              ₦{heldBalance.toLocaleString()}
+              ₦{balance.installmentsHeld.toLocaleString()}
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-[#8D969E]">
-            <Clock className="w-3.5 h-3.5 text-[#F0C040]" /> FlexPay — releases when finalized
+            <Clock className="w-3.5 h-3.5 text-[#F0C040]" /> FlexPay plans still being paid
           </div>
         </SpotlightCard>
       </div>
@@ -201,7 +179,7 @@ export default async function OrganizerFinances() {
           <div className="rounded-[20px] bg-[#16181A] border border-white/10 p-6 shadow-sm space-y-4">
             <h2 className="text-lg font-bold font-heading text-white">Request Payout</h2>
             <KYCGate kycData={(profile?.vendor_details as any)?.kyc ?? null}>
-              <WithdrawalForm profile={profile} availableBalance={availableBalance} />
+              <WithdrawalForm profile={profile} availableBalance={balance.available} />
             </KYCGate>
           </div>
         </div>
@@ -310,7 +288,7 @@ export default async function OrganizerFinances() {
                           <td className="p-4 text-right text-[#8D969E] text-xs font-medium">
                             {w.processed_at 
                               ? new Date(w.processed_at).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) 
-                              : "Processed in 24h"}
+                              : "Within 24 hours"}
                           </td>
                         </tr>
                       ))}

@@ -1,5 +1,6 @@
 import { adminSupabase } from "@/lib/supabase/admin";
-import { countSold, unitPrice, loadFeePercent, splitFees, type EventRow, type Tier } from "./quote";
+import { splitFees } from "@/lib/fees";
+import { countSold, unitPrice, loadFeePercent, type EventRow, type Tier } from "./quote";
 import type { TicketFormDeparture, TicketFormField, TicketFormProps, TicketFormTier } from "@/components/checkout/TicketForm";
 import { departureSalesProblem, formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 
@@ -78,6 +79,8 @@ export async function loadTicketForm(event: EventRow, embedId?: string): Promise
     eventId: event.id,
     tiers,
     departures,
+    feePercent: percent,
+    absorbFees: event.absorb_fees === true,
     fields: (Array.isArray(event.registration_fields) ? event.registration_fields : []) as TicketFormField[],
     orderMin,
     orderMax: Math.max(orderMin, Number(event.order_max) || 10),

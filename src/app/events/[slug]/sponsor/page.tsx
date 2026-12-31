@@ -36,7 +36,7 @@ export default async function SponsorPage({ params }: { params: Promise<{ slug: 
         </p>
         <div className="mt-6 rounded-3xl border border-[#E0DAD0] bg-white p-5 sm:p-8">
           {open ? (
-            <SponsorForm eventId={event.id} tiers={tiers} defaultName={profile?.full_name ?? ""} siteUrl={siteUrl()} />
+            <SponsorForm eventId={event.id} tiers={tiers} feePercent={form.feePercent} absorbFees={form.absorbFees} defaultName={profile?.full_name ?? ""} siteUrl={siteUrl()} />
           ) : (
             <p className="py-6 text-center font-bold">Sponsorship isn&apos;t available for this event right now.</p>
           )}

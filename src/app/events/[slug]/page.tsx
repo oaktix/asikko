@@ -1,3 +1,4 @@
+import { loadFeePercent } from "@/lib/checkout/quote";
 import { createClient } from "@/lib/supabase/server";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { notFound } from "next/navigation";
@@ -134,6 +135,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   }
 
   const startDate = new Date(event.start_date);
+  const feePercent = await loadFeePercent(adminSupabase(), event);
 
   // Query ticket sales count for each tier of the event
   const { data: tickets } = await adminSupabase()
@@ -433,6 +435,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     end_date: event.end_date,
                     ticket_types: ticketTypes,
                     absorb_fees: event.absorb_fees,
+                    fee_percent: feePercent,
                     allow_flexpay: event.allow_flexpay,
                     show_ticket_volume: event.show_ticket_volume,
                     order_min: event.order_min,

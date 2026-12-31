@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { buyerFees, splitFees } from "@/lib/fees";
 import type { TicketFormTier } from "@/components/checkout/TicketForm";
 
 const input =
   "mt-1 w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-zinc-900 outline-none focus-visible:border-[#FF3D1F] focus-visible:ring-2 focus-visible:ring-[#FF3D1F]/30";
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40);
 
-export default function SponsorForm(p: { eventId: string; tiers: TicketFormTier[]; defaultName: string; siteUrl: string }) {
+export default function SponsorForm(p: { eventId: string; tiers: TicketFormTier[]; feePercent: number; absorbFees: boolean; defaultName: string; siteUrl: string }) {
   const router = useRouter();
   const [tier, setTier] = useState(p.tiers[0].name);
   const [quantity, setQuantity] = useState("10");
@@ -19,8 +20,9 @@ export default function SponsorForm(p: { eventId: string; tiers: TicketFormTier[
   const [terms, setTerms] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const price = p.tiers.find((t) => t.name === tier)?.price ?? 0;
   const qty = Number(quantity) || 0;
+  const subtotal = (p.tiers.find((t) => t.name === tier)?.base ?? 0) * qty;
+  const fees = buyerFees(subtotal, p.feePercent, p.absorbFees);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +58,7 @@ export default function SponsorForm(p: { eventId: string; tiers: TicketFormTier[
         <select value={tier} onChange={(e) => setTier(e.target.value)} className={input}>
           {p.tiers.map((t) => (
             <option key={t.name} value={t.name}>
-              {t.name} (₦{t.price.toLocaleString()})
+              {t.name} (₦{(t.base ?? t.price).toLocaleString()})
             </option>
           ))}
         </select>
@@ -85,8 +87,8 @@ export default function SponsorForm(p: { eventId: string; tiers: TicketFormTier[
         <span>I understand that unclaimed tickets expire when the event starts and aren&apos;t refunded.</span>
       </label>
       <div className="flex items-center justify-between border-t border-zinc-200 pt-4">
-        <span className="text-sm font-bold text-zinc-600">Total</span>
-        <span className="font-heading text-2xl font-extrabold">₦{(price * qty).toLocaleString()}</span>
+        <span className="text-sm font-bold text-zinc-600">Total{fees > 0 && <span className="block font-normal">Includes ₦{fees.toLocaleString()} in fees</span>}</span>
+        <span className="font-heading text-2xl font-extrabold">₦{splitFees(subtotal, p.feePercent, p.absorbFees).total.toLocaleString()}</span>
       </div>
       {error && <p role="alert" className="text-sm font-semibold text-[#E02C10]">{error}</p>}
       <button disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF3D1F] font-bold text-white disabled:opacity-60">

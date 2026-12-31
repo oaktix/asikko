@@ -55,7 +55,7 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
         throw new Error(data.error || "Failed to process withdrawal request.");
       }
 
-      setSuccess("Withdrawal request submitted successfully! It will take up to 24 hours to process.");
+      setSuccess("Request received. The money reaches your bank within 24 hours.");
       setAmount("");
       router.refresh();
     } catch (err: any) {
@@ -99,9 +99,9 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
       ) : hasInsufficientFunds ? (
         <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-zinc-600 text-xs space-y-1">
           <p className="font-bold flex items-center gap-1.5 text-zinc-700">
-            <Info className="w-4 h-4 text-zinc-500" /> Insufficient Balance
+            <Info className="w-4 h-4 text-zinc-500" /> Nothing to withdraw yet
           </p>
-          <p>You need a balance of at least ₦50 (payout fee) to initiate any withdrawals.</p>
+          <p>Ticket money unlocks when your event ends, or when your trip departs. You can request it then.</p>
         </div>
       ) : (
         <form onSubmit={handleRequestWithdrawal} className="space-y-4">
@@ -138,7 +138,7 @@ export default function WithdrawalForm({ profile, availableBalance }: Withdrawal
               </div>
               <div className="text-[10px] text-zinc-400 italic pt-1 flex items-center gap-1">
                 <Info className="w-3.5 h-3.5 text-zinc-400" />
-                Processed payouts take up to 24 hours.
+                Reaches your bank within 24 hours of your request.
               </div>
             </div>
           )}

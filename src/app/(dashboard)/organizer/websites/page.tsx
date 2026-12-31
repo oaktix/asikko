@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { eventDate } from "@/lib/event-time";
 import { TEMPLATES } from "@/lib/sites/content";
 import { sitesRootDomain } from "@/lib/sites/domain";
-import { getRecurringSitePrice } from "@/lib/sites/price";
+import { getRecurringSitePrice, getSitePrice } from "@/lib/sites/price";
 import { DAY_MS, SITE_DAYS_AFTER_EVENT, siteExpiresAt, siteHasExpired, siteIsExpired } from "@/lib/sites/slots";
 import RenewWebsiteButton from "@/components/sites/RenewWebsiteButton";
 import WebsiteActions from "@/components/sites/WebsiteActions";
@@ -54,10 +54,11 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
   const events = eventRows as EventItem[];
   const ids = events.map((e) => e.id);
 
-  const [sites, embeds, renewPrice] = await Promise.all([
+  const [sites, embeds, yearPrice, eventPrice] = await Promise.all([
     ids.length ? supabase.from("event_sites").select("event_id, subdomain, plan, paid_at, published_at, entitlement_until, draft").in("event_id", ids) : { data: [], error: null },
     ids.length ? supabase.from("event_embeds").select("event_id").eq("active", true).in("event_id", ids) : { data: [], error: null },
     getRecurringSitePrice(supabase),
+    getSitePrice(supabase),
   ]);
   const failed = sites.error ?? embeds.error;
   if (failed) throw new Error(`Websites lookup failed: ${failed.message}`);
@@ -112,6 +113,8 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
               const expired = siteIsExpired(site, event);
               const ends = site.paid_at ? siteExpiresAt(site, event) : null;
               const daysLeft = ends ? Math.ceil((ends.getTime() - now) / DAY_MS) : null;
+              // Event websites offer renewal once the end is in sight; routes can renew any time.
+              const canRenew = Boolean(site.paid_at) && (yearly ? !siteHasExpired(event) : daysLeft !== null && daysLeft <= SITE_DAYS_AFTER_EVENT);
               const live = Boolean(site.published_at) && !expired;
               const status = !site.paid_at ? "Draft" : expired ? "Expired" : live ? "Live" : "Paid, not published";
               const address = site.subdomain ? `${site.subdomain}.${sitesRootDomain()}` : null;
@@ -130,14 +133,14 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
                       : expired
                         ? `Went offline on ${eventDate(ends)}.`
                         : `Online until ${eventDate(ends)}, ${daysLeft} day${daysLeft === 1 ? "" : "s"} left.`}
-                    {ends && !yearly && ` Event websites end ${SITE_DAYS_AFTER_EVENT} days after the event.`}
+                    {ends && !yearly && ` Each renewal adds ${SITE_DAYS_AFTER_EVENT} days.`}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-2">
                     <Link href={`/organizer/events/${event.id}/website`} className="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-xs font-bold text-black">Edit website</Link>
                     {live && address && (
                       <a href={`https://${address}`} target="_blank" rel="noopener" className={link}>View <ExternalLink className="h-3.5 w-3.5" aria-hidden /></a>
                     )}
-                    {yearly && site.paid_at && !siteHasExpired(event) && <RenewWebsiteButton eventId={event.id} price={renewPrice} />}
+                    {canRenew && <RenewWebsiteButton eventId={event.id} price={yearly ? yearPrice : eventPrice} />}
                     {tools(event)}
                     <WebsiteActions eventId={event.id} title={event.title} live={Boolean(site.published_at)} paid={Boolean(site.paid_at)} />
                   </div>

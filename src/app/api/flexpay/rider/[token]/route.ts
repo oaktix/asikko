@@ -2,13 +2,14 @@ import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { getPlanProgress } from "@/lib/flexpay/engine";
+import { MIN_PAYMENT, chargeFor } from "@/lib/fees";
 
 /**
  * FlexPay rider landing — public (no login required).
  *
  * GET  /api/flexpay/rider/[token]  → plan preview for the rider
  * POST /api/flexpay/rider/[token]  { amount?, rider_name, rider_email }
- *   → { reference, amount } to open the Transactpay checkout. The webhook
+ *   → { reference, amount } to open the checkout. The webhook
  *     records the installment against the plan AND stamps the installment with
  *     the rider's name/email so the holder can see who contributed.
  */
@@ -97,7 +98,7 @@ export async function POST(
   }
 
   const progress = getPlanProgress(plan);
-  let amount = Number(body.amount);
+  const amount = Math.round(Number(body.amount) * 100) / 100;
   if (!Number.isFinite(amount) || amount <= 0) {
     return NextResponse.json({ error: "Enter a valid amount" }, { status: 400 });
   }
@@ -106,6 +107,11 @@ export async function POST(
       { error: `That's more than the remaining balance of ₦${progress.remaining.toLocaleString()}` },
       { status: 400 },
     );
+  }
+
+  const charged = chargeFor(amount);
+  if (charged < MIN_PAYMENT) {
+    return NextResponse.json({ error: `The smallest payment we can take is ₦${MIN_PAYMENT}.` }, { status: 400 });
   }
 
   const reference = `RDR-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
@@ -135,9 +141,11 @@ export async function POST(
       reference,
       buyer_id: plan.user_id,
       event_id: plan.subject_id,
-      amount: Math.round(amount * 100) / 100,
+      amount: charged,
+      processing_fee: Math.round((charged - amount) * 100) / 100,
+      provider: "bachs",
       platform_fee: 0,
-      vendor_net: Math.round(amount * 100) / 100,
+      vendor_net: amount,
       status: "pending",
       payment_channel: JSON.stringify(metadata),
     });
@@ -146,5 +154,5 @@ export async function POST(
     return NextResponse.json({ error: "Could not initialize payment" }, { status: 500 });
   }
 
-  return NextResponse.json({ success: true, reference, amount: Math.round(amount * 100) / 100 });
+  return NextResponse.json({ success: true, reference, amount: charged });
 }

@@ -3,7 +3,7 @@
  * trusted: event, tier, quantity, early bird, coupon and fees are resolved here.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { resolvePlatformFeePercent, type PlatformMarkupConfig } from "@/lib/fees";
+import { MIN_PAYMENT, resolvePlatformFeePercent, splitFees, type PlatformMarkupConfig } from "@/lib/fees";
 import { departureSalesProblem, type DepartureRecord } from "@/lib/transport/departures";
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -133,14 +133,6 @@ export async function loadFeePercent(admin: SupabaseClient, event: EventRow): Pr
   return resolvePlatformFeePercent(event.commission_percent, (data?.value as PlatformMarkupConfig) ?? null);
 }
 
-/** Split a ticket subtotal into what the buyer pays, our fee and the organizer's net. */
-export function splitFees(subtotal: number, percent: number, absorbFees: boolean) {
-  const platformFee = round2((subtotal * percent) / 100);
-  return absorbFees
-    ? { total: round2(subtotal), platformFee, vendorNet: round2(subtotal - platformFee) }
-    : { total: round2(subtotal + platformFee), platformFee, vendorNet: round2(subtotal) };
-}
-
 export interface CouponRow {
   id: string;
   code: string;
@@ -199,6 +191,7 @@ export interface Quote {
   ticketValue: number;
   total: number;
   platformFee: number;
+  processingFee: number;
   vendorNet: number;
 }
 
@@ -248,6 +241,8 @@ export async function quoteTickets(
   const discount = coupon ? couponDiscount(coupon, subtotal) : 0;
   const ticketValue = round2(subtotal - discount);
   const percent = await loadFeePercent(admin, event);
+  const fees = splitFees(ticketValue, percent, event.absorb_fees === true);
+  if (fees.total > 0 && fees.total < MIN_PAYMENT) throw new CheckoutError(`The smallest payment we can take is ₦${MIN_PAYMENT}.`);
 
   return {
     event,
@@ -258,7 +253,7 @@ export async function quoteTickets(
     discount,
     couponCode: coupon?.code ?? null,
     ticketValue,
-    ...splitFees(ticketValue, percent, event.absorb_fees === true),
+    ...fees,
   };
 }
 

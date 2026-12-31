@@ -1,6 +1,7 @@
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { chargeFor } from "@/lib/fees";
 import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 
 /**
@@ -48,13 +49,17 @@ export async function GET(
 
   const { data: event } = await admin
     .from("events")
-    .select("id, title, slug, start_date, venue_details, featured_image, organizer_id")
+    .select("id, title, slug, start_date, venue_details, featured_image, organizer_id, absorb_fees")
     .eq("id", group.event_id)
     .maybeSingle();
 
   return NextResponse.json({
     group,
-    members: members ?? [],
+    members: (members ?? []).map((m) => ({
+      ...m,
+      /** The share plus the payment fee, unless the organizer covers fees. */
+      pay_amount: event?.absorb_fees ? Number(m.share_amount) : chargeFor(Number(m.share_amount)),
+    })),
     event,
   });
 }

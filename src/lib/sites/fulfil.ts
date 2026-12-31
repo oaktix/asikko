@@ -4,7 +4,7 @@ import { registrationShell, sendEmail } from "@/lib/email";
 import { siteUrl } from "@/lib/checkout/public-form";
 import { esc } from "@/lib/html";
 import { eventDate } from "@/lib/event-time";
-import { DAY_MS, RECURRING_SITE_DAYS } from "@/lib/sites/slots";
+import { DAY_MS, RECURRING_SITE_DAYS, SITE_DAYS_AFTER_EVENT, siteExpiresAt } from "@/lib/sites/slots";
 
 /** Paid event website or route website: unlock it, or renew a route website. Safe to run again. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -54,7 +54,7 @@ export async function fulfilSitePurchase(supabase: SupabaseClient, tx: any, meta
 }
 
 /**
- * Renewal: add a year to the later of now or the current end. The same payment
+ * Renewal: add a year (routes) or 60 days (events) to the later of now or the current end. The same payment
  * reference is recorded on the site row in the same update, so a resumed
  * webhook never extends twice.
  */
@@ -62,7 +62,7 @@ export async function fulfilSitePurchase(supabase: SupabaseClient, tx: any, meta
 async function renewSite(supabase: SupabaseClient, tx: any, metadata: any): Promise<NextResponse> {
   const { data: site, error } = await supabase
     .from("event_sites")
-    .select("id, event_id, entitlement_until, last_payment_reference, events!inner(title)")
+    .select("id, event_id, plan, published_at, entitlement_until, last_payment_reference, events!inner(title, start_date, end_date)")
     .eq("id", metadata.site_id)
     .maybeSingle();
   if (error) throw new Error(error.message);
@@ -75,29 +75,31 @@ async function renewSite(supabase: SupabaseClient, tx: any, metadata: any): Prom
   }
 
   const now = Date.now();
-  const current = site.entitlement_until ? new Date(site.entitlement_until).getTime() : 0;
-  const until = new Date(Math.max(now, current) + RECURRING_SITE_DAYS * DAY_MS).toISOString();
+  const event = Array.isArray(site.events) ? site.events[0] : site.events;
+  const recurring = site.plan === "recurring";
+  const current = siteExpiresAt(site, event)?.getTime() ?? 0;
+  const until = new Date(Math.max(now, current) + (recurring ? RECURRING_SITE_DAYS : SITE_DAYS_AFTER_EVENT) * DAY_MS).toISOString();
 
   const { data: renewed, error: updateError } = await supabase
     .from("event_sites")
-    .update({ entitlement_until: until, last_payment_reference: tx.reference, expiry_warned_at: null })
+    .update({ entitlement_until: until, last_payment_reference: tx.reference, expiry_warned_at: null, expired_at: null })
     .eq("id", site.id)
     .select("id");
   if (updateError) throw new Error(updateError.message);
   if (!renewed?.length) return NextResponse.json({ success: true, site: true });
 
-  const title = (Array.isArray(site.events) ? site.events[0] : site.events)?.title ?? metadata.event_title ?? "your route";
+  const title = event?.title ?? metadata.event_title ?? "your event";
   if (metadata.email) {
     await sendEmail(
       metadata.email,
-      "Your route website is renewed",
+      "Your website is renewed",
       registrationShell({
         emoji: "🌍",
-        tagline: "Route websites",
-        title: "Renewed for another year",
+        tagline: recurring ? "Route websites" : "Event websites",
+        title: recurring ? "Renewed for another year" : "Renewed for 60 more days",
         bodyHtml: `
           <h2 style="font-size:22px;color:#111111;margin:0 0 8px;">Thanks for renewing</h2>
-          <p style="font-size:14px;color:#7A7570;line-height:1.6;">The website for <strong>${esc(title)}</strong> stays online until <strong>${eventDate(new Date(until))}</strong>.</p>`,
+          <p style="font-size:14px;color:#7A7570;line-height:1.6;">The website for <strong>${esc(title)}</strong> ${site.published_at ? "stays online" : "is paid for"} until <strong>${eventDate(new Date(until))}</strong>.${site.published_at ? "" : " Open the editor and click Publish to put it back online."}</p>`,
       }),
     );
   }

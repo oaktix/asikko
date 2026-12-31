@@ -623,7 +623,7 @@ export async function sendWithdrawalStatusEmail(
     ? `₦${amount.toLocaleString()} is on the way`
     : `About your ₦${amount.toLocaleString()} withdrawal`;
   const preheader = isApproved
-    ? 'Sent. Lands in 1–2 business days.'
+    ? 'Sent. It should reach your bank within 24 hours.'
     : "We couldn't push this through — here's the fix.";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#F5F0E8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
@@ -638,12 +638,12 @@ export async function sendWithdrawalStatusEmail(
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 16px;">${isApproved ? 'Paid. ✅' : "Held — let's fix it."}</h1>
 <p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">${isApproved
-  ? `Your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal is approved and moving. It hits your linked account in 1–2 business days.`
+  ? `Your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal is approved and on its way to your linked account.`
   : `We couldn't push your <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> withdrawal through this time. Reply to this email — we'll tell you exactly why and how to clear it.`}</p>
 ${isApproved
   ? `<div style="background:#F5F0E8;border:1px solid #B3D6BC;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#335A3E;font-weight:700;">💰 Funds on the way</p>
-<p style="margin:8px 0 0;font-size:13px;color:#3D6B4A;line-height:1.6;">Your funds should appear in your linked bank account within 1–2 business days.</p>
+<p style="margin:8px 0 0;font-size:13px;color:#3D6B4A;line-height:1.6;">Your money should be in your bank account within 24 hours of your request.</p>
 </div>`
   : `<div style="background:#FFF3F0;border:1px solid #FFC4B8;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#E02C10;font-weight:700;">❌ Request Not Approved</p>
@@ -828,7 +828,7 @@ export async function sendKYCApprovedEmail(opts: {
 </td></tr>
 <tr><td style="padding:40px 40px 32px;">
 <h1 style="font-size:22px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">Verified. ✅</h1>
-<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ID checks out, ${organizerName}. Withdrawals are open — your earnings are yours to move whenever you want.</p>
+<p style="font-size:14px;color:#7A7570;line-height:1.6;margin:0 0 24px;">Your ID checks out, ${organizerName}. You can withdraw your earnings as soon as each event ends.</p>
 <div style="background:#F5F0E8;border:1px solid #B3D6BC;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
 <p style="margin:0;font-size:13px;color:#335A3E;font-weight:700;">🎉 You're all set!</p>
 <p style="margin:8px 0 0;font-size:13px;color:#3D6B4A;line-height:1.6;">Head to your finances dashboard to request your first withdrawal.</p>
@@ -1621,11 +1621,11 @@ export async function sendOrganizerFundsReleasedEmail(opts: {
     reason === "completed"
       ? `A buyer just completed their FlexPay plan for <strong style="color:#1A1A1A;">${eventTitle}</strong>.`
       : `<strong style="color:#1A1A1A;">${eventTitle}</strong> has started, so the held FlexPay balances for it have settled.`;
-  const subject = `₦${amount.toLocaleString()} from FlexPay is now in your wallet`;
+  const subject = `₦${amount.toLocaleString()} from FlexPay has cleared`;
   const body = `
     <h2 style="font-size:22px; font-weight:700; color:#1A1A1A; margin:0 0 8px;">Your money's moving. 💰</h2>
     <p style="font-size:14px; color:#7A7570; line-height:1.6; margin:0 0 20px;">
-      Hi${organizerName ? ` ${organizerName}` : ""}, ${why} We've moved <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> from FlexPay escrow into your available wallet balance — ready to withdraw.
+      Hi${organizerName ? ` ${organizerName}` : ""}, ${why} We've moved <strong style="color:#1A1A1A;">₦${amount.toLocaleString()}</strong> out of FlexPay escrow. You can withdraw it once the event ends.
     </p>
     <div style="background:#F5F0E8; border:1px solid #D9EADF; border-radius:16px; padding:18px 20px; margin-bottom:24px;">
       <p style="margin:0; font-size:13px; color:#284734;">FlexPay installments are held while a plan is in progress, then released to you once it's fully paid or the event begins. This keeps refunds clean and your earnings reliable.</p>

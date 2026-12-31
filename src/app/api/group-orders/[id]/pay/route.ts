@@ -3,19 +3,20 @@ import { createClient as createAdminSupabase } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { loadFeePercent } from "@/lib/checkout/quote";
+import { MIN_PAYMENT, chargeFor, processingFeeOn } from "@/lib/fees";
 
 /**
- * Pay a group member's share via the standard Transactpay checkout.
+ * Pay a group member's share via the standard checkout.
  *
  * POST /api/group-orders/[id]/pay
  * Body: { member_email, user_id?, guest_name? }
  *
  * Creates a `pending` transaction whose metadata carries
- * `{ group_order_id, group_order_member_id, is_group_payment }`. The Transactpay
+ * `{ group_order_id, group_order_member_id, is_group_payment }`. The payment
  * webhook completes the transaction, marks the member paid, and auto-completes
  * the group when everyone has paid (issuing all tickets at once).
  *
- * Returns { reference, amount } — the client then launches the Transactpay SDK.
+ * Returns { reference, amount } — the client then opens the payment page.
  */
 export async function POST(
   req: Request,
@@ -82,11 +83,17 @@ export async function POST(
   }
 
   const reference = `GRP-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-  const amount = Number(member.share_amount);
+  const share = Number(member.share_amount);
+  const absorb = event?.absorb_fees === true;
+  const amount = absorb ? share : chargeFor(share);
+  if (amount < MIN_PAYMENT) {
+    return NextResponse.json({ error: `The smallest payment we can take is ₦${MIN_PAYMENT}.` }, { status: 400 });
+  }
+  const processingFee = absorb ? processingFeeOn(share) : Math.round((amount - share) * 100) / 100;
   // The share already includes our fee unless the organizer absorbs it.
   const percent = await loadFeePercent(admin, event ?? {});
   const platformFee =
-    Math.round((event?.absorb_fees ? (amount * percent) / 100 : amount - amount / (1 + percent / 100)) * 100) / 100;
+    Math.round((absorb ? (share * percent) / 100 : share - share / (1 + percent / 100)) * 100) / 100;
   const {
     data: { user },
   } = await (await createClient()).auth.getUser();
@@ -110,7 +117,9 @@ export async function POST(
       event_id: group.event_id,
       amount,
       platform_fee: platformFee,
-      vendor_net: Math.round((amount - platformFee) * 100) / 100,
+      processing_fee: processingFee,
+      provider: "bachs",
+      vendor_net: Math.round((amount - platformFee - processingFee) * 100) / 100,
       status: "pending",
       payment_channel: JSON.stringify(metadata),
     });

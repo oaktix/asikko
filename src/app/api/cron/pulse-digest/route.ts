@@ -16,6 +16,7 @@
  */
 
 import { isCronAuthorized } from "@/lib/cron-auth";
+import { monitored } from "@/lib/cron-monitor";
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -28,7 +29,9 @@ const MIN_RECS = 3;                    // don't send a thin email
 const DIGEST_LIMIT = 6;                // recs requested per user
 const COOLDOWN_DAYS = 6;               // skip if emailed within this window
 
-export async function GET(req: Request) {
+export const GET = monitored("pulse-digest", run);
+
+async function run(req: Request) {
   // Verify Vercel cron secret
   const authHeader = req.headers.get("authorization");
   if (!isCronAuthorized(authHeader)) {

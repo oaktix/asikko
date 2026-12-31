@@ -12,6 +12,7 @@
  * the deadline), so a daily cron is sufficient.
  */
 import { isCronAuthorized } from "@/lib/cron-auth";
+import { monitored } from "@/lib/cron-monitor";
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -62,7 +63,9 @@ async function notifyOrganizerReleased(admin: SupabaseClient, plan: PaymentPlan,
   }
 }
 
-export async function GET(req: Request) {
+export const GET = monitored("flexpay-expiry", run);
+
+async function run(req: Request) {
   const authHeader = req.headers.get("authorization");
   if (!isCronAuthorized(authHeader)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

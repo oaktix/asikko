@@ -13,6 +13,7 @@
  * completed a purchase within 24h of claiming).
  */
 import { isCronAuthorized } from "@/lib/cron-auth";
+import { monitored } from "@/lib/cron-monitor";
 import { getSupabaseSecretKey } from "@/lib/supabase/keys";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -61,7 +62,9 @@ async function eventAvailability(
   return Math.max(0, cap - (count ?? 0));
 }
 
-export async function GET(req: Request) {
+export const GET = monitored("waitlist-cleanup", run);
+
+async function run(req: Request) {
   const authHeader = req.headers.get("authorization");
   if (!isCronAuthorized(authHeader)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

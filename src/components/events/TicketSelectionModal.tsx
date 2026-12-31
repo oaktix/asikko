@@ -3,11 +3,11 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { X, Minus, Plus, Loader2, ArrowLeft, Mail, User as UserIcon, Phone } from "lucide-react";
 import { createPortal } from "react-dom";
-import TransactpayButton from "../checkout/TransactpayButton";
+import PayButton from "../checkout/PayButton";
 import FlexPayPanel from "../checkout/FlexPayPanel";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { resolvePlatformFeePercent } from "@/lib/fees";
+import { splitFees } from "@/lib/fees";
 import { useDialogBehavior } from "@/components/ui/useDialogBehavior";
 
 /** A single per-attendee registration question configured on the event. */
@@ -47,7 +47,7 @@ interface TicketSelectionModalProps {
     title: string;
     slug: string;
     absorb_fees?: boolean;
-    commission_percent?: number | null;
+    fee_percent: number;
     show_ticket_volume?: boolean;
     allow_flexpay?: boolean;
     start_date?: string;
@@ -108,7 +108,7 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose,
   const [guestUser, setGuestUser] = useState<{ id: string; email: string } | null>(null);
   const [loadingGuest, setLoadingGuest] = useState(false);
   const [guestError, setGuestError] = useState<string | null>(null);
-  const [platformFeePercent, setPlatformFeePercent] = useState(4.0);
+  const platformFeePercent = event.fee_percent;
   const [userProfile, setUserProfile] = useState<{ full_name: string | null; phone: string | null } | null>(null);
   const [freeLoading, setFreeLoading] = useState(false);
   const [freeError, setFreeError] = useState<string | null>(null);
@@ -140,36 +140,6 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose,
       fetchProfile();
     }
   }, [user]);
-
-  useEffect(() => {
-    const fetchConfig = async () => {
-      try {
-        const supabase = createClient();
-        const { data } = await supabase
-          .from("system_configurations")
-          .select("value")
-          .eq("key", "platform_markup")
-          .maybeSingle();
-        if (data?.value) {
-          const val = data.value as { zero_fee_mode?: boolean; percentage?: number };
-          setPlatformFeePercent(
-            resolvePlatformFeePercent(event.commission_percent, {
-              percentage: val.percentage,
-              zero_fee_mode: val.zero_fee_mode,
-            })
-          );
-        } else {
-          // No global config row — still honor a per-event override.
-          setPlatformFeePercent(
-            resolvePlatformFeePercent(event.commission_percent, null)
-          );
-        }
-      } catch (err) {
-        console.error("Error loading platform markup:", err);
-      }
-    };
-    fetchConfig();
-  }, [event.commission_percent]);
 
   // Recalculate discount if quantity updates
   useEffect(() => {
@@ -204,8 +174,8 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose,
   const baseAmount = Math.max(0, originalSubtotal - discountAmount);
 
   const isAbsorbed = event.absorb_fees === true;
-  const serviceFee = isAbsorbed ? 0 : baseAmount * (platformFeePercent / 100);
-  const totalAmount = baseAmount + serviceFee;
+  const totalAmount = splitFees(baseAmount, platformFeePercent, isAbsorbed).total;
+  const serviceFee = Math.max(0, totalAmount - baseAmount);
 
   // FlexPay uses the FULL (non-coupon) price. Only available to logged-in users on
   // eligible paid events, and only before the event starts.
@@ -526,10 +496,10 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose,
               <span className="text-zinc-800 dark:text-zinc-200 font-semibold">₦{baseAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
             </div>
             <div className="flex justify-between text-sm text-zinc-500 dark:text-zinc-400">
-              <span>Service Fee</span>
+              <span>Platform and payment fees</span>
               {isAbsorbed ? (
                 <span className="text-bamboo-600 font-bold text-xs bg-bamboo-50 dark:bg-bamboo-950/40 px-2.5 py-0.5 rounded-full border border-bamboo-100 dark:border-bamboo-800 flex items-center">
-                  Absorbed by Organizer
+                  Covered by the organizer
                 </span>
               ) : (
                 <span className="text-zinc-800 dark:text-zinc-200 font-semibold">₦{serviceFee.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -826,12 +796,6 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose,
                       alreadyPaid={0}
                       minNow={flexMin}
                       deadline={event.start_date}
-                      email={activeUser.email}
-                      firstName={userProfile?.full_name?.split(" ")[0] || undefined}
-                      lastName={userProfile?.full_name?.split(" ").slice(1).join(" ") || undefined}
-                      phone={userProfile?.phone || undefined}
-                      description={`${quantity}x ${ticketType.name} — FlexPay reservation`}
-                      eventTitle={event.title}
                       termsRequired
                       buildInitBody={(amt, terms) => ({
                         event_id: event.id,
@@ -844,24 +808,19 @@ export default function TicketSelectionModal({ event, ticketType, user, onClose,
                       onSuccess={handleSuccess}
                     />
                   ) : (
-                    <TransactpayButton
+                    <PayButton
                       email={activeUser.email}
                       amount={totalAmount}
-                      firstName={userProfile?.full_name?.split(" ")[0] || undefined}
-                      lastName={userProfile?.full_name?.split(" ").slice(1).join(" ") || undefined}
-                      phone={userProfile?.phone || undefined}
                       couponCode={appliedCoupon?.code || undefined}
                       metadata={{
                         event_id: event.id,
                         ticket_type_name: ticketType.name,
                         quantity: quantity,
-                        user_id: activeUser.id,
-                        guest_name: !user ? guestName : undefined,
+                        guest_name: user ? (userProfile?.full_name ?? undefined) : guestName,
                         assignments: buildAssignments(),
                         departure_id: departure?.id ?? null,
                       }}
                       onSuccess={handleSuccess}
-                      onClose={() => console.log('Payment closed')}
                     />
                   )}
                 </div>

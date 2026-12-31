@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { X, Users, Copy, Check, Link2, Trash2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { toast } from "sonner";
-import { resolvePlatformFeePercent } from "@/lib/fees";
+import { chargeFor } from "@/lib/fees";
 
 const NGN = (n: number) => `₦${Number(n || 0).toLocaleString()}`;
 
@@ -13,7 +13,7 @@ interface GroupModalProps {
     id: string;
     title: string;
     absorb_fees?: boolean;
-    commission_percent?: number | null;
+    fee_percent: number;
     order_max?: number | null;
   };
   ticketType: {
@@ -67,11 +67,10 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
 
   const total = useMemo(() => {
     const subtotal = effectivePrice * quantity;
-    // Display-only mirror of /api/group-orders: per-event override wins over
-    // the 4% default (the API remains authoritative on submit).
-    const F = event.absorb_fees ? 0 : resolvePlatformFeePercent(event.commission_percent, null) / 100;
+    // Display-only mirror of /api/group-orders, which stays authoritative.
+    const F = event.absorb_fees ? 0 : event.fee_percent / 100;
     return Math.round(subtotal * (1 + F) * 100) / 100;
-  }, [effectivePrice, quantity, event.absorb_fees, event.commission_percent]);
+  }, [effectivePrice, quantity, event.absorb_fees, event.fee_percent]);
 
   const share = useMemo(() => Math.round((total / quantity) * 100) / 100, [total, quantity]);
 
@@ -175,7 +174,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
               <h2 className="text-2xl font-bold font-heading text-[#0D0D0D] dark:text-white leading-snug">{event.title}</h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                 {quantity} × {ticketType.name} · <span className="font-bold text-[#FF3D1F]">{NGN(total)}</span> total
-                {!event.absorb_fees && " · fees included"}
+                {!event.absorb_fees && " · platform fee included"}
               </p>
             </div>
 
@@ -268,7 +267,7 @@ export default function GroupTicketFlow({ event, ticketType, onClose }: GroupMod
               ))}
               {splitMode === "equal" && (
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-                  <Link2 className="w-3 h-3 text-[#FF3D1F]" /> Each member pays <span className="font-bold text-[#FF3D1F]">{NGN(share)}</span> (1 ticket each).
+                  <Link2 className="w-3 h-3 text-[#FF3D1F]" /> Each member pays <span className="font-bold text-[#FF3D1F]">{NGN(event.absorb_fees ? share : chargeFor(share))}</span> (1 ticket each{!event.absorb_fees && ", payment fee included"}).
                 </p>
               )}
               {splitMode === "custom" && (

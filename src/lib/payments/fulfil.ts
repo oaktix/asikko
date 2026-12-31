@@ -1,5 +1,3 @@
-import { getSupabaseSecretKey } from "@/lib/supabase/keys";
-import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import {
@@ -30,12 +28,6 @@ import { dispatchNotification } from "@/lib/notifications";
 import { resolveGuestAccount } from "@/lib/admin/users";
 import { fulfilSponsorship } from "@/lib/sponsorships/fulfil";
 import { fulfilSitePurchase } from "@/lib/sites/fulfil";
-import {
-  fetchTransactpayOrder,
-  isSuccessful,
-  paymentMismatch,
-  type TransactpayOrder,
-} from "@/lib/payments/transactpay";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PaymentPlan } from "@/lib/flexpay/types";
 
@@ -73,110 +65,6 @@ async function notifyOrganizerFundsReleased(
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 
-/**
- * Transactpay webhook. Bodies are unsigned, so they only tell us WHICH order to
- * look up. Each payment is then fulfilled by exactly one worker; if that worker
- * fails, a redelivery resumes and issues only what is still missing.
- */
-export async function POST(req: Request) {
-  let reference: string | undefined;
-  try {
-    const body = await req.json();
-    reference = body?.data?.orderReference;
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
-  if (!reference || typeof reference !== "string") {
-    return NextResponse.json({ error: "Invalid payload: missing orderReference" }, { status: 400 });
-  }
-
-  let order: TransactpayOrder | null;
-  try {
-    order = await fetchTransactpayOrder(reference);
-  } catch (err) {
-    console.error("Transactpay verify failed:", err);
-    return NextResponse.json({ error: "Verification system error" }, { status: 500 });
-  }
-  if (!order || order.orderReference !== reference || !isSuccessful(order)) {
-    console.warn("Transactpay payment is not successful:", reference, order?.status);
-    return NextResponse.json({ error: "Transaction not successful" }, { status: 400 });
-  }
-
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseSecretKey());
-
-  const { data: dbTx, error: dbTxError } = await supabase
-    .from("transactions")
-    .select("*")
-    .eq("reference", reference)
-    .maybeSingle();
-  if (dbTxError) {
-    console.error("Transaction lookup failed:", reference, dbTxError);
-    return NextResponse.json({ error: "Transaction lookup failed" }, { status: 500 });
-  }
-  if (!dbTx) {
-    console.error("No transaction for reference:", reference);
-    return NextResponse.json({ error: "Transaction record not found" }, { status: 404 });
-  }
-
-  const mismatch = paymentMismatch(order, Number(dbTx.amount));
-  if (mismatch) {
-    console.error("PAYMENT MISMATCH, not fulfilling:", reference, mismatch);
-    return NextResponse.json({ error: "Payment does not match the order" }, { status: 400 });
-  }
-
-  const { data: claim, error: claimError } = await supabase.rpc("claim_transaction_fulfillment", {
-    p_reference: reference,
-  });
-  if (claimError) {
-    console.error("Fulfilment claim failed:", reference, claimError);
-    return NextResponse.json({ error: "Could not start fulfilment" }, { status: 500 });
-  }
-  if (claim === "done") return NextResponse.json({ success: true, message: "Already processed" });
-  if (claim !== "claimed" && claim !== "resumed") {
-    // Another delivery is working on it. A non-2xx makes the gateway check again.
-    return NextResponse.json({ error: "Already being processed" }, { status: 409 });
-  }
-
-  // Lets the next delivery resume straight away instead of waiting for the lease.
-  const release = () =>
-    supabase
-      .from("transactions")
-      .update({ fulfillment_claimed_at: new Date(0).toISOString() })
-      .eq("id", dbTx.id);
-
-  try {
-    let metadata: Row;
-    try {
-      metadata = JSON.parse(dbTx.payment_channel);
-    } catch {
-      console.error("Corrupted transaction metadata:", reference);
-      await release();
-      return NextResponse.json({ error: "Corrupted transaction metadata" }, { status: 500 });
-    }
-
-    const res = await fulfilTransaction(supabase, dbTx, order, metadata, claim === "resumed");
-    if (!res.ok) {
-      await release();
-      return res;
-    }
-    const isTicketSale =
-      !metadata.is_flexpay && !metadata.is_group_payment && !metadata.is_sponsorship && !metadata.is_site_purchase;
-    await supabase
-      .from("transactions")
-      .update({
-        fulfilled_at: new Date().toISOString(),
-        // Holds the checkout metadata until now, because a resumed run needs it.
-        ...(isTicketSale ? { payment_channel: "Transactpay" } : {}),
-      })
-      .eq("id", dbTx.id);
-    return res;
-  } catch (err) {
-    console.error("Fulfilment failed, will resume on redelivery:", reference, err);
-    await release();
-    return NextResponse.json({ error: "Fulfilment failed" }, { status: 500 });
-  }
-}
-
 /** The order already created for a payment, so a resumed run never makes a second. */
 async function findOrder(supabase: SupabaseClient, reference: string) {
   const { data } = await supabase
@@ -189,10 +77,14 @@ async function findOrder(supabase: SupabaseClient, reference: string) {
   return (data as { id: string; order_number: string } | null) ?? null;
 }
 
-async function fulfilTransaction(
+/**
+ * Deliver what a confirmed payment was for. Safe to run again: a resumed run only
+ * does what is still missing.
+ */
+export async function fulfilTransaction(
   supabase: SupabaseClient,
   dbTx: Row,
-  transactionDetails: TransactpayOrder,
+  gateway: Record<string, unknown>,
   metadata: Row,
   resumed: boolean,
 ): Promise<NextResponse> {
@@ -201,6 +93,8 @@ async function fulfilTransaction(
 
   const { email, ticket_type_name, quantity, user_id, guest_name } = metadata;
   const amount = Number(dbTx.amount);
+  const reference: string = dbTx.reference;
+  const processingFee = Number(dbTx.processing_fee ?? 0);
 
   // ====================================================================
   // FlexPay branch — installment payments are handled by the engine.
@@ -227,7 +121,7 @@ async function fulfilTransaction(
             platformFeeTotal: Number(fp.platform_fee_total || 0),
             deadline: fp.deadline,
             termsAccepted: Boolean(fp.terms_accepted),
-            originReference: transactionDetails.orderReference,
+            originReference: reference,
             metadata: {
               ticket_type_name,
               quantity: Number(quantity) || 1,
@@ -257,10 +151,11 @@ async function fulfilTransaction(
       const result = await recordInstallment(
         {
           planId: planId!,
-          amount,
-          reference: transactionDetails.orderReference,
+          // The plan counts ticket money only, not the processing fee paid on top.
+          amount: Math.round((amount - processingFee) * 100) / 100,
+          reference,
           transactionId: dbTx.id,
-          gatewayResponse: transactionDetails,
+          gatewayResponse: gateway,
         },
         supabase,
       );
@@ -269,7 +164,7 @@ async function fulfilTransaction(
       const { data: inst } = await supabase
         .from("payment_plan_installments")
         .select("platform_fee_portion, organizer_portion")
-        .eq("reference", transactionDetails.orderReference)
+        .eq("reference", reference)
         .maybeSingle();
 
       // Rider / pocket payment — stamp WHO paid this installment so the holder
@@ -282,7 +177,7 @@ async function fulfilTransaction(
             paid_by_name: String(metadata.rider_name),
             paid_by_email: String(metadata.rider_email),
           })
-          .eq("reference", transactionDetails.orderReference);
+          .eq("reference", reference);
       }
 
       await supabase
@@ -381,7 +276,7 @@ async function fulfilTransaction(
       await supabase.from("transactions").update({ status: "success", paid_at: new Date().toISOString() }).eq("id", dbTx.id);
       await supabase
         .from("group_order_members")
-        .update({ status: "paid", payment_reference: transactionDetails.orderReference, paid_at: new Date().toISOString() })
+        .update({ status: "paid", payment_reference, paid_at: new Date().toISOString() })
         .eq("id", member.id);
 
       await supabase
@@ -610,7 +505,7 @@ async function fulfilTransaction(
       eventBannerUrl = dbEvent.featured_image || dbEvent.image_url || "";
     }
   } catch (err) {
-    console.error("Error fetching event details in Transactpay webhook:", err);
+    console.error("Error fetching event details for a payment:", err);
   }
 
   // Extract organizer custom message from event (if set)
@@ -624,7 +519,7 @@ async function fulfilTransaction(
       status: "success",
       paid_at: new Date().toISOString()
     })
-    .eq("reference", transactionDetails.orderReference);
+    .eq("reference", reference);
 
   if (txError) {
     console.error("Transaction update error:", txError);
@@ -644,6 +539,9 @@ async function fulfilTransaction(
       console.error("RPC error incrementing coupon usage:", rpcErr);
     }
   }
+
+  // Ticket value after any discount. When the organizer covers fees it is the whole payment.
+  const ticketSubtotal = dbEvent?.absorb_fees === true ? amount : Number(dbTx.vendor_net ?? 0);
 
   const generatedTickets: Array<{
     uniqueCode: string;
@@ -675,10 +573,10 @@ async function fulfilTransaction(
   const order = (await findOrder(supabase, dbTx.reference)) ?? await createOrder(supabase, {
     purchaserId: buyerId ?? null,
     eventId: dbTx.event_id,
-    reference: dbTx.reference ?? transactionDetails.orderReference,
+    reference,
     status: "paid",
     settlementStatus: "immediate",
-    subtotal: Number(dbTx.vendor_net ?? 0) + Number(dbTx.platform_fee ?? 0),
+    subtotal: ticketSubtotal,
     discountAmount: Number(dbTx.discount_amount ?? 0),
     platformFee: Number(dbTx.platform_fee ?? 0),
     total: amount,
@@ -752,7 +650,7 @@ async function fulfilTransaction(
   }
 
   // The tickets now count as sold, so the temporary hold can go.
-  await supabase.rpc("claim_ticket_reservation", { p_reference: transactionDetails.orderReference });
+  await supabase.rpc("claim_ticket_reservation", { p_reference: reference });
 
   // 4b. Pulse — auto-follow the organizer on the buyer's behalf (opt-out).
   await autoFollowOrganizer(supabase, buyerId, dbEvent?.organizer_id);
@@ -764,17 +662,11 @@ async function fulfilTransaction(
   try {
     if (metadata.ref) {
       // Ticket value = the pure pre-fee ticket subtotal. Prefer the value threaded
-      // at checkout; fall back to deriving it from the persisted split (when fees
-      // are absorbed the ticket value is vendor_net + platform_fee, otherwise it is
-      // vendor_net since the fee was added on top for the buyer).
-      const absorbFees = dbEvent?.absorb_fees === true;
-      const derivedTicketValue = absorbFees
-        ? Number(dbTx.vendor_net || 0) + Number(dbTx.platform_fee || 0)
-        : Number(dbTx.vendor_net || 0);
+      // at checkout; fall back to the ticket subtotal.
       const ticketValue =
         metadata.ticket_value !== undefined && metadata.ticket_value !== null
           ? Number(metadata.ticket_value)
-          : derivedTicketValue;
+          : ticketSubtotal;
 
       await recordConversionAndNotify({
         code: metadata.ref,
@@ -806,9 +698,9 @@ async function fulfilTransaction(
     lineItems: [
       { name: ticket_type_name, quantity: Number(quantity) || 1, amount: amount },
     ],
-    subtotal: Number(dbTx.vendor_net ?? 0) + Number(dbTx.platform_fee ?? 0),
+    subtotal: ticketSubtotal,
     discount: Number(dbTx.discount_amount ?? 0),
-    platformFee: Number(dbTx.platform_fee ?? 0),
+    platformFee: dbEvent?.absorb_fees === true ? 0 : Number(dbTx.platform_fee ?? 0) + processingFee,
     total: amount,
     ticketCount: Number(quantity) || 1,
   });
@@ -951,7 +843,7 @@ async function fulfilTransaction(
                     <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Total Paid:</strong> ₦${amount.toLocaleString()}</td>
                   </tr>
                   <tr>
-                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Reference:</strong> ${transactionDetails.orderReference}</td>
+                    <td style="padding:6px 0; font-size:13px; color:#7A7570;"><strong>Reference:</strong> ${reference}</td>
                   </tr>
                 </table>
               </div>

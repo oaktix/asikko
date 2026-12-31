@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { DEFAULT_PLATFORM_FEE_PERCENT } from "@/lib/fees";
 import { Settings, ShieldAlert, Key } from "lucide-react";
 import SystemSettingsForm from "@/components/admin/SystemSettingsForm";
 import { adminSupabase } from "@/lib/supabase/admin";
@@ -36,7 +37,7 @@ export default async function AdminSystemPage() {
 
   // Defaults for keys that have never been saved. Not used when the lookup fails.
   const currentSettings = {
-    platform_markup_fee: 4.0,
+    platform_markup_fee: DEFAULT_PLATFORM_FEE_PERCENT,
     zero_fee_mode: false,
     global_announcement: "",
     enable_guest_checkout: true,
@@ -57,7 +58,7 @@ export default async function AdminSystemPage() {
     if (sitePrice > 0) currentSettings.event_site_price = sitePrice;
 
     if (markupData?.value) {
-      currentSettings.platform_markup_fee = markupData.value.percentage ?? 4.0;
+      currentSettings.platform_markup_fee = markupData.value.percentage ?? DEFAULT_PLATFORM_FEE_PERCENT;
       currentSettings.zero_fee_mode = markupData.value.zero_fee_mode ?? false;
     }
     if (generalData?.value) {

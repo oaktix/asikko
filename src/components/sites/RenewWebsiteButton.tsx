@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { chargeFor } from "@/lib/fees";
 
-/** Starts the payment that adds a year to a route website. */
+/** Starts the payment that keeps a website online for longer. */
 export default function RenewWebsiteButton({ eventId, price }: { eventId: string; price: number }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -35,7 +36,7 @@ export default function RenewWebsiteButton({ eventId, price }: { eventId: string
       className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#FF3D1F] px-6 text-xs font-bold text-white disabled:opacity-60"
     >
       <RefreshCw className="h-4 w-4" aria-hidden />
-      {busy ? "Starting…" : `Renew for ₦${price.toLocaleString()}`}
+      {busy ? "Starting…" : `Renew for ₦${chargeFor(price).toLocaleString()}`}
     </button>
   );
 }

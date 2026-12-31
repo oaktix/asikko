@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { subdomainProblem } from "@/lib/sites/domain";
+import { chargeFor } from "@/lib/fees";
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 50);
 
@@ -62,9 +63,9 @@ export default function BuyWebsite(p: { eventId: string; suggested: string; root
       {error && <p role="alert" className="text-sm font-semibold text-[#C2250C] dark:text-[#FF7A63]">{error}</p>}
       <button disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF3D1F] font-bold text-white disabled:opacity-60">
         {busy && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
-        {p.price === null ? "Save address" : `Pay ₦${p.price.toLocaleString()}`}
+        {p.price === null ? "Save address" : `Pay ₦${chargeFor(p.price).toLocaleString()}`}
       </button>
-      {p.price !== null && <p className="text-center text-xs text-zinc-500">After paying, come back here and click Publish.</p>}
+      {p.price !== null && <p className="text-center text-xs text-zinc-500">₦{p.price.toLocaleString()} plus ₦{(chargeFor(p.price) - p.price).toLocaleString()} payment fee. After paying, come back here and click Publish.</p>}
     </form>
   );
 }

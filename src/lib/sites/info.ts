@@ -9,7 +9,7 @@ export interface SiteDeparture {
   day: string;
   time: string;
   status: "open" | "closed" | "sold_out";
-  /** Lowest price still on sale, including fees. */
+  /** Lowest listed price still on sale, before fees. */
   from: number | null;
 }
 
@@ -38,7 +38,7 @@ export function siteDepartures(departures: TicketFormDeparture[]): SiteDeparture
       day: formatDepartureDay(d.departsAt),
       time: formatDepartureTime(d.departsAt),
       status: !open.length ? "sold_out" : d.closedMessage ? "closed" : "open",
-      from: open.length ? Math.min(...open.map((t) => t.price)) : null,
+      from: open.length ? Math.min(...open.map((t) => t.base ?? t.price)) : null,
     };
   });
 }

@@ -6,6 +6,7 @@ import { fetchAll } from "@/lib/supabase/fetch-all";
 import { eventDate, eventTime } from "@/lib/event-time";
 import { sitesRootDomain } from "@/lib/sites/domain";
 import { siteExpiresAt } from "@/lib/sites/slots";
+import { jobIsLate } from "@/lib/cron-schedule";
 
 export const metadata: Metadata = { title: "Sites & Routes – ASIKKO Admin" };
 export const dynamic = "force-dynamic";
@@ -72,7 +73,7 @@ export default async function AdminFeaturesPage() {
   if (profile?.role !== "admin" && profile?.role !== "super_admin") redirect("/dashboard");
 
   const admin = adminSupabase();
-  const [sites, embeds, departures] = await Promise.all([
+  const [sites, embeds, departures, messages, jobs] = await Promise.all([
     admin
       .from("event_sites")
       .select("id, subdomain, plan, paid_at, published_at, expired_at, entitlement_until, events(title, start_date, end_date)")
@@ -86,6 +87,13 @@ export default async function AdminFeaturesPage() {
       .gte("departs_at", new Date().toISOString())
       .order("departs_at")
       .limit(LIMIT),
+    admin
+      .from("payment_webhook_events")
+      .select("id, type, reference, status, detail, received_at")
+      .in("status", ["needs_review", "failed", "received"])
+      .order("received_at", { ascending: false })
+      .limit(LIMIT),
+    admin.from("cron_jobs").select("name, last_run_at, ok, detail").order("name"),
   ]);
 
   const siteRows = (sites.data ?? []) as unknown as SiteRow[];
@@ -118,8 +126,34 @@ export default async function AdminFeaturesPage() {
     <div className="space-y-8 pb-12">
       <div>
         <h1 className="font-heading text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">Sites &amp; Routes</h1>
-        <p className="mt-1 text-sm text-zinc-500">Event websites, website embeds and transport departures across the platform.</p>
+        <p className="mt-1 text-sm text-zinc-500">Payments that need attention, scheduled jobs, event websites, embeds and transport departures.</p>
       </div>
+
+      <Section
+        id="payments"
+        title="Payments that need you"
+        note="Money that arrived but couldn't be matched to an order, and payment messages that failed. Refund or fix these from your Bachs dashboard."
+        head={["Order", "Problem", "Status", "Received"]}
+        failed={Boolean(messages.error)}
+        empty="Nothing needs your attention."
+        rows={(messages.data ?? []).map((m) => ({
+          key: m.id,
+          cells: [m.reference ?? "No reference", m.detail ?? m.type, m.status === "needs_review" ? "Needs review" : "Retrying", `${eventDate(m.received_at)}, ${eventTime(m.received_at)}`],
+        }))}
+      />
+
+      <Section
+        id="jobs"
+        title="Scheduled jobs"
+        note="Each job appears after its first run."
+        head={["Job", "Last run", "Result"]}
+        failed={Boolean(jobs.error)}
+        empty="No jobs have run yet."
+        rows={(jobs.data ?? []).map((j) => ({
+          key: j.name,
+          cells: [j.name, `${eventDate(j.last_run_at)}, ${eventTime(j.last_run_at)}`, !j.ok ? `Failed: ${j.detail ?? "unknown"}` : jobIsLate(j) ? "Overdue" : "OK"],
+        }))}
+      />
 
       <Section
         id="websites"

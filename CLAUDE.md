@@ -6,7 +6,7 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 - **Next.js (App Router)** + **React 19** + **TypeScript** (strict).
 - **TailwindCSS v4** (utility classes only; no CSS modules).
 - **Supabase** (Postgres + Auth + Storage) via `@supabase/ssr` and `@supabase/supabase-js`.
-- **Resend** for email, **Transactpay** payment gateway, **qrcode** for tickets.
+- **Resend** for email, **Bachs** payment gateway (bank transfer and OPay), **qrcode** for tickets.
 - UI: `lucide-react` icons, `sonner` toasts, `framer-motion`, `vaul`, custom primitives in `src/components/ui/`.
 - Validation: `zod`, `react-hook-form`.
 
@@ -40,9 +40,11 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 - Money columns: `numeric(10,2)` (NGN). Timestamps: `timestamptz default now()`.
 
 ## Money & fees
-- Platform fee config: `system_configurations` key `platform_markup` → `{ percentage, zero_fee_mode }` (default 4%).
-- `events.absorb_fees`: when true, fee is deducted from the organizer payout; when false, it's added on top of the ticket price for the buyer.
-- `transactions`: `amount`, `platform_fee`, `vendor_net` (organizer earnings), `status` (`pending|success|failed|refunded`). Organizer available balance = `sum(vendor_net where status='success')` minus withdrawals.
+- Platform fee config: `system_configurations` key `platform_markup` → `{ percentage, zero_fee_mode }` (default 5%).
+- **All fee maths lives in `src/lib/fees.ts`** (server and displays). Bachs keeps 1.5% of the whole payment, capped at ₦2,000; `chargeFor()` grosses the price up so the 5% stays intact.
+- `events.absorb_fees`: when true, both fees are deducted from the organizer payout; when false, they're added on top of the ticket price for the buyer.
+- `transactions`: `amount`, `platform_fee`, `vendor_net` (organizer earnings), `status` (`pending|success|failed|refunded`). Also `processing_fee` and `provider`.
+- **Organizer balance comes only from the `organizer_balance()` SQL function.** Bachs sales unlock when the event ends (or the trip departs), never earlier than the date at the time of sale (`funds_unlock_at`). Sales with no `provider` keep the old rule. Withdrawals are approved and sent by hand, with a transfer reference.
 
 ## FlexPay (installments) — `src/lib/flexpay/`
 - **Engine is product-agnostic** (`engine.ts`): plans/installments/money only. Keep ticket-specific logic in `ticket-adapter.ts` (keyed off `subject_type='event_ticket'`). Future subjects (vendor bookings, venues, sponsorships, merch) reuse the engine.
@@ -52,10 +54,11 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 
 ## Checkout, embeds, sponsorships, websites
 - **Price only in `src/lib/checkout/quote.ts`**, and hold stock with `reserveInventory`. Never trust a client amount or `user_id`.
-- **Webhook:** `claim_transaction_fulfillment` lets one worker fulfil a payment and lets a retry resume it. Every branch must be safe to run twice. Payment kinds are told apart by metadata (`is_flexpay`, `is_group_payment`, `is_sponsorship`, `is_site_purchase`).
+- **Paying:** routes save a pending transaction with `provider: "bachs"`; `/api/checkout/session` opens the Bachs checkout for any reference; `openCheckout()` shows it.
+- **Webhook** (`/api/webhooks/bachs`, signed, logged in `payment_webhook_events`): return 5xx only when a retry can help, otherwise `needs_review`. A `failed` transaction can still be paid by a slow transfer. `claim_transaction_fulfillment` lets one worker fulfil a payment and lets a retry resume it. Every branch must be safe to run twice. Payment kinds are told apart by metadata (`is_flexpay`, `is_group_payment`, `is_sponsorship`, `is_site_purchase`).
 - **`/pay/[reference]`** is the hosted payment page for embeds, sponsorships and websites.
 - **Embeds:** `public/embed/v1.js` frames `/embed/[id]`. Middleware sets `frame-ancestors` from `event_embeds.origins`.
-- **Websites:** `<name>.asikko.com` is rewritten to `/sites/<name>` in middleware. `event_sites.paid_at` is the entitlement and only the server may set it. Each published site uses one Vercel domain (Hobby allows 50; `VERCEL_DOMAIN_LIMIT=0` means no limit). `api/cron/site-expiry` takes sites offline 60 days after the event.
+- **Websites:** `<name>.asikko.com` is rewritten to `/sites/<name>` in middleware. `event_sites.paid_at` is the entitlement and only the server may set it. Each published site uses one Vercel domain (Hobby allows 50; `VERCEL_DOMAIN_LIMIT=0` means no limit). `api/cron/site-expiry` takes sites offline 60 days after the event, or after `entitlement_until` when renewed.
 - Pages with `data-bare-page` hide the app's tab bar and prompts.
 
 ## Email — `src/lib/email.ts`
@@ -70,7 +73,7 @@ Asikko is a production event platform ("Africa's Event Operating System"): event
 
 ## Secrets & safety
 - All keys live in `.env.local` (gitignored). **Never commit secrets** or `run-migrations.mjs`. `.env*` is gitignored — keep it that way.
-- Required env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_TRANSACTPAY_PUBLIC_KEY`, `NEXT_PUBLIC_TRANSACTPAY_ENCRYPTION_KEY`, `TRANSACTPAY_SECRET_KEY`, `CRON_SECRET`, `OTP_SECRET`, `MOBILE_KEY_SECRET`.
+- Required env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `BACHS_SECRET_KEY`, `BACHS_WEBHOOK_SECRET`, `BACHS_API_BASE`, `CRON_SECRET`, `OTP_SECRET`, `MOBILE_KEY_SECRET`.
 - Feature env: `ANTHROPIC_API_KEY`, optional `ANTHROPIC_MODEL` (flyer import); `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`, `NEXT_PUBLIC_SITES_ROOT_DOMAIN` (event websites).
 - Web Push (PWA Phase 3, optional — everything degrades gracefully when absent): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (e.g. `mailto:hello@asikko.com`), and `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (same value as `VAPID_PUBLIC_KEY`, exposed to the client for subscription). Generate a keypair with `npx web-push generate-vapid-keys`.
 - Process management: never `pkill`/`killall`. Never touch ports 65534/65535/7878.

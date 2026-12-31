@@ -49,10 +49,10 @@ export default async function Page() {
           { icon: Eye, title: "Drafts stay private.", desc: "Visitors only see what you've published." },
         ],
         faqs: [
-          { q: "How much does it cost?", a: `${price} once per event. The usual ticket fees still apply to sales.` },
+          { q: "How much does it cost?", a: `${price} per event, plus a small payment fee. The usual ticket fees still apply to sales.` },
           { q: "Can I try it before I pay?", a: "Yes. Build and preview the whole website for free. You only pay when you publish it." },
           { q: "Can I upload a video?", a: "No, but you can paste the link to a public video on YouTube, Vimeo, TikTok, Instagram or Facebook." },
-          { q: "How long does the website stay online?", a: "Until 60 days after your event ends. We email you at least a week before it goes offline, and your content stays saved." },
+          { q: "How long does the website stay online?", a: "Until 60 days after your event ends. You can renew for 60 more days at the same price. We email you at least a week before it goes offline, and your content stays saved." },
           { q: "Can I turn off the animations?", a: "Yes. Choose Full, Subtle or Off. Visitors who ask their device for less motion get a still page either way." },
           { q: "Can I use my own domain?", a: `Not yet. Your site gets an address ending in .${root}.` },
           { q: "Can I change the address later?", a: "No, so choose carefully before you pay." },

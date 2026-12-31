@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { adminSupabase } from "@/lib/supabase/admin";
 import { getOwnedEvent } from "@/lib/organizer/access";
 import { orderReference } from "@/lib/checkout/quote";
+import { chargeFor } from "@/lib/fees";
 import { subdomainProblem } from "@/lib/sites/domain";
 import { applyTemplate, siteSchema, startingTemplate } from "@/lib/sites/content";
 import { getRecurringSitePrice, getSitePrice } from "@/lib/sites/price";
@@ -66,7 +67,8 @@ export async function POST(req: Request) {
 
   // Route events (with departures) buy the one-year plan. The client never picks it.
   const recurring = owned.event.has_departures === true;
-  const amount = recurring ? await getRecurringSitePrice(admin) : await getSitePrice(admin);
+  const price = recurring ? await getRecurringSitePrice(admin) : await getSitePrice(admin);
+  const amount = chargeFor(price);
   const reference = orderReference("WEB");
   const { error: txError } = await admin.from("transactions").insert({
     reference,
@@ -74,7 +76,9 @@ export async function POST(req: Request) {
     // No event and no vendor_net: this is Asikko revenue, never organizer balance.
     event_id: null,
     amount,
-    platform_fee: amount,
+    platform_fee: price,
+    processing_fee: amount - price,
+    provider: "bachs",
     vendor_net: 0,
     status: "pending",
     payment_channel: JSON.stringify({
@@ -145,7 +149,7 @@ export async function PATCH(req: Request) {
     return fail(
       site.plan === "recurring"
         ? "Your route website's year has run out. Renew it to put it back online."
-        : "This event ended more than 60 days ago, so its website can't go online.",
+        : "This website's time has ended. Renew it to put it back online.",
     );
   }
 

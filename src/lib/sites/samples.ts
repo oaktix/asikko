@@ -2,6 +2,7 @@ import { eventDate, eventTime } from "@/lib/event-time";
 import type { TicketFormProps, TicketFormTier } from "@/components/checkout/TicketForm";
 import { applyTemplate, type SiteContent, type SiteSection, type TemplateKey } from "./content";
 import { siteDepartures, type SiteEventInfo } from "./info";
+import { DEFAULT_PLATFORM_FEE_PERCENT, splitFees } from "@/lib/fees";
 import { formatDepartureDay, formatDepartureTime } from "@/lib/transport/departures";
 
 /** Made-up events that show organizers a finished site for each template. */
@@ -213,7 +214,7 @@ export function sampleSite(key: TemplateKey): { content: SiteContent; info: Site
     d.setUTCHours(hour - 1, minute, 0, 0);
     return d.toISOString();
   };
-  const tiers: TicketFormTier[] = sample.tiers.map(([name, description, price]) => ({ name, description, price, soldOut: false }));
+  const tiers: TicketFormTier[] = sample.tiers.map(([name, description, base]) => ({ name, description, base, price: splitFees(base, DEFAULT_PLATFORM_FEE_PERCENT, false).total, soldOut: false }));
   const departures = sample.route
     ? sample.route.trips.map(([days, hour, minute], i) => {
         const departsAt = lagos(days, hour, minute);
@@ -242,6 +243,6 @@ export function sampleSite(key: TemplateKey): { content: SiteContent; info: Site
       route: sample.route ? { origin: sample.route.origin, destination: sample.route.destination } : null,
       departures: departures ? siteDepartures(departures) : null,
     },
-    form: { eventId: "", tiers, departures, fields: [], orderMin: 1, orderMax: 6, closedMessage: null, siteUrl: "", demo: true },
+    form: { eventId: "", tiers, departures, feePercent: DEFAULT_PLATFORM_FEE_PERCENT, absorbFees: false, fields: [], orderMin: 1, orderMax: 6, closedMessage: null, siteUrl: "", demo: true },
   };
 }

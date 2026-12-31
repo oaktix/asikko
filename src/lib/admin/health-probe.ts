@@ -52,12 +52,8 @@ async function run(): Promise<HealthReport> {
       get(`${supabaseUrl}/rest/v1/system_configurations?select=key&limit=1`, { apikey: secret })
     ),
     probe("Sign-in", Boolean(supabaseUrl), () => get(`${supabaseUrl}/auth/v1/health`, { apikey: secret })),
-    // No read-only endpoint is documented, so this only proves the gateway answers.
-    probe(
-      "Payments",
-      Boolean(process.env.TRANSACTPAY_SECRET_KEY),
-      () => get("https://payment-api-service.transactpay.ai/payment/order/verify"),
-      (res) => res.status < 500
+    probe("Payments", Boolean(process.env.BACHS_SECRET_KEY && process.env.BACHS_API_BASE), () =>
+      get(`${process.env.BACHS_API_BASE}/v1/payment-methods`, { Authorization: `Bearer ${process.env.BACHS_SECRET_KEY}` })
     ),
     probe(
       "Email",

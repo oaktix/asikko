@@ -39,12 +39,13 @@ export interface Withdrawal {
   status: string;
   processed_at?: string;
   kind?: string;
+  transfer_reference?: string | null;
   vendor?: WithdrawalVendor;
 }
 
 interface Props {
   withdrawals: Withdrawal[];
-  onAction: (id: string, action: "approve" | "reject") => Promise<void>;
+  onAction: (id: string, action: "approve" | "reject", transferReference?: string) => Promise<void>;
   loadingIds?: Set<string>;
 }
 
@@ -54,6 +55,7 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
   const [kindFilter, setKindFilter] = useState<"all" | "organizer_sale" | "affiliate">("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedWithdrawal, setSelectedWithdrawal] = useState<Withdrawal | null>(null);
+  const [transferReference, setTransferReference] = useState("");
   const [actionBusyId, setActionBusyId] = useState<string | null>(null);
 
   // Copy helper
@@ -116,10 +118,13 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
   const handleExecuteAction = async (id: string, action: "approve" | "reject") => {
     setActionBusyId(id);
     try {
-      await onAction(id, action);
+      await onAction(id, action, action === "approve" ? transferReference.trim() : undefined);
+      setTransferReference("");
       if (selectedWithdrawal?.id === id) {
         setSelectedWithdrawal(null);
       }
+    } catch {
+      // The page has already shown what went wrong.
     } finally {
       setActionBusyId(null);
     }
@@ -392,7 +397,7 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
                         <div className="flex items-center justify-center gap-1.5">
                           <button
                             type="button"
-                            onClick={() => setSelectedWithdrawal(w)}
+                            onClick={() => { setTransferReference(""); setSelectedWithdrawal(w); }}
                             title="View Payout Voucher Sheet"
                             className="p-1.5 rounded-full border border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30 text-zinc-600 dark:text-zinc-300 transition-colors"
                           >
@@ -404,8 +409,8 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
                               <button
                                 type="button"
                                 disabled={isBusy}
-                                onClick={() => handleExecuteAction(w.id, "approve")}
-                                title="Approve & Mark Transferred"
+                                onClick={() => { setTransferReference(""); setSelectedWithdrawal(w); }}
+                                title="Check the account and mark as paid"
                                 className="px-3 py-1 rounded-full bg-bamboo-600 hover:bg-bamboo-700 text-white font-semibold text-xs transition-colors flex items-center gap-1 shadow-sm disabled:opacity-50"
                               >
                                 {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
@@ -561,13 +566,30 @@ export default function WithdrawalManagementList({ withdrawals, onAction, loadin
               )}
             </div>
 
+            {selectedWithdrawal.status === "pending" ? (
+              <label className="block text-sm font-semibold text-zinc-900 dark:text-white">
+                Bank transfer reference
+                <input
+                  value={transferReference}
+                  maxLength={120}
+                  onChange={(e) => setTransferReference(e.target.value)}
+                  className="mt-1 min-h-12 w-full rounded-xl border border-black/15 bg-white px-4 font-mono text-sm outline-none focus-visible:border-[#FF3D1F] dark:border-white/15 dark:bg-black/40"
+                />
+                <span className="mt-1 block text-xs font-normal text-zinc-500">Send the money first, then paste the reference from your bank.</span>
+              </label>
+            ) : (
+              selectedWithdrawal.transfer_reference && (
+                <p className="text-sm text-zinc-700 dark:text-zinc-300">Transfer reference: <span className="font-mono font-semibold">{selectedWithdrawal.transfer_reference}</span></p>
+              )
+            )}
+
             {/* Actions in Modal */}
             <div className="flex items-center gap-3 pt-2">
               {selectedWithdrawal.status === "pending" ? (
                 <>
                   <button
                     type="button"
-                    disabled={actionBusyId === selectedWithdrawal.id}
+                    disabled={actionBusyId === selectedWithdrawal.id || !transferReference.trim()}
                     onClick={() => handleExecuteAction(selectedWithdrawal.id, "approve")}
                     className="flex-1 py-3 rounded-full bg-bamboo-600 hover:bg-bamboo-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
                   >

@@ -48,12 +48,12 @@ export default function AdminWithdrawalsPage() {
     fetchWithdrawals();
   }, [fetchWithdrawals]);
 
-  const handleAction = async (id: string, action: "approve" | "reject") => {
+  const handleAction = async (id: string, action: "approve" | "reject", transferReference?: string) => {
     try {
       const res = await fetch("/api/admin/withdrawals", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, action }),
+        body: JSON.stringify({ id, action, transfer_reference: transferReference }),
       });
       if (!res.ok) {
         const errorData = await res.json();
