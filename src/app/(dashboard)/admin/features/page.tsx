@@ -7,6 +7,7 @@ import { eventDate, eventTime } from "@/lib/event-time";
 import { sitesRootDomain } from "@/lib/sites/domain";
 import { siteExpiresAt } from "@/lib/sites/slots";
 import { jobIsLate } from "@/lib/cron-schedule";
+import ResolvePaymentButton from "@/components/admin/ResolvePaymentButton";
 
 export const metadata: Metadata = { title: "Sites & Routes – ASIKKO Admin" };
 export const dynamic = "force-dynamic";
@@ -133,12 +134,18 @@ export default async function AdminFeaturesPage() {
         id="payments"
         title="Payments that need you"
         note="Money that arrived but couldn't be matched to an order, and payment messages that failed. Refund or fix these from your Bachs dashboard."
-        head={["Order", "Problem", "Status", "Received"]}
+        head={["Order", "Problem", "Status", "Received", "Action"]}
         failed={Boolean(messages.error)}
         empty="Nothing needs your attention."
         rows={(messages.data ?? []).map((m) => ({
           key: m.id,
-          cells: [m.reference ?? "No reference", m.detail ?? m.type, m.status === "needs_review" ? "Needs review" : "Retrying", `${eventDate(m.received_at)}, ${eventTime(m.received_at)}`],
+          cells: [
+            m.reference ?? "No reference",
+            m.detail ?? m.type,
+            m.status === "needs_review" ? "Needs review" : "Retrying",
+            `${eventDate(m.received_at)}, ${eventTime(m.received_at)}`,
+            m.status === "needs_review" ? <ResolvePaymentButton key="resolve" id={m.id} /> : "None yet",
+          ],
         }))}
       />
 

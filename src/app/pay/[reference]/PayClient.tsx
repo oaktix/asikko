@@ -89,7 +89,7 @@ export default function PayClient(props: {
           )}
           {expired ? (
             <p className="mt-6 rounded-xl bg-amber-50 p-4 text-sm font-semibold text-amber-800">
-              This payment has expired. Go back and start again. If you've already sent the money, check your email.
+              This payment has expired. Go back and start again. If you&apos;ve already sent the money, check your email.
             </p>
           ) : (
             <button

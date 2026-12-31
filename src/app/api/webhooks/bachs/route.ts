@@ -118,7 +118,8 @@ async function fulfil(admin: SupabaseClient, reference: string, data: BachsEvent
       return { status: "needs_review", detail: `Paid late, refund needed: ${unavailable}` };
     }
     const res = await fulfilTransaction(admin, tx, data, meta, claim === "resumed");
-    if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Fulfilment failed");
+    const result = (await res.json().catch(() => null)) as { error?: string; inactive?: boolean } | null;
+    if (!res.ok) throw new Error(result?.error ?? "Fulfilment failed");
     const isTicketSale = !meta.is_flexpay && !meta.is_group_payment && !meta.is_sponsorship && !meta.is_site_purchase;
     const { error: doneError } = await admin
       .from("transactions")
@@ -129,6 +130,7 @@ async function fulfil(admin: SupabaseClient, reference: string, data: BachsEvent
       })
       .eq("id", tx.id);
     if (doneError) throw new Error(doneError.message);
+    if (result?.inactive) return { status: "needs_review", detail: "Refund needed: this FlexPay plan is no longer active" };
     return { status: "processed" };
   } catch (err) {
     await release();

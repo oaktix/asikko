@@ -276,7 +276,7 @@ export async function fulfilTransaction(
       await supabase.from("transactions").update({ status: "success", paid_at: new Date().toISOString() }).eq("id", dbTx.id);
       await supabase
         .from("group_order_members")
-        .update({ status: "paid", payment_reference, paid_at: new Date().toISOString() })
+        .update({ status: "paid", payment_reference: reference, paid_at: new Date().toISOString() })
         .eq("id", member.id);
 
       await supabase
