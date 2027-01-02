@@ -52,6 +52,18 @@ export default async function PrivacyPage() {
                 <strong>Identity and Contact Data:</strong> Includes your first name, last name, email address, and phone number when you register an account, purchase tickets, or sign up as an event organizer.
               </li>
               <li>
+                <strong>Organizer Identity Verification Data:</strong> When an organizer applies for identity verification, we collect either a National Identification Number (NIN) or an uploaded identity document, such as a NIN slip, voter&apos;s card, driver&apos;s licence, or international passport. Uploaded documents are kept in private storage.
+              </li>
+              <li>
+                <strong>Payout Bank Details:</strong> The bank name, account number, and account name you provide so that we can pay money owed to you.
+              </li>
+              <li>
+                <strong>FlexPay Refund Bank Details:</strong> When you request a FlexPay refund, we collect the bank name, account number, and account name the refund should be paid to.
+              </li>
+              <li>
+                <strong>Flyer Images:</strong> Images of event flyers that organizers upload to import event details.
+              </li>
+              <li>
                 <strong>Transaction Data:</strong> Details about payments to and from you, and other details of tickets and services you have purchased on our platform. Payment transactions are securely routed and processed through Bachs. We do not store your bank login or card details on our servers.
               </li>
               <li>
