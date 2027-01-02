@@ -61,7 +61,7 @@ export default async function PrivacyPage() {
                 <strong>FlexPay Refund Bank Details:</strong> When you request a FlexPay refund, we collect the bank name, account number, and account name the refund should be paid to.
               </li>
               <li>
-                <strong>Flyer Images:</strong> Images of event flyers that organizers upload to import event details.
+                <strong>Flyer Images:</strong> When an organizer uploads an event flyer to import event details, our AI agent reads the image to fill in those details. The image is processed by a third-party AI provider for this purpose.
               </li>
               <li>
                 <strong>Transaction Data:</strong> Details about payments to and from you, and other details of tickets and services you have purchased on our platform. Payment transactions are securely routed and processed through Bachs. We do not store your bank login or card details on our servers.
